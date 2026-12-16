@@ -10,6 +10,11 @@ The test log for Retro Vault, newest first. How the checks work and how to run t
 
 ## Log
 
+### Shared style, unique games (2026-12-15)
+- **What changed:** the cabinet frame every game shared by copy-and-paste (about 270 lines of styles each, from the template) is now `tools/vault-style.css`, copied into every game between `VAULT STYLE` markers like the core. Each game keeps its own look right after it: its 12 design tokens and its extras (landscape screen size for Bumper Brawl, Endzone Rush and Cornered; Endzone Rush's two action buttons; Cornered's stick and FIRE/ROLL buttons; Glowbug's and Lavaleap's centred pad; Shatterwall's smaller LAUNCH label). Every game's `sw.js` VERSION was bumped.
+- **Checked:** the sync is clean (every copy matches, every game sets all 12 tokens, no two games share cabinet colours), and it reported an error when one game's copy was edited on purpose. A rule-by-rule comparison of each game's final styles, before and after: eight games are identical; Cornered only gains shared rules for the arrow pad and FIRE button it doesn't have (its stick container gets grid settings it ignores, because it's shown as a block), and no value it uses changed. Formatting check passes.
+- **Checked by eye:** the maintainer looked over the games after the change and they look right. The test suites and browser checks were not run locally for this change; the GitHub check runs all of them on the push.
+
 ### Commit messages checked (2026-12-15)
 - **commitlint 21.3.0** with the Conventional Commits rules (`.commitlintrc.json`): the `commit-msg` hook in `.githooks/` (switched on by `npm install`) refused a message with no type ("Bad message": 2 problems) and accepted `feat: test`. `npm run lint:commits` passes on the unpushed commits; the one unpushed commit with an older-style message was reworded first (nothing pushed was changed). The GitHub check now lints every new commit on push and in pull requests (not yet run on GitHub).
 

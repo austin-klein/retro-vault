@@ -17,6 +17,24 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Bumper Brawl" />
     <style>
+      /* ==== VAULT STYLE v1 ==== the shared cabinet look of every Retro Vault game. Do not edit this copy inside a
+         game: edit tools/vault-style.css and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+         to copy it into every game (then npm run format).
+         It is only the frame around a game: the built-in font, the marquee strip with its buttons, the bezel and screen,
+         the touch buttons and the layout for phones, tablets and desktops. Each game keeps its own look in the section
+         after this block: its palette (every design token below, its own colours, never another game's), its sizes and
+         anything only it has. Everything drawn on the game screen (logo, sprites, colours, sounds) belongs to the game.
+         Design tokens each game sets in its own :root:
+           --bg       page behind everything (also the manifest background_color)
+           --ink      text on the page
+           --cab      cabinet colour: page background (also the theme-color meta and manifest theme_color)
+           --edge     the ring around the screen
+           --marq     marquee strip
+           --title    title in the marquee and its bottom line
+           --shadow   title shadow
+           --btn      touch direction buttons, --btnS their shadow
+           --fire     main touch button, --fireS its shadow
+           --focus    keyboard focus outline */
       /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
       @font-face {
         font-family: 'Vault Pixel';
@@ -26,18 +44,6 @@
       }
       :root {
         color-scheme: dark;
-        --bg: #06041a;
-        --ink: #ece8ff;
-        --cab: #0d1838;
-        --edge: #1f4f8a;
-        --marq: #0fa3c8;
-        --title: #ffd23f;
-        --shadow: #08324a;
-        --btn: #cfe9ff;
-        --btnS: #6f9ccc;
-        --fire: #ff3d7f;
-        --fireS: #9c1d4c;
-        --focus: #ffd23f;
       }
       * {
         box-sizing: border-box;
@@ -58,7 +64,7 @@
         overflow: hidden;
       }
       /* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
-   On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
+      On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
       .cab {
         height: 100vh;
         height: 100dvh;
@@ -139,8 +145,8 @@
       }
       canvas {
         display: block;
-        width: 320px;
-        height: 240px;
+        width: 224px;
+        height: 288px;
         background: #000;
         border-radius: 6px;
         touch-action: none;
@@ -290,6 +296,27 @@
         .stage {
           padding: 6px;
         }
+      }
+      /* ==== END VAULT STYLE ==== */
+      /* ---- Bumper Brawl's own look: its palette (the design tokens above) and anything only it has ---- */
+      :root {
+        --bg: #06041a;
+        --ink: #ece8ff;
+        --cab: #0d1838;
+        --edge: #1f4f8a;
+        --marq: #0fa3c8;
+        --title: #ffd23f;
+        --shadow: #08324a;
+        --btn: #cfe9ff;
+        --btnS: #6f9ccc;
+        --fire: #ff3d7f;
+        --fireS: #9c1d4c;
+        --focus: #ffd23f;
+      }
+      /* landscape screen (the core resizes it to fit the window) */
+      canvas {
+        width: 320px;
+        height: 240px;
       }
     </style>
   </head>
@@ -1221,7 +1248,7 @@
         const SLUG = 'bumperbrawl';
         const VC = vaultCore({
           slug: SLUG,
-          version: 'bumperbrawl-v9',
+          version: 'bumperbrawl-v10',
           W,
           H,
           canvas: cv,

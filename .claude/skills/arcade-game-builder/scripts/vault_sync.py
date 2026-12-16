@@ -25,7 +25,9 @@ What it does:
   --test-all runs every game's suite (the GitHub check does); --test=<slug>,<slug> runs just those games.
   Without any of these the previous results are kept.
   With --strict any WARNING also fails the run (exit 1), as the GitHub check does.
-  With --core it first copies tools/vault-core.js into every game (then bump each game's sw.js VERSION).
+  With --core it first copies tools/vault-core.js and tools/vault-style.css (the shared cabinet look) into every
+  game (then bump each game's sw.js VERSION and run npm run format). It also warns when a game's own look misses a
+  design token, or uses the same cabinet colours as another game.
   With --seed it copies the live lobby files (index.html, controllers.html, manifest) and tools/ back into the skill's
   assets/vault/ starter set.
 
@@ -35,14 +37,29 @@ import hashlib, json, os, re, subprocess, sys, datetime
 
 REQUIRED = ['slug', 'title', 'genre', 'players', 'screen', 'pitch', 'controls', 'hiKey', 'hiDefault', 'colors', 'added', 'version']
 CORE_START, CORE_END = '/* ==== VAULT CORE', '/* ==== END VAULT CORE ==== */'
-SEED = ['index.html', 'controllers.html', 'manifest.webmanifest', 'FONT-LICENSE.txt', 'tools/vault-core.js', 'tools/harness.js', 'tools/browser-check.mjs']
+STYLE_START, STYLE_END = '/* ==== VAULT STYLE', '/* ==== END VAULT STYLE ==== */'
+# Design tokens every game sets in its own :root, after the shared style (see tools/vault-style.css)
+TOKENS = ['bg', 'ink', 'cab', 'edge', 'marq', 'title', 'shadow', 'btn', 'btnS', 'fire', 'fireS', 'focus']
+SEED = ['index.html', 'controllers.html', 'manifest.webmanifest', 'FONT-LICENSE.txt', 'tools/vault-core.js', 'tools/vault-style.css', 'tools/harness.js', 'tools/browser-check.mjs']
 SKILL_VAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'vault')
 
 
-def core_block(html):
-    a = html.find(CORE_START)
-    b = html.find(CORE_END)
-    return (a, b + len(CORE_END)) if a >= 0 and b > a else None
+def core_block(html, start=CORE_START, end=CORE_END):
+    a = html.find(start)
+    b = html.find(end)
+    return (a, b + len(end)) if a >= 0 and b > a else None
+
+
+def style_block(html):
+    return core_block(html, STYLE_START, STYLE_END)
+
+
+def own_tokens(html):
+    """The design tokens a game sets in its own look (the CSS after the shared style block)."""
+    blk = style_block(html)
+    end = html.find('</style>', blk[1] if blk else 0)
+    own = html[blk[1]:end] if blk else ''
+    return dict(re.findall(r'--([\w-]+)\s*:\s*([^;]+);', own))
 
 
 def core_for(html, blk, core):
@@ -98,6 +115,11 @@ def main():
     core = open(core_path, encoding='utf-8').read().strip() if os.path.isfile(core_path) else None
     if core is None:
         errors.append('tools/vault-core.js is missing (copy tools/ from the skill\'s assets/vault/)')
+    style_path = os.path.join(root, 'tools', 'vault-style.css')
+    style = open(style_path, encoding='utf-8').read().strip() if os.path.isfile(style_path) else None
+    if style is None:
+        errors.append('tools/vault-style.css is missing (copy tools/ from the skill\'s assets/vault/)')
+    palettes = {}
     list_changed = False
     seen = set()
     for g in games:
@@ -142,6 +164,25 @@ def main():
                     print(f'core copied into games/{slug}/index.html (bump games/{slug}/sw.js VERSION, then npm run format)')
                 elif flat(html[blk[0]:blk[1]]) != flat(core):
                     errors.append(f'{slug}: its vault core differs from tools/vault-core.js; edit tools/vault-core.js and run with --core')
+            # the shared style (the cabinet frame), compared and copied the same way as the core
+            sblk = style_block(html)
+            if not sblk:
+                errors.append(f'{slug}: index.html has no shared vault style (VAULT STYLE markers); see the skill\'s template')
+            elif style is not None:
+                if copy_core and flat(html[sblk[0]:sblk[1]]) != flat(style):
+                    html = html[:sblk[0]] + core_for(html, sblk, style) + html[sblk[1]:]
+                    blk = blk or sblk
+                    print(f'style copied into games/{slug}/index.html (bump games/{slug}/sw.js VERSION, then npm run format)')
+                elif flat(html[sblk[0]:sblk[1]]) != flat(style):
+                    errors.append(f'{slug}: its vault style differs from tools/vault-style.css; edit tools/vault-style.css and run with --core')
+                toks = own_tokens(html)
+                missing = [t for t in TOKENS if t not in toks]
+                if missing:
+                    warnings.append(f'{slug}: its own look (after the shared style) should set every design token; missing --' + ', --'.join(missing))
+                key = tuple(toks.get(t, '').strip().lower() for t in ('cab', 'marq', 'title', 'edge'))
+                if all(key) and key in palettes:
+                    warnings.append(f'{slug}: same cabinet colours (--cab, --marq, --title, --edge) as {palettes[key]}; every game keeps a look of its own')
+                palettes.setdefault(key, slug)
             fixed = re.sub(r"(vaultCore\(\{\s*slug:\s*SLUG,\s*version:\s*')[^']*(')", lambda mm: mm.group(1) + sw_ver + mm.group(2), html, count=1)
             if sw_ver and fixed != html or (blk and copy_core):
                 open(page, 'w', encoding='utf-8').write(fixed)
@@ -287,15 +328,17 @@ def main():
                 warnings.append(f'the skill\'s starter copy assets/vault/{f} differs from the live {f}; run with --seed to refresh it')
 
         tpl = os.path.join(SKILL_VAULT, '..', 'template.html')
-        if core is not None and os.path.isfile(tpl):
+        for name, shared, finder, src in (('core', core, core_block, 'tools/vault-core.js'), ('style', style, style_block, 'tools/vault-style.css')):
+            if shared is None or not os.path.isfile(tpl):
+                continue
             th = open(tpl, encoding='utf-8').read()
-            tb = core_block(th)
-            if tb and flat(th[tb[0]:tb[1]]) != flat(core):
+            tb = finder(th)
+            if tb and flat(th[tb[0]:tb[1]]) != flat(shared):
                 if seed:
-                    open(tpl, 'w', encoding='utf-8').write(th[:tb[0]] + core_for(th, tb, core) + th[tb[1]:])
-                    print('starter copy updated: the vault core inside assets/template.html')
+                    open(tpl, 'w', encoding='utf-8').write(th[:tb[0]] + core_for(th, tb, shared) + th[tb[1]:])
+                    print(f'starter copy updated: the vault {name} inside assets/template.html')
                 else:
-                    warnings.append('the vault core inside the skill\'s assets/template.html differs from tools/vault-core.js; run with --seed')
+                    warnings.append(f'the vault {name} inside the skill\'s assets/template.html differs from {src}; run with --seed')
 
     # Save the fingerprints. After an error, keep the old file fingerprints (so the "bump VERSION" warning
     # isn't lost), but still record which suites passed, so they don't have to run again.

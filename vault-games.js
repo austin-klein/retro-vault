@@ -24,7 +24,7 @@ window.VAULT_GAMES = [
       "title": "#ffd23f"
     },
     "added": "2026-12-13",
-    "version": "starswarm-v17"
+    "version": "starswarm-v18"
   },
   {
     "slug": "hivefall",
@@ -46,7 +46,7 @@ window.VAULT_GAMES = [
       "title": "#fff3b0"
     },
     "added": "2026-12-13",
-    "version": "hivefall-v13"
+    "version": "hivefall-v14"
   },
   {
     "slug": "glowbug",
@@ -68,7 +68,7 @@ window.VAULT_GAMES = [
       "title": "#e6ff6a"
     },
     "added": "2026-12-13",
-    "version": "glowbug-v10"
+    "version": "glowbug-v11"
   },
   {
     "slug": "lavaleap",
@@ -90,7 +90,7 @@ window.VAULT_GAMES = [
       "title": "#ffd23a"
     },
     "added": "2026-12-13",
-    "version": "lavaleap-v8"
+    "version": "lavaleap-v9"
   },
   {
     "slug": "bumperbrawl",
@@ -113,7 +113,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-13",
     "previewAt": 4.5,
-    "version": "bumperbrawl-v9"
+    "version": "bumperbrawl-v10"
   },
   {
     "slug": "endzonerush",
@@ -136,7 +136,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-13",
     "previewAt": 6,
-    "version": "endzonerush-v16"
+    "version": "endzonerush-v17"
   },
   {
     "slug": "shatterwall",
@@ -159,7 +159,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-14",
     "previewAt": 8,
-    "version": "shatterwall-v7"
+    "version": "shatterwall-v8"
   },
   {
     "slug": "cornered",
@@ -182,7 +182,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-14",
     "previewAt": 6,
-    "version": "cornered-v4"
+    "version": "cornered-v5"
   },
   {
     "slug": "driftfire",
@@ -205,6 +205,6 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-15",
     "previewAt": 55,
-    "version": "driftfire-v3"
+    "version": "driftfire-v4"
   }
 ];

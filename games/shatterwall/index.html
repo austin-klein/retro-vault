@@ -17,6 +17,24 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Shatterwall" />
     <style>
+      /* ==== VAULT STYLE v1 ==== the shared cabinet look of every Retro Vault game. Do not edit this copy inside a
+         game: edit tools/vault-style.css and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+         to copy it into every game (then npm run format).
+         It is only the frame around a game: the built-in font, the marquee strip with its buttons, the bezel and screen,
+         the touch buttons and the layout for phones, tablets and desktops. Each game keeps its own look in the section
+         after this block: its palette (every design token below, its own colours, never another game's), its sizes and
+         anything only it has. Everything drawn on the game screen (logo, sprites, colours, sounds) belongs to the game.
+         Design tokens each game sets in its own :root:
+           --bg       page behind everything (also the manifest background_color)
+           --ink      text on the page
+           --cab      cabinet colour: page background (also the theme-color meta and manifest theme_color)
+           --edge     the ring around the screen
+           --marq     marquee strip
+           --title    title in the marquee and its bottom line
+           --shadow   title shadow
+           --btn      touch direction buttons, --btnS their shadow
+           --fire     main touch button, --fireS its shadow
+           --focus    keyboard focus outline */
       /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
       @font-face {
         font-family: 'Vault Pixel';
@@ -26,18 +44,6 @@
       }
       :root {
         color-scheme: dark;
-        --bg: #0a0718;
-        --ink: #ece8ff;
-        --cab: #1b1240;
-        --edge: #13b8a6;
-        --marq: #13b8a6;
-        --title: #fff36b;
-        --shadow: #06403a;
-        --btn: #d6fff9;
-        --btnS: #5fb5ab;
-        --fire: #ff3d5a;
-        --fireS: #8e1630;
-        --focus: #fff36b;
       }
       * {
         box-sizing: border-box;
@@ -58,7 +64,7 @@
         overflow: hidden;
       }
       /* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
-   On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
+      On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
       .cab {
         height: 100vh;
         height: 100dvh;
@@ -238,7 +244,7 @@
         background: var(--fire);
         box-shadow: 0 6px 0 var(--fireS);
         color: #fff;
-        font-size: 10px;
+        font-size: 13px;
         touch-action: none;
         cursor: pointer;
       }
@@ -290,6 +296,26 @@
         .stage {
           padding: 6px;
         }
+      }
+      /* ==== END VAULT STYLE ==== */
+      /* ---- Shatterwall's own look: its palette (the design tokens above) and anything only it has ---- */
+      :root {
+        --bg: #0a0718;
+        --ink: #ece8ff;
+        --cab: #1b1240;
+        --edge: #13b8a6;
+        --marq: #13b8a6;
+        --title: #fff36b;
+        --shadow: #06403a;
+        --btn: #d6fff9;
+        --btnS: #5fb5ab;
+        --fire: #ff3d5a;
+        --fireS: #8e1630;
+        --focus: #fff36b;
+      }
+      /* the LAUNCH button needs a smaller label */
+      .fire {
+        font-size: 10px;
       }
     </style>
   </head>
@@ -1080,7 +1106,7 @@
         // version must equal VERSION in sw.js (vault_sync.py keeps it in step).
         const VC = vaultCore({
           slug: SLUG,
-          version: 'shatterwall-v7',
+          version: 'shatterwall-v8',
           W,
           H,
           canvas: cv,

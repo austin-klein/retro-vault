@@ -17,6 +17,24 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Cornered" />
     <style>
+      /* ==== VAULT STYLE v1 ==== the shared cabinet look of every Retro Vault game. Do not edit this copy inside a
+         game: edit tools/vault-style.css and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+         to copy it into every game (then npm run format).
+         It is only the frame around a game: the built-in font, the marquee strip with its buttons, the bezel and screen,
+         the touch buttons and the layout for phones, tablets and desktops. Each game keeps its own look in the section
+         after this block: its palette (every design token below, its own colours, never another game's), its sizes and
+         anything only it has. Everything drawn on the game screen (logo, sprites, colours, sounds) belongs to the game.
+         Design tokens each game sets in its own :root:
+           --bg       page behind everything (also the manifest background_color)
+           --ink      text on the page
+           --cab      cabinet colour: page background (also the theme-color meta and manifest theme_color)
+           --edge     the ring around the screen
+           --marq     marquee strip
+           --title    title in the marquee and its bottom line
+           --shadow   title shadow
+           --btn      touch direction buttons, --btnS their shadow
+           --fire     main touch button, --fireS its shadow
+           --focus    keyboard focus outline */
       /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
       @font-face {
         font-family: 'Vault Pixel';
@@ -26,20 +44,6 @@
       }
       :root {
         color-scheme: dark;
-        --bg: #07051a;
-        --ink: #ece8ff;
-        --cab: #140a2e;
-        --edge: #ff3d9a;
-        --marq: #b0127a;
-        --title: #5ff6ff;
-        --shadow: #3a0630;
-        --btn: #cfe9ff;
-        --btnS: #6f9ccc;
-        --fire: #ff3d7f;
-        --fireS: #9c1d4c;
-        --roll: #3fc8ff;
-        --rollS: #1a5f9c;
-        --focus: #5ff6ff;
       }
       * {
         box-sizing: border-box;
@@ -60,7 +64,7 @@
         overflow: hidden;
       }
       /* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
-   On-screen controls only appear on touch screens: a stick on the left, FIRE and ROLL on the right (below the screen in portrait). */
+      On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
       .cab {
         height: 100vh;
         height: 100dvh;
@@ -141,8 +145,8 @@
       }
       canvas {
         display: block;
-        width: 320px;
-        height: 240px;
+        width: 224px;
+        height: 288px;
         background: #000;
         border-radius: 6px;
         touch-action: none;
@@ -172,7 +176,151 @@
       .pad {
         grid-area: pad;
         display: none;
+        grid-template-columns: repeat(3, 58px);
+        grid-template-rows: repeat(2, 58px);
+        gap: 6px;
       }
+      .pad.h {
+        grid-template-columns: repeat(2, 66px);
+        grid-template-rows: 66px;
+      }
+      .dir {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 50%;
+        background: var(--btn);
+        box-shadow: 0 5px 0 var(--btnS);
+        display: grid;
+        place-items: center;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dir::before {
+        content: '';
+        width: 18px;
+        height: 20px;
+        background: var(--cab);
+        clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      }
+      #br::before {
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      #bu::before {
+        width: 20px;
+        height: 18px;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      #bd::before {
+        width: 20px;
+        height: 18px;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+      #bu {
+        grid-area: 1/2;
+      }
+      #bl {
+        grid-area: 2/1;
+      }
+      #bd {
+        grid-area: 2/2;
+      }
+      #br {
+        grid-area: 2/3;
+      }
+      .pad.h #bl {
+        grid-area: 1/1;
+      }
+      .pad.h #br {
+        grid-area: 1/2;
+      }
+      .fire {
+        grid-area: fire;
+        display: none;
+        width: 84px;
+        height: 84px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--fire);
+        box-shadow: 0 6px 0 var(--fireS);
+        color: #fff;
+        font-size: 13px;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dir:active,
+      .fire:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #0006;
+      }
+      @media (pointer: coarse) {
+        .pad {
+          display: grid;
+        }
+        .fire {
+          display: block;
+        }
+      }
+      @media (pointer: coarse) and (orientation: portrait) {
+        .stage {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: minmax(0, 1fr) auto;
+          grid-template-areas: 'scr scr' 'pad fire';
+          padding-bottom: 18px;
+        }
+        .pad {
+          justify-self: start;
+        }
+        .fire {
+          justify-self: end;
+        }
+      }
+      @media (max-width: 430px) {
+        h1 {
+          display: none;
+        }
+        .marq {
+          justify-content: space-between;
+        }
+      }
+      @media (max-height: 500px) {
+        .marq {
+          min-height: 36px;
+          padding: 2px 8px;
+        }
+        .mb {
+          min-height: 32px;
+          padding: 4px 8px;
+          font-size: 11px;
+        }
+        .stage {
+          padding: 6px;
+        }
+      }
+      /* ==== END VAULT STYLE ==== */
+      /* ---- Cornered's own look: its palette (the design tokens above) and anything only it has ---- */
+      :root {
+        --bg: #07051a;
+        --ink: #ece8ff;
+        --cab: #140a2e;
+        --edge: #ff3d9a;
+        --marq: #b0127a;
+        --title: #5ff6ff;
+        --shadow: #3a0630;
+        --btn: #cfe9ff;
+        --btnS: #6f9ccc;
+        --fire: #ff3d7f;
+        --fireS: #9c1d4c;
+        --roll: #3fc8ff;
+        --rollS: #1a5f9c;
+        --focus: #5ff6ff;
+      }
+      /* landscape screen (the core resizes it to fit the window) */
+      canvas {
+        width: 320px;
+        height: 240px;
+      }
+      /* touch controls: a stick on the left, FIRE and ROLL on the right (below the screen in portrait) */
       .stk {
         position: relative;
         display: block;
@@ -236,42 +384,13 @@
         }
       }
       @media (pointer: coarse) and (orientation: portrait) {
-        .stage {
-          grid-template-columns: 1fr 1fr;
-          grid-template-rows: minmax(0, 1fr) auto;
-          grid-template-areas: 'scr scr' 'pad fire';
-          padding-bottom: 18px;
-        }
-        .pad {
-          justify-self: start;
-        }
         .btns {
           justify-self: end;
           flex-direction: row;
           align-items: end;
         }
       }
-      @media (max-width: 430px) {
-        h1 {
-          display: none;
-        }
-        .marq {
-          justify-content: space-between;
-        }
-      }
       @media (max-height: 500px) {
-        .marq {
-          min-height: 36px;
-          padding: 2px 8px;
-        }
-        .mb {
-          min-height: 32px;
-          padding: 4px 8px;
-          font-size: 11px;
-        }
-        .stage {
-          padding: 6px;
-        }
         .stk {
           width: 112px;
           height: 112px;
@@ -1072,7 +1191,7 @@
         const SLUG = 'cornered';
         const VC = vaultCore({
           slug: SLUG,
-          version: 'cornered-v4',
+          version: 'cornered-v5',
           W,
           H,
           canvas: cv,

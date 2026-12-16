@@ -64,8 +64,10 @@ What the core gives every game:
 | Offline | `VC.registerSW()` registers the offline helper over http(s) and skips it in preview mode. |
 | How to play | The controls card over the game screen, drawn from `controls` (rows of `[what it does, keyboard, controller, touch]`; `'|'` separates keycaps, `◀ ▶ ▲ ▼` draw arrows, `''` leaves a row out for that input). It lists only the controls for what's in use (`VC.input`: `keys`, `pad` or `touch`, switching by itself). It shows by itself on the title the first time a game is opened (`seen` in the shared settings), whenever `paused()` is true, and on H or the **?** button the core adds to the top bar (`pause(true)` during play). It never swallows a press: any input closes it and still reaches the game. `VC.card` has its state for tests. |
 
+**The shared style.** The same way, every game's `<style>` starts with an identical copy of `<vault-folder>/tools/vault-style.css` between the `/* ==== VAULT STYLE` markers: the cabinet frame (built-in font, marquee strip, buttons, bezel and screen, touch buttons, layouts for phones, tablets and desktops). The game's own look comes right after `/* ==== END VAULT STYLE ==== */`: a `:root` setting all 12 design tokens (listed with what they colour at the top of `tools/vault-style.css`) and anything only this game has (a landscape screen size, extra touch buttons, a different pad layout). **The user wants each game to look unique and be its own**: shared frame, never a shared palette. Pick colours of its own for every token (the sync warns if a token is missing or the cabinet colours match another game's), and everything on the game screen stays the game's own design.
+
 Rules:
-- **Never edit the core inside a game.** Edit `tools/vault-core.js`, then run `vault_sync.py <vault-folder> --core` to copy it into every game, and bump each game's `sw.js` VERSION. `vault_sync.py` reports any game whose copy differs.
+- **Never edit the core or the shared style inside a game.** Edit `tools/vault-style.css` the same way as the core below (`--core` copies both). Edit `tools/vault-core.js`, then run `vault_sync.py <vault-folder> --core` to copy it into every game, and bump each game's `sw.js` VERSION. `vault_sync.py` reports any game whose copy differs.
 - Keep the game's own input model on top of the core:
   - 1-player games map `VC.anyPad()` into their `PAD` and `edge`, as in the template.
   - Multiplayer games map `VC.pads[index]` into their per-player inputs, as Bumper Brawl and Endzone Rush do.
@@ -121,8 +123,8 @@ Pick:
 - a title
 - a slug (lowercase-hyphen folder name)
 - a cast with names and point values
-- a palette of about 10 colours
-- the cabinet colours (marquee, bezel, panel)
+- a palette of about 10 colours for the game screen
+- the cabinet colours: the 12 design tokens of the game's own look (`--bg`, `--ink`, `--cab`, `--edge`, `--marq`, `--title`, `--shadow`, `--btn`, `--btnS`, `--fire`, `--fireS`, `--focus`), different from every other game's
 - the screen size: portrait 224×288 for vertical games, landscape 256×224 or 320×240 for horizontal ones
 
 Give the cast personality: distinct silhouettes, two-frame animations, readable at small size.
