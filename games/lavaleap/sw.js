@@ -1,7 +1,7 @@
 // Offline support for the installed app. Once the game has been opened online,
 // this keeps a copy of every file so it starts with no connection.
 // Change VERSION whenever you change any file, so installed copies pick up the update.
-const VERSION = 'lavaleap-v6';
+const VERSION = 'lavaleap-v8';
 const FILES = [
   './',
   './index.html',

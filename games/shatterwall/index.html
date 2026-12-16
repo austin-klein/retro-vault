@@ -1,570 +1,2096 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shatterwall</title>
-<meta name="claude:search" content="Shatterwall: an original retro brick-breaker arcade game. Steer a skimmer along the bottom of the screen, bounce a glowing spark into walls of crystal bricks and catch falling capsules for a wide skimmer, triple sparks, lasers and more. Neon pixel art, ten hand-made walls, endless levels.">
-<!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1b1240">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Shatterwall">
-<style>
-/* Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
-@font-face{font-family:"Vault Pixel";src:url(data:font/woff2;base64,d09GMgABAAAAABLMAA0AAAAASZQAABJ4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYcgzwGYACEbBEICvB00n4BNgIkA4Z0C4NEAAQgBYcGB4ReG/U3BeOYKbBxwKB5DxFFyeAsz/6vE6jIbTlpgc00kIOi14mKTVDhyWS1q+kYx4DjSKJZz/Yk6P1y33d98J78QitWdIQsD8dIPNeH6LR/s7tJmtSaCk7piypu6j3zQ2f421Gvok9URIwaMfqoc4/l4Z97d99veucDRzCB19C1QDuf8swSSNOo41ulVAXIk90CR6l+/+1cxlbSvZTgjv7Qx+75X6WvktykIw2Yf3lJKw189bdvYVaYNJOFKd+XTd6C0iVbraH/39KUzuhcdK4FNrkyB5DSAW0oKIBZf+bv9+xotFFZ6UlructN7mVn5cvblXtJgUGlQ+dSakV5QZXmBYbQIHJhoTiAZ937qRwkaLdlOe4h7kUppT6f51ocilA+vqZs7/2x9J877C532X17oVKNSBGRpimmzL+fCQjAAAAAxD0MFosAZORWYeqZ8jKEzhR8F4zYILWUMkoGOh1giOiRRkDYmiPBwahgnk1MNlV19qDIhf9Zg9sg9x5nrc0KpLe6VR1IVKQJdLFdzGcHxH62TZ9c8ZyBEQ5A6CGcMCzIdLTqMBYPxuW0PYOqRZDn3kBo2i7MzDAgNvbHa41ilCKIIsxafwwr/jdagLXCFAwjYvMjPc/oSWKTJppMvDvDnQwL6njgzBYIQNQgaFbbZeJ2AJoVsf3FDRaK2gzBuRbjnvvu/ZTicl+ShRABk0UVgLywORkgNE7hnrS5tcSnTGuXZOAEuKbslwDAPsgABZYDwDxTUqgRplhgEc2J/L7CURwLgKEgMcbTkRBSyhyJc8wj5glLqAW1o07UlXrSWJpOt7i4uixyWeJqqdMBAENUsFgrIoSUEGYHrVAb6nB9Mb8L/n8DFAKgc4P/HU4v/M/9dw9eXODFWg+tbEbPt9+jn0c924AAgGCA3B0gZ2xK5LRrC//HsT621KcOuuCKZdZZb6FjPrTJZ1b4wHKnnXTK5y7jGDBkzJQVazZsOXFGuXLjIUCQYCFChYkWI1acBGssstZdKz2VKFOWHHmKFCtRqlqNWvUajNOiTbsOXbrxtAYMGrHKbaudtc8n9jvsgCPuuOaJ6wRbnLPZDc/ccsZsczx03lWLPTLLeFvNN88CX9AjIiYjIaXPiCUz5iw4smPPgQl3Pjx58ePtOF9RwkWIFC9Qp1RJkqVLkSZDtkJy+QpUKVehUq5GagpKTVRO0OjXo1efIa2G+Wu20QY77bIDQf46CwB4CQC5AuQDmO4A8xdADPAGACwAACiBRKKNPBjBY9Dp5ABAMYZkknkSwS55jDsR7aVMvGXFSGKIIMHrBjkCC/qnCFGYzlFRsIfmEU5UL+EpYCHaE68loGD5C8PZOZd4WUtXakd6GgG4vaauzeEqiQmiiXCe5Yml9oCneTbp/V+FbaMDAHzNVXbY2L8qJHjl27KeQZyyb7svKE07HeLW0q8rOzC1mQ83oueo6xnEiT01BsquaSAW9faMfWBIRXkPtqCJH/LoQZ4TCK6eHgVE1tOSJvgR4LmYy/nKRujdrgRJVQbBxeBycCsIZ/QSz6lF0RzfpSrV2RLKRZtKzMt71x4iBLoZ7tP8Zm2cV7IT85IiixfuDg9dsAYP1V7vIkmTfGQ0wgAnjBm/5ex37Jfd68qOgsIUJ9MsGG5iRxZFQZvoi3BLlaZPQasQoJgxornKC+S6O1PndMAzVn8mP49h4F2A+I0y7bltmpFjuY3vIT4zpKaRC8Q0EzqFbHC/JBsLr4u97dxxV1Iqbs6F/vnCFg8Al/QSG7w1+ITKCRAeRzilxn6hs3L9zzSwz3Ewo9CxoNneKaq9mgrCM0PZc96bTY1P1NuD+Im4Y1FVY0Gv6FXECu4dld4py3VPahJrUglg9PxRQciME86GKJAK8UUvKQzxB1pXZe2mqMlNkANDLcyBS/XyBGHsTR3qr2nkKBigUDTcRDoSzlEUQe1qGFpV5xpPVVPn1DkYFReINx9r6t09GjPljbUehbF6VbT6AdeVvcqSkiMVLO8Q4jdbSjy0dI+1GjT4cYpLhDckUbcGnz11FdhaRxahdlMxp966Kt8pS3ozK2vQgHBrxTc1fS5cpkKhi2Ukl7FZO0Bo0G2+RC+o4848VAkdE79bIuY6BRlqEg2S6kIsDO6qRVwEVmDAC8kgnDvTllgTApc4OuodZir7a7JJJi80hxcr0BjRZzoPlKseddkSaFnjc7FHvDknxxHHDielTpH2OoxkgqFHgBmLzSpYZyeM/p2miJ4BHFd3GJcsySw8WUVR1QzqFufgi60PFgiiwLIbQ02tonefiS2wimZX/lF/slhoQm7Kv/aVEOxgIJjFZeAYP6ekjaY7hvjNrDw0piCPRNaNzSlAgNdAe+4tE/FwtkRp9c5KNrQTrFocZylNB41naK7/ZTVZDBdFT2BYaGSmrb7keb3YqZU7guonmyVQoidUbRbq42xmQcRVeNkwmYwnEnLSo1Mn4VoOXDaAJHoLiuq7fYsPhkKTC52kPA+uMhtLgkTkOgQ2+QWCCHLkBxd5jREOo/FYdOq1NNZSm22WYhglwKhUYdFhJ2sJ6qI+m215C8sdezr9hcbJZZSGw6NYjVJOpbjsBCAQu5LUzY7eoyi9mjsjWAR1QAZXABMtBlgLs6mHeGIxKgdaF1sc97FKsqPAbKvXpiBwI+fEmEWIwo0O4e4+8p6XJtFtgbO9NEWt8zv8NmKwiESgWfKFuVJIO2APK1QWWZfyotzj4tGQ8sYW0hvRLFD32bPceks+qWcwNWPtce66UxhbWIEkruUKmQNTyI/goDDFPEdHDuWUbHdFY2UQPRLuaJyTxN0k5sWrifDsqMG3gItuSPB0IAbhWadQ6w6VdrRJ39PdltUeKQwrTfMYblCALezpsIhIQB5cYLLDLzlCU8q2HfuCmrla71QG5sAYmKkIkod89BWX+DAVFfI+zs5FN2SZD9sg4gXWMxwR2d54A/lRFoezieZOm1P0H5bLaLMOKXKAWOhnv8K9e893dYfoxgegBKEdL3v7OxC0POEXoE40RA+ZDndQj3GPngMOMEXJ9oS26Qr6RVgppFHBaLqd6sNu5D2XGY2JB3/Rr3IFK1qhbvhq+0cm/sYs6PN/eDzlQqgzjPjB7se4VZW/IYr0tomGvkB8uudrUmzAIeyFbbc/0p+ykHWVqPsFWZG+vw2HRzdtMWfBeRT8ZNkFjXnGdB+xYSrCHIMkgLjhEjedIzUn/OWdUVfBDIjgIGP11ln3sSxNC4rUoC+Bf1QncDs2j9VQL3RY5SL5Vv2IgFcgt8CFq7zoiKImF/zAgsgDO6977z6k43xnRXnzn9vMf8hxU7KH+VJYYIy8xJQPt3HBXbTUWzsMhp/O0N9sjHHGXUkTDFCeAAGYGhMBqMsc8G6ERX9mUg60EW279+fvW/MWtdyGgPx+Adq9Tqy9//8wv1OlPBU8zYWena3MZPIU7157SxOfWQjUvNgq9CLlcUCSme6NmQsrWL22ATVCASbLu8eHsUwWMkT77vs7pzx87a/dvV7sUjVdP/ptZM9pj+2nTTsxmfcSDuOEY55Fqj/h/aa+MkdG021rsU9ljxgSYWnvQro8TOLPnMXGKSdsXclUTfwDABbyhxDQsi7D4HodaUniauifNGyW44EhxOnPpiJM6rrhaYrVa6nw/gTDPm2sa3gmCdDY+wcJZlwb2E90KTthqH8BzO91d2fG+dJK1QuR0E9VcuGw6EVe9eXDKDW/HyiKHlnwXLVNos23AvAD0hgnTDo9ghrx2dk7gdD8NvOJpd4GsMZDutSNcMlv0wBttpRpUXMvUES0TR5gTfgpKVxbWFraB219IMHx4IyUSrOXwdrGnrHtdPELlNb7ILS8UMCbou0SG1B1GMTSUtbOTBNqTGwcRqn5yniAWAW6r0V0pVwKbu0XbCMc8Wzp+hnS9wCasUfiG0L1Eehvh0ut0ucIZsX9shDcIZzfN70eovXSXQ+TGJ+2bttw3ObUF58PryoywSBvwZq8XrGvAwqfq3CYmdSz68gsicTV6GiRZ4mOrwvcGErSP2etim+l7639qFcCHmXS3OVdKEcFXkeuZ2jGTKjZSXS/lLVP5ijtFoGiYddEM+tnoq4NSSbSFy7rutyZFD603qO9dcnN/zjOd8z1g3VJ30gbvUEP17rFIw0G2t0glZvcfHybCkFrD5/8eN7l9uxcmmckMqdDN7sEPWGdN+c3iy3/iXMwykRApzwzFPtWw8U/4W7Cd63GmfrJnDD+NVzyp1QonS8VThRjXSNU1NYUuALOxiHnRUNIXb1sIBx8boNdbNbsMBnrdOZh34N3mpgpqNObPT82qWSMa2263a2W7+kpuoIBgkPoOG8cfIaPhi2ENlFKIaS8sc1CvrNnkJ62XS3OIW4/xUrzdok4B2WiHKBbld9Y9rr0NqZyxnfOjTHWEB8sh0kl1gsjJ3alOZRtVY3tY6rrdylSl2ZmjusowVt7I8A45bsXwl5cN0YnSV+kVFeD5hdaVwPvNowc6knPDTSzhCYKoI7gixFR4Uo4Utj8L2/af66pdfW+73ggDxDVkr/eP5zZZcXa9HLeNmL4onI3/Ji3zZwq6ejzWnjkJMD8a/Z0gOtShTWrelc0VHnJWmdpoctlzLM3zDwTfA9jxr7rF3QWk0HDsYVNQwXt7lyG13LZemQ6VoT7Uwy12rz4YjjjsJXD9Ne1sGeYPsJgUE00z+3JC8luYTROm6BY2KPwtsZ28kJS//y/3nZQXM7jCZJbmi3Ylp+Z+kGJ7pEkN4yvO0YzC/k/k/FMiALKkYBjUlvntRISpoS3NVvwHq6M9Jb7KmuHhNDAk5RDLyaYO4mnIELbf+tWRHVYoNct4bgys3RjK8Q2QVpzfnoYWlF6RjKj1XraaE0k7k3nvZR+yH2cv58vRE0GfztkPNhdbOwOvAHuaSCi70euuhC4p/S3ox2rV2hOKhHxaLWRUo6grEtWnMGTy6QoeTojgXyPqv+z0hV2vTsvx95j3a8z2ZvJ367ZM5HQ/c9di0nVAjj0qKyN7Bpdj5gjj+01B+JbrjbfJsjjl3Nuq3vtEEMYyjaavm+u/js+TUf8dtPfRvZGAkygm4Y33+3oK35XzL9FQaK7BelAtfrkwhbD1GQDpFs9HCX+ymI7+St6YZ1L5u2FtU3hs1bN6C+SULlS77qx1a3FNwQx9QV1hcngkIakMEgJzjvmJ2jmAGOFz+Gc7xxCrp39EgTAglP90Oa7Jf63Mst+CQB3qvR3AN63OvPv7Zfll9hcbxIMACAQZw9zCz5wWBv1EHJCse/ubkiw832Av+fl6wh9SfJQhR3Hv0GQSQl9oQU3VYj9vet5uUuw8Tatk4Dpj45CsExbrJ1vr9E214uexIePHiLZMhnczQQB/ot1l8FO5Ii/IRBCSviLEMBL0Qy4kyxHTeI3kurDInkpgEdwyRBWHmUYRn7MsGL9n+F4RnRGpCkaMmLucSZj6E/y5RcxEp68aGtpuvUY1qdVsxY8KvT742tUWcI1tSJ9QfX7valSPIU+lCkq1Lq1gVZlaim0odWiWx/6vXtT6aY2LNmIbl00wkQLHHvj+fBHDWolBFSJjNIQ1YBpqVGZBnhbBRQ69Ry6q6u5qogDrQ63e5FWQzQ6eHVzDpCtMIGCvYrLPlIFuTJxpLDtEAAHwtyZIrSmft2qPUGlEKf5tiUpl+o/BUr9BU4Po6n5PdcKs3huq/42AgBvwBssjtWgqiMoVdzo0t96pbVaXYem86M1xN1zyFGFenAWa1JOZv7RTeAhsFtP5eBFpyhQfXKGtZpnkgKv9T5uig7s5o15PWIF+aCfqstVjw36BWpRHQG6VDWXdiuUSY6xuVvdXqGWvQSyXuDHdHfReUpbqWyzkAdPal6+4k3jgksu8+HLj78rrrrmugCBgiKXl2pyb3zDTc1uW2S7HcJ8t57jhaJEu+OuFvdWqewe7xsJ0rWuP1FtrtVphYyWb57la9l62vteeuXIlUfuPt6AQdo1IEFhYEWLEnPI/TDDRo0ZsZJgp1LfK1OuwiyVqow30SQT1r18tDrfOqTeCScttYw5C5Zra8S6lP/eEBExkeCIX/EbfoehJKfN4MjYZpzVxEy5WkVExomZVA3GSZRMn4HddjEJPWy0yTHHnbXHXvvsdyakmOooScgwzUehDyM/4gDKhbMlFNaEAfTCkBjBjdRM080x21xTNPpSShgTE2KKeZ55YL40jzz1MP9flm7MydXdPNex30ui7WoNDk6NCf1D+4UNTUkvBnM/kB6uloSGhkRA9h1z4RqKvr7uQW2PFNb0JaV/f3lS88eAt6QKlZZ3AlkPTU0D) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#0a0718;--ink:#ece8ff;--cab:#1b1240;--edge:#13b8a6;--marq:#13b8a6;--title:#fff36b;--shadow:#06403a;--btn:#d6fff9;--btnS:#5fb5ab;--fire:#ff3d5a;--fireS:#8e1630;--focus:#fff36b}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--cab);color:var(--ink);font:13px/1.4 "Vault Pixel",ui-monospace,monospace;overflow:hidden}
-/* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Shatterwall</title>
+    <meta
+      name="claude:search"
+      content="Shatterwall: an original retro brick-breaker arcade game. Steer a skimmer along the bottom of the screen, bounce a glowing spark into walls of crystal bricks and catch falling capsules for a wide skimmer, triple sparks, lasers and more. Neon pixel art, ten hand-made walls, endless levels."
+    />
+    <!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#1b1240" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Shatterwall" />
+    <style>
+      /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
+      @font-face {
+        font-family: 'Vault Pixel';
+        src: url(data:font/woff2;base64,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)
+          format('woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #0a0718;
+        --ink: #ece8ff;
+        --cab: #1b1240;
+        --edge: #13b8a6;
+        --marq: #13b8a6;
+        --title: #fff36b;
+        --shadow: #06403a;
+        --btn: #d6fff9;
+        --btnS: #5fb5ab;
+        --fire: #ff3d5a;
+        --fireS: #8e1630;
+        --focus: #fff36b;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--cab);
+        color: var(--ink);
+        font:
+          13px/1.4 'Vault Pixel',
+          ui-monospace,
+          monospace;
+        overflow: hidden;
+      }
+      /* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
    On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
-.cab{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.marq{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;background:var(--marq);border-bottom:3px solid var(--title)}
-h1{flex:1;margin:0;text-align:center;font-size:clamp(14px,2.6vw,24px);line-height:1.05;font-weight:400;color:var(--title);text-shadow:2px 2px 0 var(--shadow);letter-spacing:2px;white-space:nowrap;overflow:hidden}
-.mb{flex:none;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:#0000003a;color:#fff;font:inherit;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
-.mb[hidden]{display:none}
-.stage{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);grid-template-areas:"pad scr fire";align-items:center;gap:12px;padding:10px}
-.screen{grid-area:scr;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center}
-.bezel{position:relative;padding:6px;background:#05030f;border-radius:12px;box-shadow:0 0 0 3px var(--edge),0 20px 60px #000c}
-canvas{display:block;width:224px;height:288px;background:#000;border-radius:6px;touch-action:none;cursor:pointer;image-rendering:pixelated}
-.scan{position:absolute;inset:6px;border-radius:6px;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0000002e 2px 3px);box-shadow:inset 0 0 50px #000a}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.pad{grid-area:pad;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
-.pad.h{grid-template-columns:repeat(2,66px);grid-template-rows:66px}
-.dir{width:100%;height:100%;border:0;border-radius:50%;background:var(--btn);box-shadow:0 5px 0 var(--btnS);display:grid;place-items:center;touch-action:none;cursor:pointer}
-.dir::before{content:"";width:18px;height:20px;background:var(--cab);clip-path:polygon(100% 0,0 50%,100% 100%)}
-#br::before{clip-path:polygon(0 0,100% 50%,0 100%)}
-#bu::before{width:20px;height:18px;clip-path:polygon(50% 0,100% 100%,0 100%)}
-#bd::before{width:20px;height:18px;clip-path:polygon(0 0,100% 0,50% 100%)}
-#bu{grid-area:1/2}#bl{grid-area:2/1}#bd{grid-area:2/2}#br{grid-area:2/3}
-.pad.h #bl{grid-area:1/1}.pad.h #br{grid-area:1/2}
-.fire{grid-area:fire;display:none;width:84px;height:84px;border:0;border-radius:50%;background:var(--fire);box-shadow:0 6px 0 var(--fireS);color:#fff;font-size:10px;touch-action:none;cursor:pointer}
-.dir:active,.fire:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
-@media (pointer:coarse){.pad{display:grid}.fire{display:block}}
-@media (pointer:coarse) and (orientation:portrait){.stage{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"scr scr" "pad fire";padding-bottom:18px}.pad{justify-self:start}.fire{justify-self:end}}
-@media (max-width:430px){h1{display:none}.marq{justify-content:space-between}}
-@media (max-height:500px){.marq{min-height:36px;padding:2px 8px}.mb{min-height:32px;padding:4px 8px;font-size:11px}.stage{padding:6px}}
-</style>
-</head>
-<body>
-<main class="cab">
-  <header class="marq">
-    <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
-    <h1>SHATTERWALL</h1>
-    <button class="mb" id="snd">SOUND ON</button>
-    <button class="mb" id="fs" aria-label="Full screen">FULL</button>
-  </header>
-  <div class="stage">
-    <div class="pad h">
-      <button class="dir" id="bl" aria-label="Move left"></button>
-      <button class="dir" id="br" aria-label="Move right"></button>
-    </div>
-    <div class="screen" id="screen">
-      <div class="bezel"><canvas id="scr" aria-label="Shatterwall game screen"></canvas><div class="scan"></div></div>
-    </div>
-    <button class="fire" id="bf" aria-label="Launch">LAUNCH</button>
-  </div>
-</main>
+      .cab {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+      .marq {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 4px 10px;
+        background: var(--marq);
+        border-bottom: 3px solid var(--title);
+      }
+      h1 {
+        flex: 1;
+        margin: 0;
+        text-align: center;
+        font-size: clamp(14px, 2.6vw, 24px);
+        line-height: 1.05;
+        font-weight: 400;
+        color: var(--title);
+        text-shadow: 2px 2px 0 var(--shadow);
+        letter-spacing: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .mb {
+        flex: none;
+        min-height: 40px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #0000003a;
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+      }
+      .mb[hidden] {
+        display: none;
+      }
+      .stage {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-areas: 'pad scr fire';
+        align-items: center;
+        gap: 12px;
+        padding: 10px;
+      }
+      .screen {
+        grid-area: scr;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .bezel {
+        position: relative;
+        padding: 6px;
+        background: #05030f;
+        border-radius: 12px;
+        box-shadow:
+          0 0 0 3px var(--edge),
+          0 20px 60px #000c;
+      }
+      canvas {
+        display: block;
+        width: 224px;
+        height: 288px;
+        background: #000;
+        border-radius: 6px;
+        touch-action: none;
+        cursor: pointer;
+        image-rendering: pixelated;
+      }
+      .scan {
+        position: absolute;
+        inset: 6px;
+        border-radius: 6px;
+        pointer-events: none;
+        background: repeating-linear-gradient(transparent 0 2px, #0000002e 2px 3px);
+        box-shadow: inset 0 0 50px #000a;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .pad {
+        grid-area: pad;
+        display: none;
+        grid-template-columns: repeat(3, 58px);
+        grid-template-rows: repeat(2, 58px);
+        gap: 6px;
+      }
+      .pad.h {
+        grid-template-columns: repeat(2, 66px);
+        grid-template-rows: 66px;
+      }
+      .dir {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 50%;
+        background: var(--btn);
+        box-shadow: 0 5px 0 var(--btnS);
+        display: grid;
+        place-items: center;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dir::before {
+        content: '';
+        width: 18px;
+        height: 20px;
+        background: var(--cab);
+        clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      }
+      #br::before {
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      #bu::before {
+        width: 20px;
+        height: 18px;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      #bd::before {
+        width: 20px;
+        height: 18px;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+      #bu {
+        grid-area: 1/2;
+      }
+      #bl {
+        grid-area: 2/1;
+      }
+      #bd {
+        grid-area: 2/2;
+      }
+      #br {
+        grid-area: 2/3;
+      }
+      .pad.h #bl {
+        grid-area: 1/1;
+      }
+      .pad.h #br {
+        grid-area: 1/2;
+      }
+      .fire {
+        grid-area: fire;
+        display: none;
+        width: 84px;
+        height: 84px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--fire);
+        box-shadow: 0 6px 0 var(--fireS);
+        color: #fff;
+        font-size: 10px;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dir:active,
+      .fire:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #0006;
+      }
+      @media (pointer: coarse) {
+        .pad {
+          display: grid;
+        }
+        .fire {
+          display: block;
+        }
+      }
+      @media (pointer: coarse) and (orientation: portrait) {
+        .stage {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: minmax(0, 1fr) auto;
+          grid-template-areas: 'scr scr' 'pad fire';
+          padding-bottom: 18px;
+        }
+        .pad {
+          justify-self: start;
+        }
+        .fire {
+          justify-self: end;
+        }
+      }
+      @media (max-width: 430px) {
+        h1 {
+          display: none;
+        }
+        .marq {
+          justify-content: space-between;
+        }
+      }
+      @media (max-height: 500px) {
+        .marq {
+          min-height: 36px;
+          padding: 2px 8px;
+        }
+        .mb {
+          min-height: 32px;
+          padding: 4px 8px;
+          font-size: 11px;
+        }
+        .stage {
+          padding: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cab">
+      <header class="marq">
+        <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
+        <h1>SHATTERWALL</h1>
+        <button class="mb" id="snd">SOUND ON</button>
+        <button class="mb" id="fs" aria-label="Full screen">FULL</button>
+      </header>
+      <div class="stage">
+        <div class="pad h">
+          <button class="dir" id="bl" aria-label="Move left"></button>
+          <button class="dir" id="br" aria-label="Move right"></button>
+        </div>
+        <div class="screen" id="screen">
+          <div class="bezel">
+            <canvas id="scr" aria-label="Shatterwall game screen"></canvas>
+            <div class="scan"></div>
+          </div>
+        </div>
+        <button class="fire" id="bf" aria-label="Launch">LAUNCH</button>
+      </div>
+    </main>
 
-<script>
-{
-/* Logical screen: portrait 224x288. S is the render scale; fit() sets it, so never assume a value. */
-let S=3;const W=224,H=288;
-const cv=document.getElementById('scr'),ctx=cv.getContext('2d');
-cv.width=W*S;cv.height=H*S;
-const F8='8px "Vault Pixel", monospace',F16='16px "Vault Pixel", monospace';
-const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const HI_KEY='shatterwall-hi';
-let hi=10000;try{hi=+localStorage.getItem(HI_KEY)||10000}catch(e){}
-const saveHi=()=>{if(VC.preview)return;try{localStorage.setItem(HI_KEY,String(hi))}catch(e){}};
+    <script>
+      {
+        /* Logical screen: portrait 224x288. S is the render scale; fit() sets it, so never assume a value. */
+        let S = 3;
+        const W = 224,
+          H = 288;
+        const cv = document.getElementById('scr'),
+          ctx = cv.getContext('2d');
+        cv.width = W * S;
+        cv.height = H * S;
+        const F8 = '8px "Vault Pixel", monospace',
+          F16 = '16px "Vault Pixel", monospace';
+        const rnd = (a, b) => a + Math.random() * (b - a),
+          clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+        const HI_KEY = 'shatterwall-hi';
+        let hi = 10000;
+        try {
+          hi = +localStorage.getItem(HI_KEY) || 10000;
+        } catch (e) {}
+        const saveHi = () => {
+          if (VC.preview) return;
+          try {
+            localStorage.setItem(HI_KEY, String(hi));
+          } catch (e) {}
+        };
 
-/* ---------- pixel sprites (original designs) ---------- */
-/* Each sprite is a list of equal-length strings; each letter is a colour from PAL, '.' is transparent. */
-const PAL={w:'#f4f6ff',c:'#3fd8ff',b:'#2a6bff',o:'#ff9a1f',y:'#ffe04a',r:'#ff3d5a',p:'#b45cff',m:'#ff5cc8',g:'#3ee07f',G:'#178a4a',k:'#120c2c',s:'#b9c2d6',d:'#5d6478'};
-function mk(rows,map={}){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch!=='.'){x.fillStyle=map[ch]||PAL[ch];x.fillRect(i,j,1,1)}}});return c}
-// the spark (ball), two frames, and a little skimmer for the spare-ship counter
-const SPR={spark:[mk([".ccc.","cwwwc","cwwwc","cwwwc",".ccc."]),mk([".www.","wcccw","wcwcw","wcccw",".www."])],mini:mk(["rssssssssc","rwwwwwwwwc",".dddddddd."])};
-function spr(img,x,y,rot=0){ctx.save();ctx.translate(Math.round(x*S)/S,Math.round(y*S)/S);if(rot)ctx.rotate(rot);ctx.drawImage(img,-(img.width>>1),-(img.height>>1));ctx.restore()}
-function txt(s,x,y,c='#fff',al='left',f=F8){ctx.font=f;ctx.textBaseline='top';ctx.textAlign=al;ctx.fillStyle=c;ctx.fillText(s,x,y)}
+        /* ---------- pixel sprites (original designs) ---------- */
+        /* Each sprite is a list of equal-length strings; each letter is a colour from PAL, '.' is transparent. */
+        const PAL = {
+          w: '#f4f6ff',
+          c: '#3fd8ff',
+          b: '#2a6bff',
+          o: '#ff9a1f',
+          y: '#ffe04a',
+          r: '#ff3d5a',
+          p: '#b45cff',
+          m: '#ff5cc8',
+          g: '#3ee07f',
+          G: '#178a4a',
+          k: '#120c2c',
+          s: '#b9c2d6',
+          d: '#5d6478'
+        };
+        function mk(rows, map = {}) {
+          const c = document.createElement('canvas');
+          c.width = rows[0].length;
+          c.height = rows.length;
+          const x = c.getContext('2d');
+          rows.forEach((r, j) => {
+            for (let i = 0; i < r.length; i++) {
+              const ch = r[i];
+              if (ch !== '.') {
+                x.fillStyle = map[ch] || PAL[ch];
+                x.fillRect(i, j, 1, 1);
+              }
+            }
+          });
+          return c;
+        }
+        // the spark (ball), two frames, and a little skimmer for the spare-ship counter
+        const SPR = {
+          spark: [
+            mk(['.ccc.', 'cwwwc', 'cwwwc', 'cwwwc', '.ccc.']),
+            mk(['.www.', 'wcccw', 'wcwcw', 'wcccw', '.www.'])
+          ],
+          mini: mk(['rssssssssc', 'rwwwwwwwwc', '.dddddddd.'])
+        };
+        function spr(img, x, y, rot = 0) {
+          ctx.save();
+          ctx.translate(Math.round(x * S) / S, Math.round(y * S) / S);
+          if (rot) ctx.rotate(rot);
+          ctx.drawImage(img, -(img.width >> 1), -(img.height >> 1));
+          ctx.restore();
+        }
+        function txt(s, x, y, c = '#fff', al = 'left', f = F8) {
+          ctx.font = f;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = al;
+          ctx.fillStyle = c;
+          ctx.fillText(s, x, y);
+        }
 
-/* ---------- the field, bricks and wall layouts ---------- */
-const FL=8,FR=W-8,FT=24;                  // side walls and ceiling
-const COLS=13,BW=16,BH=8,BY=40;           // brick grid: 13 columns of 16x8, the first row at y 40
-const PY=H-30,R=2.5;                      // paddle top edge; the spark's half-size (it is 5x5)
-// brick letters: face colour, light edge, dark edge, points. s = silver (2 hits, 3 from level 9), X = gold (unbreakable)
-const BR={r:['#ff3d5a','#ffa3ae','#8e1630',90],o:['#ff9a1f','#ffd08a','#8f4a05',80],y:['#ffe04a','#fff3a8','#8c7210',70],
- g:['#3ee07f','#a9f7c8','#13703a',60],c:['#3fd8ff','#b0f0ff','#126a85',50],b:['#3d6bff','#a8bcff','#1a2f85',50],
- p:['#b45cff','#e0bcff','#55208f',100],m:['#ff5cc8','#ffb8e8','#8c1f68',110],s:['#b9c2d6','#ffffff','#5d6478',150],X:['#c9a43a','#fff0a0','#5e4410',0]};
-// Ten original walls, 13 columns each. Levels 11+ repeat them with a faster spark (capped at level 24).
-const LEVELS=[
- {name:'OPENER',rows:["..rrrrrrrrr..",".ooooooooooo.","yyyyyyyyyyyyy","ggggggggggggg",".ccccccccccc.","..bbbbbbbbb.."]},
- {name:'GEM',rows:["......s......",".....sps.....","....spmps....","...spmymps...","..spmyoymps..","...spmymps...","....spmps....",".....sps.....","......s......"]},
- {name:'COLUMNS',rows:["r.o.y.g.c.b.p","r.o.y.g.c.b.p","r.o.y.g.c.b.p","s.s.s.s.s.s.s","r.o.y.g.c.b.p","r.o.y.g.c.b.p","r.o.y.g.c.b.p"]},
- {name:'SHELVES',rows:["mmmmmmmmmmmmm","XX.........XX","yyyyyyyyyyyyy","ccccccccccccc",".....XXX.....","ggggggggggggg"]},
- {name:'CHECKER',rows:["r.r.r.r.r.r.r",".o.o.o.o.o.o.","y.y.y.y.y.y.y",".g.g.g.g.g.g.","c.c.c.c.c.c.c",".b.b.b.b.b.b.","p.p.p.p.p.p.p",".s.s.s.s.s.s."]},
- {name:'ARROW',rows:["......r......",".....rrr.....","....rooor....","...rooooor...","..royyyyyor..",".....sss.....",".....sgs.....",".....sgs.....",".....sss....."]},
- {name:'FORT',rows:["bbbbbbbbbbbbb","..ggggggggg..","..g.......g..","..g.ppppp.g..","..g.......g..","..ggggggggg..","XXXX.....XXXX"]},
- {name:'VALLEY',rows:["r...........r","ro.........or",".oy.......yo.","..yg.....gy..","...gc...cg...","....cb.bc....",".....bpb.....","......p......"]},
- {name:'STAIRS',rows:["s...........s","ss.........ss","rss.......ssr","orss.....ssro","yorss...ssroy","gyorss.ssroyg","cgyorsssroygc"]},
- {name:'PRISM',rows:["s.s.s.s.s.s.s","pmmmmmmmmmmmp","pmcc.XXX.ccmp","pmmmmmmmmmmmp","bbbbbbbbbbbbb"]}];
-// capsules: letter, colour, what it does (shown on the title screen)
-const CAPS={W:['#3d6bff','WIDE SKIMMER'],'3':['#ff5cc8','TRIPLE SPARK'],S:['#3ee07f','SLOW SPARK'],G:['#ff9a1f','GRAB THE SPARK'],Z:['#ff3d5a','ZAP LASERS'],'+':['#ffe04a','EXTRA SKIMMER']};
+        /* ---------- the field, bricks and wall layouts ---------- */
+        const FL = 8,
+          FR = W - 8,
+          FT = 24; // side walls and ceiling
+        const COLS = 13,
+          BW = 16,
+          BH = 8,
+          BY = 40; // brick grid: 13 columns of 16x8, the first row at y 40
+        const PY = H - 30,
+          R = 2.5; // paddle top edge; the spark's half-size (it is 5x5)
+        // brick letters: face colour, light edge, dark edge, points. s = silver (2 hits, 3 from level 9), X = gold (unbreakable)
+        const BR = {
+          r: ['#ff3d5a', '#ffa3ae', '#8e1630', 90],
+          o: ['#ff9a1f', '#ffd08a', '#8f4a05', 80],
+          y: ['#ffe04a', '#fff3a8', '#8c7210', 70],
+          g: ['#3ee07f', '#a9f7c8', '#13703a', 60],
+          c: ['#3fd8ff', '#b0f0ff', '#126a85', 50],
+          b: ['#3d6bff', '#a8bcff', '#1a2f85', 50],
+          p: ['#b45cff', '#e0bcff', '#55208f', 100],
+          m: ['#ff5cc8', '#ffb8e8', '#8c1f68', 110],
+          s: ['#b9c2d6', '#ffffff', '#5d6478', 150],
+          X: ['#c9a43a', '#fff0a0', '#5e4410', 0]
+        };
+        // Ten original walls, 13 columns each. Levels 11+ repeat them with a faster spark (capped at level 24).
+        const LEVELS = [
+          {
+            name: 'OPENER',
+            rows: [
+              '..rrrrrrrrr..',
+              '.ooooooooooo.',
+              'yyyyyyyyyyyyy',
+              'ggggggggggggg',
+              '.ccccccccccc.',
+              '..bbbbbbbbb..'
+            ]
+          },
+          {
+            name: 'GEM',
+            rows: [
+              '......s......',
+              '.....sps.....',
+              '....spmps....',
+              '...spmymps...',
+              '..spmyoymps..',
+              '...spmymps...',
+              '....spmps....',
+              '.....sps.....',
+              '......s......'
+            ]
+          },
+          {
+            name: 'COLUMNS',
+            rows: [
+              'r.o.y.g.c.b.p',
+              'r.o.y.g.c.b.p',
+              'r.o.y.g.c.b.p',
+              's.s.s.s.s.s.s',
+              'r.o.y.g.c.b.p',
+              'r.o.y.g.c.b.p',
+              'r.o.y.g.c.b.p'
+            ]
+          },
+          {
+            name: 'SHELVES',
+            rows: [
+              'mmmmmmmmmmmmm',
+              'XX.........XX',
+              'yyyyyyyyyyyyy',
+              'ccccccccccccc',
+              '.....XXX.....',
+              'ggggggggggggg'
+            ]
+          },
+          {
+            name: 'CHECKER',
+            rows: [
+              'r.r.r.r.r.r.r',
+              '.o.o.o.o.o.o.',
+              'y.y.y.y.y.y.y',
+              '.g.g.g.g.g.g.',
+              'c.c.c.c.c.c.c',
+              '.b.b.b.b.b.b.',
+              'p.p.p.p.p.p.p',
+              '.s.s.s.s.s.s.'
+            ]
+          },
+          {
+            name: 'ARROW',
+            rows: [
+              '......r......',
+              '.....rrr.....',
+              '....rooor....',
+              '...rooooor...',
+              '..royyyyyor..',
+              '.....sss.....',
+              '.....sgs.....',
+              '.....sgs.....',
+              '.....sss.....'
+            ]
+          },
+          {
+            name: 'FORT',
+            rows: [
+              'bbbbbbbbbbbbb',
+              '..ggggggggg..',
+              '..g.......g..',
+              '..g.ppppp.g..',
+              '..g.......g..',
+              '..ggggggggg..',
+              'XXXX.....XXXX'
+            ]
+          },
+          {
+            name: 'VALLEY',
+            rows: [
+              'r...........r',
+              'ro.........or',
+              '.oy.......yo.',
+              '..yg.....gy..',
+              '...gc...cg...',
+              '....cb.bc....',
+              '.....bpb.....',
+              '......p......'
+            ]
+          },
+          {
+            name: 'STAIRS',
+            rows: [
+              's...........s',
+              'ss.........ss',
+              'rss.......ssr',
+              'orss.....ssro',
+              'yorss...ssroy',
+              'gyorss.ssroyg',
+              'cgyorsssroygc'
+            ]
+          },
+          {
+            name: 'PRISM',
+            rows: [
+              's.s.s.s.s.s.s',
+              'pmmmmmmmmmmmp',
+              'pmcc.XXX.ccmp',
+              'pmmmmmmmmmmmp',
+              'bbbbbbbbbbbbb'
+            ]
+          }
+        ];
+        // capsules: letter, colour, what it does (shown on the title screen)
+        const CAPS = {
+          W: ['#3d6bff', 'WIDE SKIMMER'],
+          3: ['#ff5cc8', 'TRIPLE SPARK'],
+          S: ['#3ee07f', 'SLOW SPARK'],
+          G: ['#ff9a1f', 'GRAB THE SPARK'],
+          Z: ['#ff3d5a', 'ZAP LASERS'],
+          '+': ['#ffe04a', 'EXTRA SKIMMER']
+        };
 
-/* ---------- sound (synthesized) ---------- */
-/* The shared vault core (identical in every game; vault_sync.py checks it): shared settings, sound, controllers,
+        /* ---------- sound (synthesized) ---------- */
+        /* The shared vault core (identical in every game; vault_sync.py checks it): shared settings, sound, controllers,
    screen fitting, full screen, the vault link, preview mode and the frame clock. Configure it here, use VC.* below. */
-/* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
-   tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
-   to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
-function vaultCore(cfg){
- const has=n=>typeof globalThis[n]!=='undefined'||(typeof window!=='undefined'&&window&&typeof window[n]!=='undefined');
- const doc=typeof document!=='undefined'?document:null,loc=typeof location!=='undefined'?location:{hash:'',protocol:'file:'};
- let AC=null,master=null,NB=null; // audio (see sound below)
- const $=id=>doc&&doc.getElementById?doc.getElementById(id):null,clamp=(v,a,b)=>v<a?a:v>b?b:v;
- const VC={slug:cfg.slug,version:cfg.version||'',W:cfg.W,H:cfg.H,S:3,fromVault:loc.hash==='#vault',preview:loc.hash==='#preview',
-  touch:typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches,muted:false,volume:1,
-  pad:null,pads:{},padMsg:0,padMsgTxt:''};
+        /* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
+     tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+     to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
+        function vaultCore(cfg) {
+          const has = n =>
+            typeof globalThis[n] !== 'undefined' ||
+            (typeof window !== 'undefined' && window && typeof window[n] !== 'undefined');
+          const doc = typeof document !== 'undefined' ? document : null,
+            loc = typeof location !== 'undefined' ? location : { hash: '', protocol: 'file:' };
+          let AC = null,
+            master = null,
+            NB = null; // audio (see sound below)
+          const $ = id => (doc && doc.getElementById ? doc.getElementById(id) : null),
+            clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+          const VC = {
+            slug: cfg.slug,
+            version: cfg.version || '',
+            W: cfg.W,
+            H: cfg.H,
+            S: 3,
+            fromVault: loc.hash === '#vault',
+            preview: loc.hash === '#preview',
+            touch: typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches,
+            muted: false,
+            volume: 1,
+            pad: null,
+            pads: {},
+            padMsg: 0,
+            padMsgTxt: ''
+          };
 
- /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
- const SKEY='retro-vault-settings';
- VC.settings=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}return o&&typeof o==='object'?o:{}};
- VC.saveSettings=p=>{const o=Object.assign(VC.settings(),p);if(!VC.preview)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}apply(o);return o};
- const sndBtn=$('snd');
- function apply(o){VC.muted=!!o.muted;VC.volume=o.volume==null?1:clamp(+o.volume||0,0,1);if(master)master.gain.value=.5*VC.volume;if(sndBtn)sndBtn.textContent=VC.muted?'SOUND OFF':'SOUND ON'}
- apply(VC.settings());
- if(typeof addEventListener==='function')addEventListener('storage',e=>{if(!e||e.key===SKEY)apply(VC.settings())}); // another tab or the lobby changed it
+          /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
+          const SKEY = 'retro-vault-settings';
+          VC.settings = () => {
+            let o = null;
+            try {
+              o = JSON.parse(localStorage.getItem(SKEY) || 'null');
+            } catch (e) {}
+            return o && typeof o === 'object' ? o : {};
+          };
+          VC.saveSettings = p => {
+            const o = Object.assign(VC.settings(), p);
+            if (!VC.preview)
+              try {
+                localStorage.setItem(SKEY, JSON.stringify(o));
+              } catch (e) {}
+            apply(o);
+            return o;
+          };
+          const sndBtn = $('snd');
+          function apply(o) {
+            VC.muted = !!o.muted;
+            VC.volume = o.volume == null ? 1 : clamp(+o.volume || 0, 0, 1);
+            if (master) master.gain.value = 0.5 * VC.volume;
+            if (sndBtn) sndBtn.textContent = VC.muted ? 'SOUND OFF' : 'SOUND ON';
+          }
+          apply(VC.settings());
+          if (typeof addEventListener === 'function')
+            addEventListener('storage', e => {
+              if (!e || e.key === SKEY) apply(VC.settings());
+            }); // another tab or the lobby changed it
 
- /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
- VC.initAudio=()=>{if(VC.preview)return;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5*VC.volume;master.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})};
- VC.tone=(f1,f2,d,type='square',v=.1,dl=0)=>{if(!AC||VC.muted||VC.preview)return;const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)};
- VC.noise=(d,v=.2,f=1500)=>{if(!AC||VC.muted||VC.preview)return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=AC.currentTime,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;fl.type='lowpass';fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(80,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+d+.05)};
- VC.melody=(ns,step,type='square',v=.06)=>{ns.forEach((n,i)=>{if(n)VC.tone(n,n*.995,step*.9,type,v,i*step)})};
- VC.toggleMute=()=>{VC.saveSettings({muted:!VC.muted})};
- if(sndBtn&&sndBtn.addEventListener)sndBtn.addEventListener('click',()=>{VC.initAudio();VC.toggleMute()});
+          /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
+          VC.initAudio = () => {
+            if (VC.preview) return;
+            if (!AC) {
+              try {
+                AC = new (window.AudioContext || window.webkitAudioContext)();
+                master = AC.createGain();
+                master.gain.value = 0.5 * VC.volume;
+                master.connect(AC.destination);
+              } catch (e) {
+                AC = null;
+              }
+            }
+            if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+          };
+          VC.tone = (f1, f2, d, type = 'square', v = 0.1, dl = 0) => {
+            if (!AC || VC.muted || VC.preview) return;
+            const t = AC.currentTime + dl,
+              o = AC.createOscillator(),
+              g = AC.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(f1, t);
+            o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            o.connect(g);
+            g.connect(master);
+            o.start(t);
+            o.stop(t + d + 0.05);
+          };
+          VC.noise = (d, v = 0.2, f = 1500) => {
+            if (!AC || VC.muted || VC.preview) return;
+            if (!NB) {
+              NB = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+              const a = NB.getChannelData(0);
+              for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
+            }
+            const t = AC.currentTime,
+              s = AC.createBufferSource(),
+              fl = AC.createBiquadFilter(),
+              g = AC.createGain();
+            s.buffer = NB;
+            fl.type = 'lowpass';
+            fl.frequency.setValueAtTime(f, t);
+            fl.frequency.exponentialRampToValueAtTime(80, t + d);
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            s.connect(fl);
+            fl.connect(g);
+            g.connect(master);
+            s.start(t);
+            s.stop(t + d + 0.05);
+          };
+          VC.melody = (ns, step, type = 'square', v = 0.06) => {
+            ns.forEach((n, i) => {
+              if (n) VC.tone(n, n * 0.995, step * 0.9, type, v, i * step);
+            });
+          };
+          VC.toggleMute = () => {
+            VC.saveSettings({ muted: !VC.muted });
+          };
+          if (sndBtn && sndBtn.addEventListener)
+            sndBtn.addEventListener('click', () => {
+              VC.initAudio();
+              VC.toggleMute();
+            });
 
- /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
- const scrBox=$('screen');
- VC.fit=()=>{
-  if(!scrBox||!scrBox.clientWidth||!cfg.canvas)return;const m=VC.preview?0:12;
-  const k=Math.max(.5,Math.min((scrBox.clientWidth-m)/cfg.W,(scrBox.clientHeight-m)/cfg.H));
-  cfg.canvas.style.width=Math.floor(cfg.W*k)+'px';cfg.canvas.style.height=Math.floor(cfg.H*k)+'px';
-  if(VC.fitCard)VC.fitCard(cfg.W*k,cfg.H*k);
-  const s=Math.max(2,Math.min(6,Math.ceil(k*((typeof window!=='undefined'&&window.devicePixelRatio)||1))));
-  if(s!==VC.S){VC.S=s;if(cfg.setScale)cfg.setScale(s)}
- };
- if(has('ResizeObserver')&&scrBox){const ro=new ResizeObserver(VC.fit);ro.observe(scrBox)}
+          /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
+          const scrBox = $('screen');
+          VC.fit = () => {
+            if (!scrBox || !scrBox.clientWidth || !cfg.canvas) return;
+            const m = VC.preview ? 0 : 12;
+            const k = Math.max(
+              0.5,
+              Math.min((scrBox.clientWidth - m) / cfg.W, (scrBox.clientHeight - m) / cfg.H)
+            );
+            cfg.canvas.style.width = Math.floor(cfg.W * k) + 'px';
+            cfg.canvas.style.height = Math.floor(cfg.H * k) + 'px';
+            if (VC.fitCard) VC.fitCard(cfg.W * k, cfg.H * k);
+            const s = Math.max(
+              2,
+              Math.min(
+                6,
+                Math.ceil(k * ((typeof window !== 'undefined' && window.devicePixelRatio) || 1))
+              )
+            );
+            if (s !== VC.S) {
+              VC.S = s;
+              if (cfg.setScale) cfg.setScale(s);
+            }
+          };
+          if (has('ResizeObserver') && scrBox) {
+            const ro = new ResizeObserver(VC.fit);
+            ro.observe(scrBox);
+          }
 
- /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
- const VAULT='../../index.html',homeBtn=$('home'); // games live in <vault>/games/<slug>/
- if(homeBtn&&VC.fromVault){homeBtn.hidden=false;homeBtn.href=VAULT+'#'+cfg.slug}
- VC.goVault=()=>{if(!VC.fromVault)return false;try{location.href=VAULT+'#'+cfg.slug}catch(e){}return true};
+          /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
+          const VAULT = '../../index.html',
+            homeBtn = $('home'); // games live in <vault>/games/<slug>/
+          if (homeBtn && VC.fromVault) {
+            homeBtn.hidden = false;
+            homeBtn.href = VAULT + '#' + cfg.slug;
+          }
+          VC.goVault = () => {
+            if (!VC.fromVault) return false;
+            try {
+              location.href = VAULT + '#' + cfg.slug;
+            } catch (e) {}
+            return true;
+          };
 
- /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
- const fsBtn=$('fs');
- VC.canFS=!!(doc&&doc.fullscreenEnabled&&doc.documentElement&&doc.documentElement.requestFullscreen);
- VC.toggleFS=()=>{if(!VC.canFS)return;try{if(doc.fullscreenElement)doc.exitFullscreen();else doc.documentElement.requestFullscreen().catch(()=>{if(fsBtn)fsBtn.hidden=true})}catch(e){if(fsBtn)fsBtn.hidden=true}};
- if(fsBtn){if(VC.canFS&&fsBtn.addEventListener)fsBtn.addEventListener('click',VC.toggleFS);else fsBtn.hidden=true}
+          /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
+          const fsBtn = $('fs');
+          VC.canFS = !!(
+            doc &&
+            doc.fullscreenEnabled &&
+            doc.documentElement &&
+            doc.documentElement.requestFullscreen
+          );
+          VC.toggleFS = () => {
+            if (!VC.canFS) return;
+            try {
+              if (doc.fullscreenElement) doc.exitFullscreen();
+              else
+                doc.documentElement.requestFullscreen().catch(() => {
+                  if (fsBtn) fsBtn.hidden = true;
+                });
+            } catch (e) {
+              if (fsBtn) fsBtn.hidden = true;
+            }
+          };
+          if (fsBtn) {
+            if (VC.canFS && fsBtn.addEventListener) fsBtn.addEventListener('click', VC.toggleFS);
+            else fsBtn.hidden = true;
+          }
 
- /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
- if(VC.preview&&doc&&doc.documentElement&&doc.createElement){
-  doc.documentElement.classList.add('vc-preview');const st=doc.createElement('style');
-  st.textContent='.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
-  (doc.head||doc.documentElement).appendChild(st);
- }
+          /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
+          if (VC.preview && doc && doc.documentElement && doc.createElement) {
+            doc.documentElement.classList.add('vc-preview');
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
+            (doc.head || doc.documentElement).appendChild(st);
+          }
 
- /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
- /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
-    0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
- const BTN=Object.assign({start:[9]},cfg.buttons||{fire:[0,2,3,5,7],back:[1]}),prev={},DZ=.35;
- if(typeof addEventListener==='function'){
-  addEventListener('gamepadconnected',e=>{if(VC.preview)return;VC.input='pad';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'READY'});
-  addEventListener('gamepaddisconnected',e=>{if(VC.preview)return;if(VC.input==='pad')VC.input=VC.touch?'touch':'keys';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'OFF'});
- }
- // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
- VC.poll=()=>{
-  let list=[];if(!VC.preview)try{list=typeof navigator!=='undefined'&&navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){}
-  const seen={};VC.pad=null;
-  list.forEach((g,i)=>{
-   if(!g||!g.connected)return;const id=g.index!=null?g.index:i;seen[id]=1;
-   if(!VC.pad||(g.mapping==='standard'&&VC.pad.mapping!=='standard'))VC.pad=g;
-   const b=n=>{const x=g.buttons[n];return!!x&&(x.pressed||x.value>.5)};
-   const ax=g.axes[0]||0,ay=g.axes[1]||0,mg=Math.hypot(ax,ay);let x=0,y=0;
-   if(mg>=DZ){const k=Math.min(1,(mg-DZ)/.55)/mg;x=ax*k;y=ay*k}
-   const dx=(b(15)?1:0)-(b(14)?1:0),dy=(b(13)?1:0)-(b(12)?1:0);if(dx||dy){x=dx;y=dy}
-   const pv=prev[id]||{},held={},hit={};
-   for(const a in BTN){held[a]=BTN[a].some(b);hit[a]=held[a]&&!pv[a]}
-   const sel=b(8);if(sel&&!pv.__sel)VC.toggleMute();held.__sel=sel;
-   if(Object.keys(hit).some(a=>hit[a])||(sel&&!pv.__sel)){VC.initAudio();VC.input='pad';VC.card.intro=false} // any press closes the first-time card
-   else if(mg>=DZ||dx||dy)VC.input='pad';
-   prev[id]=held;
-   VC.pads[id]={id,src:'p'+id,gp:g,x,y,l:b(14)||ax<-.4,r:b(15)||ax>.4,u:b(12)||ay<-.4,d:b(13)||ay>.4,held,hit};
-  });
-  for(const id in VC.pads)if(!seen[id]){delete VC.pads[id];delete prev[id]}
- };
- // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
- VC.anyPad=()=>{const r={x:0,y:0,l:false,r:false,u:false,d:false,held:{},hit:{}};
-  for(const id in VC.pads){const p=VC.pads[id];r.x+=p.x;r.y+=p.y;for(const k of 'lrud')r[k]=r[k]||p[k];for(const a in p.held){r.held[a]=r.held[a]||p.held[a];r.hit[a]=r.hit[a]||p.hit[a]}}
-  r.x=clamp(r.x,-1,1);r.y=clamp(r.y,-1,1);return r};
- // Rumble one controller ('p0'..'p3') or, with no source, every controller.
- VC.rumble=(src,ms,s)=>{for(const id in VC.pads){if(src&&src!=='p'+id)continue;try{const v=VC.pads[id].gp.vibrationActuator;if(v&&v.playEffect)v.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:s*.6}).catch(()=>{})}catch(e){}}};
+          /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
+          /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
+      0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
+          const BTN = Object.assign(
+              { start: [9] },
+              cfg.buttons || { fire: [0, 2, 3, 5, 7], back: [1] }
+            ),
+            prev = {},
+            DZ = 0.35;
+          if (typeof addEventListener === 'function') {
+            addEventListener('gamepadconnected', e => {
+              if (VC.preview) return;
+              VC.input = 'pad';
+              VC.padMsg = 2.5;
+              VC.padMsgTxt =
+                'CONTROLLER ' + (e && e.gamepad ? e.gamepad.index + 1 + ' ' : '') + 'READY';
+            });
+            addEventListener('gamepaddisconnected', e => {
+              if (VC.preview) return;
+              if (VC.input === 'pad') VC.input = VC.touch ? 'touch' : 'keys';
+              VC.padMsg = 2.5;
+              VC.padMsgTxt =
+                'CONTROLLER ' + (e && e.gamepad ? e.gamepad.index + 1 + ' ' : '') + 'OFF';
+            });
+          }
+          // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
+          VC.poll = () => {
+            let list = [];
+            if (!VC.preview)
+              try {
+                list =
+                  typeof navigator !== 'undefined' && navigator.getGamepads
+                    ? Array.from(navigator.getGamepads())
+                    : [];
+              } catch (e) {}
+            const seen = {};
+            VC.pad = null;
+            list.forEach((g, i) => {
+              if (!g || !g.connected) return;
+              const id = g.index != null ? g.index : i;
+              seen[id] = 1;
+              if (!VC.pad || (g.mapping === 'standard' && VC.pad.mapping !== 'standard'))
+                VC.pad = g;
+              const b = n => {
+                const x = g.buttons[n];
+                return !!x && (x.pressed || x.value > 0.5);
+              };
+              const ax = g.axes[0] || 0,
+                ay = g.axes[1] || 0,
+                mg = Math.hypot(ax, ay);
+              let x = 0,
+                y = 0;
+              if (mg >= DZ) {
+                const k = Math.min(1, (mg - DZ) / 0.55) / mg;
+                x = ax * k;
+                y = ay * k;
+              }
+              const dx = (b(15) ? 1 : 0) - (b(14) ? 1 : 0),
+                dy = (b(13) ? 1 : 0) - (b(12) ? 1 : 0);
+              if (dx || dy) {
+                x = dx;
+                y = dy;
+              }
+              const pv = prev[id] || {},
+                held = {},
+                hit = {};
+              for (const a in BTN) {
+                held[a] = BTN[a].some(b);
+                hit[a] = held[a] && !pv[a];
+              }
+              const sel = b(8);
+              if (sel && !pv.__sel) VC.toggleMute();
+              held.__sel = sel;
+              if (Object.keys(hit).some(a => hit[a]) || (sel && !pv.__sel)) {
+                VC.initAudio();
+                VC.input = 'pad';
+                VC.card.intro = false;
+              } // any press closes the first-time card
+              else if (mg >= DZ || dx || dy) VC.input = 'pad';
+              prev[id] = held;
+              VC.pads[id] = {
+                id,
+                src: 'p' + id,
+                gp: g,
+                x,
+                y,
+                l: b(14) || ax < -0.4,
+                r: b(15) || ax > 0.4,
+                u: b(12) || ay < -0.4,
+                d: b(13) || ay > 0.4,
+                held,
+                hit
+              };
+            });
+            for (const id in VC.pads)
+              if (!seen[id]) {
+                delete VC.pads[id];
+                delete prev[id];
+              }
+          };
+          // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
+          VC.anyPad = () => {
+            const r = { x: 0, y: 0, l: false, r: false, u: false, d: false, held: {}, hit: {} };
+            for (const id in VC.pads) {
+              const p = VC.pads[id];
+              r.x += p.x;
+              r.y += p.y;
+              for (const k of 'lrud') r[k] = r[k] || p[k];
+              for (const a in p.held) {
+                r.held[a] = r.held[a] || p.held[a];
+                r.hit[a] = r.hit[a] || p.hit[a];
+              }
+            }
+            r.x = clamp(r.x, -1, 1);
+            r.y = clamp(r.y, -1, 1);
+            return r;
+          };
+          // Rumble one controller ('p0'..'p3') or, with no source, every controller.
+          VC.rumble = (src, ms, s) => {
+            for (const id in VC.pads) {
+              if (src && src !== 'p' + id) continue;
+              try {
+                const v = VC.pads[id].gp.vibrationActuator;
+                if (v && v.playEffect)
+                  v.playEffect('dual-rumble', {
+                    duration: ms,
+                    strongMagnitude: s,
+                    weakMagnitude: s * 0.6
+                  }).catch(() => {});
+              } catch (e) {}
+            }
+          };
 
- /* ---- how to play: one controls card for every game, over the game screen ---- */
- /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
-    plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
-    and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
-    does its usual job. The game gives:
-      controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
-                '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
-      paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
- VC.input=VC.touch?'touch':'keys';VC.controls=cfg.controls||[];
- VC.card={intro:false,shown:false,html:''};
- let card=null,cardKey='',helpBtn=null;
- const COL={keys:1,pad:2,touch:3},ARW={'◀':'l','▶':'r','▲':'u','▼':'d'};
- const SHARED={keys:[['P','PAUSE'],['M','SOUND'],['F','FULL SCREEN'],['H','THIS CARD']],pad:[['START','PAUSE + THIS CARD'],['SELECT','SOUND']],touch:[['?','PAUSE + THIS CARD']]};
- const caps=s=>s.split('|').map(t=>ARW[t]?'<i class="vc-k vc-a vc-'+ARW[t]+'"></i>':'<i class="vc-k">'+t+'</i>').join('');
- function cardHTML(paused){
-  const c=COL[VC.input]||1,rows=(cfg.controls||[]).filter(r=>r[c]).map(r=>'<span>'+caps(r[c])+'</span><b>'+r[0]+'</b>').join('');
-  const sh=SHARED[VC.input].map(([k,w])=>'<em>'+caps(k)+' '+w+'</em>').join('');
-  const foot=paused?{keys:'P TO PLAY ON',pad:'START TO PLAY ON',touch:'TAP TO PLAY ON'}:{keys:'PRESS ANY KEY',pad:'PRESS ANY BUTTON',touch:'TAP TO GO'};
-  return '<h2>'+(paused?'PAUSED':'HOW TO PLAY')+'</h2><div class="vc-g">'+rows+'</div><div class="vc-s">'+sh+'</div><div class="vc-f">'+foot[VC.input]+'</div>';
- }
- VC.help=()=>{ // H or ?: open or close the card (during play it pauses and resumes the game)
-  if(VC.preview)return;if(VC.card.intro){VC.card.intro=false;return}
-  if(cfg.paused&&cfg.paused()){if(cfg.pause)cfg.pause(false);return}
-  if(!(cfg.pause&&cfg.pause(true)))VC.card.intro=true;
- };
- function cardTick(){ // every frame: show, hide or redraw the card
-  const p=!!(cfg.paused&&cfg.paused());VC.card.shown=!VC.preview&&(VC.card.intro||p);
-  if(VC.card.shown){const key=(p?'p':'i')+VC.input;if(key!==cardKey){cardKey=key;VC.card.html=cardHTML(p);if(card)card.innerHTML=VC.card.html}}else cardKey='';
-  if(card&&card.hidden===VC.card.shown)card.hidden=!VC.card.shown;
- }
- if(!VC.preview&&doc&&doc.createElement){
-  const st=doc.createElement('style');
-  st.textContent='.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}'+
-   '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}'+
-   '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}'+
-   '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}'+
-   '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}'+
-   '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
-  (doc.head||doc.documentElement).appendChild(st);
-  card=doc.createElement('div');card.className='vc-card';card.hidden=true;
-  const host=cfg.canvas&&cfg.canvas.parentNode;if(host&&host.appendChild)host.appendChild(card);
-  helpBtn=doc.createElement('button');helpBtn.className='mb';helpBtn.id='help';helpBtn.textContent='?';helpBtn.title='How to play (H)';
-  if(helpBtn.setAttribute)helpBtn.setAttribute('aria-label','How to play');
-  if(sndBtn&&sndBtn.parentNode&&sndBtn.parentNode.insertBefore)sndBtn.parentNode.insertBefore(helpBtn,sndBtn);
-  if(helpBtn.addEventListener)helpBtn.addEventListener('click',()=>{VC.initAudio();VC.help();if(helpBtn.blur)helpBtn.blur()});
-  if(doc.addEventListener)doc.addEventListener('pointerdown',e=>{VC.input=e.pointerType==='mouse'?'keys':'touch';if(e.target!==helpBtn)VC.card.intro=false},true);
-  const seen=VC.settings().seen||{};if(!seen[cfg.slug]){VC.card.intro=true;VC.saveSettings({seen:Object.assign({},seen,{[cfg.slug]:1})})}
- }
- if(typeof addEventListener==='function')addEventListener('keydown',e=>{if(VC.preview||!e)return;VC.input='keys';
-  if(e.code==='KeyH'){VC.help();return}VC.card.intro=false},true);
- VC.fitCard=(w,h)=>{if(card)card.style.fontSize=clamp(Math.floor(Math.min(w/25,h/24)),7,16)+'px'};
+          /* ---- how to play: one controls card for every game, over the game screen ---- */
+          /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
+      plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
+      and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
+      does its usual job. The game gives:
+        controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
+                  '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
+        paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
+          VC.input = VC.touch ? 'touch' : 'keys';
+          VC.controls = cfg.controls || [];
+          VC.card = { intro: false, shown: false, html: '' };
+          let card = null,
+            cardKey = '',
+            helpBtn = null;
+          const COL = { keys: 1, pad: 2, touch: 3 },
+            ARW = { '◀': 'l', '▶': 'r', '▲': 'u', '▼': 'd' };
+          const SHARED = {
+            keys: [
+              ['P', 'PAUSE'],
+              ['M', 'SOUND'],
+              ['F', 'FULL SCREEN'],
+              ['H', 'THIS CARD']
+            ],
+            pad: [
+              ['START', 'PAUSE + THIS CARD'],
+              ['SELECT', 'SOUND']
+            ],
+            touch: [['?', 'PAUSE + THIS CARD']]
+          };
+          const caps = s =>
+            s
+              .split('|')
+              .map(t =>
+                ARW[t]
+                  ? '<i class="vc-k vc-a vc-' + ARW[t] + '"></i>'
+                  : '<i class="vc-k">' + t + '</i>'
+              )
+              .join('');
+          function cardHTML(paused) {
+            const c = COL[VC.input] || 1,
+              rows = (cfg.controls || [])
+                .filter(r => r[c])
+                .map(r => '<span>' + caps(r[c]) + '</span><b>' + r[0] + '</b>')
+                .join('');
+            const sh = SHARED[VC.input]
+              .map(([k, w]) => '<em>' + caps(k) + ' ' + w + '</em>')
+              .join('');
+            const foot = paused
+              ? { keys: 'P TO PLAY ON', pad: 'START TO PLAY ON', touch: 'TAP TO PLAY ON' }
+              : { keys: 'PRESS ANY KEY', pad: 'PRESS ANY BUTTON', touch: 'TAP TO GO' };
+            return (
+              '<h2>' +
+              (paused ? 'PAUSED' : 'HOW TO PLAY') +
+              '</h2><div class="vc-g">' +
+              rows +
+              '</div><div class="vc-s">' +
+              sh +
+              '</div><div class="vc-f">' +
+              foot[VC.input] +
+              '</div>'
+            );
+          }
+          VC.help = () => {
+            // H or ?: open or close the card (during play it pauses and resumes the game)
+            if (VC.preview) return;
+            if (VC.card.intro) {
+              VC.card.intro = false;
+              return;
+            }
+            if (cfg.paused && cfg.paused()) {
+              if (cfg.pause) cfg.pause(false);
+              return;
+            }
+            if (!(cfg.pause && cfg.pause(true))) VC.card.intro = true;
+          };
+          function cardTick() {
+            // every frame: show, hide or redraw the card
+            const p = !!(cfg.paused && cfg.paused());
+            VC.card.shown = !VC.preview && (VC.card.intro || p);
+            if (VC.card.shown) {
+              const key = (p ? 'p' : 'i') + VC.input;
+              if (key !== cardKey) {
+                cardKey = key;
+                VC.card.html = cardHTML(p);
+                if (card) card.innerHTML = VC.card.html;
+              }
+            } else cardKey = '';
+            if (card && card.hidden === VC.card.shown) card.hidden = !VC.card.shown;
+          }
+          if (!VC.preview && doc && doc.createElement) {
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}' +
+              '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}' +
+              '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}' +
+              '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}' +
+              '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}' +
+              '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
+            (doc.head || doc.documentElement).appendChild(st);
+            card = doc.createElement('div');
+            card.className = 'vc-card';
+            card.hidden = true;
+            const host = cfg.canvas && cfg.canvas.parentNode;
+            if (host && host.appendChild) host.appendChild(card);
+            helpBtn = doc.createElement('button');
+            helpBtn.className = 'mb';
+            helpBtn.id = 'help';
+            helpBtn.textContent = '?';
+            helpBtn.title = 'How to play (H)';
+            if (helpBtn.setAttribute) helpBtn.setAttribute('aria-label', 'How to play');
+            if (sndBtn && sndBtn.parentNode && sndBtn.parentNode.insertBefore)
+              sndBtn.parentNode.insertBefore(helpBtn, sndBtn);
+            if (helpBtn.addEventListener)
+              helpBtn.addEventListener('click', () => {
+                VC.initAudio();
+                VC.help();
+                if (helpBtn.blur) helpBtn.blur();
+              });
+            if (doc.addEventListener)
+              doc.addEventListener(
+                'pointerdown',
+                e => {
+                  VC.input = e.pointerType === 'mouse' ? 'keys' : 'touch';
+                  if (e.target !== helpBtn) VC.card.intro = false;
+                },
+                true
+              );
+            const seen = VC.settings().seen || {};
+            if (!seen[cfg.slug]) {
+              VC.card.intro = true;
+              VC.saveSettings({ seen: Object.assign({}, seen, { [cfg.slug]: 1 }) });
+            }
+          }
+          if (typeof addEventListener === 'function')
+            addEventListener(
+              'keydown',
+              e => {
+                if (VC.preview || !e) return;
+                VC.input = 'keys';
+                if (e.code === 'KeyH') {
+                  VC.help();
+                  return;
+                }
+                VC.card.intro = false;
+              },
+              true
+            );
+          VC.fitCard = (w, h) => {
+            if (card)
+              card.style.fontSize = clamp(Math.floor(Math.min(w / 25, h / 24)), 7, 16) + 'px';
+          };
 
- /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
- let last=typeof performance!=='undefined'?performance.now():0;
- VC.dt=now=>{const d=clamp((now-last)/1000,0,.033);last=now;VC.padMsg=Math.max(0,VC.padMsg-d);cardTick();return d};
+          /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
+          let last = typeof performance !== 'undefined' ? performance.now() : 0;
+          VC.dt = now => {
+            const d = clamp((now - last) / 1000, 0, 0.033);
+            last = now;
+            VC.padMsg = Math.max(0, VC.padMsg - d);
+            cardTick();
+            return d;
+          };
 
- /* ---- offline install: register sw.js over http(s), never in preview ---- */
- VC.registerSW=()=>{if(!VC.preview&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(loc.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})};
+          /* ---- offline install: register sw.js over http(s), never in preview ---- */
+          VC.registerSW = () => {
+            if (
+              !VC.preview &&
+              typeof navigator !== 'undefined' &&
+              'serviceWorker' in navigator &&
+              /^https?:$/.test(loc.protocol)
+            )
+              navigator.serviceWorker.register('sw.js').catch(() => {});
+          };
 
- VC.fit();
- return VC;
-}
-/* ==== END VAULT CORE ==== */
-const SLUG='shatterwall';
-// version must equal VERSION in sw.js (vault_sync.py keeps it in step).
-const VC=vaultCore({slug:SLUG,version:'shatterwall-v5',W,H,canvas:cv,setScale:s=>{S=s;cv.width=W*S;cv.height=H*S},
- controls:[['MOVE','◀|▶','STICK|D-PAD','DRAG'],['LAUNCH, ZAP','SPACE','A','TAP']], // the how-to-play card: [what it does, keyboard, controller, touch]
- paused:()=>paused,pause:on=>{if(mode!=='play')return false;paused=on;return true},
- buttons:{fire:[0,2,3,5,7],back:[1]}}); // A (and X, Y, R1, R2) launches / zaps; B does too in play and goes back to the vault on menus
-const {initAudio,tone,noise,melody,toggleMute,goVault,toggleFS,fromVault,touch}=VC;
-const NOTE=[1047,988,880,784,698,659,587,523,494]; // brick notes, high at the top row
-const SFX={
- paddle(){tone(392,392,.06,'square',.06)},
- wall(){tone(250,250,.03,'triangle',.04)},
- brick(row){const f=NOTE[Math.min(row,NOTE.length-1)];tone(f,f,.07,'square',.05)},
- silver(){tone(1568,1568,.05,'triangle',.07);tone(2093,2093,.06,'triangle',.05,.04)},
- gold(){tone(170,150,.08,'square',.06);noise(.05,.08,3000)},
- launch(){tone(600,1200,.08,'square',.04)},
- zap(){tone(1800,500,.08,'sawtooth',.03)},
- cap(){melody([659,784,988,1319],.05,'square',.05)},
- lost(){melody([523,440,349,262,196],.1,'triangle',.08)},
- die(){noise(.9,.3,1200);tone(400,60,.8,'sawtooth',.08)},
- life(){melody([1047,1319,1568,2093],.07,'square',.045)},
- stage(){melody([659,784,988,1319],.09,'square',.05)},
- clear(){melody([784,0,988,1175,0,1568,1319,1568],.08,'square',.05)},
- start(){melody([659,0,784,880,0,988,0,1175,1047,880,988,1319],.12,'square',.05);melody([165,0,0,196,0,0,220,0,0,147,0,165],.12,'triangle',.1)}
-};
+          VC.fit();
+          return VC;
+        }
+        /* ==== END VAULT CORE ==== */
+        const SLUG = 'shatterwall';
+        // version must equal VERSION in sw.js (vault_sync.py keeps it in step).
+        const VC = vaultCore({
+          slug: SLUG,
+          version: 'shatterwall-v7',
+          W,
+          H,
+          canvas: cv,
+          setScale: s => {
+            S = s;
+            cv.width = W * S;
+            cv.height = H * S;
+          },
+          controls: [
+            ['MOVE', '◀|▶', 'STICK|D-PAD', 'DRAG'],
+            ['LAUNCH, ZAP', 'SPACE', 'A', 'TAP']
+          ], // the how-to-play card: [what it does, keyboard, controller, touch]
+          paused: () => paused,
+          pause: on => {
+            if (mode !== 'play') return false;
+            paused = on;
+            return true;
+          },
+          buttons: { fire: [0, 2, 3, 5, 7], back: [1] }
+        }); // A (and X, Y, R1, R2) launches / zaps; B does too in play and goes back to the vault on menus
+        const { initAudio, tone, noise, melody, toggleMute, goVault, toggleFS, fromVault, touch } =
+          VC;
+        const NOTE = [1047, 988, 880, 784, 698, 659, 587, 523, 494]; // brick notes, high at the top row
+        const SFX = {
+          paddle() {
+            tone(392, 392, 0.06, 'square', 0.06);
+          },
+          wall() {
+            tone(250, 250, 0.03, 'triangle', 0.04);
+          },
+          brick(row) {
+            const f = NOTE[Math.min(row, NOTE.length - 1)];
+            tone(f, f, 0.07, 'square', 0.05);
+          },
+          silver() {
+            tone(1568, 1568, 0.05, 'triangle', 0.07);
+            tone(2093, 2093, 0.06, 'triangle', 0.05, 0.04);
+          },
+          gold() {
+            tone(170, 150, 0.08, 'square', 0.06);
+            noise(0.05, 0.08, 3000);
+          },
+          launch() {
+            tone(600, 1200, 0.08, 'square', 0.04);
+          },
+          zap() {
+            tone(1800, 500, 0.08, 'sawtooth', 0.03);
+          },
+          cap() {
+            melody([659, 784, 988, 1319], 0.05, 'square', 0.05);
+          },
+          lost() {
+            melody([523, 440, 349, 262, 196], 0.1, 'triangle', 0.08);
+          },
+          die() {
+            noise(0.9, 0.3, 1200);
+            tone(400, 60, 0.8, 'sawtooth', 0.08);
+          },
+          life() {
+            melody([1047, 1319, 1568, 2093], 0.07, 'square', 0.045);
+          },
+          stage() {
+            melody([659, 784, 988, 1319], 0.09, 'square', 0.05);
+          },
+          clear() {
+            melody([784, 0, 988, 1175, 0, 1568, 1319, 1568], 0.08, 'square', 0.05);
+          },
+          start() {
+            melody([659, 0, 784, 880, 0, 988, 0, 1175, 1047, 880, 988, 1319], 0.12, 'square', 0.05);
+            melody([165, 0, 0, 196, 0, 0, 220, 0, 0, 147, 0, 165], 0.12, 'triangle', 0.1);
+          }
+        };
 
-/* ---------- game state ---------- */
-let mode='title',modeT=0,stage=0,score=0,lives=2,nextLife=20000,shots=0,hits=0,paused=false,clock=0,banner=0,bannerTxt='',stageT=0;
-let grid=[],balls=[],caps=[],bolts=[],parts=[],pops=[],clearT=-1;
-let broken=0,caught=0,rally=0,bestRally=0,ramp=0,slowT=0,sinceTouch=0,sinceBreak=0,noFloor=false;
-const P={x:W/2,w:28,tw:28,state:'alive',t:0,power:'',cd:0};
-const stars=[];for(let i=0;i<50;i++)stars.push({x:rnd(FL,FR),y:Math.random()*H,c:['#fff','#ff5a5a','#ffe04a','#3fd8ff','#3ee07f','#b45cff'][i%6],ph:Math.random()*6,sp:rnd(6,16)});
+        /* ---------- game state ---------- */
+        let mode = 'title',
+          modeT = 0,
+          stage = 0,
+          score = 0,
+          lives = 2,
+          nextLife = 20000,
+          shots = 0,
+          hits = 0,
+          paused = false,
+          clock = 0,
+          banner = 0,
+          bannerTxt = '',
+          stageT = 0;
+        let grid = [],
+          balls = [],
+          caps = [],
+          bolts = [],
+          parts = [],
+          pops = [],
+          clearT = -1;
+        let broken = 0,
+          caught = 0,
+          rally = 0,
+          bestRally = 0,
+          ramp = 0,
+          slowT = 0,
+          sinceTouch = 0,
+          sinceBreak = 0,
+          noFloor = false;
+        const P = { x: W / 2, w: 28, tw: 28, state: 'alive', t: 0, power: '', cd: 0 };
+        const stars = [];
+        for (let i = 0; i < 50; i++)
+          stars.push({
+            x: rnd(FL, FR),
+            y: Math.random() * H,
+            c: ['#fff', '#ff5a5a', '#ffe04a', '#3fd8ff', '#3ee07f', '#b45cff'][i % 6],
+            ph: Math.random() * 6,
+            sp: rnd(6, 16)
+          });
 
-const level=n=>LEVELS[(n-1)%LEVELS.length];
-const baseSpeed=()=>113+Math.min(stage,24)*2;                 // 115 at level 1, 161 from level 24
-const ballSpeed=()=>baseSpeed()*Math.min(1.25,1+ramp*.008)*(slowT>0?.72:1); // speeds up as bricks break (up to +25%), S slows it
-const brickAt=(c,r)=>c>=0&&c<COLS&&r>=0?grid[r*COLS+c]:null;
-const left=()=>grid.filter(b=>b&&b.t!=='X').length;          // bricks still to break (gold doesn't count)
+        const level = n => LEVELS[(n - 1) % LEVELS.length];
+        const baseSpeed = () => 113 + Math.min(stage, 24) * 2; // 115 at level 1, 161 from level 24
+        const ballSpeed = () =>
+          baseSpeed() * Math.min(1.25, 1 + ramp * 0.008) * (slowT > 0 ? 0.72 : 1); // speeds up as bricks break (up to +25%), S slows it
+        const brickAt = (c, r) => (c >= 0 && c < COLS && r >= 0 ? grid[r * COLS + c] : null);
+        const left = () => grid.filter(b => b && b.t !== 'X').length; // bricks still to break (gold doesn't count)
 
-function newGame(){score=0;lives=2;nextLife=20000;shots=hits=0;broken=caught=bestRally=0;stage=0;paused=false;mode='play';modeT=0;SFX.start();nextStage(true)}
-function buildLevel(L){
- grid=[];L.rows.forEach((row,r)=>{for(let c=0;c<COLS;c++){const t=row[c];if(t!=='.')grid[r*COLS+c]={t,c,r,x:FL+c*BW,y:BY+r*BH,hp:t==='X'?Infinity:t==='s'?(stage>=9?3:2):1,fl:0}}});
-}
-function nextStage(first){
- stage++;stageT=0;clearT=-1;banner=first?3.4:1.8;bannerTxt='LEVEL '+stage;if(!first)SFX.stage();
- buildLevel(level(stage));resetSkimmer(first?4:2.6);
-}
-function resetSkimmer(wait){Object.assign(P,{x:W/2,w:28,tw:28,state:'alive',t:0,power:'',cd:0});caps=[];bolts=[];slowT=0;ramp=0;rally=0;sinceTouch=0;sinceBreak=0;
- balls=[{x:W/2,y:PY-R,vx:0,vy:0,stuck:true,off:0,wait}]}
-function gameOver(){mode='over';modeT=0;if(score>=hi)hi=score;saveHi()}
-function addScore(n){score+=n;if(score>=nextLife){lives++;nextLife=nextLife===20000?70000:nextLife+70000;SFX.life()}if(score>hi)hi=score}
-function pop(s,x,y,c){pops.push({s:String(s),x,y,t:0,c})}
-function boom(x,y,cols,big){const n=big?30:10;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=rnd(20,big?90:60);parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:rnd(.25,.6)*(big?1.8:1),c:cols[i%cols.length],s:Math.random()<.4?2:1})}if(big)parts.push({ring:1,x,y,r:1,l:.3,c:cols[0]})}
-function killPlayer(){if(P.state!=='alive')return;P.state='dead';P.t=0;balls=[];caps=[];bolts=[];boom(P.x,PY+2,['#fff','#3fd8ff','#ff3d5a','#b9c2d6'],true);SFX.die();rumble(500,.9)}
+        function newGame() {
+          score = 0;
+          lives = 2;
+          nextLife = 20000;
+          shots = hits = 0;
+          broken = caught = bestRally = 0;
+          stage = 0;
+          paused = false;
+          mode = 'play';
+          modeT = 0;
+          SFX.start();
+          nextStage(true);
+        }
+        function buildLevel(L) {
+          grid = [];
+          L.rows.forEach((row, r) => {
+            for (let c = 0; c < COLS; c++) {
+              const t = row[c];
+              if (t !== '.')
+                grid[r * COLS + c] = {
+                  t,
+                  c,
+                  r,
+                  x: FL + c * BW,
+                  y: BY + r * BH,
+                  hp: t === 'X' ? Infinity : t === 's' ? (stage >= 9 ? 3 : 2) : 1,
+                  fl: 0
+                };
+            }
+          });
+        }
+        function nextStage(first) {
+          stage++;
+          stageT = 0;
+          clearT = -1;
+          banner = first ? 3.4 : 1.8;
+          bannerTxt = 'LEVEL ' + stage;
+          if (!first) SFX.stage();
+          buildLevel(level(stage));
+          resetSkimmer(first ? 4 : 2.6);
+        }
+        function resetSkimmer(wait) {
+          Object.assign(P, { x: W / 2, w: 28, tw: 28, state: 'alive', t: 0, power: '', cd: 0 });
+          caps = [];
+          bolts = [];
+          slowT = 0;
+          ramp = 0;
+          rally = 0;
+          sinceTouch = 0;
+          sinceBreak = 0;
+          balls = [{ x: W / 2, y: PY - R, vx: 0, vy: 0, stuck: true, off: 0, wait }];
+        }
+        function gameOver() {
+          mode = 'over';
+          modeT = 0;
+          if (score >= hi) hi = score;
+          saveHi();
+        }
+        function addScore(n) {
+          score += n;
+          if (score >= nextLife) {
+            lives++;
+            nextLife = nextLife === 20000 ? 70000 : nextLife + 70000;
+            SFX.life();
+          }
+          if (score > hi) hi = score;
+        }
+        function pop(s, x, y, c) {
+          pops.push({ s: String(s), x, y, t: 0, c });
+        }
+        function boom(x, y, cols, big) {
+          const n = big ? 30 : 10;
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * Math.PI * 2,
+              sp = rnd(20, big ? 90 : 60);
+            parts.push({
+              x,
+              y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              l: rnd(0.25, 0.6) * (big ? 1.8 : 1),
+              c: cols[i % cols.length],
+              s: Math.random() < 0.4 ? 2 : 1
+            });
+          }
+          if (big) parts.push({ ring: 1, x, y, r: 1, l: 0.3, c: cols[0] });
+        }
+        function killPlayer() {
+          if (P.state !== 'alive') return;
+          P.state = 'dead';
+          P.t = 0;
+          balls = [];
+          caps = [];
+          bolts = [];
+          boom(P.x, PY + 2, ['#fff', '#3fd8ff', '#ff3d5a', '#b9c2d6'], true);
+          SFX.die();
+          rumble(500, 0.9);
+        }
 
-/* ---------- bricks and capsules ---------- */
-function hitBrick(b){
- if(b.t==='X'){b.fl=.15;SFX.gold();return}
- hits++;b.hp--;b.fl=.12;ramp++;
- if(b.hp>0){SFX.silver();return}
- grid[b.r*COLS+b.c]=null;broken++;sinceBreak=0;const pts=BR[b.t][3];addScore(pts);
- if(b.t==='s')pop(pts,b.x+8,b.y,'#fff');
- SFX.brick(b.r);boom(b.x+8,b.y+4,[BR[b.t][0],BR[b.t][1]],false);
- // a capsule now and then: one at a time, and none while several sparks are in play
- if(!caps.length&&balls.length===1&&Math.random()<.16){const k=Math.random()<.05?'+':'W3SGZ'[Math.random()*5|0];caps.push({x:b.x+8,y:b.y+4,k})}
- if(!left()&&clearT<0){clearT=0;SFX.clear()}
-}
-function power(k){
- caught++;addScore(100);SFX.cap();pop(CAPS[k][1],P.x,PY-14,CAPS[k][0]);
- if(k==='W'||k==='G'||k==='Z'){P.power=k;P.tw=k==='W'?42:28;if(k!=='G')for(const b of balls)if(b.stuck&&b.grabbed)release(b)}
- else if(k==='S')slowT=10;
- else if(k==='+'){lives++;SFX.life()}
- else if(k==='3'){const b=balls.find(b=>!b.stuck)||balls[0];if(!b)return;const sp=ballSpeed();let a=Math.atan2(b.vx,-b.vy);if(b.stuck)a=.3;
-  for(const d of[-.45,.45]){const na=clamp(a+d,-1.05,1.05);balls.push({x:b.x,y:b.y,vx:Math.sin(na)*sp,vy:-Math.cos(na)*sp,stuck:false})}}
-}
-function release(b){const sp=ballSpeed(),a=clamp(b.off/(P.w/2),-1,1)*.7||(Math.random()<.5?-.3:.3);b.stuck=false;b.grabbed=false;b.vx=Math.sin(a)*sp;b.vy=-Math.cos(a)*sp;b.y=PY-R-.5}
-function action(){ // the one action button: launch a waiting spark, or fire the zap lasers
- if(P.state!=='alive')return;
- const st=balls.filter(b=>b.stuck);
- if(st.length){for(const b of st)release(b);shots++;SFX.launch();return}
- if(P.power==='Z'&&P.cd<=0&&bolts.length<4){P.cd=.28;shots+=2;bolts.push({x:P.x-P.w/2+2,y:PY-2},{x:P.x+P.w/2-2,y:PY-2});SFX.zap()}
-}
+        /* ---------- bricks and capsules ---------- */
+        function hitBrick(b) {
+          if (b.t === 'X') {
+            b.fl = 0.15;
+            SFX.gold();
+            return;
+          }
+          hits++;
+          b.hp--;
+          b.fl = 0.12;
+          ramp++;
+          if (b.hp > 0) {
+            SFX.silver();
+            return;
+          }
+          grid[b.r * COLS + b.c] = null;
+          broken++;
+          sinceBreak = 0;
+          const pts = BR[b.t][3];
+          addScore(pts);
+          if (b.t === 's') pop(pts, b.x + 8, b.y, '#fff');
+          SFX.brick(b.r);
+          boom(b.x + 8, b.y + 4, [BR[b.t][0], BR[b.t][1]], false);
+          // a capsule now and then: one at a time, and none while several sparks are in play
+          if (!caps.length && balls.length === 1 && Math.random() < 0.16) {
+            const k = Math.random() < 0.05 ? '+' : 'W3SGZ'[(Math.random() * 5) | 0];
+            caps.push({ x: b.x + 8, y: b.y + 4, k });
+          }
+          if (!left() && clearT < 0) {
+            clearT = 0;
+            SFX.clear();
+          }
+        }
+        function power(k) {
+          caught++;
+          addScore(100);
+          SFX.cap();
+          pop(CAPS[k][1], P.x, PY - 14, CAPS[k][0]);
+          if (k === 'W' || k === 'G' || k === 'Z') {
+            P.power = k;
+            P.tw = k === 'W' ? 42 : 28;
+            if (k !== 'G') for (const b of balls) if (b.stuck && b.grabbed) release(b);
+          } else if (k === 'S') slowT = 10;
+          else if (k === '+') {
+            lives++;
+            SFX.life();
+          } else if (k === '3') {
+            const b = balls.find(b => !b.stuck) || balls[0];
+            if (!b) return;
+            const sp = ballSpeed();
+            let a = Math.atan2(b.vx, -b.vy);
+            if (b.stuck) a = 0.3;
+            for (const d of [-0.45, 0.45]) {
+              const na = clamp(a + d, -1.05, 1.05);
+              balls.push({
+                x: b.x,
+                y: b.y,
+                vx: Math.sin(na) * sp,
+                vy: -Math.cos(na) * sp,
+                stuck: false
+              });
+            }
+          }
+        }
+        function release(b) {
+          const sp = ballSpeed(),
+            a = clamp(b.off / (P.w / 2), -1, 1) * 0.7 || (Math.random() < 0.5 ? -0.3 : 0.3);
+          b.stuck = false;
+          b.grabbed = false;
+          b.vx = Math.sin(a) * sp;
+          b.vy = -Math.cos(a) * sp;
+          b.y = PY - R - 0.5;
+        }
+        function action() {
+          // the one action button: launch a waiting spark, or fire the zap lasers
+          if (P.state !== 'alive') return;
+          const st = balls.filter(b => b.stuck);
+          if (st.length) {
+            for (const b of st) release(b);
+            shots++;
+            SFX.launch();
+            return;
+          }
+          if (P.power === 'Z' && P.cd <= 0 && bolts.length < 4) {
+            P.cd = 0.28;
+            shots += 2;
+            bolts.push({ x: P.x - P.w / 2 + 2, y: PY - 2 }, { x: P.x + P.w / 2 - 2, y: PY - 2 });
+            SFX.zap();
+          }
+        }
 
-/* ---------- the spark: moved in small steps, one axis at a time, so it can't slip through a corner ---------- */
-function bounceOff(b){
- const off=clamp((b.x-P.x)/(P.w/2),-1,1);let a=off*1.08;  // the edge of the skimmer sends the spark off at up to 62 degrees
- a+=sinceBreak>15?rnd(-.3,.3):rnd(-.05,.05);             // a tiny wobble (about 3 degrees); a bigger one after 15 s with nothing broken, to break up boring loops
- if(Math.abs(a)<.14)a=.14*(b.vx<0?-1:b.vx>0?1:(Math.random()<.5?-1:1)); // never straight up and down
- const sp=ballSpeed();b.vx=Math.sin(a)*sp;b.vy=-Math.cos(a)*sp;b.y=PY-R;
- rally++;bestRally=Math.max(bestRally,rally);sinceTouch=0;SFX.paddle();
- if(P.power==='G'){b.stuck=true;b.grabbed=true;b.off=b.x-P.x;b.wait=2.5}
-}
-function overlap(b){
- const c0=Math.floor((b.x-R-FL)/BW),c1=Math.floor((b.x+R-FL-.001)/BW),r0=Math.floor((b.y-R-BY)/BH),r1=Math.floor((b.y+R-BY-.001)/BH);
- for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=brickAt(c,r);if(k)return k}return null;
-}
-function moveBall(b,dt){
- const sp=ballSpeed(),m=Math.hypot(b.vx,b.vy)||1;b.vx*=sp/m;b.vy*=sp/m;
- const n=Math.max(1,Math.ceil(sp*dt/1.2)),h=dt/n;
- for(let i=0;i<n;i++){
-  b.x+=b.vx*h;
-  if(b.x<FL+R){b.x=FL+R;b.vx=Math.abs(b.vx);SFX.wall()}else if(b.x>FR-R){b.x=FR-R;b.vx=-Math.abs(b.vx);SFX.wall()}
-  let k=overlap(b);if(k){b.x-=b.vx*h;b.vx=-b.vx;hitBrick(k)}
-  b.y+=b.vy*h;
-  if(b.y<FT+R){b.y=FT+R;b.vy=Math.abs(b.vy);SFX.wall()}
-  k=overlap(b);if(k){b.y-=b.vy*h;b.vy=-b.vy;hitBrick(k)}
-  if(b.vy>0&&P.state==='alive'&&b.y+R>=PY&&b.y+R<=PY+5&&b.x>=P.x-P.w/2-R&&b.x<=P.x+P.w/2+R){bounceOff(b);if(b.stuck)return}
-  if(b.y>H+6){if(noFloor){b.y=PY-R;b.vy=-Math.abs(b.vy)}else{b.lost=true;return}}
- }
-}
+        /* ---------- the spark: moved in small steps, one axis at a time, so it can't slip through a corner ---------- */
+        function bounceOff(b) {
+          const off = clamp((b.x - P.x) / (P.w / 2), -1, 1);
+          let a = off * 1.08; // the edge of the skimmer sends the spark off at up to 62 degrees
+          a += sinceBreak > 15 ? rnd(-0.3, 0.3) : rnd(-0.05, 0.05); // a tiny wobble (about 3 degrees); a bigger one after 15 s with nothing broken, to break up boring loops
+          if (Math.abs(a) < 0.14)
+            a = 0.14 * (b.vx < 0 ? -1 : b.vx > 0 ? 1 : Math.random() < 0.5 ? -1 : 1); // never straight up and down
+          const sp = ballSpeed();
+          b.vx = Math.sin(a) * sp;
+          b.vy = -Math.cos(a) * sp;
+          b.y = PY - R;
+          rally++;
+          bestRally = Math.max(bestRally, rally);
+          sinceTouch = 0;
+          SFX.paddle();
+          if (P.power === 'G') {
+            b.stuck = true;
+            b.grabbed = true;
+            b.off = b.x - P.x;
+            b.wait = 2.5;
+          }
+        }
+        function overlap(b) {
+          const c0 = Math.floor((b.x - R - FL) / BW),
+            c1 = Math.floor((b.x + R - FL - 0.001) / BW),
+            r0 = Math.floor((b.y - R - BY) / BH),
+            r1 = Math.floor((b.y + R - BY - 0.001) / BH);
+          for (let r = r0; r <= r1; r++)
+            for (let c = c0; c <= c1; c++) {
+              const k = brickAt(c, r);
+              if (k) return k;
+            }
+          return null;
+        }
+        function moveBall(b, dt) {
+          const sp = ballSpeed(),
+            m = Math.hypot(b.vx, b.vy) || 1;
+          b.vx *= sp / m;
+          b.vy *= sp / m;
+          const n = Math.max(1, Math.ceil((sp * dt) / 1.2)),
+            h = dt / n;
+          for (let i = 0; i < n; i++) {
+            b.x += b.vx * h;
+            if (b.x < FL + R) {
+              b.x = FL + R;
+              b.vx = Math.abs(b.vx);
+              SFX.wall();
+            } else if (b.x > FR - R) {
+              b.x = FR - R;
+              b.vx = -Math.abs(b.vx);
+              SFX.wall();
+            }
+            let k = overlap(b);
+            if (k) {
+              b.x -= b.vx * h;
+              b.vx = -b.vx;
+              hitBrick(k);
+            }
+            b.y += b.vy * h;
+            if (b.y < FT + R) {
+              b.y = FT + R;
+              b.vy = Math.abs(b.vy);
+              SFX.wall();
+            }
+            k = overlap(b);
+            if (k) {
+              b.y -= b.vy * h;
+              b.vy = -b.vy;
+              hitBrick(k);
+            }
+            if (
+              b.vy > 0 &&
+              P.state === 'alive' &&
+              b.y + R >= PY &&
+              b.y + R <= PY + 5 &&
+              b.x >= P.x - P.w / 2 - R &&
+              b.x <= P.x + P.w / 2 + R
+            ) {
+              bounceOff(b);
+              if (b.stuck) return;
+            }
+            if (b.y > H + 6) {
+              if (noFloor) {
+                b.y = PY - R;
+                b.vy = -Math.abs(b.vy);
+              } else {
+                b.lost = true;
+                return;
+              }
+            }
+          }
+        }
 
-/* ---------- screen size and cabinet buttons ---------- */
-// The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
-const ctlLine=()=>fromVault&&(clock*.5|0)%2?(pad?'B: BACK TO VAULT':touch?'TAP VAULT TO GO BACK':'ESC: BACK TO VAULT'):(pad?'D-PAD MOVE  A LAUNCH':touch?'DRAG TO MOVE  TAP LAUNCH':'ARROWS MOVE  SPACE LAUNCH');
+        /* ---------- screen size and cabinet buttons ---------- */
+        // The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
+        const ctlLine = () =>
+          fromVault && ((clock * 0.5) | 0) % 2
+            ? pad
+              ? 'B: BACK TO VAULT'
+              : touch
+                ? 'TAP VAULT TO GO BACK'
+                : 'ESC: BACK TO VAULT'
+            : pad
+              ? 'D-PAD MOVE  A LAUNCH'
+              : touch
+                ? 'DRAG TO MOVE  TAP LAUNCH'
+                : 'ARROWS MOVE  SPACE LAUNCH';
 
-/* ---------- input ---------- */
-// Keyboard and touch fill KB, a controller fills PAD; K is their combination, rebuilt every frame. Game code reads only K and edge.
-// Dragging on the screen moves the skimmer straight to the finger (drag); a tap without dragging launches.
-const K={l:false,r:false,u:false,d:false,f:false,ax:0},KB={...K},PAD={...K};let edge=false,drag=null;
-const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'f',KeyZ:'f',KeyX:'f',Enter:'f'};
-addEventListener('keydown',ev=>{const k=KM[ev.code];if(k){ev.preventDefault();initAudio();if(k==='f'&&!KB.f)edge=true;KB[k]=true}
- if(ev.code==='KeyP'&&mode==='play')paused=!paused;if(ev.code==='KeyM')toggleMute();
- if(ev.code==='KeyF')toggleFS();if(ev.code==='Escape'){if(mode==='play')paused=true;else goVault()}});
-addEventListener('keyup',ev=>{const k=KM[ev.code];if(k)KB[k]=false});
-addEventListener('blur',()=>{if(VC.preview)return;for(const k in K)K[k]=KB[k]=PAD[k]=false;K.ax=KB.ax=PAD.ax=0;drag=null;if(mode==='play')paused=true});
-function hold(id,k){const b=document.getElementById(id);if(!b)return;const off=()=>{KB[k]=false};
- b.addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();if(k==='f'&&!KB.f)edge=true;KB[k]=true;try{b.setPointerCapture(ev.pointerId)}catch(e){}});
- ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,off));b.addEventListener('contextmenu',ev=>ev.preventDefault())}
-hold('bl','l');hold('br','r');hold('bf','f');
-const gameX=ev=>{const r=cv.getBoundingClientRect?cv.getBoundingClientRect():{left:0,width:W};return(ev.clientX-r.left)/(r.width||W)*W};
-let dragFrom=0,dragged=false;
-cv.addEventListener('pointerdown',ev=>{initAudio();if(paused){paused=false;return}if(mode!=='play'){edge=true;return}
- drag=dragFrom=gameX(ev);dragged=false;try{cv.setPointerCapture(ev.pointerId)}catch(e){}});
-cv.addEventListener('pointermove',ev=>{if(drag===null)return;drag=gameX(ev);if(Math.abs(drag-dragFrom)>5)dragged=true});
-['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{if(drag!==null&&!dragged&&mode==='play')edge=true;drag=null}));
+        /* ---------- input ---------- */
+        // Keyboard and touch fill KB, a controller fills PAD; K is their combination, rebuilt every frame. Game code reads only K and edge.
+        // Dragging on the screen moves the skimmer straight to the finger (drag); a tap without dragging launches.
+        const K = { l: false, r: false, u: false, d: false, f: false, ax: 0 },
+          KB = { ...K },
+          PAD = { ...K };
+        let edge = false,
+          drag = null;
+        const KM = {
+          ArrowLeft: 'l',
+          KeyA: 'l',
+          ArrowRight: 'r',
+          KeyD: 'r',
+          ArrowUp: 'u',
+          KeyW: 'u',
+          ArrowDown: 'd',
+          KeyS: 'd',
+          Space: 'f',
+          KeyZ: 'f',
+          KeyX: 'f',
+          Enter: 'f'
+        };
+        addEventListener('keydown', ev => {
+          const k = KM[ev.code];
+          if (k) {
+            ev.preventDefault();
+            initAudio();
+            if (k === 'f' && !KB.f) edge = true;
+            KB[k] = true;
+          }
+          if (ev.code === 'KeyP' && mode === 'play') paused = !paused;
+          if (ev.code === 'KeyM') toggleMute();
+          if (ev.code === 'KeyF') toggleFS();
+          if (ev.code === 'Escape') {
+            if (mode === 'play') paused = true;
+            else goVault();
+          }
+        });
+        addEventListener('keyup', ev => {
+          const k = KM[ev.code];
+          if (k) KB[k] = false;
+        });
+        addEventListener('blur', () => {
+          if (VC.preview) return;
+          for (const k in K) K[k] = KB[k] = PAD[k] = false;
+          K.ax = KB.ax = PAD.ax = 0;
+          drag = null;
+          if (mode === 'play') paused = true;
+        });
+        function hold(id, k) {
+          const b = document.getElementById(id);
+          if (!b) return;
+          const off = () => {
+            KB[k] = false;
+          };
+          b.addEventListener('pointerdown', ev => {
+            ev.preventDefault();
+            initAudio();
+            if (k === 'f' && !KB.f) edge = true;
+            KB[k] = true;
+            try {
+              b.setPointerCapture(ev.pointerId);
+            } catch (e) {}
+          });
+          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n =>
+            b.addEventListener(n, off)
+          );
+          b.addEventListener('contextmenu', ev => ev.preventDefault());
+        }
+        hold('bl', 'l');
+        hold('br', 'r');
+        hold('bf', 'f');
+        const gameX = ev => {
+          const r = cv.getBoundingClientRect ? cv.getBoundingClientRect() : { left: 0, width: W };
+          return ((ev.clientX - r.left) / (r.width || W)) * W;
+        };
+        let dragFrom = 0,
+          dragged = false;
+        cv.addEventListener('pointerdown', ev => {
+          initAudio();
+          if (paused) {
+            paused = false;
+            return;
+          }
+          if (mode !== 'play') {
+            edge = true;
+            return;
+          }
+          drag = dragFrom = gameX(ev);
+          dragged = false;
+          try {
+            cv.setPointerCapture(ev.pointerId);
+          } catch (e) {}
+        });
+        cv.addEventListener('pointermove', ev => {
+          if (drag === null) return;
+          drag = gameX(ev);
+          if (Math.abs(drag - dragFrom) > 5) dragged = true;
+        });
+        ['pointerup', 'pointercancel'].forEach(n =>
+          cv.addEventListener(n, () => {
+            if (drag !== null && !dragged && mode === 'play') edge = true;
+            drag = null;
+          })
+        );
 
-/* ---------- controllers (Gamepad API, through the vault core) ---------- */
-/* D-pad or left stick moves (the stick is analog: push further to move faster), A, X, Y, R1 or R2 launches or zaps
+        /* ---------- controllers (Gamepad API, through the vault core) ---------- */
+        /* D-pad or left stick moves (the stick is analog: push further to move faster), A, X, Y, R1 or R2 launches or zaps
    (B too during play), B goes back to the vault on menus, Start pauses, Select mutes. */
-let pad=null;const padWas={};
-function pollPad(){
- VC.poll();pad=VC.pad;const A=VC.anyPad(),back=mode!=='play'&&fromVault,was=(n,on)=>{const w=padWas[n];padWas[n]=on;return on&&!w};
- PAD.l=A.l;PAD.r=A.r;PAD.ax=A.x;PAD.f=!!(A.held.fire||(A.held.back&&!back));
- if(A.hit.back&&back)goVault();
- if(was('f',PAD.f)){if(paused)paused=false;else edge=true}
- if(A.hit.start){if(mode==='play')paused=!paused;else edge=true}
-}
-const rumble=(ms,s)=>VC.rumble(null,ms,s);
+        let pad = null;
+        const padWas = {};
+        function pollPad() {
+          VC.poll();
+          pad = VC.pad;
+          const A = VC.anyPad(),
+            back = mode !== 'play' && fromVault,
+            was = (n, on) => {
+              const w = padWas[n];
+              padWas[n] = on;
+              return on && !w;
+            };
+          PAD.l = A.l;
+          PAD.r = A.r;
+          PAD.ax = A.x;
+          PAD.f = !!(A.held.fire || (A.held.back && !back));
+          if (A.hit.back && back) goVault();
+          if (was('f', PAD.f)) {
+            if (paused) paused = false;
+            else edge = true;
+          }
+          if (A.hit.start) {
+            if (mode === 'play') paused = !paused;
+            else edge = true;
+          }
+        }
+        const rumble = (ms, s) => VC.rumble(null, ms, s);
 
-/* ---------- update ---------- */
-function world(dt){
- stageT+=dt;banner=Math.max(0,banner-dt);
- for(const b of grid)if(b&&b.fl>0)b.fl-=dt;
- if(mode==='play'&&P.state==='alive'&&clearT<0){
-  P.cd-=dt;slowT=Math.max(0,slowT-dt);sinceTouch+=dt;sinceBreak+=dt;
-  P.w+=clamp(P.tw-P.w,-40*dt,40*dt);
-  // move: drag goes straight to the finger, the stick by how far it's pushed, keys and the d-pad at full speed
-  const dir=K.ax||((K.r?1:0)-(K.l?1:0));
-  if(drag!==null)P.x+=clamp(drag-P.x,-320*dt,320*dt);else P.x+=dir*165*dt;
-  P.x=clamp(P.x,FL+P.w/2,FR-P.w/2);
-  if(edge)action();else if(K.f&&P.power==='Z')action();
-  for(const b of balls){if(b.stuck){b.x=clamp(P.x+b.off,FL+R,FR-R);b.y=PY-R;b.wait-=dt;if(b.wait<=0)release(b)}else moveBall(b,dt)}
-  if(balls.some(b=>b.lost)){balls=balls.filter(b=>!b.lost);if(!balls.length){SFX.lost();killPlayer()}}
-  if(sinceTouch>20){sinceTouch=0;for(const b of balls)if(!b.stuck){const a=Math.atan2(b.vx,-b.vy)+(Math.random()<.5?-.35:.35);b.vx=Math.sin(a);b.vy=-Math.cos(a)}} // a spark stuck in a loop gets a nudge
-  for(const c of caps){c.y+=55*dt;if(c.y>=PY-3&&c.y<=PY+6&&Math.abs(c.x-P.x)<=P.w/2+6){c.got=true;power(c.k)}}
-  caps=caps.filter(c=>!c.got&&c.y<H+8);
-  for(const z of bolts){z.y-=300*dt;const k=brickAt(Math.floor((z.x-FL)/BW),Math.floor((z.y-BY)/BH));if(k&&z.y>=BY){z.dead=true;hitBrick(k)}else if(z.y<FT)z.dead=true}
-  bolts=bolts.filter(z=>!z.dead);
- }
- if(clearT>=0){clearT+=dt;balls=[];caps=[];bolts=[];if(clearT>1.8&&mode==='play')nextStage()}
- for(const p of parts){p.l-=dt;if(p.ring)p.r+=dt*60;else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;p.vx*=.98}}
- parts=parts.filter(p=>p.l>0);for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1.2);
- if(mode!=='play')return;
- if(P.state==='dead'){P.t+=dt;if(P.t>2.2){if(lives>0){lives--;resetSkimmer(2.6);banner=1.2;bannerTxt='READY'}else gameOver()}}
-}
-function update(dt){
- clock+=dt;modeT+=dt;
- for(const s of stars){s.y+=s.sp*dt;if(s.y>H){s.y=0;s.x=rnd(FL,FR)}}
- if(mode==='title'){if(edge)newGame();return}
- if(mode==='results'){if((edge&&modeT>1)||modeT>12){mode='title';modeT=0}return}
- if(paused)return;
- world(dt);
- if(mode==='over'&&modeT>3.5){mode='results';modeT=0}
-}
+        /* ---------- update ---------- */
+        function world(dt) {
+          stageT += dt;
+          banner = Math.max(0, banner - dt);
+          for (const b of grid) if (b && b.fl > 0) b.fl -= dt;
+          if (mode === 'play' && P.state === 'alive' && clearT < 0) {
+            P.cd -= dt;
+            slowT = Math.max(0, slowT - dt);
+            sinceTouch += dt;
+            sinceBreak += dt;
+            P.w += clamp(P.tw - P.w, -40 * dt, 40 * dt);
+            // move: drag goes straight to the finger, the stick by how far it's pushed, keys and the d-pad at full speed
+            const dir = K.ax || (K.r ? 1 : 0) - (K.l ? 1 : 0);
+            if (drag !== null) P.x += clamp(drag - P.x, -320 * dt, 320 * dt);
+            else P.x += dir * 165 * dt;
+            P.x = clamp(P.x, FL + P.w / 2, FR - P.w / 2);
+            if (edge) action();
+            else if (K.f && P.power === 'Z') action();
+            for (const b of balls) {
+              if (b.stuck) {
+                b.x = clamp(P.x + b.off, FL + R, FR - R);
+                b.y = PY - R;
+                b.wait -= dt;
+                if (b.wait <= 0) release(b);
+              } else moveBall(b, dt);
+            }
+            if (balls.some(b => b.lost)) {
+              balls = balls.filter(b => !b.lost);
+              if (!balls.length) {
+                SFX.lost();
+                killPlayer();
+              }
+            }
+            if (sinceTouch > 20) {
+              sinceTouch = 0;
+              for (const b of balls)
+                if (!b.stuck) {
+                  const a = Math.atan2(b.vx, -b.vy) + (Math.random() < 0.5 ? -0.35 : 0.35);
+                  b.vx = Math.sin(a);
+                  b.vy = -Math.cos(a);
+                }
+            } // a spark stuck in a loop gets a nudge
+            for (const c of caps) {
+              c.y += 55 * dt;
+              if (c.y >= PY - 3 && c.y <= PY + 6 && Math.abs(c.x - P.x) <= P.w / 2 + 6) {
+                c.got = true;
+                power(c.k);
+              }
+            }
+            caps = caps.filter(c => !c.got && c.y < H + 8);
+            for (const z of bolts) {
+              z.y -= 300 * dt;
+              const k = brickAt(Math.floor((z.x - FL) / BW), Math.floor((z.y - BY) / BH));
+              if (k && z.y >= BY) {
+                z.dead = true;
+                hitBrick(k);
+              } else if (z.y < FT) z.dead = true;
+            }
+            bolts = bolts.filter(z => !z.dead);
+          }
+          if (clearT >= 0) {
+            clearT += dt;
+            balls = [];
+            caps = [];
+            bolts = [];
+            if (clearT > 1.8 && mode === 'play') nextStage();
+          }
+          for (const p of parts) {
+            p.l -= dt;
+            if (p.ring) p.r += dt * 60;
+            else {
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.vy += 60 * dt;
+              p.vx *= 0.98;
+            }
+          }
+          parts = parts.filter(p => p.l > 0);
+          for (const p of pops) p.t += dt;
+          pops = pops.filter(p => p.t < 1.2);
+          if (mode !== 'play') return;
+          if (P.state === 'dead') {
+            P.t += dt;
+            if (P.t > 2.2) {
+              if (lives > 0) {
+                lives--;
+                resetSkimmer(2.6);
+                banner = 1.2;
+                bannerTxt = 'READY';
+              } else gameOver();
+            }
+          }
+        }
+        function update(dt) {
+          clock += dt;
+          modeT += dt;
+          for (const s of stars) {
+            s.y += s.sp * dt;
+            if (s.y > H) {
+              s.y = 0;
+              s.x = rnd(FL, FR);
+            }
+          }
+          if (mode === 'title') {
+            if (edge) newGame();
+            return;
+          }
+          if (mode === 'results') {
+            if ((edge && modeT > 1) || modeT > 12) {
+              mode = 'title';
+              modeT = 0;
+            }
+            return;
+          }
+          if (paused) return;
+          world(dt);
+          if (mode === 'over' && modeT > 3.5) {
+            mode = 'results';
+            modeT = 0;
+          }
+        }
 
-/* ---------- drawing ---------- */
-function brick(x,y,t,fl){const c=BR[t];ctx.fillStyle=fl>0?'#fff':c[0];ctx.fillRect(x,y,BW-1,BH-1);if(fl>0)return;
- ctx.fillStyle=c[1];ctx.fillRect(x,y,BW-1,1);ctx.fillRect(x,y,1,BH-1);ctx.fillStyle=c[2];ctx.fillRect(x,y+BH-2,BW-1,1);ctx.fillRect(x+BW-2,y,1,BH-1);
- if(t==='X'){ctx.fillStyle=c[2];ctx.fillRect(x+2,y+3,1,1);ctx.fillRect(x+BW-4,y+3,1,1)}  // gold is riveted, so it never looks like orange
- if(t==='s'||t==='X'){const g=(clock*40+x*2)%60;if(g<BW){ctx.fillStyle='#ffffffaa';ctx.fillRect(x+g|0,y+1,1,BH-3)}}}
-function skimmer(x,w,y){
- const l=Math.round(x-w/2),wi=Math.round(w),pw=P.power;
- ctx.fillStyle='#5d6478';ctx.fillRect(l+1,y+4,wi-2,2);
- ctx.fillStyle=pw==='G'?'#3ee07f':'#b9c2d6';ctx.fillRect(l+3,y,wi-6,4);ctx.fillStyle='#ffffff';ctx.fillRect(l+3,y,wi-6,1);
- const end=pw==='Z'?'#ffe04a':'#ff3d5a',end2=pw==='Z'?'#ffe04a':'#3fd8ff',f=(clock*8|0)&1;
- ctx.fillStyle=end;ctx.fillRect(l,y,3,5);ctx.fillStyle=end2;ctx.fillRect(l+wi-3,y,3,5);
- if(pw==='Z'){ctx.fillStyle='#fff';ctx.fillRect(l+1,y-2,1,2);ctx.fillRect(l+wi-2,y-2,1,2)}
- ctx.fillStyle=f?'#ff9a1f':'#ffe04a';ctx.fillRect(l+wi/2-2|0,y+6,4,1);
-}
-function capsule(x,y,k){const c=CAPS[k][0];ctx.fillStyle=c;ctx.fillRect(x-7,y-4,14,9);ctx.fillStyle='#ffffff66';ctx.fillRect(x-6,y-4,12,1);ctx.fillStyle='#0006';ctx.fillRect(x-7,y+4,14,1);txt(k,x+1,y-3,'#fff','center')}
-function hud(){
- if((clock*2|0)%2===0||mode!=='play')txt('1UP',24,1,'#ff3d5a');txt(String(score).padStart(2,'0'),64,10,'#fff','right'); // right-aligned: it grows to the left, never into the high score
- txt('HIGH SCORE',W/2,1,'#ff3d5a','center');txt(String(hi),W/2,10,'#fff','center');
- if(mode==='title'||mode==='results')return;
- for(let i=0;i<Math.min(lives,5);i++)spr(SPR.mini,14+i*13,H-7);
- txt('LEVEL '+stage,W-4,H-10,'#ffe04a','right');
-}
-function title(){
- txt('SHATTERWALL',W/2+1,37,'#13b8a6','center',F16);txt('SHATTERWALL',W/2,36,'#fff36b','center',F16);
- txt('BREAK EVERY CRYSTAL',W/2,58,'#ece8ff','center');
- ['r','o','y','g','c','b','p','m'].forEach((t,i)=>brick(W/2-64+i*16,74,t,0));txt('50 TO 110 POINTS',W/2,86,'#b9b1ee','center');
- brick(28,100,'s',0);txt('SILVER: 2 HITS, 150',50,100,'#ece8ff');brick(28,113,'X',0);txt('GOLD: UNBREAKABLE',50,113,'#ece8ff');
- txt('CATCH THE CAPSULES',W/2,132,'#3fd8ff','center');
- Object.keys(CAPS).forEach((k,i)=>{capsule(36,151+i*13,k);txt(CAPS[k][1],50,148+i*13,'#ece8ff')});
- if((clock*1.6|0)%2===0)txt(pad?'PRESS START':'PRESS SPACE OR TAP',W/2,H-54,'#ffd23f','center');
- txt('BONUS SKIMMER AT 20000',W/2,H-32,'#3ee07f','center');
- txt(ctlLine(),W/2,H-16,'#b9b1ee','center');
-}
-function results(){
- txt('RESULTS',W/2,70,'#ff3d5a','center');
- [['BRICKS BROKEN',broken],['CAPSULES CAUGHT',caught],['LONGEST RALLY',bestRally],['FINAL SCORE',score],['LEVEL REACHED',stage]].forEach(([a,b],i)=>{txt(a,20,104+i*20,'#ece8ff');txt(String(b),W-20,104+i*20,'#ffe04a','right')});
- if(modeT>1&&(clock*1.6|0)%2===0)txt(pad?'PRESS START':'PRESS SPACE OR TAP',W/2,H-54,'#ffd23f','center');
-}
-function draw(){
- ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
- scene();
- if(VC.padMsg>0)txt(VC.padMsgTxt,W/2,H-30,'#3ee07f','center');
-}
-function scene(){
- for(const s of stars)if(Math.sin(clock*3+s.ph)>0){ctx.fillStyle=s.c;ctx.globalAlpha=.6;ctx.fillRect(s.x|0,s.y|0,1,1)}ctx.globalAlpha=1;
- if(mode==='title'){title();hud();return}
- if(mode==='results'){results();hud();return}
- // the walls: glowing pipes on the sides and the ceiling
- const PH=H-16-FT;                                        // the side pipes stop above the bottom status line
- ctx.fillStyle='#13b8a6';ctx.fillRect(FL-3,FT-3,2,PH+3);ctx.fillRect(FR+1,FT-3,2,PH+3);ctx.fillRect(FL-3,FT-3,FR-FL+6,2);
- ctx.fillStyle='#0d5f58';ctx.fillRect(FL-1,FT-1,1,PH+1);ctx.fillRect(FR,FT-1,1,PH+1);ctx.fillRect(FL-1,FT-1,FR-FL+2,1);
- for(const b of grid)if(b)brick(b.x,b.y,b.t,b.fl);
- for(const c of caps)capsule(c.x,c.y,c.k);
- ctx.fillStyle='#ffe04a';for(const z of bolts)ctx.fillRect(z.x,z.y-4,1,5);
- if(P.state==='alive')skimmer(P.x,P.w,PY);
- for(const b of balls)spr(SPR.spark[(clock*10|0)&1],b.x,b.y);
- for(const p of parts){ctx.globalAlpha=Math.min(1,p.l*3);if(p.ring){ctx.strokeStyle=p.c;ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke()}else{ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)}}ctx.globalAlpha=1;
- for(const p of pops)txt(p.s,p.x,p.y-8-p.t*10,p.c||'#3fd8ff','center');
- if(slowT>0&&(slowT>2||(clock*6|0)%2))txt('SLOW',FL+2,H-20,'#3ee07f');
- if(banner>0){txt(bannerTxt,W/2,H/2+20,'#3fd8ff','center');if(bannerTxt!=='READY')txt(level(stage).name,W/2,H/2+32,'#b9b1ee','center')}
- if(clearT>=0)txt('LEVEL CLEAR',W/2,H/2+20,'#ffe04a','center');
- if(balls.some(b=>b.stuck)&&P.state==='alive'&&banner<=0&&clearT<0&&(clock*2|0)%2===0)txt(pad?'A: LAUNCH':touch?'TAP TO LAUNCH':'SPACE: LAUNCH',W/2,PY-22,'#fff36b','center');
- if(mode==='over')txt('GAME OVER',W/2,H/2+20,'#3fd8ff','center');
- if(paused){ctx.fillStyle='#000a';ctx.fillRect(0,0,W,H);txt('PAUSED',W/2,H/2-10,'#ffd23f','center');txt(pad?'START TO RESUME':'P OR TAP TO RESUME',W/2,H/2+10,'#ece8ff','center')}
- hud();
-}
+        /* ---------- drawing ---------- */
+        function brick(x, y, t, fl) {
+          const c = BR[t];
+          ctx.fillStyle = fl > 0 ? '#fff' : c[0];
+          ctx.fillRect(x, y, BW - 1, BH - 1);
+          if (fl > 0) return;
+          ctx.fillStyle = c[1];
+          ctx.fillRect(x, y, BW - 1, 1);
+          ctx.fillRect(x, y, 1, BH - 1);
+          ctx.fillStyle = c[2];
+          ctx.fillRect(x, y + BH - 2, BW - 1, 1);
+          ctx.fillRect(x + BW - 2, y, 1, BH - 1);
+          if (t === 'X') {
+            ctx.fillStyle = c[2];
+            ctx.fillRect(x + 2, y + 3, 1, 1);
+            ctx.fillRect(x + BW - 4, y + 3, 1, 1);
+          } // gold is riveted, so it never looks like orange
+          if (t === 's' || t === 'X') {
+            const g = (clock * 40 + x * 2) % 60;
+            if (g < BW) {
+              ctx.fillStyle = '#ffffffaa';
+              ctx.fillRect((x + g) | 0, y + 1, 1, BH - 3);
+            }
+          }
+        }
+        function skimmer(x, w, y) {
+          const l = Math.round(x - w / 2),
+            wi = Math.round(w),
+            pw = P.power;
+          ctx.fillStyle = '#5d6478';
+          ctx.fillRect(l + 1, y + 4, wi - 2, 2);
+          ctx.fillStyle = pw === 'G' ? '#3ee07f' : '#b9c2d6';
+          ctx.fillRect(l + 3, y, wi - 6, 4);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(l + 3, y, wi - 6, 1);
+          const end = pw === 'Z' ? '#ffe04a' : '#ff3d5a',
+            end2 = pw === 'Z' ? '#ffe04a' : '#3fd8ff',
+            f = ((clock * 8) | 0) & 1;
+          ctx.fillStyle = end;
+          ctx.fillRect(l, y, 3, 5);
+          ctx.fillStyle = end2;
+          ctx.fillRect(l + wi - 3, y, 3, 5);
+          if (pw === 'Z') {
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(l + 1, y - 2, 1, 2);
+            ctx.fillRect(l + wi - 2, y - 2, 1, 2);
+          }
+          ctx.fillStyle = f ? '#ff9a1f' : '#ffe04a';
+          ctx.fillRect((l + wi / 2 - 2) | 0, y + 6, 4, 1);
+        }
+        function capsule(x, y, k) {
+          const c = CAPS[k][0];
+          ctx.fillStyle = c;
+          ctx.fillRect(x - 7, y - 4, 14, 9);
+          ctx.fillStyle = '#ffffff66';
+          ctx.fillRect(x - 6, y - 4, 12, 1);
+          ctx.fillStyle = '#0006';
+          ctx.fillRect(x - 7, y + 4, 14, 1);
+          txt(k, x + 1, y - 3, '#fff', 'center');
+        }
+        function hud() {
+          if (((clock * 2) | 0) % 2 === 0 || mode !== 'play') txt('1UP', 24, 1, '#ff3d5a');
+          txt(String(score).padStart(2, '0'), 64, 10, '#fff', 'right'); // right-aligned: it grows to the left, never into the high score
+          txt('HIGH SCORE', W / 2, 1, '#ff3d5a', 'center');
+          txt(String(hi), W / 2, 10, '#fff', 'center');
+          if (mode === 'title' || mode === 'results') return;
+          for (let i = 0; i < Math.min(lives, 5); i++) spr(SPR.mini, 14 + i * 13, H - 7);
+          txt('LEVEL ' + stage, W - 4, H - 10, '#ffe04a', 'right');
+        }
+        function title() {
+          txt('SHATTERWALL', W / 2 + 1, 37, '#13b8a6', 'center', F16);
+          txt('SHATTERWALL', W / 2, 36, '#fff36b', 'center', F16);
+          txt('BREAK EVERY CRYSTAL', W / 2, 58, '#ece8ff', 'center');
+          ['r', 'o', 'y', 'g', 'c', 'b', 'p', 'm'].forEach((t, i) =>
+            brick(W / 2 - 64 + i * 16, 74, t, 0)
+          );
+          txt('50 TO 110 POINTS', W / 2, 86, '#b9b1ee', 'center');
+          brick(28, 100, 's', 0);
+          txt('SILVER: 2 HITS, 150', 50, 100, '#ece8ff');
+          brick(28, 113, 'X', 0);
+          txt('GOLD: UNBREAKABLE', 50, 113, '#ece8ff');
+          txt('CATCH THE CAPSULES', W / 2, 132, '#3fd8ff', 'center');
+          Object.keys(CAPS).forEach((k, i) => {
+            capsule(36, 151 + i * 13, k);
+            txt(CAPS[k][1], 50, 148 + i * 13, '#ece8ff');
+          });
+          if (((clock * 1.6) | 0) % 2 === 0)
+            txt(pad ? 'PRESS START' : 'PRESS SPACE OR TAP', W / 2, H - 54, '#ffd23f', 'center');
+          txt('BONUS SKIMMER AT 20000', W / 2, H - 32, '#3ee07f', 'center');
+          txt(ctlLine(), W / 2, H - 16, '#b9b1ee', 'center');
+        }
+        function results() {
+          txt('RESULTS', W / 2, 70, '#ff3d5a', 'center');
+          [
+            ['BRICKS BROKEN', broken],
+            ['CAPSULES CAUGHT', caught],
+            ['LONGEST RALLY', bestRally],
+            ['FINAL SCORE', score],
+            ['LEVEL REACHED', stage]
+          ].forEach(([a, b], i) => {
+            txt(a, 20, 104 + i * 20, '#ece8ff');
+            txt(String(b), W - 20, 104 + i * 20, '#ffe04a', 'right');
+          });
+          if (modeT > 1 && ((clock * 1.6) | 0) % 2 === 0)
+            txt(pad ? 'PRESS START' : 'PRESS SPACE OR TAP', W / 2, H - 54, '#ffd23f', 'center');
+        }
+        function draw() {
+          ctx.setTransform(S, 0, 0, S, 0, 0);
+          ctx.imageSmoothingEnabled = false;
+          ctx.fillStyle = '#000';
+          ctx.fillRect(0, 0, W, H);
+          scene();
+          if (VC.padMsg > 0) txt(VC.padMsgTxt, W / 2, H - 30, '#3ee07f', 'center');
+        }
+        function scene() {
+          for (const s of stars)
+            if (Math.sin(clock * 3 + s.ph) > 0) {
+              ctx.fillStyle = s.c;
+              ctx.globalAlpha = 0.6;
+              ctx.fillRect(s.x | 0, s.y | 0, 1, 1);
+            }
+          ctx.globalAlpha = 1;
+          if (mode === 'title') {
+            title();
+            hud();
+            return;
+          }
+          if (mode === 'results') {
+            results();
+            hud();
+            return;
+          }
+          // the walls: glowing pipes on the sides and the ceiling
+          const PH = H - 16 - FT; // the side pipes stop above the bottom status line
+          ctx.fillStyle = '#13b8a6';
+          ctx.fillRect(FL - 3, FT - 3, 2, PH + 3);
+          ctx.fillRect(FR + 1, FT - 3, 2, PH + 3);
+          ctx.fillRect(FL - 3, FT - 3, FR - FL + 6, 2);
+          ctx.fillStyle = '#0d5f58';
+          ctx.fillRect(FL - 1, FT - 1, 1, PH + 1);
+          ctx.fillRect(FR, FT - 1, 1, PH + 1);
+          ctx.fillRect(FL - 1, FT - 1, FR - FL + 2, 1);
+          for (const b of grid) if (b) brick(b.x, b.y, b.t, b.fl);
+          for (const c of caps) capsule(c.x, c.y, c.k);
+          ctx.fillStyle = '#ffe04a';
+          for (const z of bolts) ctx.fillRect(z.x, z.y - 4, 1, 5);
+          if (P.state === 'alive') skimmer(P.x, P.w, PY);
+          for (const b of balls) spr(SPR.spark[((clock * 10) | 0) & 1], b.x, b.y);
+          for (const p of parts) {
+            ctx.globalAlpha = Math.min(1, p.l * 3);
+            if (p.ring) {
+              ctx.strokeStyle = p.c;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, 7);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = p.c;
+              ctx.fillRect(p.x, p.y, p.s, p.s);
+            }
+          }
+          ctx.globalAlpha = 1;
+          for (const p of pops) txt(p.s, p.x, p.y - 8 - p.t * 10, p.c || '#3fd8ff', 'center');
+          if (slowT > 0 && (slowT > 2 || ((clock * 6) | 0) % 2))
+            txt('SLOW', FL + 2, H - 20, '#3ee07f');
+          if (banner > 0) {
+            txt(bannerTxt, W / 2, H / 2 + 20, '#3fd8ff', 'center');
+            if (bannerTxt !== 'READY')
+              txt(level(stage).name, W / 2, H / 2 + 32, '#b9b1ee', 'center');
+          }
+          if (clearT >= 0) txt('LEVEL CLEAR', W / 2, H / 2 + 20, '#ffe04a', 'center');
+          if (
+            balls.some(b => b.stuck) &&
+            P.state === 'alive' &&
+            banner <= 0 &&
+            clearT < 0 &&
+            ((clock * 2) | 0) % 2 === 0
+          )
+            txt(
+              pad ? 'A: LAUNCH' : touch ? 'TAP TO LAUNCH' : 'SPACE: LAUNCH',
+              W / 2,
+              PY - 22,
+              '#fff36b',
+              'center'
+            );
+          if (mode === 'over') txt('GAME OVER', W / 2, H / 2 + 20, '#3fd8ff', 'center');
+          if (paused) {
+            ctx.fillStyle = '#000a';
+            ctx.fillRect(0, 0, W, H);
+            txt('PAUSED', W / 2, H / 2 - 10, '#ffd23f', 'center');
+            txt(
+              pad ? 'START TO RESUME' : 'P OR TAP TO RESUME',
+              W / 2,
+              H / 2 + 10,
+              '#ece8ff',
+              'center'
+            );
+          }
+          hud();
+        }
 
-/* ---------- test hook ---------- */
-/* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser. */
-if(globalThis.__TEST__)globalThis.__TEST__.api={vc:VC, // vc: the shared core checks in tools/harness.js read it
- get s(){return{fromVault,mode,modeT,stage,stageT,score,lives,shots,hits,paused,sinceBreak,muted:VC.muted,padMsg:VC.padMsg,P,balls,caps,bolts,broken,caught,clearT,slowT,left:left(),speed:ballSpeed(),bricks:grid.filter(Boolean),ents:balls}},
- set(k,v){if(k==='lives')lives=v;else if(k==='score')score=v;else if(k==='noFloor')noFloor=v;else if(k==='ramp')ramp=v;else if(k==='stage')stage=v},
- newGame,nextStage,killPlayer,goVault,LEVELS,COLS,BW,BH,BY,FL,FR,FT,PY,R,
- level(i){stage=i;buildLevel(LEVELS[(i-1)%LEVELS.length]);resetSkimmer(99)},                  // jump to a level, spark waiting
- layout(rows){buildLevel({rows});resetSkimmer(99)},                                          // a custom wall
- ball(x,y,vx,vy){balls=[{x,y,vx,vy,stuck:false}]},                                           // put one spark anywhere
- drop(k){caps=[{x:P.x,y:PY-12,k}]},                                                          // a capsule just above the skimmer
- hitBrick
-};
+        /* ---------- test hook ---------- */
+        /* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser. */
+        if (globalThis.__TEST__)
+          globalThis.__TEST__.api = {
+            vc: VC, // vc: the shared core checks in tools/harness.js read it
+            get s() {
+              return {
+                fromVault,
+                mode,
+                modeT,
+                stage,
+                stageT,
+                score,
+                lives,
+                shots,
+                hits,
+                paused,
+                sinceBreak,
+                muted: VC.muted,
+                padMsg: VC.padMsg,
+                P,
+                balls,
+                caps,
+                bolts,
+                broken,
+                caught,
+                clearT,
+                slowT,
+                left: left(),
+                speed: ballSpeed(),
+                bricks: grid.filter(Boolean),
+                ents: balls
+              };
+            },
+            set(k, v) {
+              if (k === 'lives') lives = v;
+              else if (k === 'score') score = v;
+              else if (k === 'noFloor') noFloor = v;
+              else if (k === 'ramp') ramp = v;
+              else if (k === 'stage') stage = v;
+            },
+            newGame,
+            nextStage,
+            killPlayer,
+            goVault,
+            LEVELS,
+            COLS,
+            BW,
+            BH,
+            BY,
+            FL,
+            FR,
+            FT,
+            PY,
+            R,
+            level(i) {
+              stage = i;
+              buildLevel(LEVELS[(i - 1) % LEVELS.length]);
+              resetSkimmer(99);
+            }, // jump to a level, spark waiting
+            layout(rows) {
+              buildLevel({ rows });
+              resetSkimmer(99);
+            }, // a custom wall
+            ball(x, y, vx, vy) {
+              balls = [{ x, y, vx, vy, stuck: false }];
+            }, // put one spark anywhere
+            drop(k) {
+              caps = [{ x: P.x, y: PY - 12, k }];
+            }, // a capsule just above the skimmer
+            hitBrick
+          };
 
-/* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
-// The same idea as the test bot: work out where the lowest falling spark will land, get under it a little off-centre
-// to aim at the bricks that are left, chase capsules when there's time, and launch or zap right away.
-function landX(b){const t=(PY-R-b.y)/b.vy,x=b.x+b.vx*t,lo=FL+R,span=FR-FL-2*R;let u=(x-lo)%(2*span);if(u<0)u+=2*span;return lo+(u>span?2*span-u:u)}
-function aim(){
- const live=balls.filter(b=>!b.stuck),down=live.filter(b=>b.vy>0).sort((a,b)=>b.y-a.y)[0];
- const rest=grid.filter(b=>b&&b.t!=='X'),gx=rest.length?rest.reduce((a,b)=>a+b.x+8,0)/rest.length:W/2;
- if(down){const x=landX(down);if(sinceBreak>8)return x+Math.sin(clock*.7)*P.w*.4;const off=clamp((gx-x)/90,-.55,.55)*P.w/2;return x-off}
- const c=caps[0];if(c)return c.x;
- return live[0]?live[0].x:W/2;
-}
-function demo(){
- if(mode!=='play'){if(modeT>1.2)edge=true;return}
- const tx=aim(),d=tx-P.x;PAD.l=d<-2;PAD.r=d>2;PAD.ax=Math.abs(d)<12?d/12:0;
- if(balls.some(b=>b.stuck)&&P.state==='alive'&&(clock*2|0)%2===0)edge=true; // launch soon after the spark is ready
- PAD.f=P.power==='Z'&&(clock*6|0)%2===0;                                        // keep zapping while the lasers are on
-}
+        /* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
+        // The same idea as the test bot: work out where the lowest falling spark will land, get under it a little off-centre
+        // to aim at the bricks that are left, chase capsules when there's time, and launch or zap right away.
+        function landX(b) {
+          const t = (PY - R - b.y) / b.vy,
+            x = b.x + b.vx * t,
+            lo = FL + R,
+            span = FR - FL - 2 * R;
+          let u = (x - lo) % (2 * span);
+          if (u < 0) u += 2 * span;
+          return lo + (u > span ? 2 * span - u : u);
+        }
+        function aim() {
+          const live = balls.filter(b => !b.stuck),
+            down = live.filter(b => b.vy > 0).sort((a, b) => b.y - a.y)[0];
+          const rest = grid.filter(b => b && b.t !== 'X'),
+            gx = rest.length ? rest.reduce((a, b) => a + b.x + 8, 0) / rest.length : W / 2;
+          if (down) {
+            const x = landX(down);
+            if (sinceBreak > 8) return x + Math.sin(clock * 0.7) * P.w * 0.4;
+            const off = (clamp((gx - x) / 90, -0.55, 0.55) * P.w) / 2;
+            return x - off;
+          }
+          const c = caps[0];
+          if (c) return c.x;
+          return live[0] ? live[0].x : W / 2;
+        }
+        function demo() {
+          if (mode !== 'play') {
+            if (modeT > 1.2) edge = true;
+            return;
+          }
+          const tx = aim(),
+            d = tx - P.x;
+          PAD.l = d < -2;
+          PAD.r = d > 2;
+          PAD.ax = Math.abs(d) < 12 ? d / 12 : 0;
+          if (balls.some(b => b.stuck) && P.state === 'alive' && ((clock * 2) | 0) % 2 === 0)
+            edge = true; // launch soon after the spark is ready
+          PAD.f = P.power === 'Z' && ((clock * 6) | 0) % 2 === 0; // keep zapping while the lasers are on
+        }
 
-function frame(now){const dt=VC.dt(now);pollPad();if(VC.preview)demo();for(const k in K)K[k]=k==='ax'?(KB.ax||PAD.ax):(KB[k]||PAD[k]);update(dt);edge=false;draw();requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-if(document.fonts&&document.fonts.load)document.fonts.load(F8).catch(()=>{});
+        function frame(now) {
+          const dt = VC.dt(now);
+          pollPad();
+          if (VC.preview) demo();
+          for (const k in K) K[k] = k === 'ax' ? KB.ax || PAD.ax : KB[k] || PAD[k];
+          update(dt);
+          edge = false;
+          draw();
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+        if (document.fonts && document.fonts.load) document.fonts.load(F8).catch(() => {});
 
-/* ---------- offline install ---------- */
-VC.registerSW();
-}
-</script>
-</body>
+        /* ---------- offline install ---------- */
+        VC.registerSW();
+      }
+    </script>
+  </body>
 </html>

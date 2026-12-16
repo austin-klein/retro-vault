@@ -36,7 +36,7 @@ The user wants every game to stay a single HTML file. It should open from a doub
 - Everything a game needs is inside its `index.html`, including the font and the shared vault core.
 - Nothing is fetched at run time and there is no build step.
 - The shared code is **copied into** each game, never loaded from a separate file, so a game still works when copied out of the folder on its own.
-- Today's games are about 50–85 KB. Add features with that in mind.
+- Today's games are about 80–135 KB of readable, formatted code (the built-in font is about 6 KB of it); the published site minifies them to about 20–30 KB each to download. Add features with that in mind.
 
 ## The shared vault core
 
@@ -164,7 +164,7 @@ What "fully working" means here (Starswarm is the bar):
   `saveHi()` starts with `if(VC.preview)return;` so the demo never saves a score.
 - No external assets: sprites come from pixel strings and sounds are synthesized. The font is built in too (Vault Pixel, already in the template); never load a web font or swap in another font without renaming it under its license.
 
-Write the code compactly: data in arrays, one function per entity behaviour, and entity states as strings (`'enter'`, `'idle'`, `'attack'`…). That keeps the README's state diagram honest and the test hook simple.
+Write the code to be read, in the vault's Prettier style (`.prettierrc.json`: two-space indents, one statement per line, single quotes, lines up to 100 characters), and run `npm run format` from the vault folder when the game is written (`npm install` once first). Keep sprite rows one per line so the pixel art shows in the code; the published site is minified, so readable code costs players nothing. Keep the structure simple: data in arrays, one function per entity behaviour, and entity states as strings (`'enter'`, `'idle'`, `'attack'`…). That keeps the README's state diagram honest and the test hook simple.
 
 ### 4b. Add the app-install files
 These let the user install the game on a phone, tablet or computer with its own icon, full screen and offline play.
@@ -279,7 +279,7 @@ The Retro Vault folder has an arcade lobby, the Retro Vault (`<vault-folder>/ind
 
    It also:
    - rewrites the vault's `sw.js` (offline file list, including every `preview.png`, and version)
-   - rewrites the games table in the main README, after running every game's test suite
+   - rewrites the games table in the main README, after running the test suites of the games that changed since they last passed (the new game's always runs; `--test-all` runs them all, as the GitHub check does)
 
    Fix anything it reports as `ERROR` or `WARNING`. Other options:
    - `--core`: copy a changed `tools/vault-core.js` into every game

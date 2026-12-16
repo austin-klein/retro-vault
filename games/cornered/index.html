@@ -1,862 +1,3195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cornered</title>
-<meta name="claude:search" content="Cornered is an original top-down arena shooter for 1 to 4 players. Everyone starts in a corner of a small neon maze; one hit knocks you out, shots bounce once off the walls, you get three shots before a reload, a dodge-roll dives through fire, and slow rounds bring the walls closing in. First to five round wins takes the match. Play a solo ladder against computer rivals or plug in up to four controllers. Pixel art, synthesized sound, landscape screen.">
-<!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#140a2e">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cornered">
-<style>
-/* Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
-@font-face{font-family:"Vault Pixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#07051a;--ink:#ece8ff;--cab:#140a2e;--edge:#ff3d9a;--marq:#b0127a;--title:#5ff6ff;--shadow:#3a0630;--btn:#cfe9ff;--btnS:#6f9ccc;--fire:#ff3d7f;--fireS:#9c1d4c;--roll:#3fc8ff;--rollS:#1a5f9c;--focus:#5ff6ff}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--cab);color:var(--ink);font:13px/1.4 "Vault Pixel",ui-monospace,monospace;overflow:hidden}
-/* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Cornered</title>
+    <meta
+      name="claude:search"
+      content="Cornered is an original top-down arena shooter for 1 to 4 players. Everyone starts in a corner of a small neon maze; one hit knocks you out, shots bounce once off the walls, you get three shots before a reload, a dodge-roll dives through fire, and slow rounds bring the walls closing in. First to five round wins takes the match. Play a solo ladder against computer rivals or plug in up to four controllers. Pixel art, synthesized sound, landscape screen."
+    />
+    <!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#140a2e" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Cornered" />
+    <style>
+      /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
+      @font-face {
+        font-family: 'Vault Pixel';
+        src: url(data:font/woff2;base64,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)
+          format('woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #07051a;
+        --ink: #ece8ff;
+        --cab: #140a2e;
+        --edge: #ff3d9a;
+        --marq: #b0127a;
+        --title: #5ff6ff;
+        --shadow: #3a0630;
+        --btn: #cfe9ff;
+        --btnS: #6f9ccc;
+        --fire: #ff3d7f;
+        --fireS: #9c1d4c;
+        --roll: #3fc8ff;
+        --rollS: #1a5f9c;
+        --focus: #5ff6ff;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--cab);
+        color: var(--ink);
+        font:
+          13px/1.4 'Vault Pixel',
+          ui-monospace,
+          monospace;
+        overflow: hidden;
+      }
+      /* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
    On-screen controls only appear on touch screens: a stick on the left, FIRE and ROLL on the right (below the screen in portrait). */
-.cab{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.marq{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;background:var(--marq);border-bottom:3px solid var(--title)}
-h1{flex:1;margin:0;text-align:center;font-size:clamp(14px,2.6vw,24px);line-height:1.05;font-weight:400;color:var(--title);text-shadow:2px 2px 0 var(--shadow);letter-spacing:2px;white-space:nowrap;overflow:hidden}
-.mb{flex:none;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:#0000003a;color:#fff;font:inherit;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
-.mb[hidden]{display:none}
-.stage{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);grid-template-areas:"pad scr fire";align-items:center;gap:12px;padding:10px}
-.screen{grid-area:scr;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center}
-.bezel{position:relative;padding:6px;background:#05030f;border-radius:12px;box-shadow:0 0 0 3px var(--edge),0 20px 60px #000c}
-canvas{display:block;width:320px;height:240px;background:#000;border-radius:6px;touch-action:none;cursor:pointer;image-rendering:pixelated}
-.scan{position:absolute;inset:6px;border-radius:6px;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0000002e 2px 3px);box-shadow:inset 0 0 50px #000a}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.pad{grid-area:pad;display:none}
-.stk{position:relative;display:block;width:128px;height:128px;border:0;border-radius:50%;background:#cfe9ff1c;box-shadow:inset 0 0 0 3px var(--btn);touch-action:none;cursor:pointer}
-.stk i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--btn);box-shadow:0 4px 0 var(--btnS);pointer-events:none}
-.btns{grid-area:fire;display:none;flex-direction:column;align-items:center;gap:14px}
-.tb{width:82px;height:82px;border:0;border-radius:50%;background:var(--fire);box-shadow:0 6px 0 var(--fireS);color:#fff;font-size:12px;touch-action:none;cursor:pointer}
-.tb.roll{width:66px;height:66px;background:var(--roll);box-shadow:0 5px 0 var(--rollS);font-size:11px}
-.tb:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
-@media (pointer:coarse){.pad{display:block}.btns{display:flex}}
-@media (pointer:coarse) and (orientation:portrait){.stage{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"scr scr" "pad fire";padding-bottom:18px}.pad{justify-self:start}.btns{justify-self:end;flex-direction:row;align-items:end}}
-@media (max-width:430px){h1{display:none}.marq{justify-content:space-between}}
-@media (max-height:500px){.marq{min-height:36px;padding:2px 8px}.mb{min-height:32px;padding:4px 8px;font-size:11px}.stage{padding:6px}.stk{width:112px;height:112px}}
-</style>
-</head>
-<body>
-<main class="cab">
-  <header class="marq">
-    <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
-    <h1>CORNERED</h1>
-    <button class="mb" id="snd">SOUND ON</button>
-    <button class="mb" id="fs" aria-label="Full screen">FULL</button>
-  </header>
-  <div class="stage">
-    <div class="pad"><button class="stk" id="stk" aria-label="Move and aim"><i id="knob"></i></button></div>
-    <div class="screen" id="screen">
-      <div class="bezel"><canvas id="scr" aria-label="Cornered game screen"></canvas><div class="scan"></div></div>
-    </div>
-    <div class="btns"><button class="tb roll" id="broll" aria-label="Roll">ROLL</button><button class="tb" id="bfire" aria-label="Fire">FIRE</button></div>
-  </div>
-</main>
+      .cab {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+      .marq {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 4px 10px;
+        background: var(--marq);
+        border-bottom: 3px solid var(--title);
+      }
+      h1 {
+        flex: 1;
+        margin: 0;
+        text-align: center;
+        font-size: clamp(14px, 2.6vw, 24px);
+        line-height: 1.05;
+        font-weight: 400;
+        color: var(--title);
+        text-shadow: 2px 2px 0 var(--shadow);
+        letter-spacing: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .mb {
+        flex: none;
+        min-height: 40px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #0000003a;
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+      }
+      .mb[hidden] {
+        display: none;
+      }
+      .stage {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-areas: 'pad scr fire';
+        align-items: center;
+        gap: 12px;
+        padding: 10px;
+      }
+      .screen {
+        grid-area: scr;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .bezel {
+        position: relative;
+        padding: 6px;
+        background: #05030f;
+        border-radius: 12px;
+        box-shadow:
+          0 0 0 3px var(--edge),
+          0 20px 60px #000c;
+      }
+      canvas {
+        display: block;
+        width: 320px;
+        height: 240px;
+        background: #000;
+        border-radius: 6px;
+        touch-action: none;
+        cursor: pointer;
+        image-rendering: pixelated;
+      }
+      .scan {
+        position: absolute;
+        inset: 6px;
+        border-radius: 6px;
+        pointer-events: none;
+        background: repeating-linear-gradient(transparent 0 2px, #0000002e 2px 3px);
+        box-shadow: inset 0 0 50px #000a;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .pad {
+        grid-area: pad;
+        display: none;
+      }
+      .stk {
+        position: relative;
+        display: block;
+        width: 128px;
+        height: 128px;
+        border: 0;
+        border-radius: 50%;
+        background: #cfe9ff1c;
+        box-shadow: inset 0 0 0 3px var(--btn);
+        touch-action: none;
+        cursor: pointer;
+      }
+      .stk i {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 54px;
+        height: 54px;
+        margin: -27px;
+        border-radius: 50%;
+        background: var(--btn);
+        box-shadow: 0 4px 0 var(--btnS);
+        pointer-events: none;
+      }
+      .btns {
+        grid-area: fire;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .tb {
+        width: 82px;
+        height: 82px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--fire);
+        box-shadow: 0 6px 0 var(--fireS);
+        color: #fff;
+        font-size: 12px;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .tb.roll {
+        width: 66px;
+        height: 66px;
+        background: var(--roll);
+        box-shadow: 0 5px 0 var(--rollS);
+        font-size: 11px;
+      }
+      .tb:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #0006;
+      }
+      @media (pointer: coarse) {
+        .pad {
+          display: block;
+        }
+        .btns {
+          display: flex;
+        }
+      }
+      @media (pointer: coarse) and (orientation: portrait) {
+        .stage {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: minmax(0, 1fr) auto;
+          grid-template-areas: 'scr scr' 'pad fire';
+          padding-bottom: 18px;
+        }
+        .pad {
+          justify-self: start;
+        }
+        .btns {
+          justify-self: end;
+          flex-direction: row;
+          align-items: end;
+        }
+      }
+      @media (max-width: 430px) {
+        h1 {
+          display: none;
+        }
+        .marq {
+          justify-content: space-between;
+        }
+      }
+      @media (max-height: 500px) {
+        .marq {
+          min-height: 36px;
+          padding: 2px 8px;
+        }
+        .mb {
+          min-height: 32px;
+          padding: 4px 8px;
+          font-size: 11px;
+        }
+        .stage {
+          padding: 6px;
+        }
+        .stk {
+          width: 112px;
+          height: 112px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cab">
+      <header class="marq">
+        <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
+        <h1>CORNERED</h1>
+        <button class="mb" id="snd">SOUND ON</button>
+        <button class="mb" id="fs" aria-label="Full screen">FULL</button>
+      </header>
+      <div class="stage">
+        <div class="pad">
+          <button class="stk" id="stk" aria-label="Move and aim"><i id="knob"></i></button>
+        </div>
+        <div class="screen" id="screen">
+          <div class="bezel">
+            <canvas id="scr" aria-label="Cornered game screen"></canvas>
+            <div class="scan"></div>
+          </div>
+        </div>
+        <div class="btns">
+          <button class="tb roll" id="broll" aria-label="Roll">ROLL</button
+          ><button class="tb" id="bfire" aria-label="Fire">FIRE</button>
+        </div>
+      </div>
+    </main>
 
-<script>
-{
-/* Cornered: a top-down arena shooter for 1-4 players. Everyone starts in a corner of a small walled map; one hit
+    <script>
+      {
+        /* Cornered: a top-down arena shooter for 1-4 players. Everyone starts in a corner of a small walled map; one hit
    knocks you out, shots bounce once off walls, three shots then a reload, a dodge-roll on a cooldown, and slow
    rounds bring the walls closing in. Last one standing wins the round; first to 5 round wins takes the match.
    1 player climbs a ladder of matches against computer rivals (with a score); 2-4 players play a match, with
    computer rivals filling empty corners if wanted. Logical screen 320x240, landscape. */
-let S=3;const W=320,H=240;
-const cv=document.getElementById('scr'),ctx=cv.getContext('2d');
-cv.width=W*S;cv.height=H*S;
-const F8='8px "Vault Pixel", monospace',F16='16px "Vault Pixel", monospace';
-const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,TAU=Math.PI*2;
-const angDiff=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
-const HI_KEY='cornered-hi';
-let hi=10000;try{hi=+localStorage.getItem(HI_KEY)||10000}catch(e){}
-const saveHi=()=>{if(VC.preview)return;try{localStorage.setItem(HI_KEY,String(hi))}catch(e){}};
+        let S = 3;
+        const W = 320,
+          H = 240;
+        const cv = document.getElementById('scr'),
+          ctx = cv.getContext('2d');
+        cv.width = W * S;
+        cv.height = H * S;
+        const F8 = '8px "Vault Pixel", monospace',
+          F16 = '16px "Vault Pixel", monospace';
+        const rnd = (a, b) => a + Math.random() * (b - a),
+          clamp = (v, a, b) => (v < a ? a : v > b ? b : v),
+          TAU = Math.PI * 2;
+        const angDiff = (a, b) => {
+          let d = (a - b) % TAU;
+          if (d > Math.PI) d -= TAU;
+          if (d < -Math.PI) d += TAU;
+          return d;
+        };
+        const HI_KEY = 'cornered-hi';
+        let hi = 10000;
+        try {
+          hi = +localStorage.getItem(HI_KEY) || 10000;
+        } catch (e) {}
+        const saveHi = () => {
+          if (VC.preview) return;
+          try {
+            localStorage.setItem(HI_KEY, String(hi));
+          } catch (e) {}
+        };
 
-/* ---------- pixel sprites (original designs) ---------- */
-/* Each sprite is a list of equal-length strings; each letter is a colour from PAL, '.' is transparent.
+        /* ---------- pixel sprites (original designs) ---------- */
+        /* Each sprite is a list of equal-length strings; each letter is a colour from PAL, '.' is transparent.
    The gunner is seen from above and faces RIGHT (visor and barrel); B/L/D are recoloured per player slot. */
-const PAL={k:'#0a0818',g:'#8a90b8',W:'#ffffff',h:'#f4fbff',w:'#7fe9ff'};
-function mk(rows,map={}){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch!=='.'){x.fillStyle=map[ch]||PAL[ch];x.fillRect(i,j,1,1)}}});return c}
-const GUNNER=[
-"...kkkkk.....",
-"..kLLLBBk....",
-".kLLBBBBBk...",
-"kLLBBBBBhhk..",
-"kLBBBBBhwwkkk",
-"kBBBBBBhwwggW",
-"kBBBBBBBhhkkk",
-"kDBBBBBBBDk..",
-".kDBBBBBDk...",
-"..kDDDDDk....",
-"...kkkkk....."];
-const SLOTS=[
- {n:'P1',B:'#ff3d7f',L:'#ffa0c4',D:'#a3124a'},
- {n:'P2',B:'#3fc8ff',L:'#a8ecff',D:'#1a5f9c'},
- {n:'P3',B:'#ffc53f',L:'#ffe8a8',D:'#a8721a'},
- {n:'P4',B:'#3ee07f',L:'#a6f5c4',D:'#178a4a'}];
-const SPR={gun:SLOTS.map(c=>mk(GUNNER,c)),flash:mk(GUNNER,{B:'#fff',L:'#fff',D:'#e8e4ff',k:'#fff',h:'#fff',w:'#fff',g:'#fff'})};
-// Draw an image with its origin (ox,oy) at x,y, rotated and scaled. The gunner's body centre is (5.5,5.5).
-function sprO(img,x,y,rot=0,ox=img.width/2,oy=img.height/2,sc=1){ctx.save();ctx.translate(Math.round(x*S)/S,Math.round(y*S)/S);if(rot)ctx.rotate(rot);if(sc!==1)ctx.scale(sc,sc);ctx.drawImage(img,-ox,-oy);ctx.restore()}
-function txt(s,x,y,c='#fff',al='left',f=F8){ctx.font=f;ctx.textBaseline='top';ctx.textAlign=al;ctx.fillStyle=c;ctx.fillText(s,x,y)}
-function txtS(s,x,y,c,al='center',f=F16,sh='#000'){txt(s,x+1,y+1,sh,al,f);txt(s,x,y,c,al,f)}
-function circ(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
+        const PAL = { k: '#0a0818', g: '#8a90b8', W: '#ffffff', h: '#f4fbff', w: '#7fe9ff' };
+        function mk(rows, map = {}) {
+          const c = document.createElement('canvas');
+          c.width = rows[0].length;
+          c.height = rows.length;
+          const x = c.getContext('2d');
+          rows.forEach((r, j) => {
+            for (let i = 0; i < r.length; i++) {
+              const ch = r[i];
+              if (ch !== '.') {
+                x.fillStyle = map[ch] || PAL[ch];
+                x.fillRect(i, j, 1, 1);
+              }
+            }
+          });
+          return c;
+        }
+        const GUNNER = [
+          '...kkkkk.....',
+          '..kLLLBBk....',
+          '.kLLBBBBBk...',
+          'kLLBBBBBhhk..',
+          'kLBBBBBhwwkkk',
+          'kBBBBBBhwwggW',
+          'kBBBBBBBhhkkk',
+          'kDBBBBBBBDk..',
+          '.kDBBBBBDk...',
+          '..kDDDDDk....',
+          '...kkkkk.....'
+        ];
+        const SLOTS = [
+          { n: 'P1', B: '#ff3d7f', L: '#ffa0c4', D: '#a3124a' },
+          { n: 'P2', B: '#3fc8ff', L: '#a8ecff', D: '#1a5f9c' },
+          { n: 'P3', B: '#ffc53f', L: '#ffe8a8', D: '#a8721a' },
+          { n: 'P4', B: '#3ee07f', L: '#a6f5c4', D: '#178a4a' }
+        ];
+        const SPR = {
+          gun: SLOTS.map(c => mk(GUNNER, c)),
+          flash: mk(GUNNER, {
+            B: '#fff',
+            L: '#fff',
+            D: '#e8e4ff',
+            k: '#fff',
+            h: '#fff',
+            w: '#fff',
+            g: '#fff'
+          })
+        };
+        // Draw an image with its origin (ox,oy) at x,y, rotated and scaled. The gunner's body centre is (5.5,5.5).
+        function sprO(img, x, y, rot = 0, ox = img.width / 2, oy = img.height / 2, sc = 1) {
+          ctx.save();
+          ctx.translate(Math.round(x * S) / S, Math.round(y * S) / S);
+          if (rot) ctx.rotate(rot);
+          if (sc !== 1) ctx.scale(sc, sc);
+          ctx.drawImage(img, -ox, -oy);
+          ctx.restore();
+        }
+        function txt(s, x, y, c = '#fff', al = 'left', f = F8) {
+          ctx.font = f;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = al;
+          ctx.fillStyle = c;
+          ctx.fillText(s, x, y);
+        }
+        function txtS(s, x, y, c, al = 'center', f = F16, sh = '#000') {
+          txt(s, x + 1, y + 1, sh, al, f);
+          txt(s, x, y, c, al, f);
+        }
+        function circ(x, y, r, c) {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, TAU);
+          ctx.fill();
+        }
 
-/* ---------- maps ---------- */
-/* The arena is 38 x 24 tiles of 8 px. Each map is drawn as its top-left quarter (19 x 12, '#' wall, '.' floor)
+        /* ---------- maps ---------- */
+        /* The arena is 38 x 24 tiles of 8 px. Each map is drawn as its top-left quarter (19 x 12, '#' wall, '.' floor)
    and mirrored both ways, so every corner start is exactly as fair as the others. Spawns: P1 top-left,
    P2 bottom-right, P3 top-right, P4 bottom-left (two players start in opposite corners). */
-const C=38,R=24,T=8,OX=8,OY=40,AW=C*T,AH=R*T,CX=OX+AW/2,CY=OY+AH/2;
-const MAPS=[
- {name:'NEON YARD',floor:'#0a0a26',grid:'#1a1d52',wall:'#151a4a',top:'#2a3390',edge:'#3fd8ff',q:[
- "###################",
- "#.................#",
- "#.................#",
- "#...........##.....",
- "#..###......##.....",
- "#..#...............",
- "#..#.....##........",
- "#........##...#....",
- "#.............#....",
- "#.....#............",
- "#.....#.........##.",
- "###.............##."]},
- {name:'PRISM HALLS',floor:'#120822',grid:'#2a1240',wall:'#2a0e3e',top:'#5a1f7a',edge:'#ff5cc8',q:[
- "###################",
- "#......#...........",
- "#......#...........",
- "#......#....####...",
- "#...........#......",
- "#...........#......",
- "####..##...........",
- "#.................#",
- "#.......###........",
- "#..#...............",
- "#..#.......#.......",
- "#..#.......#......#"]}];
-const SPAWN=[[2,2],[35,21],[35,2],[2,21]];
-// Ring = how far a tile is from the outer wall (scaled so the box shrinks evenly). Closing walls fill ring 1, 2, ... CLOSE_MAX.
-const RING=new Uint8Array(C*R);for(let r=0;r<R;r++)for(let c=0;c<C;c++)RING[r*C+c]=Math.min(Math.min(r,R-1-r),Math.floor(Math.min(c,C-1-c)*12/19));
-let map=MAPS[0],mapI=0,grid=new Uint8Array(C*R),closed=0,warnRing=0,warnT=0,centerGoal=0,cField=null,cFieldAt=-1;
-function buildMap(i){
- mapI=i;map=MAPS[i];
- for(let r=0;r<R;r++)for(let c=0;c<C;c++)grid[r*C+c]=map.q[r<R/2?r:R-1-r][c<C/2?c:C-1-c]==='#'?1:0;
- closed=0;warnRing=0;warnT=0;cField=null;
- let best=-1,bk=-1;for(let k=0;k<C*R;k++)if(!grid[k]){const[x,y]=tileC(k),v=RING[k]*1000-Math.hypot(x-CX,y-CY);if(v>bk){bk=v;best=k}}centerGoal=best;
-}
-const cellAt=(x,y)=>{const c=Math.floor((x-OX)/T),r=Math.floor((y-OY)/T);return c<0||r<0||c>=C||r>=R?-1:r*C+c};
-const wallAt=(x,y)=>{const i=cellAt(x,y);return i<0||grid[i]>0};
-function tileC(i){return[OX+(i%C)*T+4,OY+(i/C|0)*T+4]}
-const HS=3.5; // a gunner's body is a 7 x 7 box for walls
-const boxHit=(x,y)=>wallAt(x-HS,y-HS)||wallAt(x+HS,y-HS)||wallAt(x-HS,y+HS)||wallAt(x+HS,y+HS);
-// Straight line clear of walls (2 px steps): sight lines for shots and for the computer players.
-function los(x0,y0,x1,y1){const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/2);for(let i=1;i<n;i++)if(wallAt(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n))return false;return true}
+        const C = 38,
+          R = 24,
+          T = 8,
+          OX = 8,
+          OY = 40,
+          AW = C * T,
+          AH = R * T,
+          CX = OX + AW / 2,
+          CY = OY + AH / 2;
+        const MAPS = [
+          {
+            name: 'NEON YARD',
+            floor: '#0a0a26',
+            grid: '#1a1d52',
+            wall: '#151a4a',
+            top: '#2a3390',
+            edge: '#3fd8ff',
+            q: [
+              '###################',
+              '#.................#',
+              '#.................#',
+              '#...........##.....',
+              '#..###......##.....',
+              '#..#...............',
+              '#..#.....##........',
+              '#........##...#....',
+              '#.............#....',
+              '#.....#............',
+              '#.....#.........##.',
+              '###.............##.'
+            ]
+          },
+          {
+            name: 'PRISM HALLS',
+            floor: '#120822',
+            grid: '#2a1240',
+            wall: '#2a0e3e',
+            top: '#5a1f7a',
+            edge: '#ff5cc8',
+            q: [
+              '###################',
+              '#......#...........',
+              '#......#...........',
+              '#......#....####...',
+              '#...........#......',
+              '#...........#......',
+              '####..##...........',
+              '#.................#',
+              '#.......###........',
+              '#..#...............',
+              '#..#.......#.......',
+              '#..#.......#......#'
+            ]
+          }
+        ];
+        const SPAWN = [
+          [2, 2],
+          [35, 21],
+          [35, 2],
+          [2, 21]
+        ];
+        // Ring = how far a tile is from the outer wall (scaled so the box shrinks evenly). Closing walls fill ring 1, 2, ... CLOSE_MAX.
+        const RING = new Uint8Array(C * R);
+        for (let r = 0; r < R; r++)
+          for (let c = 0; c < C; c++)
+            RING[r * C + c] = Math.min(
+              Math.min(r, R - 1 - r),
+              Math.floor((Math.min(c, C - 1 - c) * 12) / 19)
+            );
+        let map = MAPS[0],
+          mapI = 0,
+          grid = new Uint8Array(C * R),
+          closed = 0,
+          warnRing = 0,
+          warnT = 0,
+          centerGoal = 0,
+          cField = null,
+          cFieldAt = -1;
+        function buildMap(i) {
+          mapI = i;
+          map = MAPS[i];
+          for (let r = 0; r < R; r++)
+            for (let c = 0; c < C; c++)
+              grid[r * C + c] =
+                map.q[r < R / 2 ? r : R - 1 - r][c < C / 2 ? c : C - 1 - c] === '#' ? 1 : 0;
+          closed = 0;
+          warnRing = 0;
+          warnT = 0;
+          cField = null;
+          let best = -1,
+            bk = -1;
+          for (let k = 0; k < C * R; k++)
+            if (!grid[k]) {
+              const [x, y] = tileC(k),
+                v = RING[k] * 1000 - Math.hypot(x - CX, y - CY);
+              if (v > bk) {
+                bk = v;
+                best = k;
+              }
+            }
+          centerGoal = best;
+        }
+        const cellAt = (x, y) => {
+          const c = Math.floor((x - OX) / T),
+            r = Math.floor((y - OY) / T);
+          return c < 0 || r < 0 || c >= C || r >= R ? -1 : r * C + c;
+        };
+        const wallAt = (x, y) => {
+          const i = cellAt(x, y);
+          return i < 0 || grid[i] > 0;
+        };
+        function tileC(i) {
+          return [OX + (i % C) * T + 4, OY + ((i / C) | 0) * T + 4];
+        }
+        const HS = 3.5; // a gunner's body is a 7 x 7 box for walls
+        const boxHit = (x, y) =>
+          wallAt(x - HS, y - HS) ||
+          wallAt(x + HS, y - HS) ||
+          wallAt(x - HS, y + HS) ||
+          wallAt(x + HS, y + HS);
+        // Straight line clear of walls (2 px steps): sight lines for shots and for the computer players.
+        function los(x0, y0, x1, y1) {
+          const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2);
+          for (let i = 1; i < n; i++)
+            if (wallAt(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n)) return false;
+          return true;
+        }
 
-/* ---------- sound (synthesized) ---------- */
-/* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
-   tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
-   to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
-function vaultCore(cfg){
- const has=n=>typeof globalThis[n]!=='undefined'||(typeof window!=='undefined'&&window&&typeof window[n]!=='undefined');
- const doc=typeof document!=='undefined'?document:null,loc=typeof location!=='undefined'?location:{hash:'',protocol:'file:'};
- let AC=null,master=null,NB=null; // audio (see sound below)
- const $=id=>doc&&doc.getElementById?doc.getElementById(id):null,clamp=(v,a,b)=>v<a?a:v>b?b:v;
- const VC={slug:cfg.slug,version:cfg.version||'',W:cfg.W,H:cfg.H,S:3,fromVault:loc.hash==='#vault',preview:loc.hash==='#preview',
-  touch:typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches,muted:false,volume:1,
-  pad:null,pads:{},padMsg:0,padMsgTxt:''};
+        /* ---------- sound (synthesized) ---------- */
+        /* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
+     tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+     to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
+        function vaultCore(cfg) {
+          const has = n =>
+            typeof globalThis[n] !== 'undefined' ||
+            (typeof window !== 'undefined' && window && typeof window[n] !== 'undefined');
+          const doc = typeof document !== 'undefined' ? document : null,
+            loc = typeof location !== 'undefined' ? location : { hash: '', protocol: 'file:' };
+          let AC = null,
+            master = null,
+            NB = null; // audio (see sound below)
+          const $ = id => (doc && doc.getElementById ? doc.getElementById(id) : null),
+            clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+          const VC = {
+            slug: cfg.slug,
+            version: cfg.version || '',
+            W: cfg.W,
+            H: cfg.H,
+            S: 3,
+            fromVault: loc.hash === '#vault',
+            preview: loc.hash === '#preview',
+            touch: typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches,
+            muted: false,
+            volume: 1,
+            pad: null,
+            pads: {},
+            padMsg: 0,
+            padMsgTxt: ''
+          };
 
- /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
- const SKEY='retro-vault-settings';
- VC.settings=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}return o&&typeof o==='object'?o:{}};
- VC.saveSettings=p=>{const o=Object.assign(VC.settings(),p);if(!VC.preview)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}apply(o);return o};
- const sndBtn=$('snd');
- function apply(o){VC.muted=!!o.muted;VC.volume=o.volume==null?1:clamp(+o.volume||0,0,1);if(master)master.gain.value=.5*VC.volume;if(sndBtn)sndBtn.textContent=VC.muted?'SOUND OFF':'SOUND ON'}
- apply(VC.settings());
- if(typeof addEventListener==='function')addEventListener('storage',e=>{if(!e||e.key===SKEY)apply(VC.settings())}); // another tab or the lobby changed it
+          /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
+          const SKEY = 'retro-vault-settings';
+          VC.settings = () => {
+            let o = null;
+            try {
+              o = JSON.parse(localStorage.getItem(SKEY) || 'null');
+            } catch (e) {}
+            return o && typeof o === 'object' ? o : {};
+          };
+          VC.saveSettings = p => {
+            const o = Object.assign(VC.settings(), p);
+            if (!VC.preview)
+              try {
+                localStorage.setItem(SKEY, JSON.stringify(o));
+              } catch (e) {}
+            apply(o);
+            return o;
+          };
+          const sndBtn = $('snd');
+          function apply(o) {
+            VC.muted = !!o.muted;
+            VC.volume = o.volume == null ? 1 : clamp(+o.volume || 0, 0, 1);
+            if (master) master.gain.value = 0.5 * VC.volume;
+            if (sndBtn) sndBtn.textContent = VC.muted ? 'SOUND OFF' : 'SOUND ON';
+          }
+          apply(VC.settings());
+          if (typeof addEventListener === 'function')
+            addEventListener('storage', e => {
+              if (!e || e.key === SKEY) apply(VC.settings());
+            }); // another tab or the lobby changed it
 
- /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
- VC.initAudio=()=>{if(VC.preview)return;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5*VC.volume;master.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})};
- VC.tone=(f1,f2,d,type='square',v=.1,dl=0)=>{if(!AC||VC.muted||VC.preview)return;const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)};
- VC.noise=(d,v=.2,f=1500)=>{if(!AC||VC.muted||VC.preview)return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=AC.currentTime,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;fl.type='lowpass';fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(80,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+d+.05)};
- VC.melody=(ns,step,type='square',v=.06)=>{ns.forEach((n,i)=>{if(n)VC.tone(n,n*.995,step*.9,type,v,i*step)})};
- VC.toggleMute=()=>{VC.saveSettings({muted:!VC.muted})};
- if(sndBtn&&sndBtn.addEventListener)sndBtn.addEventListener('click',()=>{VC.initAudio();VC.toggleMute()});
+          /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
+          VC.initAudio = () => {
+            if (VC.preview) return;
+            if (!AC) {
+              try {
+                AC = new (window.AudioContext || window.webkitAudioContext)();
+                master = AC.createGain();
+                master.gain.value = 0.5 * VC.volume;
+                master.connect(AC.destination);
+              } catch (e) {
+                AC = null;
+              }
+            }
+            if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+          };
+          VC.tone = (f1, f2, d, type = 'square', v = 0.1, dl = 0) => {
+            if (!AC || VC.muted || VC.preview) return;
+            const t = AC.currentTime + dl,
+              o = AC.createOscillator(),
+              g = AC.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(f1, t);
+            o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            o.connect(g);
+            g.connect(master);
+            o.start(t);
+            o.stop(t + d + 0.05);
+          };
+          VC.noise = (d, v = 0.2, f = 1500) => {
+            if (!AC || VC.muted || VC.preview) return;
+            if (!NB) {
+              NB = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+              const a = NB.getChannelData(0);
+              for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
+            }
+            const t = AC.currentTime,
+              s = AC.createBufferSource(),
+              fl = AC.createBiquadFilter(),
+              g = AC.createGain();
+            s.buffer = NB;
+            fl.type = 'lowpass';
+            fl.frequency.setValueAtTime(f, t);
+            fl.frequency.exponentialRampToValueAtTime(80, t + d);
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            s.connect(fl);
+            fl.connect(g);
+            g.connect(master);
+            s.start(t);
+            s.stop(t + d + 0.05);
+          };
+          VC.melody = (ns, step, type = 'square', v = 0.06) => {
+            ns.forEach((n, i) => {
+              if (n) VC.tone(n, n * 0.995, step * 0.9, type, v, i * step);
+            });
+          };
+          VC.toggleMute = () => {
+            VC.saveSettings({ muted: !VC.muted });
+          };
+          if (sndBtn && sndBtn.addEventListener)
+            sndBtn.addEventListener('click', () => {
+              VC.initAudio();
+              VC.toggleMute();
+            });
 
- /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
- const scrBox=$('screen');
- VC.fit=()=>{
-  if(!scrBox||!scrBox.clientWidth||!cfg.canvas)return;const m=VC.preview?0:12;
-  const k=Math.max(.5,Math.min((scrBox.clientWidth-m)/cfg.W,(scrBox.clientHeight-m)/cfg.H));
-  cfg.canvas.style.width=Math.floor(cfg.W*k)+'px';cfg.canvas.style.height=Math.floor(cfg.H*k)+'px';
-  if(VC.fitCard)VC.fitCard(cfg.W*k,cfg.H*k);
-  const s=Math.max(2,Math.min(6,Math.ceil(k*((typeof window!=='undefined'&&window.devicePixelRatio)||1))));
-  if(s!==VC.S){VC.S=s;if(cfg.setScale)cfg.setScale(s)}
- };
- if(has('ResizeObserver')&&scrBox){const ro=new ResizeObserver(VC.fit);ro.observe(scrBox)}
+          /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
+          const scrBox = $('screen');
+          VC.fit = () => {
+            if (!scrBox || !scrBox.clientWidth || !cfg.canvas) return;
+            const m = VC.preview ? 0 : 12;
+            const k = Math.max(
+              0.5,
+              Math.min((scrBox.clientWidth - m) / cfg.W, (scrBox.clientHeight - m) / cfg.H)
+            );
+            cfg.canvas.style.width = Math.floor(cfg.W * k) + 'px';
+            cfg.canvas.style.height = Math.floor(cfg.H * k) + 'px';
+            if (VC.fitCard) VC.fitCard(cfg.W * k, cfg.H * k);
+            const s = Math.max(
+              2,
+              Math.min(
+                6,
+                Math.ceil(k * ((typeof window !== 'undefined' && window.devicePixelRatio) || 1))
+              )
+            );
+            if (s !== VC.S) {
+              VC.S = s;
+              if (cfg.setScale) cfg.setScale(s);
+            }
+          };
+          if (has('ResizeObserver') && scrBox) {
+            const ro = new ResizeObserver(VC.fit);
+            ro.observe(scrBox);
+          }
 
- /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
- const VAULT='../../index.html',homeBtn=$('home'); // games live in <vault>/games/<slug>/
- if(homeBtn&&VC.fromVault){homeBtn.hidden=false;homeBtn.href=VAULT+'#'+cfg.slug}
- VC.goVault=()=>{if(!VC.fromVault)return false;try{location.href=VAULT+'#'+cfg.slug}catch(e){}return true};
+          /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
+          const VAULT = '../../index.html',
+            homeBtn = $('home'); // games live in <vault>/games/<slug>/
+          if (homeBtn && VC.fromVault) {
+            homeBtn.hidden = false;
+            homeBtn.href = VAULT + '#' + cfg.slug;
+          }
+          VC.goVault = () => {
+            if (!VC.fromVault) return false;
+            try {
+              location.href = VAULT + '#' + cfg.slug;
+            } catch (e) {}
+            return true;
+          };
 
- /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
- const fsBtn=$('fs');
- VC.canFS=!!(doc&&doc.fullscreenEnabled&&doc.documentElement&&doc.documentElement.requestFullscreen);
- VC.toggleFS=()=>{if(!VC.canFS)return;try{if(doc.fullscreenElement)doc.exitFullscreen();else doc.documentElement.requestFullscreen().catch(()=>{if(fsBtn)fsBtn.hidden=true})}catch(e){if(fsBtn)fsBtn.hidden=true}};
- if(fsBtn){if(VC.canFS&&fsBtn.addEventListener)fsBtn.addEventListener('click',VC.toggleFS);else fsBtn.hidden=true}
+          /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
+          const fsBtn = $('fs');
+          VC.canFS = !!(
+            doc &&
+            doc.fullscreenEnabled &&
+            doc.documentElement &&
+            doc.documentElement.requestFullscreen
+          );
+          VC.toggleFS = () => {
+            if (!VC.canFS) return;
+            try {
+              if (doc.fullscreenElement) doc.exitFullscreen();
+              else
+                doc.documentElement.requestFullscreen().catch(() => {
+                  if (fsBtn) fsBtn.hidden = true;
+                });
+            } catch (e) {
+              if (fsBtn) fsBtn.hidden = true;
+            }
+          };
+          if (fsBtn) {
+            if (VC.canFS && fsBtn.addEventListener) fsBtn.addEventListener('click', VC.toggleFS);
+            else fsBtn.hidden = true;
+          }
 
- /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
- if(VC.preview&&doc&&doc.documentElement&&doc.createElement){
-  doc.documentElement.classList.add('vc-preview');const st=doc.createElement('style');
-  st.textContent='.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
-  (doc.head||doc.documentElement).appendChild(st);
- }
+          /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
+          if (VC.preview && doc && doc.documentElement && doc.createElement) {
+            doc.documentElement.classList.add('vc-preview');
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
+            (doc.head || doc.documentElement).appendChild(st);
+          }
 
- /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
- /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
-    0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
- const BTN=Object.assign({start:[9]},cfg.buttons||{fire:[0,2,3,5,7],back:[1]}),prev={},DZ=.35;
- if(typeof addEventListener==='function'){
-  addEventListener('gamepadconnected',e=>{if(VC.preview)return;VC.input='pad';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'READY'});
-  addEventListener('gamepaddisconnected',e=>{if(VC.preview)return;if(VC.input==='pad')VC.input=VC.touch?'touch':'keys';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'OFF'});
- }
- // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
- VC.poll=()=>{
-  let list=[];if(!VC.preview)try{list=typeof navigator!=='undefined'&&navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){}
-  const seen={};VC.pad=null;
-  list.forEach((g,i)=>{
-   if(!g||!g.connected)return;const id=g.index!=null?g.index:i;seen[id]=1;
-   if(!VC.pad||(g.mapping==='standard'&&VC.pad.mapping!=='standard'))VC.pad=g;
-   const b=n=>{const x=g.buttons[n];return!!x&&(x.pressed||x.value>.5)};
-   const ax=g.axes[0]||0,ay=g.axes[1]||0,mg=Math.hypot(ax,ay);let x=0,y=0;
-   if(mg>=DZ){const k=Math.min(1,(mg-DZ)/.55)/mg;x=ax*k;y=ay*k}
-   const dx=(b(15)?1:0)-(b(14)?1:0),dy=(b(13)?1:0)-(b(12)?1:0);if(dx||dy){x=dx;y=dy}
-   const pv=prev[id]||{},held={},hit={};
-   for(const a in BTN){held[a]=BTN[a].some(b);hit[a]=held[a]&&!pv[a]}
-   const sel=b(8);if(sel&&!pv.__sel)VC.toggleMute();held.__sel=sel;
-   if(Object.keys(hit).some(a=>hit[a])||(sel&&!pv.__sel)){VC.initAudio();VC.input='pad';VC.card.intro=false} // any press closes the first-time card
-   else if(mg>=DZ||dx||dy)VC.input='pad';
-   prev[id]=held;
-   VC.pads[id]={id,src:'p'+id,gp:g,x,y,l:b(14)||ax<-.4,r:b(15)||ax>.4,u:b(12)||ay<-.4,d:b(13)||ay>.4,held,hit};
-  });
-  for(const id in VC.pads)if(!seen[id]){delete VC.pads[id];delete prev[id]}
- };
- // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
- VC.anyPad=()=>{const r={x:0,y:0,l:false,r:false,u:false,d:false,held:{},hit:{}};
-  for(const id in VC.pads){const p=VC.pads[id];r.x+=p.x;r.y+=p.y;for(const k of 'lrud')r[k]=r[k]||p[k];for(const a in p.held){r.held[a]=r.held[a]||p.held[a];r.hit[a]=r.hit[a]||p.hit[a]}}
-  r.x=clamp(r.x,-1,1);r.y=clamp(r.y,-1,1);return r};
- // Rumble one controller ('p0'..'p3') or, with no source, every controller.
- VC.rumble=(src,ms,s)=>{for(const id in VC.pads){if(src&&src!=='p'+id)continue;try{const v=VC.pads[id].gp.vibrationActuator;if(v&&v.playEffect)v.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:s*.6}).catch(()=>{})}catch(e){}}};
+          /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
+          /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
+      0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
+          const BTN = Object.assign(
+              { start: [9] },
+              cfg.buttons || { fire: [0, 2, 3, 5, 7], back: [1] }
+            ),
+            prev = {},
+            DZ = 0.35;
+          if (typeof addEventListener === 'function') {
+            addEventListener('gamepadconnected', e => {
+              if (VC.preview) return;
+              VC.input = 'pad';
+              VC.padMsg = 2.5;
+              VC.padMsgTxt =
+                'CONTROLLER ' + (e && e.gamepad ? e.gamepad.index + 1 + ' ' : '') + 'READY';
+            });
+            addEventListener('gamepaddisconnected', e => {
+              if (VC.preview) return;
+              if (VC.input === 'pad') VC.input = VC.touch ? 'touch' : 'keys';
+              VC.padMsg = 2.5;
+              VC.padMsgTxt =
+                'CONTROLLER ' + (e && e.gamepad ? e.gamepad.index + 1 + ' ' : '') + 'OFF';
+            });
+          }
+          // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
+          VC.poll = () => {
+            let list = [];
+            if (!VC.preview)
+              try {
+                list =
+                  typeof navigator !== 'undefined' && navigator.getGamepads
+                    ? Array.from(navigator.getGamepads())
+                    : [];
+              } catch (e) {}
+            const seen = {};
+            VC.pad = null;
+            list.forEach((g, i) => {
+              if (!g || !g.connected) return;
+              const id = g.index != null ? g.index : i;
+              seen[id] = 1;
+              if (!VC.pad || (g.mapping === 'standard' && VC.pad.mapping !== 'standard'))
+                VC.pad = g;
+              const b = n => {
+                const x = g.buttons[n];
+                return !!x && (x.pressed || x.value > 0.5);
+              };
+              const ax = g.axes[0] || 0,
+                ay = g.axes[1] || 0,
+                mg = Math.hypot(ax, ay);
+              let x = 0,
+                y = 0;
+              if (mg >= DZ) {
+                const k = Math.min(1, (mg - DZ) / 0.55) / mg;
+                x = ax * k;
+                y = ay * k;
+              }
+              const dx = (b(15) ? 1 : 0) - (b(14) ? 1 : 0),
+                dy = (b(13) ? 1 : 0) - (b(12) ? 1 : 0);
+              if (dx || dy) {
+                x = dx;
+                y = dy;
+              }
+              const pv = prev[id] || {},
+                held = {},
+                hit = {};
+              for (const a in BTN) {
+                held[a] = BTN[a].some(b);
+                hit[a] = held[a] && !pv[a];
+              }
+              const sel = b(8);
+              if (sel && !pv.__sel) VC.toggleMute();
+              held.__sel = sel;
+              if (Object.keys(hit).some(a => hit[a]) || (sel && !pv.__sel)) {
+                VC.initAudio();
+                VC.input = 'pad';
+                VC.card.intro = false;
+              } // any press closes the first-time card
+              else if (mg >= DZ || dx || dy) VC.input = 'pad';
+              prev[id] = held;
+              VC.pads[id] = {
+                id,
+                src: 'p' + id,
+                gp: g,
+                x,
+                y,
+                l: b(14) || ax < -0.4,
+                r: b(15) || ax > 0.4,
+                u: b(12) || ay < -0.4,
+                d: b(13) || ay > 0.4,
+                held,
+                hit
+              };
+            });
+            for (const id in VC.pads)
+              if (!seen[id]) {
+                delete VC.pads[id];
+                delete prev[id];
+              }
+          };
+          // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
+          VC.anyPad = () => {
+            const r = { x: 0, y: 0, l: false, r: false, u: false, d: false, held: {}, hit: {} };
+            for (const id in VC.pads) {
+              const p = VC.pads[id];
+              r.x += p.x;
+              r.y += p.y;
+              for (const k of 'lrud') r[k] = r[k] || p[k];
+              for (const a in p.held) {
+                r.held[a] = r.held[a] || p.held[a];
+                r.hit[a] = r.hit[a] || p.hit[a];
+              }
+            }
+            r.x = clamp(r.x, -1, 1);
+            r.y = clamp(r.y, -1, 1);
+            return r;
+          };
+          // Rumble one controller ('p0'..'p3') or, with no source, every controller.
+          VC.rumble = (src, ms, s) => {
+            for (const id in VC.pads) {
+              if (src && src !== 'p' + id) continue;
+              try {
+                const v = VC.pads[id].gp.vibrationActuator;
+                if (v && v.playEffect)
+                  v.playEffect('dual-rumble', {
+                    duration: ms,
+                    strongMagnitude: s,
+                    weakMagnitude: s * 0.6
+                  }).catch(() => {});
+              } catch (e) {}
+            }
+          };
 
- /* ---- how to play: one controls card for every game, over the game screen ---- */
- /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
-    plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
-    and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
-    does its usual job. The game gives:
-      controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
-                '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
-      paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
- VC.input=VC.touch?'touch':'keys';VC.controls=cfg.controls||[];
- VC.card={intro:false,shown:false,html:''};
- let card=null,cardKey='',helpBtn=null;
- const COL={keys:1,pad:2,touch:3},ARW={'◀':'l','▶':'r','▲':'u','▼':'d'};
- const SHARED={keys:[['P','PAUSE'],['M','SOUND'],['F','FULL SCREEN'],['H','THIS CARD']],pad:[['START','PAUSE + THIS CARD'],['SELECT','SOUND']],touch:[['?','PAUSE + THIS CARD']]};
- const caps=s=>s.split('|').map(t=>ARW[t]?'<i class="vc-k vc-a vc-'+ARW[t]+'"></i>':'<i class="vc-k">'+t+'</i>').join('');
- function cardHTML(paused){
-  const c=COL[VC.input]||1,rows=(cfg.controls||[]).filter(r=>r[c]).map(r=>'<span>'+caps(r[c])+'</span><b>'+r[0]+'</b>').join('');
-  const sh=SHARED[VC.input].map(([k,w])=>'<em>'+caps(k)+' '+w+'</em>').join('');
-  const foot=paused?{keys:'P TO PLAY ON',pad:'START TO PLAY ON',touch:'TAP TO PLAY ON'}:{keys:'PRESS ANY KEY',pad:'PRESS ANY BUTTON',touch:'TAP TO GO'};
-  return '<h2>'+(paused?'PAUSED':'HOW TO PLAY')+'</h2><div class="vc-g">'+rows+'</div><div class="vc-s">'+sh+'</div><div class="vc-f">'+foot[VC.input]+'</div>';
- }
- VC.help=()=>{ // H or ?: open or close the card (during play it pauses and resumes the game)
-  if(VC.preview)return;if(VC.card.intro){VC.card.intro=false;return}
-  if(cfg.paused&&cfg.paused()){if(cfg.pause)cfg.pause(false);return}
-  if(!(cfg.pause&&cfg.pause(true)))VC.card.intro=true;
- };
- function cardTick(){ // every frame: show, hide or redraw the card
-  const p=!!(cfg.paused&&cfg.paused());VC.card.shown=!VC.preview&&(VC.card.intro||p);
-  if(VC.card.shown){const key=(p?'p':'i')+VC.input;if(key!==cardKey){cardKey=key;VC.card.html=cardHTML(p);if(card)card.innerHTML=VC.card.html}}else cardKey='';
-  if(card&&card.hidden===VC.card.shown)card.hidden=!VC.card.shown;
- }
- if(!VC.preview&&doc&&doc.createElement){
-  const st=doc.createElement('style');
-  st.textContent='.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}'+
-   '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}'+
-   '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}'+
-   '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}'+
-   '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}'+
-   '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
-  (doc.head||doc.documentElement).appendChild(st);
-  card=doc.createElement('div');card.className='vc-card';card.hidden=true;
-  const host=cfg.canvas&&cfg.canvas.parentNode;if(host&&host.appendChild)host.appendChild(card);
-  helpBtn=doc.createElement('button');helpBtn.className='mb';helpBtn.id='help';helpBtn.textContent='?';helpBtn.title='How to play (H)';
-  if(helpBtn.setAttribute)helpBtn.setAttribute('aria-label','How to play');
-  if(sndBtn&&sndBtn.parentNode&&sndBtn.parentNode.insertBefore)sndBtn.parentNode.insertBefore(helpBtn,sndBtn);
-  if(helpBtn.addEventListener)helpBtn.addEventListener('click',()=>{VC.initAudio();VC.help();if(helpBtn.blur)helpBtn.blur()});
-  if(doc.addEventListener)doc.addEventListener('pointerdown',e=>{VC.input=e.pointerType==='mouse'?'keys':'touch';if(e.target!==helpBtn)VC.card.intro=false},true);
-  const seen=VC.settings().seen||{};if(!seen[cfg.slug]){VC.card.intro=true;VC.saveSettings({seen:Object.assign({},seen,{[cfg.slug]:1})})}
- }
- if(typeof addEventListener==='function')addEventListener('keydown',e=>{if(VC.preview||!e)return;VC.input='keys';
-  if(e.code==='KeyH'){VC.help();return}VC.card.intro=false},true);
- VC.fitCard=(w,h)=>{if(card)card.style.fontSize=clamp(Math.floor(Math.min(w/25,h/24)),7,16)+'px'};
+          /* ---- how to play: one controls card for every game, over the game screen ---- */
+          /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
+      plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
+      and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
+      does its usual job. The game gives:
+        controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
+                  '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
+        paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
+          VC.input = VC.touch ? 'touch' : 'keys';
+          VC.controls = cfg.controls || [];
+          VC.card = { intro: false, shown: false, html: '' };
+          let card = null,
+            cardKey = '',
+            helpBtn = null;
+          const COL = { keys: 1, pad: 2, touch: 3 },
+            ARW = { '◀': 'l', '▶': 'r', '▲': 'u', '▼': 'd' };
+          const SHARED = {
+            keys: [
+              ['P', 'PAUSE'],
+              ['M', 'SOUND'],
+              ['F', 'FULL SCREEN'],
+              ['H', 'THIS CARD']
+            ],
+            pad: [
+              ['START', 'PAUSE + THIS CARD'],
+              ['SELECT', 'SOUND']
+            ],
+            touch: [['?', 'PAUSE + THIS CARD']]
+          };
+          const caps = s =>
+            s
+              .split('|')
+              .map(t =>
+                ARW[t]
+                  ? '<i class="vc-k vc-a vc-' + ARW[t] + '"></i>'
+                  : '<i class="vc-k">' + t + '</i>'
+              )
+              .join('');
+          function cardHTML(paused) {
+            const c = COL[VC.input] || 1,
+              rows = (cfg.controls || [])
+                .filter(r => r[c])
+                .map(r => '<span>' + caps(r[c]) + '</span><b>' + r[0] + '</b>')
+                .join('');
+            const sh = SHARED[VC.input]
+              .map(([k, w]) => '<em>' + caps(k) + ' ' + w + '</em>')
+              .join('');
+            const foot = paused
+              ? { keys: 'P TO PLAY ON', pad: 'START TO PLAY ON', touch: 'TAP TO PLAY ON' }
+              : { keys: 'PRESS ANY KEY', pad: 'PRESS ANY BUTTON', touch: 'TAP TO GO' };
+            return (
+              '<h2>' +
+              (paused ? 'PAUSED' : 'HOW TO PLAY') +
+              '</h2><div class="vc-g">' +
+              rows +
+              '</div><div class="vc-s">' +
+              sh +
+              '</div><div class="vc-f">' +
+              foot[VC.input] +
+              '</div>'
+            );
+          }
+          VC.help = () => {
+            // H or ?: open or close the card (during play it pauses and resumes the game)
+            if (VC.preview) return;
+            if (VC.card.intro) {
+              VC.card.intro = false;
+              return;
+            }
+            if (cfg.paused && cfg.paused()) {
+              if (cfg.pause) cfg.pause(false);
+              return;
+            }
+            if (!(cfg.pause && cfg.pause(true))) VC.card.intro = true;
+          };
+          function cardTick() {
+            // every frame: show, hide or redraw the card
+            const p = !!(cfg.paused && cfg.paused());
+            VC.card.shown = !VC.preview && (VC.card.intro || p);
+            if (VC.card.shown) {
+              const key = (p ? 'p' : 'i') + VC.input;
+              if (key !== cardKey) {
+                cardKey = key;
+                VC.card.html = cardHTML(p);
+                if (card) card.innerHTML = VC.card.html;
+              }
+            } else cardKey = '';
+            if (card && card.hidden === VC.card.shown) card.hidden = !VC.card.shown;
+          }
+          if (!VC.preview && doc && doc.createElement) {
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}' +
+              '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}' +
+              '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}' +
+              '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}' +
+              '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}' +
+              '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
+            (doc.head || doc.documentElement).appendChild(st);
+            card = doc.createElement('div');
+            card.className = 'vc-card';
+            card.hidden = true;
+            const host = cfg.canvas && cfg.canvas.parentNode;
+            if (host && host.appendChild) host.appendChild(card);
+            helpBtn = doc.createElement('button');
+            helpBtn.className = 'mb';
+            helpBtn.id = 'help';
+            helpBtn.textContent = '?';
+            helpBtn.title = 'How to play (H)';
+            if (helpBtn.setAttribute) helpBtn.setAttribute('aria-label', 'How to play');
+            if (sndBtn && sndBtn.parentNode && sndBtn.parentNode.insertBefore)
+              sndBtn.parentNode.insertBefore(helpBtn, sndBtn);
+            if (helpBtn.addEventListener)
+              helpBtn.addEventListener('click', () => {
+                VC.initAudio();
+                VC.help();
+                if (helpBtn.blur) helpBtn.blur();
+              });
+            if (doc.addEventListener)
+              doc.addEventListener(
+                'pointerdown',
+                e => {
+                  VC.input = e.pointerType === 'mouse' ? 'keys' : 'touch';
+                  if (e.target !== helpBtn) VC.card.intro = false;
+                },
+                true
+              );
+            const seen = VC.settings().seen || {};
+            if (!seen[cfg.slug]) {
+              VC.card.intro = true;
+              VC.saveSettings({ seen: Object.assign({}, seen, { [cfg.slug]: 1 }) });
+            }
+          }
+          if (typeof addEventListener === 'function')
+            addEventListener(
+              'keydown',
+              e => {
+                if (VC.preview || !e) return;
+                VC.input = 'keys';
+                if (e.code === 'KeyH') {
+                  VC.help();
+                  return;
+                }
+                VC.card.intro = false;
+              },
+              true
+            );
+          VC.fitCard = (w, h) => {
+            if (card)
+              card.style.fontSize = clamp(Math.floor(Math.min(w / 25, h / 24)), 7, 16) + 'px';
+          };
 
- /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
- let last=typeof performance!=='undefined'?performance.now():0;
- VC.dt=now=>{const d=clamp((now-last)/1000,0,.033);last=now;VC.padMsg=Math.max(0,VC.padMsg-d);cardTick();return d};
+          /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
+          let last = typeof performance !== 'undefined' ? performance.now() : 0;
+          VC.dt = now => {
+            const d = clamp((now - last) / 1000, 0, 0.033);
+            last = now;
+            VC.padMsg = Math.max(0, VC.padMsg - d);
+            cardTick();
+            return d;
+          };
 
- /* ---- offline install: register sw.js over http(s), never in preview ---- */
- VC.registerSW=()=>{if(!VC.preview&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(loc.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})};
+          /* ---- offline install: register sw.js over http(s), never in preview ---- */
+          VC.registerSW = () => {
+            if (
+              !VC.preview &&
+              typeof navigator !== 'undefined' &&
+              'serviceWorker' in navigator &&
+              /^https?:$/.test(loc.protocol)
+            )
+              navigator.serviceWorker.register('sw.js').catch(() => {});
+          };
 
- VC.fit();
- return VC;
-}
-/* ==== END VAULT CORE ==== */
-const SLUG='cornered';
-const VC=vaultCore({slug:SLUG,version:'cornered-v2',W,H,canvas:cv,setScale:s=>{S=s;cv.width=W*S;cv.height=H*S},
- controls:[['MOVE + AIM','WASD|ARROWS','L-STICK','STICK'],['AIM','','R-STICK',''],['AIM STANDING STILL','HOLD SHIFT','','SMALL PUSH'],
-  ['FIRE (3, THEN RELOAD)','SPACE|/','A|RT','FIRE'],['DODGE-ROLL','E|.','B|LB','ROLL'],['QUIT WHEN PAUSED','ESC','B','']], // the how-to-play card: [what it does, keyboard, controller, touch]
- paused:()=>paused,pause:on=>{if(mode!=='play')return false;paused=on;return true},
- buttons:{fire:[0,2,6,7],roll:[1,3,4,5],back:[1]}}); // B (1) rolls in play and means back/leave on menus
-const {initAudio,tone,noise,melody,toggleMute,goVault,toggleFS,fromVault,touch}=VC;
-let sndGap=0;
-const SFX={
- shot(s){tone(1250-s*90,320,.09,'square',.05);noise(.05,.05,5000)},
- bounce(){if(sndGap>0)return;sndGap=.03;tone(2300,1500,.06,'triangle',.06)},
- fizz(){noise(.06,.03,3000)},
- click(){tone(240,220,.03,'square',.05)},
- reload(){melody([660,990],.05,'square',.035)},
- roll(){noise(.18,.07,1800);tone(180,520,.16,'sine',.06)},
- ko(){noise(.5,.26,1700);tone(520,55,.5,'sawtooth',.08)},
- crush(){tone(90,38,.45,'square',.12);noise(.35,.2,600)},
- warn(){tone(440,440,.11,'square',.05);tone(330,330,.11,'square',.05,.16)},
- slam(){noise(.28,.16,420);tone(72,40,.28,'triangle',.16)},
- beep(){tone(660,660,.12,'square',.07)},
- go(){melody([523,784,1047],.06,'square',.06);tone(262,262,.3,'triangle',.1)},
- tick(){tone(990,990,.04,'square',.04)},
- join(s){const b=[523,587,659,784][s]||523;melody([b,b*1.5,b*2],.06,'square',.055)},
- leave(){tone(520,180,.18,'square',.05)},
- hey(s){const b=360+s*60;tone(b,b*1.5,.1,'square',.06)},
- roundWin(){melody([659,880,784,1175],.09,'square',.05)},
- roundLose(){melody([440,370,311,262],.12,'triangle',.09)},
- matchWin(){melody([523,659,784,1047,784,1047,1319],.09,'square',.05);melody([131,0,196,0,262,0,330],.09,'triangle',.1)},
- champ(){melody([392,523,659,784,0,659,784,1047,1319],.11,'square',.055);melody([98,0,131,0,165,0,131,0,98],.11,'triangle',.1)},
- start(){melody([294,0,349,392,0,440,0,523,494,440,392,0,587],.1,'square',.05);melody([73,0,0,87,0,0,98,0,0,110,0,0,147],.1,'triangle',.1)}
-};
+          VC.fit();
+          return VC;
+        }
+        /* ==== END VAULT CORE ==== */
+        const SLUG = 'cornered';
+        const VC = vaultCore({
+          slug: SLUG,
+          version: 'cornered-v4',
+          W,
+          H,
+          canvas: cv,
+          setScale: s => {
+            S = s;
+            cv.width = W * S;
+            cv.height = H * S;
+          },
+          controls: [
+            ['MOVE + AIM', 'WASD|ARROWS', 'L-STICK', 'STICK'],
+            ['AIM', '', 'R-STICK', ''],
+            ['AIM STANDING STILL', 'HOLD SHIFT', '', 'SMALL PUSH'],
+            ['FIRE (3, THEN RELOAD)', 'SPACE|/', 'A|RT', 'FIRE'],
+            ['DODGE-ROLL', 'E|.', 'B|LB', 'ROLL'],
+            ['QUIT WHEN PAUSED', 'ESC', 'B', '']
+          ], // the how-to-play card: [what it does, keyboard, controller, touch]
+          paused: () => paused,
+          pause: on => {
+            if (mode !== 'play') return false;
+            paused = on;
+            return true;
+          },
+          buttons: { fire: [0, 2, 6, 7], roll: [1, 3, 4, 5], back: [1] }
+        }); // B (1) rolls in play and means back/leave on menus
+        const { initAudio, tone, noise, melody, toggleMute, goVault, toggleFS, fromVault, touch } =
+          VC;
+        let sndGap = 0;
+        const SFX = {
+          shot(s) {
+            tone(1250 - s * 90, 320, 0.09, 'square', 0.05);
+            noise(0.05, 0.05, 5000);
+          },
+          bounce() {
+            if (sndGap > 0) return;
+            sndGap = 0.03;
+            tone(2300, 1500, 0.06, 'triangle', 0.06);
+          },
+          fizz() {
+            noise(0.06, 0.03, 3000);
+          },
+          click() {
+            tone(240, 220, 0.03, 'square', 0.05);
+          },
+          reload() {
+            melody([660, 990], 0.05, 'square', 0.035);
+          },
+          roll() {
+            noise(0.18, 0.07, 1800);
+            tone(180, 520, 0.16, 'sine', 0.06);
+          },
+          ko() {
+            noise(0.5, 0.26, 1700);
+            tone(520, 55, 0.5, 'sawtooth', 0.08);
+          },
+          crush() {
+            tone(90, 38, 0.45, 'square', 0.12);
+            noise(0.35, 0.2, 600);
+          },
+          warn() {
+            tone(440, 440, 0.11, 'square', 0.05);
+            tone(330, 330, 0.11, 'square', 0.05, 0.16);
+          },
+          slam() {
+            noise(0.28, 0.16, 420);
+            tone(72, 40, 0.28, 'triangle', 0.16);
+          },
+          beep() {
+            tone(660, 660, 0.12, 'square', 0.07);
+          },
+          go() {
+            melody([523, 784, 1047], 0.06, 'square', 0.06);
+            tone(262, 262, 0.3, 'triangle', 0.1);
+          },
+          tick() {
+            tone(990, 990, 0.04, 'square', 0.04);
+          },
+          join(s) {
+            const b = [523, 587, 659, 784][s] || 523;
+            melody([b, b * 1.5, b * 2], 0.06, 'square', 0.055);
+          },
+          leave() {
+            tone(520, 180, 0.18, 'square', 0.05);
+          },
+          hey(s) {
+            const b = 360 + s * 60;
+            tone(b, b * 1.5, 0.1, 'square', 0.06);
+          },
+          roundWin() {
+            melody([659, 880, 784, 1175], 0.09, 'square', 0.05);
+          },
+          roundLose() {
+            melody([440, 370, 311, 262], 0.12, 'triangle', 0.09);
+          },
+          matchWin() {
+            melody([523, 659, 784, 1047, 784, 1047, 1319], 0.09, 'square', 0.05);
+            melody([131, 0, 196, 0, 262, 0, 330], 0.09, 'triangle', 0.1);
+          },
+          champ() {
+            melody([392, 523, 659, 784, 0, 659, 784, 1047, 1319], 0.11, 'square', 0.055);
+            melody([98, 0, 131, 0, 165, 0, 131, 0, 98], 0.11, 'triangle', 0.1);
+          },
+          start() {
+            melody([294, 0, 349, 392, 0, 440, 0, 523, 494, 440, 392, 0, 587], 0.1, 'square', 0.05);
+            melody([73, 0, 0, 87, 0, 0, 98, 0, 0, 110, 0, 0, 147], 0.1, 'triangle', 0.1);
+          }
+        };
 
-/* ---------- game state ---------- */
-// Tuning (px, px/s, s): SPD walk speed, BSPD bullet speed, AMMO shots before RELOAD, TOPUP idle seconds that refill a part-used clip,
-// ROLL_T/ROLL_SPD/ROLL_CD the dodge-roll (no bullet can hit you mid-roll), HITR bullet-to-body hit distance.
-const SPD=58,BSPD=165,FIRE_CD=.17,AMMO=3,RELOAD=1.1,TOPUP=1.6,ROLL_T=.26,ROLL_SPD=170,ROLL_CD=1.3,HITR=5.5;
-// Closing walls: from CLOSE_AT seconds into a round, every CLOSE_EVERY seconds the next ring flashes for WARN seconds, then fills in.
-const CLOSE_AT=30,CLOSE_EVERY=4,WARN=1.5,CLOSE_MAX=7,TIME_UP=100,WIN_N=5;
-const CPUN=['OFF','EASY','NORMAL','HARD'],CPUSK=[0,.3,.6,.9],MAPN=['TAKE TURNS','NEON YARD','PRISM HALLS'];
-const NONE={mx:0,my:0,fire:false,roll:false,still:false};
-let mode='title',modeT=0,paused=false,clock=0;
-let solo=true,stage=0,round=0,score=0;
-let players=[],roster=[],units=[],bullets=[],parts=[],pops=[];
-let phase='count',phaseT=0,fightT=0,lastCount=4,endWin=null,champ=null,fast=false;
-let cpuSet=2,mapSet=0,joinRow=0,joinT=0,lastEx=0,lastEy=0;
-let banner=0,bannerTxt='',bannerSub='',shake=0,cpuFrozen=false,closeOff=false;
-buildMap(0);
+        /* ---------- game state ---------- */
+        // Tuning (px, px/s, s): SPD walk speed, BSPD bullet speed, AMMO shots before RELOAD, TOPUP idle seconds that refill a part-used clip,
+        // ROLL_T/ROLL_SPD/ROLL_CD the dodge-roll (no bullet can hit you mid-roll), HITR bullet-to-body hit distance.
+        const SPD = 58,
+          BSPD = 165,
+          FIRE_CD = 0.17,
+          AMMO = 3,
+          RELOAD = 1.1,
+          TOPUP = 1.6,
+          ROLL_T = 0.26,
+          ROLL_SPD = 170,
+          ROLL_CD = 1.3,
+          HITR = 5.5;
+        // Closing walls: from CLOSE_AT seconds into a round, every CLOSE_EVERY seconds the next ring flashes for WARN seconds, then fills in.
+        const CLOSE_AT = 30,
+          CLOSE_EVERY = 4,
+          WARN = 1.5,
+          CLOSE_MAX = 7,
+          TIME_UP = 100,
+          WIN_N = 5;
+        const CPUN = ['OFF', 'EASY', 'NORMAL', 'HARD'],
+          CPUSK = [0, 0.3, 0.6, 0.9],
+          MAPN = ['TAKE TURNS', 'NEON YARD', 'PRISM HALLS'];
+        const NONE = { mx: 0, my: 0, fire: false, roll: false, still: false };
+        let mode = 'title',
+          modeT = 0,
+          paused = false,
+          clock = 0;
+        let solo = true,
+          stage = 0,
+          round = 0,
+          score = 0;
+        let players = [],
+          roster = [],
+          units = [],
+          bullets = [],
+          parts = [],
+          pops = [];
+        let phase = 'count',
+          phaseT = 0,
+          fightT = 0,
+          lastCount = 4,
+          endWin = null,
+          champ = null,
+          fast = false;
+        let cpuSet = 2,
+          mapSet = 0,
+          joinRow = 0,
+          joinT = 0,
+          lastEx = 0,
+          lastEy = 0;
+        let banner = 0,
+          bannerTxt = '',
+          bannerSub = '',
+          shake = 0,
+          cpuFrozen = false,
+          closeOff = false;
+        buildMap(0);
 
-const joined=src=>players.some(p=>p.src===src);
-const host=()=>players[0];
-function freeSlot(){for(let i=0;i<4;i++)if(!players.some(p=>p.slot===i))return i;return-1}
-function openJoin(src,keep){mode='join';modeT=0;joinT=0;joinRow=0;paused=false;units=[];bullets=[];if(!keep)players=[];if(src)joinSrc(src)}
-function joinSrc(src){if(joined(src))return;const slot=freeSlot();if(slot<0)return;players.push({slot,src,hop:.35});players.sort((a,b)=>a.slot-b.slot);SFX.join(slot);rumble(src,150,.5)}
-function leaveSrc(src){if(!joined(src))return;players=players.filter(p=>p.src!==src);SFX.leave();if(!players.length){mode='title';modeT=0}}
-const stats=o=>Object.assign(o,{wins:0,rw:0,kos:0,shots:0,hits:0,banks:0,rolls:0,deaths:0});
-function fillCpu(sk){for(let i=0;i<4;i++)if(!roster.some(r=>r.slot===i))roster.push(stats({slot:i,src:null,cpu:true,skill:sk}))}
-function beginMatch(){
- if(!players.length)return;
- roster=players.map(p=>stats({slot:p.slot,src:p.src,cpu:false}));
- solo=roster.length===1;paused=false;mode='play';modeT=0;champ=null;SFX.start();
- if(solo){score=0;stage=0;nextMatch()}
- else{if(cpuSet>0)fillCpu(CPUSK[cpuSet]);roster.sort((a,b)=>a.slot-b.slot);round=0;nextRound()}
-}
-function newGame(src='kA'){players=[{slot:0,src,hop:0}];beginMatch()}
-// 1-player ladder: each match is you against three computer rivals; each match you win makes them a little sharper.
-function nextMatch(){stage++;const me=roster[0];roster=[me];me.wins=0;fillCpu(Math.min(.97,CPUSK[Math.max(1,cpuSet)]+.06*(stage-1)));round=0;nextRound();bannerTxt='MATCH '+stage;bannerSub='FIRST TO '+WIN_N+' ROUNDS - '+map.name}
-function makeUnit(pl,ctrl,skill){
- const[c,r]=SPAWN[pl.slot],x=OX+c*T+4,y=OY+r*T+4;
- return{pl,slot:pl.slot,ctrl,skill:skill||0,x,y,vx:0,vy:0,aim:Math.atan2(CY-y,CX-x),state:'alive',t:0,ammo:AMMO,rel:0,fcd:0,idle:0,roll:0,rcd:0,rdx:0,rdy:0,walk:0,moving:false,flash:0,clickT:0,
-  ai:{re:0,sightT:0,react:0,mode:'',tgt:null,mx:0,my:0,want:0,err:0,fireW:1.3-.6*(skill||0), /* computer players hold fire for a moment after GO */threat:0,dodgeT:0,dx:0,dy:0,rollNow:false,field:null,fieldFor:-1,fieldAt:-1,strafe:1,stuck:0,seen:false}}}
-function nextRound(){
- round++;buildMap(mapSet?mapSet-1:(round-1)%MAPS.length);
- units=roster.map(pl=>makeUnit(pl,pl.cpu?'cpu':pl.src,pl.skill));bullets=[];parts=[];pops=[];
- phase='count';phaseT=0;fightT=0;lastCount=4;fast=false;endWin=null;
- bannerTxt='ROUND '+round;bannerSub=map.name;banner=2.1;
-}
-function matchOver(pl){mode='over';modeT=0;champ=pl;bullets=[];SFX.champ();for(const u of units)rumble(u.ctrl,600,.7)}
-function gameOver(pl){mode='over';modeT=0;champ=null;endWin=null;bullets=[];lostTo=pl;if(score>=hi)hi=score;saveHi();SFX.roundLose()}
-let lostTo=null;
-function quit(){paused=false;if(solo&&score>=hi){hi=score;saveHi()}mode='title';modeT=0;units=[];bullets=[];buildMap(0)}
-function addScore(n){if(!solo)return;score+=n;if(score>hi)hi=score}
-function pop(s,x,y,c='#5ff6ff'){pops.push({s:String(s),x,y,t:0,c})}
-function boom(x,y,cols,n=26){for(let i=0;i<n;i++){const a=Math.random()*TAU,sp=rnd(20,95);parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:rnd(.25,.7),c:cols[i%cols.length],s:Math.random()<.3?2:1})}parts.push({ring:1,x,y,r:2,l:.35,c:cols[1]||cols[0],g:70})}
-function spark(x,y,c,n=5){for(let i=0;i<n;i++){const a=Math.random()*TAU,sp=rnd(20,70);parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:rnd(.1,.25),c:i%2?'#fff':c,s:1})}}
-const colOf=u=>SLOTS[u.slot].B;
-const plName=pl=>solo?(pl.cpu?'CPU'+(pl.slot+1):'YOU'):(pl.cpu?'CPU'+(pl.slot+1):SLOTS[pl.slot].n);
-const me=()=>units.find(u=>!u.pl.cpu)||units[0];
+        const joined = src => players.some(p => p.src === src);
+        const host = () => players[0];
+        function freeSlot() {
+          for (let i = 0; i < 4; i++) if (!players.some(p => p.slot === i)) return i;
+          return -1;
+        }
+        function openJoin(src, keep) {
+          mode = 'join';
+          modeT = 0;
+          joinT = 0;
+          joinRow = 0;
+          paused = false;
+          units = [];
+          bullets = [];
+          if (!keep) players = [];
+          if (src) joinSrc(src);
+        }
+        function joinSrc(src) {
+          if (joined(src)) return;
+          const slot = freeSlot();
+          if (slot < 0) return;
+          players.push({ slot, src, hop: 0.35 });
+          players.sort((a, b) => a.slot - b.slot);
+          SFX.join(slot);
+          rumble(src, 150, 0.5);
+        }
+        function leaveSrc(src) {
+          if (!joined(src)) return;
+          players = players.filter(p => p.src !== src);
+          SFX.leave();
+          if (!players.length) {
+            mode = 'title';
+            modeT = 0;
+          }
+        }
+        const stats = o =>
+          Object.assign(o, {
+            wins: 0,
+            rw: 0,
+            kos: 0,
+            shots: 0,
+            hits: 0,
+            banks: 0,
+            rolls: 0,
+            deaths: 0
+          });
+        function fillCpu(sk) {
+          for (let i = 0; i < 4; i++)
+            if (!roster.some(r => r.slot === i))
+              roster.push(stats({ slot: i, src: null, cpu: true, skill: sk }));
+        }
+        function beginMatch() {
+          if (!players.length) return;
+          roster = players.map(p => stats({ slot: p.slot, src: p.src, cpu: false }));
+          solo = roster.length === 1;
+          paused = false;
+          mode = 'play';
+          modeT = 0;
+          champ = null;
+          SFX.start();
+          if (solo) {
+            score = 0;
+            stage = 0;
+            nextMatch();
+          } else {
+            if (cpuSet > 0) fillCpu(CPUSK[cpuSet]);
+            roster.sort((a, b) => a.slot - b.slot);
+            round = 0;
+            nextRound();
+          }
+        }
+        function newGame(src = 'kA') {
+          players = [{ slot: 0, src, hop: 0 }];
+          beginMatch();
+        }
+        // 1-player ladder: each match is you against three computer rivals; each match you win makes them a little sharper.
+        function nextMatch() {
+          stage++;
+          const me = roster[0];
+          roster = [me];
+          me.wins = 0;
+          fillCpu(Math.min(0.97, CPUSK[Math.max(1, cpuSet)] + 0.06 * (stage - 1)));
+          round = 0;
+          nextRound();
+          bannerTxt = 'MATCH ' + stage;
+          bannerSub = 'FIRST TO ' + WIN_N + ' ROUNDS - ' + map.name;
+        }
+        function makeUnit(pl, ctrl, skill) {
+          const [c, r] = SPAWN[pl.slot],
+            x = OX + c * T + 4,
+            y = OY + r * T + 4;
+          return {
+            pl,
+            slot: pl.slot,
+            ctrl,
+            skill: skill || 0,
+            x,
+            y,
+            vx: 0,
+            vy: 0,
+            aim: Math.atan2(CY - y, CX - x),
+            state: 'alive',
+            t: 0,
+            ammo: AMMO,
+            rel: 0,
+            fcd: 0,
+            idle: 0,
+            roll: 0,
+            rcd: 0,
+            rdx: 0,
+            rdy: 0,
+            walk: 0,
+            moving: false,
+            flash: 0,
+            clickT: 0,
+            ai: {
+              re: 0,
+              sightT: 0,
+              react: 0,
+              mode: '',
+              tgt: null,
+              mx: 0,
+              my: 0,
+              want: 0,
+              err: 0,
+              fireW: 1.3 - 0.6 * (skill || 0),
+              /* computer players hold fire for a moment after GO */ threat: 0,
+              dodgeT: 0,
+              dx: 0,
+              dy: 0,
+              rollNow: false,
+              field: null,
+              fieldFor: -1,
+              fieldAt: -1,
+              strafe: 1,
+              stuck: 0,
+              seen: false
+            }
+          };
+        }
+        function nextRound() {
+          round++;
+          buildMap(mapSet ? mapSet - 1 : (round - 1) % MAPS.length);
+          units = roster.map(pl => makeUnit(pl, pl.cpu ? 'cpu' : pl.src, pl.skill));
+          bullets = [];
+          parts = [];
+          pops = [];
+          phase = 'count';
+          phaseT = 0;
+          fightT = 0;
+          lastCount = 4;
+          fast = false;
+          endWin = null;
+          bannerTxt = 'ROUND ' + round;
+          bannerSub = map.name;
+          banner = 2.1;
+        }
+        function matchOver(pl) {
+          mode = 'over';
+          modeT = 0;
+          champ = pl;
+          bullets = [];
+          SFX.champ();
+          for (const u of units) rumble(u.ctrl, 600, 0.7);
+        }
+        function gameOver(pl) {
+          mode = 'over';
+          modeT = 0;
+          champ = null;
+          endWin = null;
+          bullets = [];
+          lostTo = pl;
+          if (score >= hi) hi = score;
+          saveHi();
+          SFX.roundLose();
+        }
+        let lostTo = null;
+        function quit() {
+          paused = false;
+          if (solo && score >= hi) {
+            hi = score;
+            saveHi();
+          }
+          mode = 'title';
+          modeT = 0;
+          units = [];
+          bullets = [];
+          buildMap(0);
+        }
+        function addScore(n) {
+          if (!solo) return;
+          score += n;
+          if (score > hi) hi = score;
+        }
+        function pop(s, x, y, c = '#5ff6ff') {
+          pops.push({ s: String(s), x, y, t: 0, c });
+        }
+        function boom(x, y, cols, n = 26) {
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * TAU,
+              sp = rnd(20, 95);
+            parts.push({
+              x,
+              y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              l: rnd(0.25, 0.7),
+              c: cols[i % cols.length],
+              s: Math.random() < 0.3 ? 2 : 1
+            });
+          }
+          parts.push({ ring: 1, x, y, r: 2, l: 0.35, c: cols[1] || cols[0], g: 70 });
+        }
+        function spark(x, y, c, n = 5) {
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * TAU,
+              sp = rnd(20, 70);
+            parts.push({
+              x,
+              y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              l: rnd(0.1, 0.25),
+              c: i % 2 ? '#fff' : c,
+              s: 1
+            });
+          }
+        }
+        const colOf = u => SLOTS[u.slot].B;
+        const plName = pl =>
+          solo
+            ? pl.cpu
+              ? 'CPU' + (pl.slot + 1)
+              : 'YOU'
+            : pl.cpu
+              ? 'CPU' + (pl.slot + 1)
+              : SLOTS[pl.slot].n;
+        const me = () => units.find(u => !u.pl.cpu) || units[0];
 
-/* ---------- screen size and cabinet buttons ---------- */
-// The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
-const ctlLine=()=>fromVault&&(clock*.5|0)%2?(pad?'B: BACK TO VAULT':touch?'TAP VAULT TO GO BACK':'ESC: BACK TO VAULT'):(pad?'STICKS MOVE+AIM  A FIRE  B ROLL':touch?'STICK MOVES  FIRE  ROLL':'WASD MOVE  SPACE FIRE  E ROLL');
+        /* ---------- screen size and cabinet buttons ---------- */
+        // The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
+        const ctlLine = () =>
+          fromVault && ((clock * 0.5) | 0) % 2
+            ? pad
+              ? 'B: BACK TO VAULT'
+              : touch
+                ? 'TAP VAULT TO GO BACK'
+                : 'ESC: BACK TO VAULT'
+            : pad
+              ? 'STICKS MOVE+AIM  A FIRE  B ROLL'
+              : touch
+                ? 'STICK MOVES  FIRE  ROLL'
+                : 'WASD MOVE  SPACE FIRE  E ROLL';
 
-/* ---------- input ---------- */
-// Every player owns one input source: 'kA' (WASD, Space/C fire, E/Q roll, Left Shift/X hold to aim), 'kB' (arrows,
-// slash/Enter fire, period/Right Alt roll, Right Shift hold to aim) or 'p0'..'p3' (a controller). Touch feeds 'kA'.
-// Keyboard players aim the way they move; holding the aim key stands still so the direction keys only turn.
-// When only one keyboard player has joined, both halves of the keyboard drive that player.
-const down=new Set(),pressed=new Set();
-const A_FIRE=['Space','KeyC'],A_ROLL=['KeyE','KeyQ'],A_AIM=['ShiftLeft','KeyX'];
-const B_FIRE=['Slash','Numpad0'],B_ROLL=['Period','AltRight','ControlRight','Comma'],B_AIM=['ShiftRight'];
-const anyD=a=>a.some(k=>down.has(k)),anyP=a=>a.some(k=>pressed.has(k));
-const GAME_KEYS=new Set([...A_FIRE,...A_ROLL,...A_AIM,...B_FIRE,...B_ROLL,...B_AIM,'KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter','NumpadEnter']);
-addEventListener('keydown',ev=>{
- if(GAME_KEYS.has(ev.code)){ev.preventDefault();initAudio();if(!ev.repeat)pressed.add(ev.code);down.add(ev.code)}
- if(ev.code==='KeyP'&&mode==='play')paused=!paused;if(ev.code==='KeyM')toggleMute();if(ev.code==='KeyF')toggleFS();
- if(ev.code==='Escape'){if(mode==='play'){if(paused)quit();else paused=true}else if(mode==='join'){mode='title';modeT=0}else if(mode==='title')goVault();else if(mode==='results'){if(!goVault()){mode='title';modeT=0}}}});
-addEventListener('keyup',ev=>{down.delete(ev.code)});
-addEventListener('blur',()=>{if(VC.preview)return;down.clear();TS.x=TS.y=0;TS.on=false;if(mode==='play')paused=true});
-const TS={x:0,y:0,on:false};let tFire=false,tRoll=false,tapEdge=false;
-const KIN={kA:{...NONE},kB:{...NONE},kM:{...NONE}};
-function readKeys(){
- const ax=(r,l)=>(down.has(r)?1:0)-(down.has(l)?1:0);
- const A={mx:ax('KeyD','KeyA'),my:ax('KeyS','KeyW'),fire:anyP(A_FIRE)||tFire,roll:anyP(A_ROLL)||tRoll,still:anyD(A_AIM)};
- // touch stick: a small push (under 55%) turns on the spot, a bigger push walks
- if(TS.on){const m=Math.hypot(TS.x,TS.y);if(m>.15){A.mx=TS.x/Math.max(1,m);A.my=TS.y/Math.max(1,m);if(m<.55)A.still=true}}
- const B={mx:ax('ArrowRight','ArrowLeft'),my:ax('ArrowDown','ArrowUp'),fire:anyP(B_FIRE)||(mode==='play'&&(pressed.has('Enter')||pressed.has('NumpadEnter'))),roll:anyP(B_ROLL),still:anyD(B_AIM)};
- KIN.kA=A;KIN.kB=B;KIN.kM={mx:clamp(A.mx+B.mx,-1,1),my:clamp(A.my+B.my,-1,1),fire:A.fire||B.fire,roll:A.roll||B.roll,still:A.still||B.still};
-}
-function srcIn(src){if(!src)return NONE;if(src[0]==='p')return PADIN[src.slice(1)]||NONE;return joined('kA')&&joined('kB')?KIN[src]:KIN.kM}
-// A lone player can use every keyboard key, the touch controls and any controller at once.
-function soloIn(){const k=KIN.kM,r={mx:k.mx,my:k.my,ax:0,ay:0,fire:k.fire,roll:k.roll,still:k.still};
- for(const id in PADIN){const p=PADIN[id];r.mx+=p.mx;r.my+=p.my;r.ax+=p.ax;r.ay+=p.ay;r.fire=r.fire||p.fire;r.roll=r.roll||p.roll}
- r.mx=clamp(r.mx,-1,1);r.my=clamp(r.my,-1,1);return r}
-// Menu actions this frame, as [source, 'fire' | 'start' | 'back'].
-function menuActs(){
- const a=[];
- if(anyP(A_FIRE)||tapEdge)a.push(['kA','fire']);
- if(anyP(B_FIRE))a.push(['kB','fire']);
- if(mode!=='play'&&(pressed.has('Enter')||pressed.has('NumpadEnter')))a.push([joined('kA')||!joined('kB')?'kA':'kB','start']);
- for(const id in PADIN){const p=PADIN[id],s='p'+id;if(p.mfire)a.push([s,'fire']);if(p.back)a.push([s,'back']);if(p.start)a.push([s,'start'])}
- return a;
-}
-// Touch: the stick (left) and FIRE / ROLL (right). A tap on FIRE or the screen also starts, resumes and picks on menus.
-(()=>{const stk=document.getElementById('stk'),knob=document.getElementById('knob');if(!stk)return;
- const set=ev=>{const r=stk.getBoundingClientRect(),rad=r.width*.4;let x=(ev.clientX-r.left-r.width/2)/rad,y=(ev.clientY-r.top-r.height/2)/rad;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}TS.x=x;TS.y=y;TS.on=true;if(knob)knob.style.transform='translate('+(x*rad).toFixed(1)+'px,'+(y*rad).toFixed(1)+'px)'};
- const off=()=>{TS.x=TS.y=0;TS.on=false;if(knob)knob.style.transform=''};
- stk.addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();try{stk.setPointerCapture(ev.pointerId)}catch(e){}set(ev)});
- stk.addEventListener('pointermove',ev=>{if(TS.on)set(ev)});
- ['pointerup','pointercancel','lostpointercapture'].forEach(n=>stk.addEventListener(n,off));stk.addEventListener('contextmenu',ev=>ev.preventDefault());
- const btn=(id,fn)=>{const b=document.getElementById(id);if(!b)return;b.addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();fn()});b.addEventListener('contextmenu',ev=>ev.preventDefault())};
- btn('bfire',()=>{if(paused)paused=false;else if(mode==='play')tFire=true;else tapEdge=true});
- btn('broll',()=>{if(paused)paused=false;else if(mode==='play')tRoll=true;else tapEdge=true});
-})();
-cv.addEventListener('pointerdown',()=>{initAudio();if(paused)paused=false;else if(mode!=='play')tapEdge=true});
+        /* ---------- input ---------- */
+        // Every player owns one input source: 'kA' (WASD, Space/C fire, E/Q roll, Left Shift/X hold to aim), 'kB' (arrows,
+        // slash/Enter fire, period/Right Alt roll, Right Shift hold to aim) or 'p0'..'p3' (a controller). Touch feeds 'kA'.
+        // Keyboard players aim the way they move; holding the aim key stands still so the direction keys only turn.
+        // When only one keyboard player has joined, both halves of the keyboard drive that player.
+        const down = new Set(),
+          pressed = new Set();
+        const A_FIRE = ['Space', 'KeyC'],
+          A_ROLL = ['KeyE', 'KeyQ'],
+          A_AIM = ['ShiftLeft', 'KeyX'];
+        const B_FIRE = ['Slash', 'Numpad0'],
+          B_ROLL = ['Period', 'AltRight', 'ControlRight', 'Comma'],
+          B_AIM = ['ShiftRight'];
+        const anyD = a => a.some(k => down.has(k)),
+          anyP = a => a.some(k => pressed.has(k));
+        const GAME_KEYS = new Set([
+          ...A_FIRE,
+          ...A_ROLL,
+          ...A_AIM,
+          ...B_FIRE,
+          ...B_ROLL,
+          ...B_AIM,
+          'KeyW',
+          'KeyA',
+          'KeyS',
+          'KeyD',
+          'ArrowLeft',
+          'ArrowRight',
+          'ArrowUp',
+          'ArrowDown',
+          'Enter',
+          'NumpadEnter'
+        ]);
+        addEventListener('keydown', ev => {
+          if (GAME_KEYS.has(ev.code)) {
+            ev.preventDefault();
+            initAudio();
+            if (!ev.repeat) pressed.add(ev.code);
+            down.add(ev.code);
+          }
+          if (ev.code === 'KeyP' && mode === 'play') paused = !paused;
+          if (ev.code === 'KeyM') toggleMute();
+          if (ev.code === 'KeyF') toggleFS();
+          if (ev.code === 'Escape') {
+            if (mode === 'play') {
+              if (paused) quit();
+              else paused = true;
+            } else if (mode === 'join') {
+              mode = 'title';
+              modeT = 0;
+            } else if (mode === 'title') goVault();
+            else if (mode === 'results') {
+              if (!goVault()) {
+                mode = 'title';
+                modeT = 0;
+              }
+            }
+          }
+        });
+        addEventListener('keyup', ev => {
+          down.delete(ev.code);
+        });
+        addEventListener('blur', () => {
+          if (VC.preview) return;
+          down.clear();
+          TS.x = TS.y = 0;
+          TS.on = false;
+          if (mode === 'play') paused = true;
+        });
+        const TS = { x: 0, y: 0, on: false };
+        let tFire = false,
+          tRoll = false,
+          tapEdge = false;
+        const KIN = { kA: { ...NONE }, kB: { ...NONE }, kM: { ...NONE } };
+        function readKeys() {
+          const ax = (r, l) => (down.has(r) ? 1 : 0) - (down.has(l) ? 1 : 0);
+          const A = {
+            mx: ax('KeyD', 'KeyA'),
+            my: ax('KeyS', 'KeyW'),
+            fire: anyP(A_FIRE) || tFire,
+            roll: anyP(A_ROLL) || tRoll,
+            still: anyD(A_AIM)
+          };
+          // touch stick: a small push (under 55%) turns on the spot, a bigger push walks
+          if (TS.on) {
+            const m = Math.hypot(TS.x, TS.y);
+            if (m > 0.15) {
+              A.mx = TS.x / Math.max(1, m);
+              A.my = TS.y / Math.max(1, m);
+              if (m < 0.55) A.still = true;
+            }
+          }
+          const B = {
+            mx: ax('ArrowRight', 'ArrowLeft'),
+            my: ax('ArrowDown', 'ArrowUp'),
+            fire:
+              anyP(B_FIRE) ||
+              (mode === 'play' && (pressed.has('Enter') || pressed.has('NumpadEnter'))),
+            roll: anyP(B_ROLL),
+            still: anyD(B_AIM)
+          };
+          KIN.kA = A;
+          KIN.kB = B;
+          KIN.kM = {
+            mx: clamp(A.mx + B.mx, -1, 1),
+            my: clamp(A.my + B.my, -1, 1),
+            fire: A.fire || B.fire,
+            roll: A.roll || B.roll,
+            still: A.still || B.still
+          };
+        }
+        function srcIn(src) {
+          if (!src) return NONE;
+          if (src[0] === 'p') return PADIN[src.slice(1)] || NONE;
+          return joined('kA') && joined('kB') ? KIN[src] : KIN.kM;
+        }
+        // A lone player can use every keyboard key, the touch controls and any controller at once.
+        function soloIn() {
+          const k = KIN.kM,
+            r = { mx: k.mx, my: k.my, ax: 0, ay: 0, fire: k.fire, roll: k.roll, still: k.still };
+          for (const id in PADIN) {
+            const p = PADIN[id];
+            r.mx += p.mx;
+            r.my += p.my;
+            r.ax += p.ax;
+            r.ay += p.ay;
+            r.fire = r.fire || p.fire;
+            r.roll = r.roll || p.roll;
+          }
+          r.mx = clamp(r.mx, -1, 1);
+          r.my = clamp(r.my, -1, 1);
+          return r;
+        }
+        // Menu actions this frame, as [source, 'fire' | 'start' | 'back'].
+        function menuActs() {
+          const a = [];
+          if (anyP(A_FIRE) || tapEdge) a.push(['kA', 'fire']);
+          if (anyP(B_FIRE)) a.push(['kB', 'fire']);
+          if (mode !== 'play' && (pressed.has('Enter') || pressed.has('NumpadEnter')))
+            a.push([joined('kA') || !joined('kB') ? 'kA' : 'kB', 'start']);
+          for (const id in PADIN) {
+            const p = PADIN[id],
+              s = 'p' + id;
+            if (p.mfire) a.push([s, 'fire']);
+            if (p.back) a.push([s, 'back']);
+            if (p.start) a.push([s, 'start']);
+          }
+          return a;
+        }
+        // Touch: the stick (left) and FIRE / ROLL (right). A tap on FIRE or the screen also starts, resumes and picks on menus.
+        (() => {
+          const stk = document.getElementById('stk'),
+            knob = document.getElementById('knob');
+          if (!stk) return;
+          const set = ev => {
+            const r = stk.getBoundingClientRect(),
+              rad = r.width * 0.4;
+            let x = (ev.clientX - r.left - r.width / 2) / rad,
+              y = (ev.clientY - r.top - r.height / 2) / rad;
+            const m = Math.hypot(x, y);
+            if (m > 1) {
+              x /= m;
+              y /= m;
+            }
+            TS.x = x;
+            TS.y = y;
+            TS.on = true;
+            if (knob)
+              knob.style.transform =
+                'translate(' + (x * rad).toFixed(1) + 'px,' + (y * rad).toFixed(1) + 'px)';
+          };
+          const off = () => {
+            TS.x = TS.y = 0;
+            TS.on = false;
+            if (knob) knob.style.transform = '';
+          };
+          stk.addEventListener('pointerdown', ev => {
+            ev.preventDefault();
+            initAudio();
+            try {
+              stk.setPointerCapture(ev.pointerId);
+            } catch (e) {}
+            set(ev);
+          });
+          stk.addEventListener('pointermove', ev => {
+            if (TS.on) set(ev);
+          });
+          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n =>
+            stk.addEventListener(n, off)
+          );
+          stk.addEventListener('contextmenu', ev => ev.preventDefault());
+          const btn = (id, fn) => {
+            const b = document.getElementById(id);
+            if (!b) return;
+            b.addEventListener('pointerdown', ev => {
+              ev.preventDefault();
+              initAudio();
+              fn();
+            });
+            b.addEventListener('contextmenu', ev => ev.preventDefault());
+          };
+          btn('bfire', () => {
+            if (paused) paused = false;
+            else if (mode === 'play') tFire = true;
+            else tapEdge = true;
+          });
+          btn('broll', () => {
+            if (paused) paused = false;
+            else if (mode === 'play') tRoll = true;
+            else tapEdge = true;
+          });
+        })();
+        cv.addEventListener('pointerdown', () => {
+          initAudio();
+          if (paused) paused = false;
+          else if (mode !== 'play') tapEdge = true;
+        });
 
-/* ---------- controllers (Gamepad API, through the vault core, up to 4) ---------- */
-/* VC.poll() reads every controller separately (standard layout) into VC.pads[index]; PADIN[index] is this game's view:
+        /* ---------- controllers (Gamepad API, through the vault core, up to 4) ---------- */
+        /* VC.poll() reads every controller separately (standard layout) into VC.pads[index]; PADIN[index] is this game's view:
    left stick or d-pad moves, right stick aims, A / X / triggers fire, B / Y / shoulders roll; B means "back/leave" on menus. */
-let pad=null;const PADIN={};
-function pollPads(){
- VC.poll();pad=VC.pad;
- for(const id in PADIN)if(!VC.pads[id])delete PADIN[id];
- for(const id in VC.pads){const q=VC.pads[id],h=q.hit,g=q.gp||{axes:[]};let ax=g.axes[2]||0,ay=g.axes[3]||0;if(Math.hypot(ax,ay)<.3)ax=ay=0;else VC.input='pad';
-  PADIN[id]={mx:q.x,my:q.y,ax,ay,fire:!!h.fire,roll:!!h.roll,still:false,mfire:!!h.fire,back:!!h.back,start:!!h.start}}
-}
-const rumble=(src,ms,s)=>{if(src&&src[0]==='p')VC.rumble(src,ms,s)};
+        let pad = null;
+        const PADIN = {};
+        function pollPads() {
+          VC.poll();
+          pad = VC.pad;
+          for (const id in PADIN) if (!VC.pads[id]) delete PADIN[id];
+          for (const id in VC.pads) {
+            const q = VC.pads[id],
+              h = q.hit,
+              g = q.gp || { axes: [] };
+            let ax = g.axes[2] || 0,
+              ay = g.axes[3] || 0;
+            if (Math.hypot(ax, ay) < 0.3) ax = ay = 0;
+            else VC.input = 'pad';
+            PADIN[id] = {
+              mx: q.x,
+              my: q.y,
+              ax,
+              ay,
+              fire: !!h.fire,
+              roll: !!h.roll,
+              still: false,
+              mfire: !!h.fire,
+              back: !!h.back,
+              start: !!h.start
+            };
+          }
+        }
+        const rumble = (src, ms, s) => {
+          if (src && src[0] === 'p') VC.rumble(src, ms, s);
+        };
 
-/* ---------- gunners: moving, rolling, shooting ---------- */
-// Walls stop a gunner one axis at a time; walking into the edge of a corner slides you around it (up to 4 px).
-function slide(u,dx,dy){if(boxHit(u.x+dx,u.y+dy))return false;u.x+=dx;u.y+=dy;return true}
-function moveUnit(u,dx,dy){
- const okx=dx?slide(u,dx,0):true,oky=dy?slide(u,0,dy):true;
- if(!okx&&!dy)nudge(u,dx,0);else if(!oky&&!dx)nudge(u,0,dy);
-}
-function nudge(u,dx,dy){const m=Math.abs(dx||dy);for(let k=1;k<=4;k++)for(const s of[1,-1]){const ox=dy?s*k:0,oy=dx?s*k:0;if(!boxHit(u.x+dx+ox,u.y+dy+oy)){slide(u,ox?Math.sign(ox)*Math.min(m,k):0,oy?Math.sign(oy)*Math.min(m,k):0);return}}}
-function control(u,inp,dt){
- u.fcd-=dt;u.rcd-=dt;u.clickT-=dt;u.flash-=dt;
- const human=!u.pl.cpu,x0=u.x,y0=u.y;
- if(u.rel>0){u.rel-=dt;if(u.rel<=0){u.ammo=AMMO;u.idle=0;if(human)SFX.reload()}}
- else if(u.ammo<AMMO){u.idle+=dt;if(u.idle>=TOPUP){u.ammo=AMMO;u.idle=0;if(human)SFX.reload()}}
- let mx=inp.mx||0,my=inp.my||0;const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
- if(inp.aimA!=null)u.aim=inp.aimA;                       // computer players turn at their own speed
- else if(inp.ax||inp.ay)u.aim=Math.atan2(inp.ay,inp.ax); // right stick
- else if(m>.2)u.aim=Math.atan2(my,mx);                   // aim the way you move (or turn on the spot while holding aim)
- if(inp.still){mx=0;my=0}
- if(u.roll>0){u.roll-=dt;moveUnit(u,u.rdx*ROLL_SPD*dt,u.rdy*ROLL_SPD*dt);u.moving=true}
- else if(inp.roll&&u.rcd<=0){
-  let dx=mx,dy=my;if(Math.hypot(dx,dy)<.2){dx=Math.cos(u.aim);dy=Math.sin(u.aim)}const d=Math.hypot(dx,dy);
-  u.rdx=dx/d;u.rdy=dy/d;u.roll=ROLL_T;u.rcd=ROLL_CD;u.pl.rolls++;SFX.roll();rumble(u.ctrl,80,.3);
- }else{
-  u.moving=Math.hypot(mx,my)>.05;if(u.moving){moveUnit(u,mx*SPD*dt,my*SPD*dt);u.walk+=dt}
-  if(inp.fire)fire(u);
- }
- if(u.roll>0)parts.push({x:u.x+rnd(-2,2),y:u.y+rnd(-2,2),vx:0,vy:0,l:.18,c:colOf(u),s:1});
- if(dt>0){u.vx=(u.x-x0)/dt;u.vy=(u.y-y0)/dt}
-}
-function fire(u){
- if(u.roll>0||u.fcd>0)return false;
- if(u.ammo<=0){if(u.clickT<=0&&!u.pl.cpu){SFX.click();u.clickT=.25}return false}
- const ca=Math.cos(u.aim),sa=Math.sin(u.aim);
- bullets.push({x:u.x,y:u.y,vx:ca*BSPD,vy:sa*BSPD,own:u,b:0,t:0,c:colOf(u)});
- u.ammo--;u.fcd=FIRE_CD;u.idle=0;u.pl.shots++;if(!u.ammo)u.rel=RELOAD;
- SFX.shot(u.slot);rumble(u.ctrl,50,.25);spark(u.x+ca*7,u.y+sa*7,'#ffe04a',3);
- return true;
-}
-/* Bullets travel in 2-px steps. Hitting a wall the first time bounces them (the side they hit decides the
+        /* ---------- gunners: moving, rolling, shooting ---------- */
+        // Walls stop a gunner one axis at a time; walking into the edge of a corner slides you around it (up to 4 px).
+        function slide(u, dx, dy) {
+          if (boxHit(u.x + dx, u.y + dy)) return false;
+          u.x += dx;
+          u.y += dy;
+          return true;
+        }
+        function moveUnit(u, dx, dy) {
+          const okx = dx ? slide(u, dx, 0) : true,
+            oky = dy ? slide(u, 0, dy) : true;
+          if (!okx && !dy) nudge(u, dx, 0);
+          else if (!oky && !dx) nudge(u, 0, dy);
+        }
+        function nudge(u, dx, dy) {
+          const m = Math.abs(dx || dy);
+          for (let k = 1; k <= 4; k++)
+            for (const s of [1, -1]) {
+              const ox = dy ? s * k : 0,
+                oy = dx ? s * k : 0;
+              if (!boxHit(u.x + dx + ox, u.y + dy + oy)) {
+                slide(
+                  u,
+                  ox ? Math.sign(ox) * Math.min(m, k) : 0,
+                  oy ? Math.sign(oy) * Math.min(m, k) : 0
+                );
+                return;
+              }
+            }
+        }
+        function control(u, inp, dt) {
+          u.fcd -= dt;
+          u.rcd -= dt;
+          u.clickT -= dt;
+          u.flash -= dt;
+          const human = !u.pl.cpu,
+            x0 = u.x,
+            y0 = u.y;
+          if (u.rel > 0) {
+            u.rel -= dt;
+            if (u.rel <= 0) {
+              u.ammo = AMMO;
+              u.idle = 0;
+              if (human) SFX.reload();
+            }
+          } else if (u.ammo < AMMO) {
+            u.idle += dt;
+            if (u.idle >= TOPUP) {
+              u.ammo = AMMO;
+              u.idle = 0;
+              if (human) SFX.reload();
+            }
+          }
+          let mx = inp.mx || 0,
+            my = inp.my || 0;
+          const m = Math.hypot(mx, my);
+          if (m > 1) {
+            mx /= m;
+            my /= m;
+          }
+          if (inp.aimA != null) u.aim = inp.aimA;
+          // computer players turn at their own speed
+          else if (inp.ax || inp.ay) u.aim = Math.atan2(inp.ay, inp.ax);
+          // right stick
+          else if (m > 0.2) u.aim = Math.atan2(my, mx); // aim the way you move (or turn on the spot while holding aim)
+          if (inp.still) {
+            mx = 0;
+            my = 0;
+          }
+          if (u.roll > 0) {
+            u.roll -= dt;
+            moveUnit(u, u.rdx * ROLL_SPD * dt, u.rdy * ROLL_SPD * dt);
+            u.moving = true;
+          } else if (inp.roll && u.rcd <= 0) {
+            let dx = mx,
+              dy = my;
+            if (Math.hypot(dx, dy) < 0.2) {
+              dx = Math.cos(u.aim);
+              dy = Math.sin(u.aim);
+            }
+            const d = Math.hypot(dx, dy);
+            u.rdx = dx / d;
+            u.rdy = dy / d;
+            u.roll = ROLL_T;
+            u.rcd = ROLL_CD;
+            u.pl.rolls++;
+            SFX.roll();
+            rumble(u.ctrl, 80, 0.3);
+          } else {
+            u.moving = Math.hypot(mx, my) > 0.05;
+            if (u.moving) {
+              moveUnit(u, mx * SPD * dt, my * SPD * dt);
+              u.walk += dt;
+            }
+            if (inp.fire) fire(u);
+          }
+          if (u.roll > 0)
+            parts.push({
+              x: u.x + rnd(-2, 2),
+              y: u.y + rnd(-2, 2),
+              vx: 0,
+              vy: 0,
+              l: 0.18,
+              c: colOf(u),
+              s: 1
+            });
+          if (dt > 0) {
+            u.vx = (u.x - x0) / dt;
+            u.vy = (u.y - y0) / dt;
+          }
+        }
+        function fire(u) {
+          if (u.roll > 0 || u.fcd > 0) return false;
+          if (u.ammo <= 0) {
+            if (u.clickT <= 0 && !u.pl.cpu) {
+              SFX.click();
+              u.clickT = 0.25;
+            }
+            return false;
+          }
+          const ca = Math.cos(u.aim),
+            sa = Math.sin(u.aim);
+          bullets.push({
+            x: u.x,
+            y: u.y,
+            vx: ca * BSPD,
+            vy: sa * BSPD,
+            own: u,
+            b: 0,
+            t: 0,
+            c: colOf(u)
+          });
+          u.ammo--;
+          u.fcd = FIRE_CD;
+          u.idle = 0;
+          u.pl.shots++;
+          if (!u.ammo) u.rel = RELOAD;
+          SFX.shot(u.slot);
+          rumble(u.ctrl, 50, 0.25);
+          spark(u.x + ca * 7, u.y + sa * 7, '#ffe04a', 3);
+          return true;
+        }
+        /* Bullets travel in 2-px steps. Hitting a wall the first time bounces them (the side they hit decides the
    new direction; a corner sends them straight back); the second wall stops them. A bullet can't hit its own
    shooter until it has bounced (bank shots can backfire), and nothing hits a gunner in the middle of a roll. */
-function bulletsStep(dt){
- for(const b of bullets){
-  b.t+=dt;const n=Math.max(1,Math.ceil(BSPD*dt/2));
-  for(let i=0;i<n&&!b.dead;i++){
-   const nx=b.x+b.vx*dt/n,ny=b.y+b.vy*dt/n;
-   if(wallAt(nx,ny)){
-    if(b.b>=1){b.dead=true;spark(b.x,b.y,b.c,4);SFX.fizz();break}
-    const hx=wallAt(nx,b.y),hy=wallAt(b.x,ny);if(hx===hy){b.vx=-b.vx;b.vy=-b.vy}else if(hx)b.vx=-b.vx;else b.vy=-b.vy;
-    b.b=1;spark(b.x,b.y,'#fff',3);SFX.bounce();continue;
-   }
-   b.x=nx;b.y=ny;
-   for(const u of units){if(u.state!=='alive'||u.roll>0||(u===b.own&&(!b.b||b.t<.12)))continue;
-    if((u.x-b.x)**2+(u.y-b.y)**2<HITR*HITR){b.dead=true;ko(u,b.own,b.b?'bank':'shot');break}}
-  }
-  if(b.t>3)b.dead=true;
- }
- bullets=bullets.filter(b=>!b.dead);
-}
-function ko(u,by,how){
- if(u.state!=='alive')return;u.state='dead';u.t=0;u.pl.deaths++;
- boom(u.x,u.y,['#fff',colOf(u),'#ffe04a']);shake=Math.max(shake,2.5);rumble(u.ctrl,400,.9);
- if(how==='crush'){SFX.crush();pop('CRUSHED',u.x,u.y-8,'#ff6a3d');return}
- SFX.ko();
- if(!by||by===u){pop('OOPS!',u.x,u.y-8,'#fff');return}
- by.pl.kos++;by.pl.hits++;if(how==='bank')by.pl.banks++;
- if(solo&&!by.pl.cpu){const p=how==='bank'?400:200;addScore(p);pop(how==='bank'?'BANK '+p:p,u.x,u.y-8,'#ffe04a')}
- else pop(how==='bank'?'BANK SHOT':'KO',u.x,u.y-8,colOf(by));
-}
+        function bulletsStep(dt) {
+          for (const b of bullets) {
+            b.t += dt;
+            const n = Math.max(1, Math.ceil((BSPD * dt) / 2));
+            for (let i = 0; i < n && !b.dead; i++) {
+              const nx = b.x + (b.vx * dt) / n,
+                ny = b.y + (b.vy * dt) / n;
+              if (wallAt(nx, ny)) {
+                if (b.b >= 1) {
+                  b.dead = true;
+                  spark(b.x, b.y, b.c, 4);
+                  SFX.fizz();
+                  break;
+                }
+                const hx = wallAt(nx, b.y),
+                  hy = wallAt(b.x, ny);
+                if (hx === hy) {
+                  b.vx = -b.vx;
+                  b.vy = -b.vy;
+                } else if (hx) b.vx = -b.vx;
+                else b.vy = -b.vy;
+                b.b = 1;
+                spark(b.x, b.y, '#fff', 3);
+                SFX.bounce();
+                continue;
+              }
+              b.x = nx;
+              b.y = ny;
+              for (const u of units) {
+                if (u.state !== 'alive' || u.roll > 0 || (u === b.own && (!b.b || b.t < 0.12)))
+                  continue;
+                if ((u.x - b.x) ** 2 + (u.y - b.y) ** 2 < HITR * HITR) {
+                  b.dead = true;
+                  ko(u, b.own, b.b ? 'bank' : 'shot');
+                  break;
+                }
+              }
+            }
+            if (b.t > 3) b.dead = true;
+          }
+          bullets = bullets.filter(b => !b.dead);
+        }
+        function ko(u, by, how) {
+          if (u.state !== 'alive') return;
+          u.state = 'dead';
+          u.t = 0;
+          u.pl.deaths++;
+          boom(u.x, u.y, ['#fff', colOf(u), '#ffe04a']);
+          shake = Math.max(shake, 2.5);
+          rumble(u.ctrl, 400, 0.9);
+          if (how === 'crush') {
+            SFX.crush();
+            pop('CRUSHED', u.x, u.y - 8, '#ff6a3d');
+            return;
+          }
+          SFX.ko();
+          if (!by || by === u) {
+            pop('OOPS!', u.x, u.y - 8, '#fff');
+            return;
+          }
+          by.pl.kos++;
+          by.pl.hits++;
+          if (how === 'bank') by.pl.banks++;
+          if (solo && !by.pl.cpu) {
+            const p = how === 'bank' ? 400 : 200;
+            addScore(p);
+            pop(how === 'bank' ? 'BANK ' + p : p, u.x, u.y - 8, '#ffe04a');
+          } else pop(how === 'bank' ? 'BANK SHOT' : 'KO', u.x, u.y - 8, colOf(by));
+        }
 
-/* ---------- closing walls ---------- */
-function closing(dt){
- if(closeOff||closed>=CLOSE_MAX)return;
- const k=closed+1;
- if(!warnRing&&fightT>=CLOSE_AT+(k-1)*CLOSE_EVERY){warnRing=k;warnT=0;SFX.warn();if(k===1){bannerTxt='THE WALLS ARE CLOSING IN';bannerSub='HEAD FOR THE MIDDLE';banner=2}}
- if(!warnRing)return;
- warnT+=dt;if(warnT<WARN)return;
- for(let i=0;i<C*R;i++)if(RING[i]<=k&&!grid[i])grid[i]=2;
- closed=k;warnRing=0;SFX.slam();shake=Math.max(shake,2);
- for(const u of units)if(u.state==='alive'){const ci=cellAt(u.x,u.y);if(ci<0||grid[ci])ko(u,null,'crush');else if(boxHit(u.x,u.y)){const[x,y]=tileC(ci);u.x=x;u.y=y}}
- for(const b of bullets)if(wallAt(b.x,b.y))b.dead=true;
-}
+        /* ---------- closing walls ---------- */
+        function closing(dt) {
+          if (closeOff || closed >= CLOSE_MAX) return;
+          const k = closed + 1;
+          if (!warnRing && fightT >= CLOSE_AT + (k - 1) * CLOSE_EVERY) {
+            warnRing = k;
+            warnT = 0;
+            SFX.warn();
+            if (k === 1) {
+              bannerTxt = 'THE WALLS ARE CLOSING IN';
+              bannerSub = 'HEAD FOR THE MIDDLE';
+              banner = 2;
+            }
+          }
+          if (!warnRing) return;
+          warnT += dt;
+          if (warnT < WARN) return;
+          for (let i = 0; i < C * R; i++) if (RING[i] <= k && !grid[i]) grid[i] = 2;
+          closed = k;
+          warnRing = 0;
+          SFX.slam();
+          shake = Math.max(shake, 2);
+          for (const u of units)
+            if (u.state === 'alive') {
+              const ci = cellAt(u.x, u.y);
+              if (ci < 0 || grid[ci]) ko(u, null, 'crush');
+              else if (boxHit(u.x, u.y)) {
+                const [x, y] = tileC(ci);
+                u.x = x;
+                u.y = y;
+              }
+            }
+          for (const b of bullets) if (wallAt(b.x, b.y)) b.dead = true;
+        }
 
-/* ---------- computer players ---------- */
-/* Skill 0..1 (EASY .3, NORMAL .6, HARD .9) sets reaction time, aim error and turning speed, how often they
+        /* ---------- computer players ---------- */
+        /* Skill 0..1 (EASY .3, NORMAL .6, HARD .9) sets reaction time, aim error and turning speed, how often they
    lead a moving target, dodge or roll out of a bullet's path, strafe while shooting, duck behind cover to
    reload and try bank shots. Every decision (2-3 a second) picks one of: head for the middle (walls closing),
    take cover (reloading in the open), shoot (a rival in sight), bank shot (no sight line, but a one-bounce
    path reaches them), or hunt (follow the shortest path toward the nearest rival). */
-const N8=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.41],[1,-1,1.41],[-1,1,1.41],[-1,-1,1.41]],N4=N8.slice(0,4);
-function field(goal){ // walking distance to goal over open floor (8-way, no cutting corners)
- const d=new Float32Array(C*R).fill(1e9);if(goal<0||grid[goal])return d;d[goal]=0;const q=[goal];
- for(let h=0;h<q.length;h++){const i=q[h],c=i%C,r=i/C|0;
-  for(const[dx,dy,w]of N8){const nc=c+dx,nr=r+dy;if(nc<0||nr<0||nc>=C||nr>=R)continue;const j=nr*C+nc;if(grid[j])continue;
-   if(dx&&dy&&(grid[r*C+nc]||grid[nr*C+c]))continue;if(d[i]+w<d[j]-.01){d[j]=d[i]+w;q.push(j)}}}
- return d}
-function fatClear(x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0,m=Math.hypot(dx,dy)||1,px=-dy/m*HS,py=dx/m*HS;return los(x0+px,y0+py,x1+px,y1+py)&&los(x0-px,y0-py,x1-px,y1-py)}
-function pathDir(u,d){ // head for the furthest tile (up to 5 steps down the field) reachable in a straight line
- const ci=cellAt(u.x,u.y);if(ci<0)return[0,0];
- let cur=ci,pick=-1;
- for(let k=0;k<5;k++){let best=cur,bd=d[cur];const c=cur%C,r=cur/C|0;
-  for(const[dx,dy]of N8){const nc=c+dx,nr=r+dy;if(nc<0||nr<0||nc>=C||nr>=R)continue;const j=nr*C+nc;if(grid[j]||(dx&&dy&&(grid[r*C+nc]||grid[nr*C+c])))continue;if(d[j]<bd){bd=d[j];best=j}}
-  if(best===cur)break;cur=best;const[tx,ty]=tileC(cur);if(k===0||fatClear(u.x,u.y,tx,ty))pick=cur;else break}
- if(pick<0)pick=ci;
- const[tx,ty]=tileC(pick),dx=tx-u.x,dy=ty-u.y,m=Math.hypot(dx,dy);if(m<.6)return[0,0];return[dx/m,dy/m]}
-function centerField(){if(!cField||cFieldAt!==closed){cField=field(centerGoal);cFieldAt=closed}return cField}
-function coverCell(u,t){ // the nearest floor tile (within 7 steps) the rival can't see, away from the closing walls
- const s=cellAt(u.x,u.y);if(s<0)return-1;const seen=new Uint8Array(C*R),q=[s],dep=[0];seen[s]=1;
- for(let h=0;h<q.length;h++){const i=q[h];if(h&&RING[i]>closed+1){const[x,y]=tileC(i);if(!los(x,y,t.x,t.y))return i}
-  if(dep[h]>=7)continue;const c=i%C,r=i/C|0;for(const[dx,dy]of N4){const nc=c+dx,nr=r+dy;if(nc<0||nr<0||nc>=C||nr>=R)continue;const j=nr*C+nc;if(grid[j]||seen[j])continue;seen[j]=1;q.push(j);dep.push(dep[h]+1)}}
- return-1}
-// Follow a shot's path (one bounce, about 440 px, in the same steps a real bullet takes at 60 frames a second):
-// 1 = hits the target directly, 2 = after a bounce, 0 = misses or comes back at the shooter.
-function traceShot(x,y,a,tgt,self){
- const st=BSPD/120;let vx=Math.cos(a)*st,vy=Math.sin(a)*st,b=0;
- for(let i=0;i<320;i++){const nx=x+vx,ny=y+vy;
-  if(wallAt(nx,ny)){if(b)return 0;const hx=wallAt(nx,y),hy=wallAt(x,ny);if(hx===hy){vx=-vx;vy=-vy}else if(hx)vx=-vx;else vy=-vy;b=1;continue}
-  x=nx;y=ny;if((x-tgt.x)**2+(y-tgt.y)**2<16)return b?2:1;if(b&&(x-self.x)**2+(y-self.y)**2<64)return 0}
- return 0}
-function bankFind(u,t){let best=null,bd=9;for(let i=0;i<72;i++){const a=i/72*TAU;if(traceShot(u.x,u.y,a,t,u)===2){const d=Math.abs(angDiff(a,u.aim));if(d<bd){bd=d;best=a}}}return best}
-function decide(u){
- const ai=u.ai,sk=u.skill,was=ai.mode,wasT=ai.tgt;ai.re=.5-.3*sk+rnd(0,.15);ai.err=rnd(-1,1)*((1-sk)*.25+.05);ai.seen=false;
- const ci=cellAt(u.x,u.y),nxt=closed+1;
- const soon=!closeOff&&closed<CLOSE_MAX&&(warnRing||fightT>CLOSE_AT+(nxt-1)*CLOSE_EVERY-2.5-2*sk);
- if(soon&&ci>=0&&RING[ci]<=nxt+(sk>.5?1:0)){ai.mode='center';ai.field=centerField();ai.fieldFor=-1;return}
- let tgt=null,td=1e9;
- for(const o of units){if(o===u||o.state!=='alive')continue;let d=Math.hypot(o.x-u.x,o.y-u.y)+rnd(0,60)*(1-sk);if(d<td){td=d;tgt=o}}
- ai.tgt=tgt;ai.mx=ai.my=0;if(!tgt){ai.mode='idle';return}
- const see=los(u.x,u.y,tgt.x,tgt.y);
- if(u.ammo===0||u.rel>0){
-  if(see&&sk>.35){const cc=coverCell(u,tgt);if(cc>=0){ai.mode='cover';ai.field=field(cc);ai.fieldFor=-1;return}}
-  ai.mode='wait';return}
- if(see){
-  ai.mode='shoot';if(was!=='shoot'||wasT!==tgt){ai.sightT=0;ai.react=.75-.55*sk+rnd(0,.25)} // a moment to react before the first shot
-  if(sk>.4){if(Math.random()<.3)ai.strafe=-ai.strafe;const dx=tgt.x-u.x,dy=tgt.y-u.y,m=Math.hypot(dx,dy)||1;let sx=-dy/m*ai.strafe,sy=dx/m*ai.strafe;
-   if(boxHit(u.x+sx*8,u.y+sy*8)){ai.strafe=-ai.strafe;sx=-sx;sy=-sy}const k=(sk-.4)*1.4;ai.mx=sx*k;ai.my=sy*k;if(m<36){ai.mx-=dx/m*.6;ai.my-=dy/m*.6}}
-  return}
- if(sk>=.5&&Math.random()<sk*.8){const a=bankFind(u,tgt);if(a!=null){ai.mode='bank';ai.want=a+rnd(-1,1)*(1-sk)*.03;ai.re=.7;return}}
- ai.mode='hunt';const gi=cellAt(tgt.x,tgt.y);if(ai.fieldFor!==gi||ai.fieldAt!==closed){ai.field=field(gi);ai.fieldFor=gi;ai.fieldAt=closed}
-}
-function cpuThink(u,dt){
- const ai=u.ai,sk=u.skill;if(cpuFrozen)return{mx:0,my:0,aimA:u.aim,fire:false,roll:false};
- ai.re-=dt;ai.dodgeT-=dt;ai.fireW-=dt;
- // a bullet heading this way: after a reaction time, side-step (or roll) out of its path
- let th=null;for(const b of bullets){if(b.own===u&&!b.b)continue;const nb=b.nb||(b.nb={});if(nb[u.slot]==null)nb[u.slot]=Math.random()<.25+.7*sk;if(!nb[u.slot])continue; // not every shot is noticed
- const rx=u.x-b.x,ry=u.y-b.y,t=(rx*b.vx+ry*b.vy)/(BSPD*BSPD);if(t<=0||t>.5)continue;const cx=rx-b.vx*t,cy=ry-b.vy*t;if(cx*cx+cy*cy<64){th={b,t,cx,cy};break}}
- if(th){ai.threat+=dt;if(ai.threat>=.45-.35*sk&&ai.dodgeT<=0){
-   let px=-th.b.vy/BSPD,py=th.b.vx/BSPD;if(px*th.cx+py*th.cy<0){px=-px;py=-py}if(boxHit(u.x+px*10,u.y+py*10)){px=-px;py=-py}
-   ai.dx=px;ai.dy=py;ai.dodgeT=.32;ai.rollNow=u.rcd<=0&&th.t<.3&&Math.random()<.1+.75*sk}}
- else ai.threat=0;
- if(ai.mode==='hunt'&&ai.tgt&&ai.tgt.state==='alive'&&!ai.seen&&los(u.x,u.y,ai.tgt.x,ai.tgt.y)){ai.seen=true;ai.re=Math.min(ai.re,.4-.3*sk)}
- if(ai.tgt&&ai.tgt.state!=='alive')ai.re=Math.min(ai.re,.15);
- if(ai.re<=0)decide(u);
- let mx=ai.mx,my=ai.my,roll=false;
- if(ai.dodgeT>0){mx=ai.dx;my=ai.dy;if(ai.rollNow){roll=true;ai.rollNow=false}}
- else if((ai.mode==='hunt'||ai.mode==='center'||ai.mode==='cover')&&ai.field)[mx,my]=pathDir(u,ai.field);
- // stuck against something: try a random side-step
- if((mx||my)&&Math.hypot(u.vx,u.vy)<5&&u.roll<=0){ai.stuck+=dt;if(ai.stuck>.6){ai.stuck=0;const a=Math.random()*TAU;ai.dx=Math.cos(a);ai.dy=Math.sin(a);ai.dodgeT=.3;ai.re=Math.min(ai.re,.3)}}else ai.stuck=0;
- if(ai.mode==='shoot')ai.sightT+=dt;
- if(ai.mode==='shoot'&&ai.tgt&&ai.tgt.state==='alive'){const t=ai.tgt,lt=Math.hypot(t.x-u.x,t.y-u.y)/BSPD*sk;ai.want=Math.atan2(t.y+t.vy*lt-u.y,t.x+t.vx*lt-u.x)+ai.err}
- else if(ai.mode!=='bank'&&(mx||my))ai.want=Math.atan2(my,mx);
- const tr=(2.5+8*sk)*dt,aim=u.aim+clamp(angDiff(ai.want,u.aim),-tr,tr);
- let fire=false;
- if((ai.mode==='bank'||(ai.mode==='shoot'&&ai.sightT>=ai.react))&&Math.abs(angDiff(ai.want,aim))<.05&&u.ammo>0&&u.fcd<=0&&ai.fireW<=0&&u.roll<=0){
-  fire=true;ai.fireW=rnd(.1,.3)+(.7-.55*sk);if(ai.mode==='bank'){ai.mode='wait';ai.re=Math.min(ai.re,.35)}}
- return{mx,my,aimA:aim,fire,roll,still:false};
-}
-function inputFor(u,dt){if(u.ctrl==='cpu')return cpuThink(u,dt);if(VC.preview){u.skill=u.skill||.8;return cpuThink(u,dt)}return solo?soloIn():srcIn(u.ctrl)}
+        const N8 = [
+            [1, 0, 1],
+            [-1, 0, 1],
+            [0, 1, 1],
+            [0, -1, 1],
+            [1, 1, 1.41],
+            [1, -1, 1.41],
+            [-1, 1, 1.41],
+            [-1, -1, 1.41]
+          ],
+          N4 = N8.slice(0, 4);
+        function field(goal) {
+          // walking distance to goal over open floor (8-way, no cutting corners)
+          const d = new Float32Array(C * R).fill(1e9);
+          if (goal < 0 || grid[goal]) return d;
+          d[goal] = 0;
+          const q = [goal];
+          for (let h = 0; h < q.length; h++) {
+            const i = q[h],
+              c = i % C,
+              r = (i / C) | 0;
+            for (const [dx, dy, w] of N8) {
+              const nc = c + dx,
+                nr = r + dy;
+              if (nc < 0 || nr < 0 || nc >= C || nr >= R) continue;
+              const j = nr * C + nc;
+              if (grid[j]) continue;
+              if (dx && dy && (grid[r * C + nc] || grid[nr * C + c])) continue;
+              if (d[i] + w < d[j] - 0.01) {
+                d[j] = d[i] + w;
+                q.push(j);
+              }
+            }
+          }
+          return d;
+        }
+        function fatClear(x0, y0, x1, y1) {
+          const dx = x1 - x0,
+            dy = y1 - y0,
+            m = Math.hypot(dx, dy) || 1,
+            px = (-dy / m) * HS,
+            py = (dx / m) * HS;
+          return los(x0 + px, y0 + py, x1 + px, y1 + py) && los(x0 - px, y0 - py, x1 - px, y1 - py);
+        }
+        function pathDir(u, d) {
+          // head for the furthest tile (up to 5 steps down the field) reachable in a straight line
+          const ci = cellAt(u.x, u.y);
+          if (ci < 0) return [0, 0];
+          let cur = ci,
+            pick = -1;
+          for (let k = 0; k < 5; k++) {
+            let best = cur,
+              bd = d[cur];
+            const c = cur % C,
+              r = (cur / C) | 0;
+            for (const [dx, dy] of N8) {
+              const nc = c + dx,
+                nr = r + dy;
+              if (nc < 0 || nr < 0 || nc >= C || nr >= R) continue;
+              const j = nr * C + nc;
+              if (grid[j] || (dx && dy && (grid[r * C + nc] || grid[nr * C + c]))) continue;
+              if (d[j] < bd) {
+                bd = d[j];
+                best = j;
+              }
+            }
+            if (best === cur) break;
+            cur = best;
+            const [tx, ty] = tileC(cur);
+            if (k === 0 || fatClear(u.x, u.y, tx, ty)) pick = cur;
+            else break;
+          }
+          if (pick < 0) pick = ci;
+          const [tx, ty] = tileC(pick),
+            dx = tx - u.x,
+            dy = ty - u.y,
+            m = Math.hypot(dx, dy);
+          if (m < 0.6) return [0, 0];
+          return [dx / m, dy / m];
+        }
+        function centerField() {
+          if (!cField || cFieldAt !== closed) {
+            cField = field(centerGoal);
+            cFieldAt = closed;
+          }
+          return cField;
+        }
+        function coverCell(u, t) {
+          // the nearest floor tile (within 7 steps) the rival can't see, away from the closing walls
+          const s = cellAt(u.x, u.y);
+          if (s < 0) return -1;
+          const seen = new Uint8Array(C * R),
+            q = [s],
+            dep = [0];
+          seen[s] = 1;
+          for (let h = 0; h < q.length; h++) {
+            const i = q[h];
+            if (h && RING[i] > closed + 1) {
+              const [x, y] = tileC(i);
+              if (!los(x, y, t.x, t.y)) return i;
+            }
+            if (dep[h] >= 7) continue;
+            const c = i % C,
+              r = (i / C) | 0;
+            for (const [dx, dy] of N4) {
+              const nc = c + dx,
+                nr = r + dy;
+              if (nc < 0 || nr < 0 || nc >= C || nr >= R) continue;
+              const j = nr * C + nc;
+              if (grid[j] || seen[j]) continue;
+              seen[j] = 1;
+              q.push(j);
+              dep.push(dep[h] + 1);
+            }
+          }
+          return -1;
+        }
+        // Follow a shot's path (one bounce, about 440 px, in the same steps a real bullet takes at 60 frames a second):
+        // 1 = hits the target directly, 2 = after a bounce, 0 = misses or comes back at the shooter.
+        function traceShot(x, y, a, tgt, self) {
+          const st = BSPD / 120;
+          let vx = Math.cos(a) * st,
+            vy = Math.sin(a) * st,
+            b = 0;
+          for (let i = 0; i < 320; i++) {
+            const nx = x + vx,
+              ny = y + vy;
+            if (wallAt(nx, ny)) {
+              if (b) return 0;
+              const hx = wallAt(nx, y),
+                hy = wallAt(x, ny);
+              if (hx === hy) {
+                vx = -vx;
+                vy = -vy;
+              } else if (hx) vx = -vx;
+              else vy = -vy;
+              b = 1;
+              continue;
+            }
+            x = nx;
+            y = ny;
+            if ((x - tgt.x) ** 2 + (y - tgt.y) ** 2 < 16) return b ? 2 : 1;
+            if (b && (x - self.x) ** 2 + (y - self.y) ** 2 < 64) return 0;
+          }
+          return 0;
+        }
+        function bankFind(u, t) {
+          let best = null,
+            bd = 9;
+          for (let i = 0; i < 72; i++) {
+            const a = (i / 72) * TAU;
+            if (traceShot(u.x, u.y, a, t, u) === 2) {
+              const d = Math.abs(angDiff(a, u.aim));
+              if (d < bd) {
+                bd = d;
+                best = a;
+              }
+            }
+          }
+          return best;
+        }
+        function decide(u) {
+          const ai = u.ai,
+            sk = u.skill,
+            was = ai.mode,
+            wasT = ai.tgt;
+          ai.re = 0.5 - 0.3 * sk + rnd(0, 0.15);
+          ai.err = rnd(-1, 1) * ((1 - sk) * 0.25 + 0.05);
+          ai.seen = false;
+          const ci = cellAt(u.x, u.y),
+            nxt = closed + 1;
+          const soon =
+            !closeOff &&
+            closed < CLOSE_MAX &&
+            (warnRing || fightT > CLOSE_AT + (nxt - 1) * CLOSE_EVERY - 2.5 - 2 * sk);
+          if (soon && ci >= 0 && RING[ci] <= nxt + (sk > 0.5 ? 1 : 0)) {
+            ai.mode = 'center';
+            ai.field = centerField();
+            ai.fieldFor = -1;
+            return;
+          }
+          let tgt = null,
+            td = 1e9;
+          for (const o of units) {
+            if (o === u || o.state !== 'alive') continue;
+            let d = Math.hypot(o.x - u.x, o.y - u.y) + rnd(0, 60) * (1 - sk);
+            if (d < td) {
+              td = d;
+              tgt = o;
+            }
+          }
+          ai.tgt = tgt;
+          ai.mx = ai.my = 0;
+          if (!tgt) {
+            ai.mode = 'idle';
+            return;
+          }
+          const see = los(u.x, u.y, tgt.x, tgt.y);
+          if (u.ammo === 0 || u.rel > 0) {
+            if (see && sk > 0.35) {
+              const cc = coverCell(u, tgt);
+              if (cc >= 0) {
+                ai.mode = 'cover';
+                ai.field = field(cc);
+                ai.fieldFor = -1;
+                return;
+              }
+            }
+            ai.mode = 'wait';
+            return;
+          }
+          if (see) {
+            ai.mode = 'shoot';
+            if (was !== 'shoot' || wasT !== tgt) {
+              ai.sightT = 0;
+              ai.react = 0.75 - 0.55 * sk + rnd(0, 0.25);
+            } // a moment to react before the first shot
+            if (sk > 0.4) {
+              if (Math.random() < 0.3) ai.strafe = -ai.strafe;
+              const dx = tgt.x - u.x,
+                dy = tgt.y - u.y,
+                m = Math.hypot(dx, dy) || 1;
+              let sx = (-dy / m) * ai.strafe,
+                sy = (dx / m) * ai.strafe;
+              if (boxHit(u.x + sx * 8, u.y + sy * 8)) {
+                ai.strafe = -ai.strafe;
+                sx = -sx;
+                sy = -sy;
+              }
+              const k = (sk - 0.4) * 1.4;
+              ai.mx = sx * k;
+              ai.my = sy * k;
+              if (m < 36) {
+                ai.mx -= (dx / m) * 0.6;
+                ai.my -= (dy / m) * 0.6;
+              }
+            }
+            return;
+          }
+          if (sk >= 0.5 && Math.random() < sk * 0.8) {
+            const a = bankFind(u, tgt);
+            if (a != null) {
+              ai.mode = 'bank';
+              ai.want = a + rnd(-1, 1) * (1 - sk) * 0.03;
+              ai.re = 0.7;
+              return;
+            }
+          }
+          ai.mode = 'hunt';
+          const gi = cellAt(tgt.x, tgt.y);
+          if (ai.fieldFor !== gi || ai.fieldAt !== closed) {
+            ai.field = field(gi);
+            ai.fieldFor = gi;
+            ai.fieldAt = closed;
+          }
+        }
+        function cpuThink(u, dt) {
+          const ai = u.ai,
+            sk = u.skill;
+          if (cpuFrozen) return { mx: 0, my: 0, aimA: u.aim, fire: false, roll: false };
+          ai.re -= dt;
+          ai.dodgeT -= dt;
+          ai.fireW -= dt;
+          // a bullet heading this way: after a reaction time, side-step (or roll) out of its path
+          let th = null;
+          for (const b of bullets) {
+            if (b.own === u && !b.b) continue;
+            const nb = b.nb || (b.nb = {});
+            if (nb[u.slot] == null) nb[u.slot] = Math.random() < 0.25 + 0.7 * sk;
+            if (!nb[u.slot]) continue; // not every shot is noticed
+            const rx = u.x - b.x,
+              ry = u.y - b.y,
+              t = (rx * b.vx + ry * b.vy) / (BSPD * BSPD);
+            if (t <= 0 || t > 0.5) continue;
+            const cx = rx - b.vx * t,
+              cy = ry - b.vy * t;
+            if (cx * cx + cy * cy < 64) {
+              th = { b, t, cx, cy };
+              break;
+            }
+          }
+          if (th) {
+            ai.threat += dt;
+            if (ai.threat >= 0.45 - 0.35 * sk && ai.dodgeT <= 0) {
+              let px = -th.b.vy / BSPD,
+                py = th.b.vx / BSPD;
+              if (px * th.cx + py * th.cy < 0) {
+                px = -px;
+                py = -py;
+              }
+              if (boxHit(u.x + px * 10, u.y + py * 10)) {
+                px = -px;
+                py = -py;
+              }
+              ai.dx = px;
+              ai.dy = py;
+              ai.dodgeT = 0.32;
+              ai.rollNow = u.rcd <= 0 && th.t < 0.3 && Math.random() < 0.1 + 0.75 * sk;
+            }
+          } else ai.threat = 0;
+          if (
+            ai.mode === 'hunt' &&
+            ai.tgt &&
+            ai.tgt.state === 'alive' &&
+            !ai.seen &&
+            los(u.x, u.y, ai.tgt.x, ai.tgt.y)
+          ) {
+            ai.seen = true;
+            ai.re = Math.min(ai.re, 0.4 - 0.3 * sk);
+          }
+          if (ai.tgt && ai.tgt.state !== 'alive') ai.re = Math.min(ai.re, 0.15);
+          if (ai.re <= 0) decide(u);
+          let mx = ai.mx,
+            my = ai.my,
+            roll = false;
+          if (ai.dodgeT > 0) {
+            mx = ai.dx;
+            my = ai.dy;
+            if (ai.rollNow) {
+              roll = true;
+              ai.rollNow = false;
+            }
+          } else if (
+            (ai.mode === 'hunt' || ai.mode === 'center' || ai.mode === 'cover') &&
+            ai.field
+          )
+            [mx, my] = pathDir(u, ai.field);
+          // stuck against something: try a random side-step
+          if ((mx || my) && Math.hypot(u.vx, u.vy) < 5 && u.roll <= 0) {
+            ai.stuck += dt;
+            if (ai.stuck > 0.6) {
+              ai.stuck = 0;
+              const a = Math.random() * TAU;
+              ai.dx = Math.cos(a);
+              ai.dy = Math.sin(a);
+              ai.dodgeT = 0.3;
+              ai.re = Math.min(ai.re, 0.3);
+            }
+          } else ai.stuck = 0;
+          if (ai.mode === 'shoot') ai.sightT += dt;
+          if (ai.mode === 'shoot' && ai.tgt && ai.tgt.state === 'alive') {
+            const t = ai.tgt,
+              lt = (Math.hypot(t.x - u.x, t.y - u.y) / BSPD) * sk;
+            ai.want = Math.atan2(t.y + t.vy * lt - u.y, t.x + t.vx * lt - u.x) + ai.err;
+          } else if (ai.mode !== 'bank' && (mx || my)) ai.want = Math.atan2(my, mx);
+          const tr = (2.5 + 8 * sk) * dt,
+            aim = u.aim + clamp(angDiff(ai.want, u.aim), -tr, tr);
+          let fire = false;
+          if (
+            (ai.mode === 'bank' || (ai.mode === 'shoot' && ai.sightT >= ai.react)) &&
+            Math.abs(angDiff(ai.want, aim)) < 0.05 &&
+            u.ammo > 0 &&
+            u.fcd <= 0 &&
+            ai.fireW <= 0 &&
+            u.roll <= 0
+          ) {
+            fire = true;
+            ai.fireW = rnd(0.1, 0.3) + (0.7 - 0.55 * sk);
+            if (ai.mode === 'bank') {
+              ai.mode = 'wait';
+              ai.re = Math.min(ai.re, 0.35);
+            }
+          }
+          return { mx, my, aimA: aim, fire, roll, still: false };
+        }
+        function inputFor(u, dt) {
+          if (u.ctrl === 'cpu') return cpuThink(u, dt);
+          if (VC.preview) {
+            u.skill = u.skill || 0.8;
+            return cpuThink(u, dt);
+          }
+          return solo ? soloIn() : srcIn(u.ctrl);
+        }
 
-/* ---------- update ---------- */
-function tick(dt){
- const active=phase==='fight';
- if(active&&mode==='play'){fightT+=dt;closing(dt)}
- for(const u of units){if(u.state!=='alive'){u.t+=dt;continue}control(u,active?inputFor(u,dt):NONE,dt)}
- bulletsStep(dt);
-}
-function world(dt){
- phaseT+=dt;banner=Math.max(0,banner-dt);shake=Math.max(0,shake-dt*8);sndGap-=dt;
- if(phase==='count'){const n=3-Math.floor(phaseT/.7);if(n!==lastCount){lastCount=n;if(n>=1)SFX.beep();else{SFX.go();phase='fight';phaseT=0;fightT=0}}}
- // every human out but the round still on: the computer players finish it at double speed
- fast=phase==='fight'&&mode==='play'&&!units.some(u=>!u.pl.cpu&&u.state==='alive');
- tick(dt);if(fast)tick(dt);
- for(const p of parts){p.l-=dt;if(p.ring)p.r+=dt*(p.g||60);else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.93;p.vy*=.93}}
- parts=parts.filter(p=>p.l>0);if(parts.length>500)parts.splice(0,parts.length-500);
- for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1.2);
- if(mode!=='play')return;
- if(phase==='fight')checkEnd();else if(phase==='end'&&phaseT>2.6)resolve();
-}
-function checkEnd(){
- const live=units.filter(u=>u.state==='alive');
- if(live.length<=1)endRound(live[0]||null);else if(fightT>=TIME_UP)endRound(null);
-}
-function endRound(w){
- phase='end';phaseT=0;endWin=w;banner=2.6;bullets=[];
- if(!w){bannerTxt='DRAW!';bannerSub='NOBODY SCORES';SFX.roundLose();return}
- w.pl.wins++;w.pl.rw++;const mine=solo&&!w.pl.cpu;
- bannerTxt=mine?'YOU WIN THE ROUND':plName(w.pl)+' WINS THE ROUND';
- if(mine)addScore(500);
- if(w.pl.wins>=WIN_N){if(solo){if(mine){const b=3000*stage;addScore(b);bannerSub='MATCH WON! +'+b;SFX.matchWin()}else{bannerSub='AND TAKES THE MATCH';SFX.roundLose()}}else{bannerSub='AND TAKES THE MATCH!';SFX.roundWin()}}
- else{bannerSub=(mine?'+500   ':'')+w.pl.wins+' OF '+WIN_N;if(solo&&!mine)SFX.roundLose();else SFX.roundWin()}
- rumble(w.ctrl,300,.6);
-}
-function resolve(){
- const w=endWin;
- if(w&&w.pl.wins>=WIN_N){if(solo){if(!w.pl.cpu)nextMatch();else gameOver(w.pl)}else matchOver(w.pl)}
- else nextRound();
-}
-function joinUpdate(dt,acts){
- joinT+=dt;for(const p of players)p.hop=Math.max(0,p.hop-dt);
- for(const [src,a] of acts){
-  if(!joined(src)){if(a!=='back')joinSrc(src);continue}
-  if(a==='back'){leaveSrc(src);if(mode!=='join')return;continue}
-  if(a==='start'||(a==='fire'&&src===host().src&&joinT>.4)){beginMatch();return}
-  if(a==='fire'){const p=players.find(p=>p.src===src);p.hop=.35;SFX.hey(p.slot)}
- }
- const v=srcIn(host().src),ex=Math.abs(v.mx)>.5?Math.sign(v.mx):0,ey=Math.abs(v.my)>.5?Math.sign(v.my):0;
- if(ey&&ey!==lastEy){joinRow=clamp(joinRow+ey,0,1);SFX.tick()}
- if(ex&&ex!==lastEx){if(joinRow===0){cpuSet=(cpuSet+ex+4)%4;if(players.length<2&&cpuSet===0)cpuSet=ex>0?1:3}else mapSet=(mapSet+ex+3)%3;SFX.tick()}
- lastEx=ex;lastEy=ey;
-}
-function update(dt){
- clock+=dt;modeT+=dt;
- const acts=menuActs();
- if(mode==='title'){for(const [src,a] of acts){if(a==='back'&&goVault())return;openJoin(src);break}return}
- if(mode==='join'){joinUpdate(dt,acts);return}
- if(mode==='results'){
-  if(modeT>1)for(const [,a] of acts){if(a==='back'){if(!goVault()){mode='title';modeT=0;buildMap(0)}}else if(solo){mode='title';modeT=0;buildMap(0)}else openJoin(null,true);return}
-  if(modeT>(solo?12:45)){mode='title';modeT=0;buildMap(0)}return}
- if(mode==='play')for(const [,a] of acts){if(a==='start'){paused=!paused;break}if(paused&&a==='back'){quit();return}if(paused&&a==='fire'){paused=false;break}}
- if(paused)return;
- world(dt);
- if(mode==='over'&&modeT>5){mode='results';modeT=0}
-}
+        /* ---------- update ---------- */
+        function tick(dt) {
+          const active = phase === 'fight';
+          if (active && mode === 'play') {
+            fightT += dt;
+            closing(dt);
+          }
+          for (const u of units) {
+            if (u.state !== 'alive') {
+              u.t += dt;
+              continue;
+            }
+            control(u, active ? inputFor(u, dt) : NONE, dt);
+          }
+          bulletsStep(dt);
+        }
+        function world(dt) {
+          phaseT += dt;
+          banner = Math.max(0, banner - dt);
+          shake = Math.max(0, shake - dt * 8);
+          sndGap -= dt;
+          if (phase === 'count') {
+            const n = 3 - Math.floor(phaseT / 0.7);
+            if (n !== lastCount) {
+              lastCount = n;
+              if (n >= 1) SFX.beep();
+              else {
+                SFX.go();
+                phase = 'fight';
+                phaseT = 0;
+                fightT = 0;
+              }
+            }
+          }
+          // every human out but the round still on: the computer players finish it at double speed
+          fast =
+            phase === 'fight' &&
+            mode === 'play' &&
+            !units.some(u => !u.pl.cpu && u.state === 'alive');
+          tick(dt);
+          if (fast) tick(dt);
+          for (const p of parts) {
+            p.l -= dt;
+            if (p.ring) p.r += dt * (p.g || 60);
+            else {
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.vx *= 0.93;
+              p.vy *= 0.93;
+            }
+          }
+          parts = parts.filter(p => p.l > 0);
+          if (parts.length > 500) parts.splice(0, parts.length - 500);
+          for (const p of pops) p.t += dt;
+          pops = pops.filter(p => p.t < 1.2);
+          if (mode !== 'play') return;
+          if (phase === 'fight') checkEnd();
+          else if (phase === 'end' && phaseT > 2.6) resolve();
+        }
+        function checkEnd() {
+          const live = units.filter(u => u.state === 'alive');
+          if (live.length <= 1) endRound(live[0] || null);
+          else if (fightT >= TIME_UP) endRound(null);
+        }
+        function endRound(w) {
+          phase = 'end';
+          phaseT = 0;
+          endWin = w;
+          banner = 2.6;
+          bullets = [];
+          if (!w) {
+            bannerTxt = 'DRAW!';
+            bannerSub = 'NOBODY SCORES';
+            SFX.roundLose();
+            return;
+          }
+          w.pl.wins++;
+          w.pl.rw++;
+          const mine = solo && !w.pl.cpu;
+          bannerTxt = mine ? 'YOU WIN THE ROUND' : plName(w.pl) + ' WINS THE ROUND';
+          if (mine) addScore(500);
+          if (w.pl.wins >= WIN_N) {
+            if (solo) {
+              if (mine) {
+                const b = 3000 * stage;
+                addScore(b);
+                bannerSub = 'MATCH WON! +' + b;
+                SFX.matchWin();
+              } else {
+                bannerSub = 'AND TAKES THE MATCH';
+                SFX.roundLose();
+              }
+            } else {
+              bannerSub = 'AND TAKES THE MATCH!';
+              SFX.roundWin();
+            }
+          } else {
+            bannerSub = (mine ? '+500   ' : '') + w.pl.wins + ' OF ' + WIN_N;
+            if (solo && !mine) SFX.roundLose();
+            else SFX.roundWin();
+          }
+          rumble(w.ctrl, 300, 0.6);
+        }
+        function resolve() {
+          const w = endWin;
+          if (w && w.pl.wins >= WIN_N) {
+            if (solo) {
+              if (!w.pl.cpu) nextMatch();
+              else gameOver(w.pl);
+            } else matchOver(w.pl);
+          } else nextRound();
+        }
+        function joinUpdate(dt, acts) {
+          joinT += dt;
+          for (const p of players) p.hop = Math.max(0, p.hop - dt);
+          for (const [src, a] of acts) {
+            if (!joined(src)) {
+              if (a !== 'back') joinSrc(src);
+              continue;
+            }
+            if (a === 'back') {
+              leaveSrc(src);
+              if (mode !== 'join') return;
+              continue;
+            }
+            if (a === 'start' || (a === 'fire' && src === host().src && joinT > 0.4)) {
+              beginMatch();
+              return;
+            }
+            if (a === 'fire') {
+              const p = players.find(p => p.src === src);
+              p.hop = 0.35;
+              SFX.hey(p.slot);
+            }
+          }
+          const v = srcIn(host().src),
+            ex = Math.abs(v.mx) > 0.5 ? Math.sign(v.mx) : 0,
+            ey = Math.abs(v.my) > 0.5 ? Math.sign(v.my) : 0;
+          if (ey && ey !== lastEy) {
+            joinRow = clamp(joinRow + ey, 0, 1);
+            SFX.tick();
+          }
+          if (ex && ex !== lastEx) {
+            if (joinRow === 0) {
+              cpuSet = (cpuSet + ex + 4) % 4;
+              if (players.length < 2 && cpuSet === 0) cpuSet = ex > 0 ? 1 : 3;
+            } else mapSet = (mapSet + ex + 3) % 3;
+            SFX.tick();
+          }
+          lastEx = ex;
+          lastEy = ey;
+        }
+        function update(dt) {
+          clock += dt;
+          modeT += dt;
+          const acts = menuActs();
+          if (mode === 'title') {
+            for (const [src, a] of acts) {
+              if (a === 'back' && goVault()) return;
+              openJoin(src);
+              break;
+            }
+            return;
+          }
+          if (mode === 'join') {
+            joinUpdate(dt, acts);
+            return;
+          }
+          if (mode === 'results') {
+            if (modeT > 1)
+              for (const [, a] of acts) {
+                if (a === 'back') {
+                  if (!goVault()) {
+                    mode = 'title';
+                    modeT = 0;
+                    buildMap(0);
+                  }
+                } else if (solo) {
+                  mode = 'title';
+                  modeT = 0;
+                  buildMap(0);
+                } else openJoin(null, true);
+                return;
+              }
+            if (modeT > (solo ? 12 : 45)) {
+              mode = 'title';
+              modeT = 0;
+              buildMap(0);
+            }
+            return;
+          }
+          if (mode === 'play')
+            for (const [, a] of acts) {
+              if (a === 'start') {
+                paused = !paused;
+                break;
+              }
+              if (paused && a === 'back') {
+                quit();
+                return;
+              }
+              if (paused && a === 'fire') {
+                paused = false;
+                break;
+              }
+            }
+          if (paused) return;
+          world(dt);
+          if (mode === 'over' && modeT > 5) {
+            mode = 'results';
+            modeT = 0;
+          }
+        }
 
-/* ---------- drawing ---------- */
-function drawArena(dim){
- ctx.fillStyle=map.floor;ctx.fillRect(OX,OY,AW,AH);
- ctx.fillStyle=map.grid;for(let c=1;c<C;c++)ctx.fillRect(OX+c*T,OY,1,AH);for(let r=1;r<R;r++)ctx.fillRect(OX,OY+r*T,AW,1);
- const glow=.55+.35*Math.sin(clock*3),blink=(clock*8|0)%2;
- if(warnRing){ctx.fillStyle=blink?'#ff3d5a66':'#ff3d5a22';for(let i=0;i<C*R;i++)if(!grid[i]&&RING[i]<=warnRing){const c=i%C,r=i/C|0;ctx.fillRect(OX+c*T,OY+r*T,T,T)}}
- const wl=(c,r)=>c<0||r<0||c>=C||r>=R||grid[r*C+c]>0;
- for(let i=0;i<C*R;i++){if(!grid[i])continue;const c=i%C,r=i/C|0,x=OX+c*T,y=OY+r*T,cl=grid[i]===2;
-  ctx.fillStyle=cl?'#2a0c14':map.wall;ctx.fillRect(x,y,T,T);if(!wl(c,r-1)){ctx.fillStyle=cl?'#5a1a20':map.top;ctx.fillRect(x,y,T,3)}}
- ctx.globalAlpha=dim?.5:glow;
- for(let i=0;i<C*R;i++){if(!grid[i])continue;const c=i%C,r=i/C|0,x=OX+c*T,y=OY+r*T;ctx.fillStyle=grid[i]===2?'#ff6a3d':map.edge;
-  if(!wl(c,r-1))ctx.fillRect(x,y,T,1);if(!wl(c,r+1))ctx.fillRect(x,y+T-1,T,1);if(!wl(c-1,r))ctx.fillRect(x,y,1,T);if(!wl(c+1,r))ctx.fillRect(x+T-1,y,1,T)}
- ctx.globalAlpha=1;
-}
-function drawUnit(u){
- if(u.state!=='alive')return;
- ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(u.x,u.y+3,5,3,0,0,TAU);ctx.fill();
- if(u.moving&&u.roll<=0){const s=Math.sin(u.walk*18)*2,px=-Math.sin(u.aim),py=Math.cos(u.aim),fx=Math.cos(u.aim),fy=Math.sin(u.aim);ctx.fillStyle=SLOTS[u.slot].D;
-  ctx.fillRect(u.x+px*3+fx*s-1,u.y+py*3+fy*s-1,2,2);ctx.fillRect(u.x-px*3-fx*s-1,u.y-py*3-fy*s-1,2,2)}
- const img=u.flash>0?SPR.flash:SPR.gun[u.slot];
- if(u.roll>0){ctx.globalAlpha=.85;sprO(img,u.x,u.y,u.aim+(1-u.roll/ROLL_T)*TAU,5.5,5.5,.8);ctx.globalAlpha=1}else sprO(img,u.x,u.y,u.aim,5.5,5.5);
- const human=!u.pl.cpu;
- if(human&&u.roll<=0){ctx.fillStyle=colOf(u);ctx.globalAlpha=.55;for(let k=0;k<3;k++){const d=11+k*4;ctx.fillRect(u.x+Math.cos(u.aim)*d-.5,u.y+Math.sin(u.aim)*d-.5,1,1)}ctx.globalAlpha=1}
- if(human&&!solo){ctx.fillStyle=colOf(u);ctx.beginPath();ctx.moveTo(u.x-3,u.y-13);ctx.lineTo(u.x+3,u.y-13);ctx.lineTo(u.x,u.y-9);ctx.fill()}
- // clip under the gunner: three pips, or a reload bar
- if(u.rel>0){ctx.fillStyle='#0009';ctx.fillRect(u.x-5,u.y+7,10,2);ctx.fillStyle='#ffe04a';ctx.fillRect(u.x-5,u.y+7,10*(1-u.rel/RELOAD),2)}
- else for(let k=0;k<AMMO;k++){ctx.fillStyle=k<u.ammo?'#fff':'#ffffff30';ctx.fillRect(u.x-4+k*3,u.y+7,2,2)}
-}
-function drawBullets(){
- ctx.lineWidth=2;ctx.lineCap='round';
- for(const b of bullets){const k=.035;ctx.strokeStyle=b.c;ctx.globalAlpha=.75;ctx.beginPath();ctx.moveTo(b.x-b.vx*k,b.y-b.vy*k);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.globalAlpha=1;
-  ctx.fillStyle=b.b?'#ffe04a':'#fff';ctx.fillRect(b.x-1.5,b.y-1.5,3,3)}
- ctx.lineCap='butt';
-}
-function hud(){
- const inPlay=mode==='play'||mode==='over';
- if(solo||!inPlay){
-  if((clock*2|0)%2===0||mode!=='play')txt('1UP',8,3,'#ff3d7f');txt(String(score).padStart(2,'0'),64,13,'#fff','right');
-  txt('HIGH SCORE',W/2,3,'#ff3d7f','center');txt(String(hi),W/2,13,'#fff','center');
-  if(!inPlay)return;
-  txt('MATCH '+stage,W-8,3,'#ffe04a','right');txt(map.name,W-8,13,'#8a84c0','right');
-  roster.forEach((pl,i)=>{const x=8+i*78,c=SLOTS[pl.slot],n=plName(pl);txt(n,x,27,c.B);pips(pl,x+n.length*8+6,30)});
-  return;
- }
- roster.forEach((pl,i)=>{const x=8+i*78,c=SLOTS[pl.slot];txt(plName(pl),x,3,c.B);
-  if(champ===pl||(endWin&&endWin.pl===pl&&phase==='end'))txt('*',x+plName(pl).length*8+2,3,'#fff');pips(pl,x+3,18)});
- txt(map.name+'  ROUND '+round,W/2,28,'#8a84c0','center');
-}
-function pips(pl,x,y){const c=SLOTS[pl.slot];for(let k=0;k<WIN_N;k++){if(k<pl.wins)circ(x+k*7,y,2.5,c.B);else{ctx.strokeStyle=c.D;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x+k*7,y,2.5,0,TAU);ctx.stroke()}}}
-function drawTitle(){
- drawArena(true);ctx.fillStyle='#07051ad8';ctx.fillRect(OX,OY,AW,AH);
- for(let i=0;i<4;i++){const[c,r]=SPAWN[i],x=OX+c*T+4,y=OY+r*T+4;sprO(SPR.gun[i],x,y,Math.atan2(CY-y,CX-x)+Math.sin(clock*1.7+i)*.6,5.5,5.5)}
- txtS('CORNERED',W/2,44,'#5ff6ff','center',F16,'#b0127a');
- txt('ONE HIT AND YOU ARE OUT',W/2,66,'#ffa0c4','center');
- [['3 SHOTS, THEN A RELOAD','#ffe04a'],['SHOTS BOUNCE OFF WALLS ONCE','#5ff6ff'],['ROLL TO DIVE THROUGH FIRE','#3ee07f'],['SLOW ROUNDS: WALLS CLOSE IN','#ff6a3d']].forEach(([s,c],i)=>{const y=84+i*13;ctx.fillStyle=c;ctx.fillRect(58,y+2,4,4);txt(s,68,y,'#ece8ff')});
- txt('KO 200   BANK-SHOT KO 400   ROUND 500',W/2,142,'#8a84c0','center');
- if((clock*1.6|0)%2===0)txt(pad?'PRESS START OR A':touch?'TAP TO START':'PRESS SPACE OR ENTER',W/2,162,'#ffe04a','center');
- txt('1-4 PLAYERS: EVERY CONTROLLER JOINS',W/2,180,'#3ee07f','center');
- txt(ctlLine(),W/2,196,'#b9b1ee','center');
- txt('FIRST TO '+WIN_N+' ROUNDS TAKES THE MATCH',W/2,226,'#7f78c8','center');
-}
-const srcLabel=s=>s[0]==='p'?'PAD '+(+s.slice(1)+1):touch&&s==='kA'?'TOUCH':joined('kA')&&joined('kB')?(s==='kA'?'WASD':'ARROWS'):'KEYBOARD';
-const srcPrompt=s=>s[0]==='p'?'HOST: PRESS START':touch&&s==='kA'?'HOST: TAP':s==='kB'?'HOST: / OR ENTER':'HOST: SPACE OR ENTER';
-function drawJoin(){
- txtS("WHO'S PLAYING?",W/2,6,'#5ff6ff','center',F16,'#b0127a');
- for(let i=0;i<4;i++){const x=8+i*78,y=30,p=players.find(p=>p.slot===i),c=SLOTS[i];
-  ctx.fillStyle=p?'#1a1040':'#0d0a24';ctx.fillRect(x,y,70,92);ctx.strokeStyle=p?c.B:'#3a3470';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,69,91);
-  txt(c.n,x+35,y+6,p?c.B:'#5a5490','center');
-  if(p){sprO(SPR.gun[i],x+35,y+40-Math.sin(Math.min(1,p.hop/.35)*Math.PI)*8,clock*1.5+i,5.5,5.5,2);txt(srcLabel(p.src),x+35,y+62,'#ece8ff','center');txt(p===host()?'HOST':'READY',x+35,y+76,p===host()?'#ffe04a':'#3ee07f','center')}
-  else if((clock*1.6+i*.3|0)%2===0){txt('PRESS',x+35,y+30,'#8a84c0','center');txt(pad?'A':'FIRE',x+35,y+44,'#8a84c0','center');txt('TO JOIN',x+35,y+58,'#8a84c0','center')}}
- const one=players.length<2;
- txt(one?'1 PLAYER: THE LADDER - BEAT 3 CPU RIVALS':'MATCH: FIRST TO '+WIN_N+' ROUNDS',W/2,130,'#5ff6ff','center');
- const rows=[['CPU RIVALS',players.length>3?'NO ROOM':CPUN[one?Math.max(1,cpuSet):cpuSet]],['MAP',MAPN[mapSet]]];
- rows.forEach(([a,b],i)=>{const y=146+i*12,on=joinRow===i;txt((on?'> ':'  ')+a,40,y,on?'#ffe04a':'#8a84c0');txt('< '+b+' >',W-40,y,on?'#fff':'#8a84c0','right')});
- txt(one?'MORE PLAYERS? PRESS A ON A CONTROLLER, OR /':'HOST: UP/DOWN PICK, LEFT/RIGHT CHANGE',W/2,176,'#7f78c8','center');
- if((clock*1.6|0)%2===0)txt(players.length?(srcPrompt(host().src)+' TO START'):'',W/2,198,'#ffe04a','center');
- txt(pad?'B: LEAVE   ESC: BACK':'ESC: BACK TO TITLE',W/2,218,'#8a84c0','center');
-}
-function drawResults(){
- if(solo){
-  txtS('RESULTS',W/2,40,'#ff3d7f','center',F16);const m=roster[0];
-  [['SHOTS FIRED',m.shots],['KNOCKOUTS',m.kos],['ACCURACY',(m.shots?Math.round(m.hits/m.shots*100):0)+'%'],['BANK-SHOT KOS',m.banks],['ROUNDS WON',m.rw],['MATCHES WON',Math.max(0,stage-1)],['FINAL SCORE',score]]
-   .forEach(([a,b],i)=>{txt(a,56,70+i*16,'#ece8ff');txt(String(b),W-56,70+i*16,'#ffe04a','right')});
- }else{
-  txtS('FINAL STANDINGS',W/2,20,'#5ff6ff','center',F16,'#b0127a');
-  const rs=roster.slice().sort((a,b)=>b.wins-a.wins||b.kos-a.kos||a.deaths-b.deaths);
-  ['WINS','KOS','ACC','BANK'].forEach((h,i)=>txt(h,130+i*52,50,'#8a84c0','center'));
-  rs.forEach((pl,i)=>{const y=68+i*20,c=SLOTS[pl.slot];sprO(SPR.gun[pl.slot],30,y+3,0,5.5,5.5);txt(plName(pl),44,y,c.B);
-   [pl.wins,pl.kos,(pl.shots?Math.round(pl.hits/pl.shots*100):0)+'%',pl.banks].forEach((v,k)=>txt(String(v),130+k*52,y,k===0?'#fff':'#ece8ff','center'));if(pl===champ)txt('CHAMP',W-8,y,'#ffe04a','right')});
- }
- if(modeT>1&&(clock*1.6|0)%2===0)txt(solo?(pad?'PRESS A':'PRESS SPACE OR TAP'):(pad?'A: REMATCH   B: QUIT':'SPACE: REMATCH   ESC: QUIT'),W/2,H-36,'#ffe04a','center');
-}
-function draw(){
- ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=false;
- ctx.fillStyle='#07051a';ctx.fillRect(0,0,W,H);
- if(mode==='title'){drawTitle();hud()}
- else if(mode==='join')drawJoin();
- else if(mode==='results'){drawResults();hud()}
- else scene();
- if(VC.padMsg>0)txt(VC.padMsgTxt,W/2,H-7,'#3ee07f','center');
-}
-function scene(){
- ctx.save();if(shake>0&&!paused)ctx.translate(rnd(-shake,shake)*.5,rnd(-shake,shake)*.5);
- drawArena(false);
- for(const u of units)drawUnit(u);
- drawBullets();
- for(const p of parts){ctx.globalAlpha=Math.min(1,p.l*3);if(p.ring){ctx.strokeStyle=p.c;ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.stroke()}else{ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)}}ctx.globalAlpha=1;
- for(const p of pops)txt(p.s,p.x,p.y-6-p.t*10,p.c,'center');
- if(phase==='count')for(const u of units)txt(plName(u.pl),u.x,u.y-20,colOf(u),'center');
- ctx.restore();
- if(phase==='count'&&mode==='play'){const n=3-Math.floor(phaseT/.7);txtS(String(Math.max(1,n)),W/2,CY-8,'#fff','center',F16)}
- else if(phase==='fight'&&fightT<.6)txtS('GO!',W/2,CY-8,'#3ee07f','center',F16);
- if(fast&&(clock*2|0)%2)txt('FAST FORWARD',W/2,H-7,'#8a84c0','center');
- if(banner>0&&mode==='play'){const end=phase==='end',y=end?CY-24:CY-44;ctx.fillStyle='#000b';ctx.fillRect(0,y-6,W,36);txt(bannerTxt,W/2,y,end&&endWin?colOf(endWin):'#ffe04a','center');txt(bannerSub,W/2,y+14,'#ece8ff','center')}
- if(mode==='over'){ctx.fillStyle='#000c';ctx.fillRect(0,CY-40,W,80);
-  if(champ){txtS('CHAMPION!',W/2,CY-30,'#ffe04a','center',F16);sprO(SPR.gun[champ.slot],W/2,CY+4,clock*3,5.5,5.5,2);txt(plName(champ)+' TAKES THE MATCH',W/2,CY+22,SLOTS[champ.slot].B,'center')}
-  else{txtS('GAME OVER',W/2,CY-16,'#5ff6ff','center',F16);if(lostTo)txt(plName(lostTo)+' TOOK THE MATCH',W/2,CY+8,SLOTS[lostTo.slot].B,'center')}}
- if(paused){ctx.fillStyle='#000b';ctx.fillRect(0,0,W,H);txtS('PAUSED',W/2,CY-30,'#ffe04a','center',F16);txt(pad?'A OR START: RESUME':'P, SPACE OR TAP: RESUME',W/2,CY,'#ece8ff','center');txt(pad?'B: QUIT TO TITLE':'ESC: QUIT TO TITLE',W/2,CY+16,'#8a84c0','center')}
- hud();
-}
+        /* ---------- drawing ---------- */
+        function drawArena(dim) {
+          ctx.fillStyle = map.floor;
+          ctx.fillRect(OX, OY, AW, AH);
+          ctx.fillStyle = map.grid;
+          for (let c = 1; c < C; c++) ctx.fillRect(OX + c * T, OY, 1, AH);
+          for (let r = 1; r < R; r++) ctx.fillRect(OX, OY + r * T, AW, 1);
+          const glow = 0.55 + 0.35 * Math.sin(clock * 3),
+            blink = ((clock * 8) | 0) % 2;
+          if (warnRing) {
+            ctx.fillStyle = blink ? '#ff3d5a66' : '#ff3d5a22';
+            for (let i = 0; i < C * R; i++)
+              if (!grid[i] && RING[i] <= warnRing) {
+                const c = i % C,
+                  r = (i / C) | 0;
+                ctx.fillRect(OX + c * T, OY + r * T, T, T);
+              }
+          }
+          const wl = (c, r) => c < 0 || r < 0 || c >= C || r >= R || grid[r * C + c] > 0;
+          for (let i = 0; i < C * R; i++) {
+            if (!grid[i]) continue;
+            const c = i % C,
+              r = (i / C) | 0,
+              x = OX + c * T,
+              y = OY + r * T,
+              cl = grid[i] === 2;
+            ctx.fillStyle = cl ? '#2a0c14' : map.wall;
+            ctx.fillRect(x, y, T, T);
+            if (!wl(c, r - 1)) {
+              ctx.fillStyle = cl ? '#5a1a20' : map.top;
+              ctx.fillRect(x, y, T, 3);
+            }
+          }
+          ctx.globalAlpha = dim ? 0.5 : glow;
+          for (let i = 0; i < C * R; i++) {
+            if (!grid[i]) continue;
+            const c = i % C,
+              r = (i / C) | 0,
+              x = OX + c * T,
+              y = OY + r * T;
+            ctx.fillStyle = grid[i] === 2 ? '#ff6a3d' : map.edge;
+            if (!wl(c, r - 1)) ctx.fillRect(x, y, T, 1);
+            if (!wl(c, r + 1)) ctx.fillRect(x, y + T - 1, T, 1);
+            if (!wl(c - 1, r)) ctx.fillRect(x, y, 1, T);
+            if (!wl(c + 1, r)) ctx.fillRect(x + T - 1, y, 1, T);
+          }
+          ctx.globalAlpha = 1;
+        }
+        function drawUnit(u) {
+          if (u.state !== 'alive') return;
+          ctx.fillStyle = '#0009';
+          ctx.beginPath();
+          ctx.ellipse(u.x, u.y + 3, 5, 3, 0, 0, TAU);
+          ctx.fill();
+          if (u.moving && u.roll <= 0) {
+            const s = Math.sin(u.walk * 18) * 2,
+              px = -Math.sin(u.aim),
+              py = Math.cos(u.aim),
+              fx = Math.cos(u.aim),
+              fy = Math.sin(u.aim);
+            ctx.fillStyle = SLOTS[u.slot].D;
+            ctx.fillRect(u.x + px * 3 + fx * s - 1, u.y + py * 3 + fy * s - 1, 2, 2);
+            ctx.fillRect(u.x - px * 3 - fx * s - 1, u.y - py * 3 - fy * s - 1, 2, 2);
+          }
+          const img = u.flash > 0 ? SPR.flash : SPR.gun[u.slot];
+          if (u.roll > 0) {
+            ctx.globalAlpha = 0.85;
+            sprO(img, u.x, u.y, u.aim + (1 - u.roll / ROLL_T) * TAU, 5.5, 5.5, 0.8);
+            ctx.globalAlpha = 1;
+          } else sprO(img, u.x, u.y, u.aim, 5.5, 5.5);
+          const human = !u.pl.cpu;
+          if (human && u.roll <= 0) {
+            ctx.fillStyle = colOf(u);
+            ctx.globalAlpha = 0.55;
+            for (let k = 0; k < 3; k++) {
+              const d = 11 + k * 4;
+              ctx.fillRect(u.x + Math.cos(u.aim) * d - 0.5, u.y + Math.sin(u.aim) * d - 0.5, 1, 1);
+            }
+            ctx.globalAlpha = 1;
+          }
+          if (human && !solo) {
+            ctx.fillStyle = colOf(u);
+            ctx.beginPath();
+            ctx.moveTo(u.x - 3, u.y - 13);
+            ctx.lineTo(u.x + 3, u.y - 13);
+            ctx.lineTo(u.x, u.y - 9);
+            ctx.fill();
+          }
+          // clip under the gunner: three pips, or a reload bar
+          if (u.rel > 0) {
+            ctx.fillStyle = '#0009';
+            ctx.fillRect(u.x - 5, u.y + 7, 10, 2);
+            ctx.fillStyle = '#ffe04a';
+            ctx.fillRect(u.x - 5, u.y + 7, 10 * (1 - u.rel / RELOAD), 2);
+          } else
+            for (let k = 0; k < AMMO; k++) {
+              ctx.fillStyle = k < u.ammo ? '#fff' : '#ffffff30';
+              ctx.fillRect(u.x - 4 + k * 3, u.y + 7, 2, 2);
+            }
+        }
+        function drawBullets() {
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          for (const b of bullets) {
+            const k = 0.035;
+            ctx.strokeStyle = b.c;
+            ctx.globalAlpha = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(b.x - b.vx * k, b.y - b.vy * k);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = b.b ? '#ffe04a' : '#fff';
+            ctx.fillRect(b.x - 1.5, b.y - 1.5, 3, 3);
+          }
+          ctx.lineCap = 'butt';
+        }
+        function hud() {
+          const inPlay = mode === 'play' || mode === 'over';
+          if (solo || !inPlay) {
+            if (((clock * 2) | 0) % 2 === 0 || mode !== 'play') txt('1UP', 8, 3, '#ff3d7f');
+            txt(String(score).padStart(2, '0'), 64, 13, '#fff', 'right');
+            txt('HIGH SCORE', W / 2, 3, '#ff3d7f', 'center');
+            txt(String(hi), W / 2, 13, '#fff', 'center');
+            if (!inPlay) return;
+            txt('MATCH ' + stage, W - 8, 3, '#ffe04a', 'right');
+            txt(map.name, W - 8, 13, '#8a84c0', 'right');
+            roster.forEach((pl, i) => {
+              const x = 8 + i * 78,
+                c = SLOTS[pl.slot],
+                n = plName(pl);
+              txt(n, x, 27, c.B);
+              pips(pl, x + n.length * 8 + 6, 30);
+            });
+            return;
+          }
+          roster.forEach((pl, i) => {
+            const x = 8 + i * 78,
+              c = SLOTS[pl.slot];
+            txt(plName(pl), x, 3, c.B);
+            if (champ === pl || (endWin && endWin.pl === pl && phase === 'end'))
+              txt('*', x + plName(pl).length * 8 + 2, 3, '#fff');
+            pips(pl, x + 3, 18);
+          });
+          txt(map.name + '  ROUND ' + round, W / 2, 28, '#8a84c0', 'center');
+        }
+        function pips(pl, x, y) {
+          const c = SLOTS[pl.slot];
+          for (let k = 0; k < WIN_N; k++) {
+            if (k < pl.wins) circ(x + k * 7, y, 2.5, c.B);
+            else {
+              ctx.strokeStyle = c.D;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.arc(x + k * 7, y, 2.5, 0, TAU);
+              ctx.stroke();
+            }
+          }
+        }
+        function drawTitle() {
+          drawArena(true);
+          ctx.fillStyle = '#07051ad8';
+          ctx.fillRect(OX, OY, AW, AH);
+          for (let i = 0; i < 4; i++) {
+            const [c, r] = SPAWN[i],
+              x = OX + c * T + 4,
+              y = OY + r * T + 4;
+            sprO(
+              SPR.gun[i],
+              x,
+              y,
+              Math.atan2(CY - y, CX - x) + Math.sin(clock * 1.7 + i) * 0.6,
+              5.5,
+              5.5
+            );
+          }
+          txtS('CORNERED', W / 2, 44, '#5ff6ff', 'center', F16, '#b0127a');
+          txt('ONE HIT AND YOU ARE OUT', W / 2, 66, '#ffa0c4', 'center');
+          [
+            ['3 SHOTS, THEN A RELOAD', '#ffe04a'],
+            ['SHOTS BOUNCE OFF WALLS ONCE', '#5ff6ff'],
+            ['ROLL TO DIVE THROUGH FIRE', '#3ee07f'],
+            ['SLOW ROUNDS: WALLS CLOSE IN', '#ff6a3d']
+          ].forEach(([s, c], i) => {
+            const y = 84 + i * 13;
+            ctx.fillStyle = c;
+            ctx.fillRect(58, y + 2, 4, 4);
+            txt(s, 68, y, '#ece8ff');
+          });
+          txt('KO 200   BANK-SHOT KO 400   ROUND 500', W / 2, 142, '#8a84c0', 'center');
+          if (((clock * 1.6) | 0) % 2 === 0)
+            txt(
+              pad ? 'PRESS START OR A' : touch ? 'TAP TO START' : 'PRESS SPACE OR ENTER',
+              W / 2,
+              162,
+              '#ffe04a',
+              'center'
+            );
+          txt('1-4 PLAYERS: EVERY CONTROLLER JOINS', W / 2, 180, '#3ee07f', 'center');
+          txt(ctlLine(), W / 2, 196, '#b9b1ee', 'center');
+          txt('FIRST TO ' + WIN_N + ' ROUNDS TAKES THE MATCH', W / 2, 226, '#7f78c8', 'center');
+        }
+        const srcLabel = s =>
+          s[0] === 'p'
+            ? 'PAD ' + (+s.slice(1) + 1)
+            : touch && s === 'kA'
+              ? 'TOUCH'
+              : joined('kA') && joined('kB')
+                ? s === 'kA'
+                  ? 'WASD'
+                  : 'ARROWS'
+                : 'KEYBOARD';
+        const srcPrompt = s =>
+          s[0] === 'p'
+            ? 'HOST: PRESS START'
+            : touch && s === 'kA'
+              ? 'HOST: TAP'
+              : s === 'kB'
+                ? 'HOST: / OR ENTER'
+                : 'HOST: SPACE OR ENTER';
+        function drawJoin() {
+          txtS("WHO'S PLAYING?", W / 2, 6, '#5ff6ff', 'center', F16, '#b0127a');
+          for (let i = 0; i < 4; i++) {
+            const x = 8 + i * 78,
+              y = 30,
+              p = players.find(p => p.slot === i),
+              c = SLOTS[i];
+            ctx.fillStyle = p ? '#1a1040' : '#0d0a24';
+            ctx.fillRect(x, y, 70, 92);
+            ctx.strokeStyle = p ? c.B : '#3a3470';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x + 0.5, y + 0.5, 69, 91);
+            txt(c.n, x + 35, y + 6, p ? c.B : '#5a5490', 'center');
+            if (p) {
+              sprO(
+                SPR.gun[i],
+                x + 35,
+                y + 40 - Math.sin(Math.min(1, p.hop / 0.35) * Math.PI) * 8,
+                clock * 1.5 + i,
+                5.5,
+                5.5,
+                2
+              );
+              txt(srcLabel(p.src), x + 35, y + 62, '#ece8ff', 'center');
+              txt(
+                p === host() ? 'HOST' : 'READY',
+                x + 35,
+                y + 76,
+                p === host() ? '#ffe04a' : '#3ee07f',
+                'center'
+              );
+            } else if (((clock * 1.6 + i * 0.3) | 0) % 2 === 0) {
+              txt('PRESS', x + 35, y + 30, '#8a84c0', 'center');
+              txt(pad ? 'A' : 'FIRE', x + 35, y + 44, '#8a84c0', 'center');
+              txt('TO JOIN', x + 35, y + 58, '#8a84c0', 'center');
+            }
+          }
+          const one = players.length < 2;
+          txt(
+            one
+              ? '1 PLAYER: THE LADDER - BEAT 3 CPU RIVALS'
+              : 'MATCH: FIRST TO ' + WIN_N + ' ROUNDS',
+            W / 2,
+            130,
+            '#5ff6ff',
+            'center'
+          );
+          const rows = [
+            [
+              'CPU RIVALS',
+              players.length > 3 ? 'NO ROOM' : CPUN[one ? Math.max(1, cpuSet) : cpuSet]
+            ],
+            ['MAP', MAPN[mapSet]]
+          ];
+          rows.forEach(([a, b], i) => {
+            const y = 146 + i * 12,
+              on = joinRow === i;
+            txt((on ? '> ' : '  ') + a, 40, y, on ? '#ffe04a' : '#8a84c0');
+            txt('< ' + b + ' >', W - 40, y, on ? '#fff' : '#8a84c0', 'right');
+          });
+          txt(
+            one
+              ? 'MORE PLAYERS? PRESS A ON A CONTROLLER, OR /'
+              : 'HOST: UP/DOWN PICK, LEFT/RIGHT CHANGE',
+            W / 2,
+            176,
+            '#7f78c8',
+            'center'
+          );
+          if (((clock * 1.6) | 0) % 2 === 0)
+            txt(
+              players.length ? srcPrompt(host().src) + ' TO START' : '',
+              W / 2,
+              198,
+              '#ffe04a',
+              'center'
+            );
+          txt(pad ? 'B: LEAVE   ESC: BACK' : 'ESC: BACK TO TITLE', W / 2, 218, '#8a84c0', 'center');
+        }
+        function drawResults() {
+          if (solo) {
+            txtS('RESULTS', W / 2, 40, '#ff3d7f', 'center', F16);
+            const m = roster[0];
+            [
+              ['SHOTS FIRED', m.shots],
+              ['KNOCKOUTS', m.kos],
+              ['ACCURACY', (m.shots ? Math.round((m.hits / m.shots) * 100) : 0) + '%'],
+              ['BANK-SHOT KOS', m.banks],
+              ['ROUNDS WON', m.rw],
+              ['MATCHES WON', Math.max(0, stage - 1)],
+              ['FINAL SCORE', score]
+            ].forEach(([a, b], i) => {
+              txt(a, 56, 70 + i * 16, '#ece8ff');
+              txt(String(b), W - 56, 70 + i * 16, '#ffe04a', 'right');
+            });
+          } else {
+            txtS('FINAL STANDINGS', W / 2, 20, '#5ff6ff', 'center', F16, '#b0127a');
+            const rs = roster
+              .slice()
+              .sort((a, b) => b.wins - a.wins || b.kos - a.kos || a.deaths - b.deaths);
+            ['WINS', 'KOS', 'ACC', 'BANK'].forEach((h, i) =>
+              txt(h, 130 + i * 52, 50, '#8a84c0', 'center')
+            );
+            rs.forEach((pl, i) => {
+              const y = 68 + i * 20,
+                c = SLOTS[pl.slot];
+              sprO(SPR.gun[pl.slot], 30, y + 3, 0, 5.5, 5.5);
+              txt(plName(pl), 44, y, c.B);
+              [
+                pl.wins,
+                pl.kos,
+                (pl.shots ? Math.round((pl.hits / pl.shots) * 100) : 0) + '%',
+                pl.banks
+              ].forEach((v, k) =>
+                txt(String(v), 130 + k * 52, y, k === 0 ? '#fff' : '#ece8ff', 'center')
+              );
+              if (pl === champ) txt('CHAMP', W - 8, y, '#ffe04a', 'right');
+            });
+          }
+          if (modeT > 1 && ((clock * 1.6) | 0) % 2 === 0)
+            txt(
+              solo
+                ? pad
+                  ? 'PRESS A'
+                  : 'PRESS SPACE OR TAP'
+                : pad
+                  ? 'A: REMATCH   B: QUIT'
+                  : 'SPACE: REMATCH   ESC: QUIT',
+              W / 2,
+              H - 36,
+              '#ffe04a',
+              'center'
+            );
+        }
+        function draw() {
+          ctx.setTransform(S, 0, 0, S, 0, 0);
+          ctx.imageSmoothingEnabled = false;
+          ctx.fillStyle = '#07051a';
+          ctx.fillRect(0, 0, W, H);
+          if (mode === 'title') {
+            drawTitle();
+            hud();
+          } else if (mode === 'join') drawJoin();
+          else if (mode === 'results') {
+            drawResults();
+            hud();
+          } else scene();
+          if (VC.padMsg > 0) txt(VC.padMsgTxt, W / 2, H - 7, '#3ee07f', 'center');
+        }
+        function scene() {
+          ctx.save();
+          if (shake > 0 && !paused)
+            ctx.translate(rnd(-shake, shake) * 0.5, rnd(-shake, shake) * 0.5);
+          drawArena(false);
+          for (const u of units) drawUnit(u);
+          drawBullets();
+          for (const p of parts) {
+            ctx.globalAlpha = Math.min(1, p.l * 3);
+            if (p.ring) {
+              ctx.strokeStyle = p.c;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, TAU);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = p.c;
+              ctx.fillRect(p.x, p.y, p.s, p.s);
+            }
+          }
+          ctx.globalAlpha = 1;
+          for (const p of pops) txt(p.s, p.x, p.y - 6 - p.t * 10, p.c, 'center');
+          if (phase === 'count')
+            for (const u of units) txt(plName(u.pl), u.x, u.y - 20, colOf(u), 'center');
+          ctx.restore();
+          if (phase === 'count' && mode === 'play') {
+            const n = 3 - Math.floor(phaseT / 0.7);
+            txtS(String(Math.max(1, n)), W / 2, CY - 8, '#fff', 'center', F16);
+          } else if (phase === 'fight' && fightT < 0.6)
+            txtS('GO!', W / 2, CY - 8, '#3ee07f', 'center', F16);
+          if (fast && ((clock * 2) | 0) % 2) txt('FAST FORWARD', W / 2, H - 7, '#8a84c0', 'center');
+          if (banner > 0 && mode === 'play') {
+            const end = phase === 'end',
+              y = end ? CY - 24 : CY - 44;
+            ctx.fillStyle = '#000b';
+            ctx.fillRect(0, y - 6, W, 36);
+            txt(bannerTxt, W / 2, y, end && endWin ? colOf(endWin) : '#ffe04a', 'center');
+            txt(bannerSub, W / 2, y + 14, '#ece8ff', 'center');
+          }
+          if (mode === 'over') {
+            ctx.fillStyle = '#000c';
+            ctx.fillRect(0, CY - 40, W, 80);
+            if (champ) {
+              txtS('CHAMPION!', W / 2, CY - 30, '#ffe04a', 'center', F16);
+              sprO(SPR.gun[champ.slot], W / 2, CY + 4, clock * 3, 5.5, 5.5, 2);
+              txt(
+                plName(champ) + ' TAKES THE MATCH',
+                W / 2,
+                CY + 22,
+                SLOTS[champ.slot].B,
+                'center'
+              );
+            } else {
+              txtS('GAME OVER', W / 2, CY - 16, '#5ff6ff', 'center', F16);
+              if (lostTo)
+                txt(
+                  plName(lostTo) + ' TOOK THE MATCH',
+                  W / 2,
+                  CY + 8,
+                  SLOTS[lostTo.slot].B,
+                  'center'
+                );
+            }
+          }
+          if (paused) {
+            ctx.fillStyle = '#000b';
+            ctx.fillRect(0, 0, W, H);
+            txtS('PAUSED', W / 2, CY - 30, '#ffe04a', 'center', F16);
+            txt(
+              pad ? 'A OR START: RESUME' : 'P, SPACE OR TAP: RESUME',
+              W / 2,
+              CY,
+              '#ece8ff',
+              'center'
+            );
+            txt(
+              pad ? 'B: QUIT TO TITLE' : 'ESC: QUIT TO TITLE',
+              W / 2,
+              CY + 16,
+              '#8a84c0',
+              'center'
+            );
+          }
+          hud();
+        }
 
-/* ---------- test hook ---------- */
-/* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser. */
-if(globalThis.__TEST__)globalThis.__TEST__.api={vc:VC,
- get s(){const P=solo?me():units[0];return{fromVault,mode,modeT,phase,phaseT,fightT,stage,round,score,hi,paused,muted:VC.muted,padMsg:VC.padMsg,solo,players,roster,units,bullets,champ,cpuSet,mapSet,map:map.name,mapI,closed,warnRing,fast,endWin,
-  P:P||{x:0,y:0,ammo:0},shots:roster[0]?roster[0].shots:0,hits:roster[0]?roster[0].hits:0}},
- set(k,v){if(k==='score')score=v;else if(k==='cpuFrozen')cpuFrozen=v;else if(k==='closeOff')closeOff=v;else if(k==='cpuSet')cpuSet=v;else if(k==='mapSet')mapSet=v;else if(k==='fightT')fightT=v;else if(k==='stage')stage=v},
- unitOf:slot=>units.find(u=>u.slot===slot),
- shoot(u,a){u.aim=a;u.fcd=0;u.roll=0;return fire(u)},
- bullet(x,y,a,own,b=0){const o={x,y,vx:Math.cos(a)*BSPD,vy:Math.sin(a)*BSPD,own:own||null,b,t:1,c:'#fff'};bullets.push(o);return o},
- buildMap,openJoin,joinSrc,beginMatch,newGame,ko,traceShot,bankFind,los,wallAt,cellAt,tileC,boxHit,field,
- grid:()=>grid,RING,MAPS,SPAWN,CLOSE_MAX,
- cpuInput:u=>{const sk=u.skill;u.skill=.9;const r=cpuThink(u,1/60);u.skill=sk;return r},
- K:{C,R,T,OX,OY,CX,CY,SPD,BSPD,AMMO,RELOAD,TOPUP,ROLL_T,ROLL_SPD,ROLL_CD,CLOSE_AT,CLOSE_EVERY,WARN,WIN_N,HS}
-};
+        /* ---------- test hook ---------- */
+        /* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser. */
+        if (globalThis.__TEST__)
+          globalThis.__TEST__.api = {
+            vc: VC,
+            get s() {
+              const P = solo ? me() : units[0];
+              return {
+                fromVault,
+                mode,
+                modeT,
+                phase,
+                phaseT,
+                fightT,
+                stage,
+                round,
+                score,
+                hi,
+                paused,
+                muted: VC.muted,
+                padMsg: VC.padMsg,
+                solo,
+                players,
+                roster,
+                units,
+                bullets,
+                champ,
+                cpuSet,
+                mapSet,
+                map: map.name,
+                mapI,
+                closed,
+                warnRing,
+                fast,
+                endWin,
+                P: P || { x: 0, y: 0, ammo: 0 },
+                shots: roster[0] ? roster[0].shots : 0,
+                hits: roster[0] ? roster[0].hits : 0
+              };
+            },
+            set(k, v) {
+              if (k === 'score') score = v;
+              else if (k === 'cpuFrozen') cpuFrozen = v;
+              else if (k === 'closeOff') closeOff = v;
+              else if (k === 'cpuSet') cpuSet = v;
+              else if (k === 'mapSet') mapSet = v;
+              else if (k === 'fightT') fightT = v;
+              else if (k === 'stage') stage = v;
+            },
+            unitOf: slot => units.find(u => u.slot === slot),
+            shoot(u, a) {
+              u.aim = a;
+              u.fcd = 0;
+              u.roll = 0;
+              return fire(u);
+            },
+            bullet(x, y, a, own, b = 0) {
+              const o = {
+                x,
+                y,
+                vx: Math.cos(a) * BSPD,
+                vy: Math.sin(a) * BSPD,
+                own: own || null,
+                b,
+                t: 1,
+                c: '#fff'
+              };
+              bullets.push(o);
+              return o;
+            },
+            buildMap,
+            openJoin,
+            joinSrc,
+            beginMatch,
+            newGame,
+            ko,
+            traceShot,
+            bankFind,
+            los,
+            wallAt,
+            cellAt,
+            tileC,
+            boxHit,
+            field,
+            grid: () => grid,
+            RING,
+            MAPS,
+            SPAWN,
+            CLOSE_MAX,
+            cpuInput: u => {
+              const sk = u.skill;
+              u.skill = 0.9;
+              const r = cpuThink(u, 1 / 60);
+              u.skill = sk;
+              return r;
+            },
+            K: {
+              C,
+              R,
+              T,
+              OX,
+              OY,
+              CX,
+              CY,
+              SPD,
+              BSPD,
+              AMMO,
+              RELOAD,
+              TOPUP,
+              ROLL_T,
+              ROLL_SPD,
+              ROLL_CD,
+              CLOSE_AT,
+              CLOSE_EVERY,
+              WARN,
+              WIN_N,
+              HS
+            }
+          };
 
-/* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
-// A 1-player ladder game where the computer-player logic steers P1 too (see inputFor). Menus are skipped.
-function demo(){if((mode==='title'&&modeT>1.2)||(mode==='results'&&modeT>3))newGame('kA')}
+        /* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
+        // A 1-player ladder game where the computer-player logic steers P1 too (see inputFor). Menus are skipped.
+        function demo() {
+          if ((mode === 'title' && modeT > 1.2) || (mode === 'results' && modeT > 3)) newGame('kA');
+        }
 
-function frame(now){const dt=VC.dt(now);pollPads();if(VC.preview)demo();readKeys();update(dt);pressed.clear();tapEdge=false;tFire=false;tRoll=false;draw();requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-if(document.fonts&&document.fonts.load)document.fonts.load(F8).catch(()=>{});
+        function frame(now) {
+          const dt = VC.dt(now);
+          pollPads();
+          if (VC.preview) demo();
+          readKeys();
+          update(dt);
+          pressed.clear();
+          tapEdge = false;
+          tFire = false;
+          tRoll = false;
+          draw();
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+        if (document.fonts && document.fonts.load) document.fonts.load(F8).catch(() => {});
 
-/* ---------- offline install ---------- */
-VC.registerSW();
-}
-</script>
-</body>
+        /* ---------- offline install ---------- */
+        VC.registerSW();
+      }
+    </script>
+  </body>
 </html>

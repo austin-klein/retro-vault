@@ -33,9 +33,12 @@ With [Claude Code](https://claude.com/claude-code), ask for "a new Retro Vault g
 | `.github/workflows/checks.yml` | The GitHub check that runs on every push and pull request (see "Checks"). |
 | `docs/` | Pictures for the README: the lobby GIF, every game, a phone, the controller page. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
+| `package.json`, `package-lock.json` | Developer tools only, pinned to exact versions: Prettier (formatting) and esbuild (minifying the site). `npm install` once; the games and tests never need them. |
+| `.prettierrc.json`, `.prettierignore` | How code is formatted, and what Prettier leaves alone (the docs, the files the sync writes, the strict-JSON game list). |
+| `tools/build-site.mjs` | `npm run build`: copies the vault into `_site/` with every page's code minified, and prints the sizes. The GitHub check publishes `_site/`. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Installing the vault as an app and playing offline. `sw.js` keeps a copy of the lobby and every game. Its file list and version are written by the sync script; don't edit them by hand. |
 | `.vault-state.json` | Notes for the sync script (a fingerprint of each game), used to warn when a game changed but its own version wasn't bumped. Keep it in git, so the warning works on any copy. |
-| `.gitignore` | Files git should never save: the Mac's `.DS_Store` folder files, Claude Code's personal `settings.local.json`, Python caches. |
+| `.gitignore` | Files git should never save: the Mac's `.DS_Store` folder files, Claude Code's personal `settings.local.json`, Python caches, `node_modules/` and the built `_site/`. |
 | `games/<game>/` | One folder per game: `index.html` (the whole game), `manifest.webmanifest`, `sw.js`, `icons/`, `preview.png` (its picture in the lobby), `tests/sim.js`, `README.md`. |
 | `.claude/skills/arcade-game-builder/` | The skill that builds new games. This is its only copy. |
 
@@ -54,6 +57,8 @@ python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test
 node tools/browser-check.mjs lobby
 ```
 
+**Only what changed is retested.** `--test` runs a game's suite only if something its tests depend on changed since that suite last passed: the game's `index.html`, its `tests/sim.js`, or the shared `tools/harness.js`. Change two games and only those two run; change the shared core (which is copied into every page) or the harness and every game runs. The sync prints which suites ran and which were skipped, and keeps each skipped game's last result in the README table. The fingerprints live in `.vault-state.json`. `--test-all` runs every suite anyway, and `--test=<slug>,<slug>` runs just the games you name.
+
 (`node tools/browser-check.mjs all` runs the lobby, the controller page and the device pass together. If any check fails, the last lines list every failed check by name, so a failure early in a long run can't scroll out of sight.) Every game's test run prints its **seed** first; `SEED=<n> node tests/sim.js` in that game's folder replays that exact run, so a rare failure can be watched again. When a suite fails under the sync (or the GitHub check), the sync prints that run's seed and its failing checks. A check must not depend on luck: if a soak waits for something to happen by chance, let the soak play on until it does (Shatterwall's soak shows how). The sync checks:
 - every `vault-games.js` entry has its folder, page, manifest, offline helper and icons
 - each game page supports the VAULT back button and uses its listed high-score key
@@ -61,9 +66,11 @@ node tools/browser-check.mjs lobby
 - no game's files changed without its own `sw.js` version being bumped
 - every game carries the same vault core as `tools/vault-core.js`, has a preview demo, lists its controls for the how-to-play card, and uses the shared test harness
 
-Then it rewrites the vault's offline file list (the lobby, the controller page and every game, including every preview picture) and version in `sw.js` and updates the games table in the README. Changed the core? Run it with `--core` to copy `tools/vault-core.js` into every game. After a game changes how it looks, retake its picture with `node tools/browser-check.mjs previews --only <game>`. With `--test` it also runs every game's test suite and records the results in the table. After changing the lobby, the controller page or `tools/`, run it with `--seed` so the skill's starter copies match.
+Then it rewrites the vault's offline file list (the lobby, the controller page and every game, including every preview picture) and version in `sw.js` and updates the games table in the README. Changed the core? Run it with `--core` to copy `tools/vault-core.js` into every game. After a game changes how it looks, retake its picture with `node tools/browser-check.mjs previews --only <game>`. With `--test` it also runs the suites of the games that changed and records the results in the table. After changing the lobby, the controller page or `tools/`, run it with `--seed` so the skill's starter copies match.
 
-**The GitHub check** (`.github/workflows/checks.yml`) runs on every push and pull request: the sync with `--test --strict` (every suite, and any WARNING fails), a check that the generated `sw.js` and `vault-games.js` were committed, and `node tools/browser-check.mjs all`. A pull request needs it green.
+**The GitHub check** (`.github/workflows/checks.yml`) runs on every push and pull request: the formatting check (`npm run format:check`), the sync with `--test-all --strict` (every suite, every time, and any WARNING fails), a check that the generated `sw.js` and `vault-games.js` were committed, `node tools/browser-check.mjs all` on the pages as they are, then `npm run build` and the same browser checks on the minified copy (`--root _site`). A pull request needs it green. On a push to `main` it then publishes the minified copy to GitHub Pages.
+
+**Readable code, small downloads.** The repository keeps readable, Prettier-formatted code. The site serves a minified copy: each game is about 20–30 KB to download, compared with about 25–40 KB for the formatted pages (and 23–35 KB for the compact code the games were first written in). Minifying keeps comments marked `/*! … */`, such as the font credit at the top of each page's styles.
 
 ## Keeping the docs alive
 Every change updates its documentation in the same turn: the README, `CONTRIBUTING.md`, `TESTING.md`, `LATER.md`, the game's own README, `CLAUDE.md` or the skill's `SKILL.md`, whichever the change affects. `CLAUDE.md` has the table of which doc covers what. A Claude Code hook enforces it. When you send Claude a message, the hook fingerprints every file. When Claude tries to finish, if code or content changed but no `.md` file did, Claude is stopped once, shown the changed files, and asked to update the docs or say why none need it. Generated files (`sw.js`, `.vault-state.json`, pictures) and the README's games table don't count. To see or turn off the hook, type `/hooks` in Claude Code.
@@ -72,8 +79,9 @@ Every change updates its documentation in the same turn: the README, `CONTRIBUTI
 
 Every game is built from the same template (the skill's `assets/template.html`), so they all share:
 - One self-contained `index.html`: pixel-art sprites drawn from text, sounds synthesized with Web Audio, the Vault Pixel font built in (a renamed subset of Press Start 2P, SIL Open Font License: see [FONT-LICENSE.txt](FONT-LICENSE.txt)). No downloads, no build step.
-- The shared vault core, copied into each game (never loaded from outside it, so each game still works on its own) and checked by the sync script so all eight copies stay identical.
+- The shared vault core, copied into each game (never loaded from outside it, so each game still works on its own) and checked by the sync script so every copy stays identical.
 - A preview demo: under `#preview` the game plays itself for the lobby.
+- **Code is formatted by Prettier** (settings in `.prettierrc.json`, what it skips in `.prettierignore`): after editing, run `npm run format` (once per computer, `npm install` gets the pinned Prettier and esbuild). The GitHub check fails if anything isn't formatted. Readable code lives in the repository; the public site serves a minified copy that `npm run build` makes (`_site/`), so players still get small downloads.
 - A cabinet page: a thin marquee strip with VAULT / ? / SOUND / FULL buttons, then the game screen at the largest size that keeps its shape.
 - The same controls, controller layout and pause, mute and full-screen keys, and the same how-to-play controls card.
 - Title → play → game over → results → title screens, and a high score saved in the browser.

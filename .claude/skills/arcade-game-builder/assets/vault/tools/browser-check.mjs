@@ -8,6 +8,7 @@
 //   node tools/browser-check.mjs all             devices + lobby + controllers
 //   options: --shots <folder>  save a screenshot of every page checked     --only <slug,slug>  limit to some games
 //            --at <slug>=<seconds>  when to take a preview picture (default: the game's previewAt, or 8 s into the demo)
+//            --root <folder>  check another copy of the vault instead of this folder (the GitHub check uses _site/, the minified site)
 //
 // Serves the Retro Vault folder itself on 127.0.0.1 (a free port), starts Chrome with a throwaway profile, and cleans up.
 // Chrome is found at the usual macOS/Linux/Windows places, or set CHROME=/path/to/chrome.
@@ -20,100 +21,267 @@ import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const cmd = args[0] || 'all';
-const opt = n => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : null; };
+const opt = n => {
+  const i = args.indexOf('--' + n);
+  return i >= 0 ? args[i + 1] : null;
+};
+// --root <dir> checks another copy of the vault, such as the minified site from `npm run build` (_site/).
+const ROOT = opt('root')
+  ? path.resolve(opt('root'))
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SHOTS = opt('shots');
 const ONLY = opt('only') ? opt('only').split(',') : null;
-const AT = Object.fromEntries((args.flatMap((a, i) => (a === '--at' ? [args[i + 1]] : []))).map(s => s.split('=')).map(([k, v]) => [k, +v]));
+const AT = Object.fromEntries(
+  args
+    .flatMap((a, i) => (a === '--at' ? [args[i + 1]] : []))
+    .map(s => s.split('='))
+    .map(([k, v]) => [k, +v])
+);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const listJs = fs.readFileSync(path.join(ROOT, 'vault-games.js'), 'utf8');
-const GAMES = JSON.parse(listJs.slice(listJs.indexOf('['), listJs.lastIndexOf(']') + 1)).filter(g => !ONLY || ONLY.includes(g.slug));
+const GAMES = JSON.parse(listJs.slice(listJs.indexOf('['), listJs.lastIndexOf(']') + 1)).filter(
+  g => !ONLY || ONLY.includes(g.slug)
+);
 const SIZE = { portrait: [224, 288], landscape: [320, 240] };
 
 let failed = 0;
 const failures = []; // repeated at the end, so a failure in a long run can't scroll out of sight
-const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) { failed++; failures.push(msg); } };
+const check = (ok, msg) => {
+  console.log((ok ? 'PASS ' : 'FAIL ') + msg);
+  if (!ok) {
+    failed++;
+    failures.push(msg);
+  }
+};
 
 /* ---------- a tiny static server for the Retro Vault folder ---------- */
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.css': 'text/css', '.md': 'text/plain' };
+const MIME = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png',
+  '.css': 'text/css',
+  '.md': 'text/plain'
+};
 const sockets = new Set();
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.endsWith('/')) p += 'index.html';
   const f = path.join(ROOT, p);
-  if (!f.startsWith(ROOT) || f.includes(`${path.sep}.`) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
-  res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' });
+  if (
+    !f.startsWith(ROOT) ||
+    f.includes(`${path.sep}.`) ||
+    !fs.existsSync(f) ||
+    fs.statSync(f).isDirectory()
+  ) {
+    res.writeHead(404);
+    res.end('not found');
+    return;
+  }
+  res.writeHead(200, {
+    'content-type': MIME[path.extname(f)] || 'application/octet-stream',
+    'cache-control': 'no-store'
+  });
   fs.createReadStream(f).pipe(res);
 });
-server.on('connection', s => { sockets.add(s); s.on('close', () => sockets.delete(s)); });
+server.on('connection', s => {
+  sockets.add(s);
+  s.on('close', () => sockets.delete(s));
+});
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}`;
-const stopServer = () => new Promise(r => { server.close(r); for (const s of sockets) s.destroy(); });
+const stopServer = () =>
+  new Promise(r => {
+    server.close(r);
+    for (const s of sockets) s.destroy();
+  });
 
 /* ---------- Chrome over the DevTools Protocol ---------- */
-const CANDIDATES = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean);
+const CANDIDATES = [
+  process.env.CHROME,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+].filter(Boolean);
 const CHROME = CANDIDATES.find(p => fs.existsSync(p));
-if (!CHROME) { console.log('SKIP no Chrome found (set CHROME=/path/to/chrome)'); await stopServer(); process.exit(0); }
+if (!CHROME) {
+  console.log('SKIP no Chrome found (set CHROME=/path/to/chrome)');
+  await stopServer();
+  process.exit(0);
+}
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-chrome-'));
-const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check',
-  '--autoplay-policy=no-user-gesture-required', '--hide-scrollbars', '--mute-audio', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] }); // CI: Linux runners block Chrome's sandbox
+const chrome = spawn(
+  CHROME,
+  [
+    '--headless=new',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${profile}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--autoplay-policy=no-user-gesture-required',
+    '--hide-scrollbars',
+    '--mute-audio',
+    ...(process.env.CI ? ['--no-sandbox'] : []),
+    'about:blank'
+  ],
+  { stdio: ['ignore', 'ignore', 'pipe'] }
+); // CI: Linux runners block Chrome's sandbox
 const wsUrl = await new Promise((res, rej) => {
-  let buf = ''; const t = setTimeout(() => rej(new Error('Chrome did not start')), 20000);
-  chrome.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });
+  let buf = '';
+  const t = setTimeout(() => rej(new Error('Chrome did not start')), 20000);
+  chrome.stderr.on('data', d => {
+    buf += d;
+    const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
+    if (m) {
+      clearTimeout(t);
+      res(m[1]);
+    }
+  });
 });
 const ws = new WebSocket(wsUrl);
 await new Promise(r => ws.addEventListener('open', r, { once: true }));
-let msgId = 0; const pending = new Map(), listeners = new Set();
+let msgId = 0;
+const pending = new Map(),
+  listeners = new Set();
 ws.addEventListener('message', e => {
   const m = JSON.parse(e.data);
-  if (m.id && pending.has(m.id)) { const { res, rej } = pending.get(m.id); pending.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); }
-  else for (const f of listeners) f(m);
+  if (m.id && pending.has(m.id)) {
+    const { res, rej } = pending.get(m.id);
+    pending.delete(m.id);
+    m.error ? rej(new Error(m.error.message)) : res(m.result);
+  } else for (const f of listeners) f(m);
 });
-const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++msgId; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
+const send = (method, params = {}, sessionId) =>
+  new Promise((res, rej) => {
+    const id = ++msgId;
+    pending.set(id, { res, rej });
+    ws.send(JSON.stringify({ id, method, params, sessionId }));
+  });
 
 async function cleanup() {
-  try { ws.close(); } catch (e) {}
+  try {
+    ws.close();
+  } catch (e) {}
   chrome.kill();
   await stopServer();
-  try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) {}
+  try {
+    fs.rmSync(profile, { recursive: true, force: true });
+  } catch (e) {}
 }
 
 // Open a page in a fresh tab with a given screen. touch: emulate a touch screen (pointer:coarse).
 // init: a script to run before the page's own scripts (for example fake controllers).
-async function open(url, { width = 1280, height = 800, dpr = 1, touch = false, mobile = false, init = null } = {}) {
+async function open(
+  url,
+  { width = 1280, height = 800, dpr = 1, touch = false, mobile = false, init = null } = {}
+) {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const P = { errors: [], targetId, sessionId };
   const s = (m, p) => send(m, p, sessionId);
   const onMsg = m => {
     if (m.sessionId !== sessionId) return;
-    if (m.method === 'Runtime.exceptionThrown') P.errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') P.errors.push(m.params.args.map(a => a.value ?? a.description).join(' '));
-    if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon/.test(m.params.entry.url || '')) P.errors.push(m.params.entry.text + ' ' + (m.params.entry.url || ''));
+    if (m.method === 'Runtime.exceptionThrown')
+      P.errors.push(
+        m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text
+      );
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error')
+      P.errors.push(m.params.args.map(a => a.value ?? a.description).join(' '));
+    if (
+      m.method === 'Log.entryAdded' &&
+      m.params.entry.level === 'error' &&
+      !/favicon/.test(m.params.entry.url || '')
+    )
+      P.errors.push(m.params.entry.text + ' ' + (m.params.entry.url || ''));
     if (m.method === 'Page.loadEventFired') P.loaded = true;
   };
   listeners.add(onMsg);
-  await s('Page.enable'); await s('Runtime.enable'); await s('Log.enable');
+  await s('Page.enable');
+  await s('Runtime.enable');
+  await s('Log.enable');
   await s('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile });
-  await s('Emulation.setTouchEmulationEnabled', touch ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
+  await s(
+    'Emulation.setTouchEmulationEnabled',
+    touch ? { enabled: true, maxTouchPoints: 5 } : { enabled: false }
+  );
   await s('Emulation.setEmitTouchEventsForMouse', { enabled: touch });
   // Real controllers plugged into this computer must not press anything during a check: every page sees none,
   // unless the check plugs in fake ones (FAKE_PADS, added after this and replacing it).
-  await s('Page.addScriptToEvaluateOnNewDocument', { source: 'try{Object.defineProperty(Navigator.prototype,"getGamepads",{value:()=>[],configurable:true,writable:true})}catch(e){}' });
+  await s('Page.addScriptToEvaluateOnNewDocument', {
+    source:
+      'try{Object.defineProperty(Navigator.prototype,"getGamepads",{value:()=>[],configurable:true,writable:true})}catch(e){}'
+  });
   if (init) await s('Page.addScriptToEvaluateOnNewDocument', { source: init });
   P.send = s;
-  P.eval = async expr => { const r = await s('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
-  P.go = async u => { P.loaded = false; await s('Page.navigate', { url: u }); for (let i = 0; i < 200 && !P.loaded; i++) await sleep(50); await sleep(150); };
-  P.reload = async () => { P.loaded = false; await s('Page.reload', {}); for (let i = 0; i < 200 && !P.loaded; i++) await sleep(50); await sleep(150); };
-  P.key = async (code, key = code) => { for (const type of ['keyDown', 'keyUp']) await s('Input.dispatchKeyEvent', { type, code, key, windowsVirtualKeyCode: { Enter: 13, Escape: 27, ArrowRight: 39, ArrowLeft: 37, ArrowDown: 40, ArrowUp: 38, KeyM: 77, KeyN: 78, KeyC: 67, Space: 32 }[code] || 0 }); };
-  P.tap = async (x, y) => { await s('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await sleep(60); await s('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
-  P.click = async (x, y) => { for (const type of ['mousePressed', 'mouseReleased']) await s('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
-  P.shot = async file => { const { data } = await s('Page.captureScreenshot', { format: 'png' }); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, Buffer.from(data, 'base64')); };
-  P.close = async () => { listeners.delete(onMsg); await send('Target.closeTarget', { targetId }); };
+  P.eval = async expr => {
+    const r = await s('Runtime.evaluate', {
+      expression: expr,
+      awaitPromise: true,
+      returnByValue: true
+    });
+    if (r.exceptionDetails)
+      throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    return r.result.value;
+  };
+  P.go = async u => {
+    P.loaded = false;
+    await s('Page.navigate', { url: u });
+    for (let i = 0; i < 200 && !P.loaded; i++) await sleep(50);
+    await sleep(150);
+  };
+  P.reload = async () => {
+    P.loaded = false;
+    await s('Page.reload', {});
+    for (let i = 0; i < 200 && !P.loaded; i++) await sleep(50);
+    await sleep(150);
+  };
+  P.key = async (code, key = code) => {
+    for (const type of ['keyDown', 'keyUp'])
+      await s('Input.dispatchKeyEvent', {
+        type,
+        code,
+        key,
+        windowsVirtualKeyCode:
+          {
+            Enter: 13,
+            Escape: 27,
+            ArrowRight: 39,
+            ArrowLeft: 37,
+            ArrowDown: 40,
+            ArrowUp: 38,
+            KeyM: 77,
+            KeyN: 78,
+            KeyC: 67,
+            Space: 32
+          }[code] || 0
+      });
+  };
+  P.tap = async (x, y) => {
+    await s('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    await sleep(60);
+    await s('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  P.click = async (x, y) => {
+    for (const type of ['mousePressed', 'mouseReleased'])
+      await s('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  };
+  P.shot = async file => {
+    const { data } = await s('Page.captureScreenshot', { format: 'png' });
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, Buffer.from(data, 'base64'));
+  };
+  P.close = async () => {
+    listeners.delete(onMsg);
+    await send('Target.closeTarget', { targetId });
+  };
   await P.go(url);
   return P;
 }
@@ -127,7 +295,10 @@ async function previews() {
     const file = path.join(ROOT, 'games', g.slug, 'preview.png');
     await P.shot(file);
     const kb = fs.statSync(file).size / 1024;
-    check(P.errors.length === 0 && kb > 1, `previews: games/${g.slug}/preview.png ${w}x${h}, ${kb.toFixed(1)} KB${P.errors.length ? ' errors: ' + P.errors.join(' | ') : ''}`);
+    check(
+      P.errors.length === 0 && kb > 1,
+      `previews: games/${g.slug}/preview.png ${w}x${h}, ${kb.toFixed(1)} KB${P.errors.length ? ' errors: ' + P.errors.join(' | ') : ''}`
+    );
     await P.close();
   }
 }
@@ -138,87 +309,216 @@ async function lobby() {
   await sleep(600);
   const n = await P.eval(`document.querySelectorAll('a.box').length`);
   check(n === GAMES.length, `lobby: one box per game in vault-games.js (${n} of ${GAMES.length})`);
-  const imgs = await P.eval(`Promise.all([...document.querySelectorAll('a.box img')].map(i=>i.complete?i:new Promise(r=>{i.onload=i.onerror=()=>r(i)}))).then(a=>a.map(i=>({src:i.getAttribute('src'),w:i.naturalWidth,cur:i.currentSrc})))`);
-  check(imgs.every(i => i.w > 0 && /preview\.png$/.test(i.cur)), `lobby: every box shows its preview picture (${imgs.filter(i => /preview\.png$/.test(i.cur) && i.w).length} of ${imgs.length})`);
-  const sizes = await P.eval(`[...document.querySelectorAll('a.box .mon')].map(m=>[m.offsetWidth,m.offsetHeight])`); // before the selected box's zoom
-  check(sizes.every(s => s[0] === sizes[0][0] && s[1] === sizes[0][1]), `lobby: every box is the same shape (${sizes[0].join('x')})`);
-  const fits = await P.eval(`[...document.querySelectorAll('a.box img')].map(i=>{const r=i.getBoundingClientRect(),k=Math.min(r.width/i.naturalWidth,r.height/i.naturalHeight);return Math.round(i.naturalWidth*k)+'x'+Math.round(i.naturalHeight*k)+' in '+Math.round(r.width)+'x'+Math.round(r.height)})`);
-  check(fits.length > 0, `lobby: pictures keep their shape inside the box (portrait ${fits[0]}${fits.length > 4 ? ', landscape ' + fits[fits.length - 1] : ''})`);
-  check(await P.eval(`document.querySelector('a.box.on')?.dataset.slug`) === GAMES[0].slug, 'lobby: the first game starts selected');
+  const imgs = await P.eval(
+    `Promise.all([...document.querySelectorAll('a.box img')].map(i=>i.complete?i:new Promise(r=>{i.onload=i.onerror=()=>r(i)}))).then(a=>a.map(i=>({src:i.getAttribute('src'),w:i.naturalWidth,cur:i.currentSrc})))`
+  );
+  check(
+    imgs.every(i => i.w > 0 && /preview\.png$/.test(i.cur)),
+    `lobby: every box shows its preview picture (${imgs.filter(i => /preview\.png$/.test(i.cur) && i.w).length} of ${imgs.length})`
+  );
+  const sizes = await P.eval(
+    `[...document.querySelectorAll('a.box .mon')].map(m=>[m.offsetWidth,m.offsetHeight])`
+  ); // before the selected box's zoom
+  check(
+    sizes.every(s => s[0] === sizes[0][0] && s[1] === sizes[0][1]),
+    `lobby: every box is the same shape (${sizes[0].join('x')})`
+  );
+  const fits = await P.eval(
+    `[...document.querySelectorAll('a.box img')].map(i=>{const r=i.getBoundingClientRect(),k=Math.min(r.width/i.naturalWidth,r.height/i.naturalHeight);return Math.round(i.naturalWidth*k)+'x'+Math.round(i.naturalHeight*k)+' in '+Math.round(r.width)+'x'+Math.round(r.height)})`
+  );
+  check(
+    fits.length > 0,
+    `lobby: pictures keep their shape inside the box (portrait ${fits[0]}${fits.length > 4 ? ', landscape ' + fits[fits.length - 1] : ''})`
+  );
+  check(
+    (await P.eval(`document.querySelector('a.box.on')?.dataset.slug`)) === GAMES[0].slug,
+    'lobby: the first game starts selected'
+  );
   await sleep(1800);
-  check(await P.eval(`window.__vault.live`) === `games/${GAMES[0].slug}/index.html#preview`, 'lobby: the selected box runs the live demo (an iframe with #preview)');
-  check(await P.eval(`document.querySelectorAll('iframe').length`) === 1, 'lobby: only one live demo runs at a time');
-  const demo = await P.eval(`(()=>{const f=document.querySelector('iframe');const d=f.contentDocument;return {pre:d.documentElement.classList.contains('vc-preview'),marq:getComputedStyle(d.querySelector('.marq')).display,cv:!!d.querySelector('canvas'),live:f.classList.contains('live')}})()`);
-  check(demo.pre && demo.marq === 'none' && demo.cv && demo.live, `lobby: the demo hides the game's buttons and shows just the screen (${JSON.stringify(demo)})`);
+  check(
+    (await P.eval(`window.__vault.live`)) === `games/${GAMES[0].slug}/index.html#preview`,
+    'lobby: the selected box runs the live demo (an iframe with #preview)'
+  );
+  check(
+    (await P.eval(`document.querySelectorAll('iframe').length`)) === 1,
+    'lobby: only one live demo runs at a time'
+  );
+  const demo = await P.eval(
+    `(()=>{const f=document.querySelector('iframe');const d=f.contentDocument;return {pre:d.documentElement.classList.contains('vc-preview'),marq:getComputedStyle(d.querySelector('.marq')).display,cv:!!d.querySelector('canvas'),live:f.classList.contains('live')}})()`
+  );
+  check(
+    demo.pre && demo.marq === 'none' && demo.cv && demo.live,
+    `lobby: the demo hides the game's buttons and shows just the screen (${JSON.stringify(demo)})`
+  );
   if (SHOTS) await P.shot(path.join(SHOTS, 'lobby-1280x800.png'));
   await P.key('ArrowRight');
   await sleep(1500);
-  check(await P.eval(`window.__vault.slug`) === GAMES[1].slug && await P.eval(`window.__vault.live`) === `games/${GAMES[1].slug}/index.html#preview`, 'lobby: Right moves to the next game and its demo takes over');
-  check((await P.eval(`document.getElementById('info').textContent`)).includes(GAMES[1].title.toUpperCase()), 'lobby: the details strip follows the selection');
+  check(
+    (await P.eval(`window.__vault.slug`)) === GAMES[1].slug &&
+      (await P.eval(`window.__vault.live`)) === `games/${GAMES[1].slug}/index.html#preview`,
+    'lobby: Right moves to the next game and its demo takes over'
+  );
+  check(
+    (await P.eval(`document.getElementById('info').textContent`)).includes(
+      GAMES[1].title.toUpperCase()
+    ),
+    'lobby: the details strip follows the selection'
+  );
   const per = await P.eval(`window.__vault.perRow()`);
-  await P.key('ArrowDown'); await sleep(200);
+  await P.key('ArrowDown');
+  await sleep(200);
   const afterDown = await P.eval(`window.__vault.sel`);
-  check(afterDown === Math.min(GAMES.length - 1, 1 + per), `lobby: Down moves one row (${per} per row, now box ${afterDown + 1})`);
-  await P.key('ArrowUp'); await P.key('ArrowLeft'); await sleep(1200);
+  check(
+    afterDown === Math.min(GAMES.length - 1, 1 + per),
+    `lobby: Down moves one row (${per} per row, now box ${afterDown + 1})`
+  );
+  await P.key('ArrowUp');
+  await P.key('ArrowLeft');
+  await sleep(1200);
   // lobby music: starts with the first key press, keeps playing, has its own switch in the shared settings.
   // Measured once the new demo has loaded: loading it can stall the page, and the music skips ahead after a stall
   // rather than play a burst of late notes, which made a 1-second count straight after the key press fail now and then.
-  const m1 = await P.eval(`window.__vault.music`); await sleep(2000); const m2 = await P.eval(`window.__vault.music`);
-  check(m1.on && m1.playing && m1.running && m2.steps >= m1.steps + 12, `lobby: the music starts after the first key press and keeps time (${m2.steps - m1.steps} sixteenth-note steps in 2 s at 120 BPM, 16 expected, bar ${m2.bar})`);
-  await P.key('KeyN'); await sleep(100);
-  const m3 = await P.eval(`window.__vault.music`), rec0 = JSON.parse(await P.eval(`localStorage.getItem('retro-vault-settings')`) || '{}');
-  check(!m3.on && !m3.playing && rec0.music === false && await P.eval(`document.getElementById('mus').textContent`) === 'MUSIC OFF', `lobby: N turns the music off and saves it in the shared settings (${JSON.stringify(rec0)})`);
-  await P.key('KeyN'); await sleep(100);
+  const m1 = await P.eval(`window.__vault.music`);
+  await sleep(2000);
+  const m2 = await P.eval(`window.__vault.music`);
+  check(
+    m1.on && m1.playing && m1.running && m2.steps >= m1.steps + 12,
+    `lobby: the music starts after the first key press and keeps time (${m2.steps - m1.steps} sixteenth-note steps in 2 s at 120 BPM, 16 expected, bar ${m2.bar})`
+  );
+  await P.key('KeyN');
+  await sleep(100);
+  const m3 = await P.eval(`window.__vault.music`),
+    rec0 = JSON.parse((await P.eval(`localStorage.getItem('retro-vault-settings')`)) || '{}');
+  check(
+    !m3.on &&
+      !m3.playing &&
+      rec0.music === false &&
+      (await P.eval(`document.getElementById('mus').textContent`)) === 'MUSIC OFF',
+    `lobby: N turns the music off and saves it in the shared settings (${JSON.stringify(rec0)})`
+  );
+  await P.key('KeyN');
+  await sleep(100);
   check((await P.eval(`window.__vault.music`)).playing, 'lobby: N turns it back on');
   // shared sound setting: M in the lobby mutes every game
-  await P.key('KeyM'); await sleep(100);
+  await P.key('KeyM');
+  await sleep(100);
   const rec = await P.eval(`localStorage.getItem('retro-vault-settings')`);
-  check(JSON.parse(rec || '{}').muted === true && await P.eval(`document.getElementById('snd').textContent`) === 'SOUND OFF', `lobby: M mutes and saves the shared setting (${rec})`);
+  check(
+    JSON.parse(rec || '{}').muted === true &&
+      (await P.eval(`document.getElementById('snd').textContent`)) === 'SOUND OFF',
+    `lobby: M mutes and saves the shared setting (${rec})`
+  );
   const m4 = await P.eval(`window.__vault.music`);
   check(m4.on && !m4.playing, 'lobby: muting also silences the music (its own switch stays on)');
   // launch, check the game got the setting, then come back
-  await P.key('Enter'); for (let i = 0; i < 60 && !(await P.eval('location.pathname')).includes(GAMES[0].slug); i++) await sleep(100);
+  await P.key('Enter');
+  for (let i = 0; i < 60 && !(await P.eval('location.pathname')).includes(GAMES[0].slug); i++)
+    await sleep(100);
   await sleep(500);
-  check((await P.eval('location.href')).endsWith(`/games/${GAMES[0].slug}/index.html#vault`), 'lobby: Enter opens the selected game from the vault (#vault)');
-  check(await P.eval(`document.getElementById('snd').textContent`) === 'SOUND OFF' && !(await P.eval(`document.getElementById('home').hidden`)), 'lobby: the game starts muted (shared setting) and shows its VAULT button');
-  await P.key('KeyM'); await sleep(100);
-  await P.key('Escape'); for (let i = 0; i < 60 && (await P.eval('location.pathname')).includes(GAMES[0].slug); i++) await sleep(100);
+  check(
+    (await P.eval('location.href')).endsWith(`/games/${GAMES[0].slug}/index.html#vault`),
+    'lobby: Enter opens the selected game from the vault (#vault)'
+  );
+  check(
+    (await P.eval(`document.getElementById('snd').textContent`)) === 'SOUND OFF' &&
+      !(await P.eval(`document.getElementById('home').hidden`)),
+    'lobby: the game starts muted (shared setting) and shows its VAULT button'
+  );
+  await P.key('KeyM');
+  await sleep(100);
+  await P.key('Escape');
+  for (let i = 0; i < 60 && (await P.eval('location.pathname')).includes(GAMES[0].slug); i++)
+    await sleep(100);
   await sleep(800);
-  check(await P.eval(`window.__vault && window.__vault.slug`) === GAMES[0].slug, 'lobby: Esc on the game title goes back to the lobby, same game selected');
-  check(await P.eval(`document.getElementById('snd').textContent`) === 'SOUND ON', 'lobby: unmuting inside the game carries back to the lobby');
+  check(
+    (await P.eval(`window.__vault && window.__vault.slug`)) === GAMES[0].slug,
+    'lobby: Esc on the game title goes back to the lobby, same game selected'
+  );
+  check(
+    (await P.eval(`document.getElementById('snd').textContent`)) === 'SOUND ON',
+    'lobby: unmuting inside the game carries back to the lobby'
+  );
   // the controller test page: C opens it, Esc comes back to the same game
-  await P.key('ArrowRight'); await sleep(200);
+  await P.key('ArrowRight');
+  await sleep(200);
   const at = await P.eval(`window.__vault.slug`);
-  await P.key('KeyC'); for (let i = 0; i < 60 && !(await P.eval('location.pathname')).endsWith('controllers.html'); i++) await sleep(100);
+  await P.key('KeyC');
+  for (let i = 0; i < 60 && !(await P.eval('location.pathname')).endsWith('controllers.html'); i++)
+    await sleep(100);
   await sleep(300);
-  check((await P.eval('location.pathname+location.hash')) === `/controllers.html#${at}` && await P.eval(`document.getElementById('back').getAttribute('href')`) === `index.html#${at}`, `lobby: C opens the controller test page, which knows the way back (#${at})`);
-  await P.key('Escape'); for (let i = 0; i < 60 && (await P.eval('location.pathname')).endsWith('controllers.html'); i++) await sleep(100);
+  check(
+    (await P.eval('location.pathname+location.hash')) === `/controllers.html#${at}` &&
+      (await P.eval(`document.getElementById('back').getAttribute('href')`)) === `index.html#${at}`,
+    `lobby: C opens the controller test page, which knows the way back (#${at})`
+  );
+  await P.key('Escape');
+  for (let i = 0; i < 60 && (await P.eval('location.pathname')).endsWith('controllers.html'); i++)
+    await sleep(100);
   await sleep(600);
-  check(await P.eval(`window.__vault && window.__vault.slug`) === at, 'lobby: Esc on the controller page goes back to the lobby, same game selected');
+  check(
+    (await P.eval(`window.__vault && window.__vault.slug`)) === at,
+    'lobby: Esc on the controller page goes back to the lobby, same game selected'
+  );
   // old mute key is moved into the shared record
-  await P.eval(`localStorage.removeItem('retro-vault-settings');localStorage.setItem('retro-vault-muted','1')`); await P.reload(); await sleep(300);
-  check(await P.eval(`JSON.parse(localStorage.getItem('retro-vault-settings')).muted===true && localStorage.getItem('retro-vault-muted')===null`), 'lobby: an old saved mute (retro-vault-muted) moves into the shared settings');
+  await P.eval(
+    `localStorage.removeItem('retro-vault-settings');localStorage.setItem('retro-vault-muted','1')`
+  );
+  await P.reload();
+  await sleep(300);
+  check(
+    await P.eval(
+      `JSON.parse(localStorage.getItem('retro-vault-settings')).muted===true && localStorage.getItem('retro-vault-muted')===null`
+    ),
+    'lobby: an old saved mute (retro-vault-muted) moves into the shared settings'
+  );
   await P.eval(`localStorage.setItem('retro-vault-settings','{"muted":false}')`);
   // narrow screen: two boxes a row
-  await P.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }); await sleep(400);
-  check(await P.eval(`window.__vault.perRow()`) === 2, 'lobby: a phone-width screen shows two boxes a row');
+  await P.send('Emulation.setDeviceMetricsOverride', {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true
+  });
+  await sleep(400);
+  check(
+    (await P.eval(`window.__vault.perRow()`)) === 2,
+    'lobby: a phone-width screen shows two boxes a row'
+  );
   const overflow = await P.eval(`document.documentElement.scrollWidth<=innerWidth+1`);
   check(overflow, 'lobby: nothing sticks out sideways on a phone-width screen');
   if (SHOTS) await P.shot(path.join(SHOTS, 'lobby-390x844.png'));
-  await P.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  await P.send('Emulation.setDeviceMetricsOverride', {
+    width: 1280,
+    height: 800,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
   // offline: the installed vault opens with the server gone
   const sw = await P.eval(`navigator.serviceWorker.ready.then(r=>!!r.active)`);
   check(sw, 'lobby: the offline helper installs');
-  for (let i = 0; i < 100; i++) { const ok = await P.eval(`caches.keys().then(k=>k.some(n=>n.startsWith('retro-vault-')))`); if (ok) break; await sleep(100); }
-  const cached = await P.eval(`caches.keys().then(async ks=>{const k=ks.find(n=>n.startsWith('retro-vault-'));const c=await caches.open(k);return (await c.keys()).map(r=>new URL(r.url).pathname)})`);
+  for (let i = 0; i < 100; i++) {
+    const ok = await P.eval(`caches.keys().then(k=>k.some(n=>n.startsWith('retro-vault-')))`);
+    if (ok) break;
+    await sleep(100);
+  }
+  const cached = await P.eval(
+    `caches.keys().then(async ks=>{const k=ks.find(n=>n.startsWith('retro-vault-'));const c=await caches.open(k);return (await c.keys()).map(r=>new URL(r.url).pathname)})`
+  );
   const want = GAMES.map(g => `/games/${g.slug}/preview.png`).concat('/controllers.html');
-  check(want.every(p => cached.includes(p)), `lobby: the vault keeps every preview picture and the controller page offline (${cached.length} files cached)`);
+  check(
+    want.every(p => cached.includes(p)),
+    `lobby: the vault keeps every preview picture and the controller page offline (${cached.length} files cached)`
+  );
   if (P.errors.length) console.log('  console:', P.errors.join(' | '));
   check(P.errors.length === 0, 'lobby: no errors in the console');
   await stopServer();
-  await P.reload(); await sleep(800);
+  await P.reload();
+  await sleep(800);
   const off = await P.eval(`document.querySelectorAll('a.box').length`).catch(() => 0);
-  check(off === GAMES.length, `lobby: with the server stopped, the lobby still opens offline (${off} boxes)`);
+  check(
+    off === GAMES.length,
+    `lobby: with the server stopped, the lobby still opens offline (${off} boxes)`
+  );
   await P.close();
 }
 
@@ -233,50 +533,152 @@ const FAKE_PADS = `(()=>{window.__fake=[];window.__rumbles=[];
   window.__btn=(i,b,v)=>{window.__fake.find(p=>p.index===i).buttons[b]={pressed:v>.5,value:v};return true};
   window.__axes=(i,a)=>{const p=window.__fake.find(p=>p.index===i);a.forEach((v,k)=>p.axes[k]=v);return true};})()`;
 async function controllers() {
-  const P = await open(`${BASE}/controllers.html#${GAMES[2 % GAMES.length].slug}`, { width: 1280, height: 800, init: FAKE_PADS });
+  const P = await open(`${BASE}/controllers.html#${GAMES[2 % GAMES.length].slug}`, {
+    width: 1280,
+    height: 800,
+    init: FAKE_PADS
+  });
   await sleep(300);
-  check(await P.eval(`!document.getElementById('wait').hidden && __pads.count===0 && document.getElementById('count').textContent==='0 CONNECTED'`), 'controllers: with none connected, it asks for a button press');
-  await P.eval(`__plug(0)`); await P.eval(`__plug(1)`); await sleep(200);
+  check(
+    await P.eval(
+      `!document.getElementById('wait').hidden && __pads.count===0 && document.getElementById('count').textContent==='0 CONNECTED'`
+    ),
+    'controllers: with none connected, it asks for a button press'
+  );
+  await P.eval(`__plug(0)`);
+  await P.eval(`__plug(1)`);
+  await sleep(200);
   const cards = await P.eval(`[...document.querySelectorAll('.card h2')].map(h=>h.textContent)`);
-  check(cards.join() === 'CONTROLLER 1,CONTROLLER 2' && await P.eval(`document.getElementById('wait').hidden`), `controllers: two controllers get a card each (${cards.join(', ')})`);
-  check((await P.eval(`__rumbles.length`)) >= 2, 'controllers: each new controller buzzes once, to show which card is which');
-  const lit = (i, sel) => P.eval(`!!__pads.card(${i}).querySelector('${sel}').classList.contains('on')`);
-  await P.eval(`__btn(0,0,1)`); await sleep(80);
-  check(await lit(0, '[data-b="0"]') && !(await lit(1, '[data-b="0"]')) && await lit(0, '[data-act="FIRE"]') && !(await lit(1, '[data-act="FIRE"]')), 'controllers: pressing A on controller 1 lights A and FIRE on its card only');
-  await P.eval(`__btn(0,0,0)`); await P.eval(`__btn(0,12,1)`); await sleep(80);
-  check((await P.eval(`__pads.card(0).querySelector('[data-move]').textContent`)) === 'MOVE: UP' && await lit(0, '[data-b="12"]'), 'controllers: the d-pad lights up and shows as a move');
-  await P.eval(`__btn(0,12,0)`); await P.eval(`__axes(1,[1,0])`); await sleep(80);
-  const st = await P.eval(`({cx:+__pads.card(1).querySelector('[data-s="0"]').getAttribute('cx'),move:__pads.card(1).querySelector('[data-move]').textContent,st:__pads.card(1).querySelector('.st').textContent})`);
-  check(st.cx > 120 && st.move === 'MOVE: RIGHT' && /PAST/.test(st.st), `controllers: the left stick moves its dot and counts as a move past the dead zone (${JSON.stringify(st)})`);
-  await P.eval(`__axes(1,[0.2,0])`); await sleep(80);
-  const st2 = await P.eval(`({move:__pads.card(1).querySelector('[data-move]').textContent,st:__pads.card(1).querySelector('.st').textContent})`);
-  check(st2.move === 'MOVE: NONE' && /INSIDE/.test(st2.st), `controllers: a small stick push stays inside the dead zone, as games read it (${st2.st})`);
-  await P.eval(`__axes(1,[0,0])`); await P.eval(`__btn(0,7,0.5)`); await sleep(80);
-  check(+(await P.eval(`__pads.card(0).querySelector('[data-t="7"]').getAttribute('height')`)) === 10, 'controllers: a half-pressed trigger fills half way');
+  check(
+    cards.join() === 'CONTROLLER 1,CONTROLLER 2' &&
+      (await P.eval(`document.getElementById('wait').hidden`)),
+    `controllers: two controllers get a card each (${cards.join(', ')})`
+  );
+  check(
+    (await P.eval(`__rumbles.length`)) >= 2,
+    'controllers: each new controller buzzes once, to show which card is which'
+  );
+  const lit = (i, sel) =>
+    P.eval(`!!__pads.card(${i}).querySelector('${sel}').classList.contains('on')`);
+  await P.eval(`__btn(0,0,1)`);
+  await sleep(80);
+  check(
+    (await lit(0, '[data-b="0"]')) &&
+      !(await lit(1, '[data-b="0"]')) &&
+      (await lit(0, '[data-act="FIRE"]')) &&
+      !(await lit(1, '[data-act="FIRE"]')),
+    'controllers: pressing A on controller 1 lights A and FIRE on its card only'
+  );
+  await P.eval(`__btn(0,0,0)`);
+  await P.eval(`__btn(0,12,1)`);
+  await sleep(80);
+  check(
+    (await P.eval(`__pads.card(0).querySelector('[data-move]').textContent`)) === 'MOVE: UP' &&
+      (await lit(0, '[data-b="12"]')),
+    'controllers: the d-pad lights up and shows as a move'
+  );
+  await P.eval(`__btn(0,12,0)`);
+  await P.eval(`__axes(1,[1,0])`);
+  await sleep(80);
+  const st = await P.eval(
+    `({cx:+__pads.card(1).querySelector('[data-s="0"]').getAttribute('cx'),move:__pads.card(1).querySelector('[data-move]').textContent,st:__pads.card(1).querySelector('.st').textContent})`
+  );
+  check(
+    st.cx > 120 && st.move === 'MOVE: RIGHT' && /PAST/.test(st.st),
+    `controllers: the left stick moves its dot and counts as a move past the dead zone (${JSON.stringify(st)})`
+  );
+  await P.eval(`__axes(1,[0.2,0])`);
+  await sleep(80);
+  const st2 = await P.eval(
+    `({move:__pads.card(1).querySelector('[data-move]').textContent,st:__pads.card(1).querySelector('.st').textContent})`
+  );
+  check(
+    st2.move === 'MOVE: NONE' && /INSIDE/.test(st2.st),
+    `controllers: a small stick push stays inside the dead zone, as games read it (${st2.st})`
+  );
+  await P.eval(`__axes(1,[0,0])`);
+  await P.eval(`__btn(0,7,0.5)`);
+  await sleep(80);
+  check(
+    +(await P.eval(`__pads.card(0).querySelector('[data-t="7"]').getAttribute('height')`)) === 10,
+    'controllers: a half-pressed trigger fills half way'
+  );
   await P.eval(`__btn(0,7,0)`);
   const r0 = await P.eval(`__rumbles.length`);
-  await P.eval(`__pads.card(0).querySelector('[data-rumble="1"]').click()`); await P.eval(`__btn(1,4,1)`); await P.eval(`__btn(1,5,1)`); await sleep(80);
+  await P.eval(`__pads.card(0).querySelector('[data-rumble="1"]').click()`);
+  await P.eval(`__btn(1,4,1)`);
+  await P.eval(`__btn(1,5,1)`);
+  await sleep(80);
   const rs = await P.eval(`__rumbles.slice(${r0})`);
-  check(rs.some(r => r[0] === 0) && rs.some(r => r[0] === 1), `controllers: the RUMBLE button and L1 + R1 each buzz their own controller (${JSON.stringify(rs)})`);
-  await P.eval(`__btn(1,4,0)`); await P.eval(`__btn(1,5,0)`);
-  await P.eval(`__plug(2,{mapping:'',buttons:20,axes:6,noRumble:true,id:'Odd Stick (Vendor: 1234 Product: 5678)'})`); await sleep(120);
-  const odd = await P.eval(`(()=>{const c=__pads.card(2);return {tag:c.querySelector('.tag').textContent,b:c.querySelectorAll('[data-rawb] span').length,a:c.querySelectorAll('[data-rawa] span').length,rumble:c.querySelector('.rumble').textContent}})()`);
-  check(/NON-STANDARD/.test(odd.tag) && odd.b === 20 && odd.a === 6 && /NO RUMBLE/.test(odd.rumble), `controllers: an odd controller is flagged non-standard, with all ${odd.b} buttons and ${odd.a} axes listed`);
-  await P.eval(`__btn(2,17,1)`); await sleep(80);
-  check(await P.eval(`__pads.card(2).querySelectorAll('[data-rawb] span')[17].classList.contains('on')`), 'controllers: an extra button lights in the raw list');
+  check(
+    rs.some(r => r[0] === 0) && rs.some(r => r[0] === 1),
+    `controllers: the RUMBLE button and L1 + R1 each buzz their own controller (${JSON.stringify(rs)})`
+  );
+  await P.eval(`__btn(1,4,0)`);
+  await P.eval(`__btn(1,5,0)`);
+  await P.eval(
+    `__plug(2,{mapping:'',buttons:20,axes:6,noRumble:true,id:'Odd Stick (Vendor: 1234 Product: 5678)'})`
+  );
+  await sleep(120);
+  const odd = await P.eval(
+    `(()=>{const c=__pads.card(2);return {tag:c.querySelector('.tag').textContent,b:c.querySelectorAll('[data-rawb] span').length,a:c.querySelectorAll('[data-rawa] span').length,rumble:c.querySelector('.rumble').textContent}})()`
+  );
+  check(
+    /NON-STANDARD/.test(odd.tag) && odd.b === 20 && odd.a === 6 && /NO RUMBLE/.test(odd.rumble),
+    `controllers: an odd controller is flagged non-standard, with all ${odd.b} buttons and ${odd.a} axes listed`
+  );
+  await P.eval(`__btn(2,17,1)`);
+  await sleep(80);
+  check(
+    await P.eval(
+      `__pads.card(2).querySelectorAll('[data-rawb] span')[17].classList.contains('on')`
+    ),
+    'controllers: an extra button lights in the raw list'
+  );
   if (SHOTS) await P.shot(path.join(SHOTS, 'controllers-1280x800.png'));
-  await P.eval(`__unplug(1)`); await sleep(120);
-  check((await P.eval(`[...document.querySelectorAll('.card h2')].map(h=>h.textContent).join()`)) === 'CONTROLLER 1,CONTROLLER 3' && await P.eval(`document.getElementById('count').textContent`) === '2 CONNECTED', 'controllers: unplugging one removes only its card');
-  await P.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }); await sleep(300);
-  check(await P.eval(`document.documentElement.scrollWidth<=innerWidth+1`), 'controllers: nothing sticks out sideways on a phone-width screen');
-  if (SHOTS) await P.shot(path.join(SHOTS, 'controllers-390x844.png'));
-  await P.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-  const back = `/index.html#${GAMES[2 % GAMES.length].slug}`;
-  await P.eval(`__btn(0,8,1)`); await P.eval(`__btn(0,9,1)`); await sleep(400);
-  check((await P.eval('location.pathname+location.hash')).endsWith('controllers.html#' + GAMES[2 % GAMES.length].slug), 'controllers: a short Start + Select press does not leave');
-  for (let i = 0; i < 40 && (await P.eval('location.pathname')).endsWith('controllers.html'); i++) await sleep(100);
+  await P.eval(`__unplug(1)`);
+  await sleep(120);
+  check(
+    (await P.eval(`[...document.querySelectorAll('.card h2')].map(h=>h.textContent).join()`)) ===
+      'CONTROLLER 1,CONTROLLER 3' &&
+      (await P.eval(`document.getElementById('count').textContent`)) === '2 CONNECTED',
+    'controllers: unplugging one removes only its card'
+  );
+  await P.send('Emulation.setDeviceMetricsOverride', {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true
+  });
   await sleep(300);
-  check((await P.eval('location.pathname+location.hash')) === back, `controllers: holding Start + Select goes back to the lobby (${back})`);
+  check(
+    await P.eval(`document.documentElement.scrollWidth<=innerWidth+1`),
+    'controllers: nothing sticks out sideways on a phone-width screen'
+  );
+  if (SHOTS) await P.shot(path.join(SHOTS, 'controllers-390x844.png'));
+  await P.send('Emulation.setDeviceMetricsOverride', {
+    width: 1280,
+    height: 800,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  const back = `/index.html#${GAMES[2 % GAMES.length].slug}`;
+  await P.eval(`__btn(0,8,1)`);
+  await P.eval(`__btn(0,9,1)`);
+  await sleep(400);
+  check(
+    (await P.eval('location.pathname+location.hash')).endsWith(
+      'controllers.html#' + GAMES[2 % GAMES.length].slug
+    ),
+    'controllers: a short Start + Select press does not leave'
+  );
+  for (let i = 0; i < 40 && (await P.eval('location.pathname')).endsWith('controllers.html'); i++)
+    await sleep(100);
+  await sleep(300);
+  check(
+    (await P.eval('location.pathname+location.hash')) === back,
+    `controllers: holding Start + Select goes back to the lobby (${back})`
+  );
   if (P.errors.length) console.log('  console:', P.errors.join(' | '));
   check(P.errors.length === 0, 'controllers: no errors in the console');
   await P.close();
@@ -287,42 +689,67 @@ const DEVICES = [
   { name: 'phone portrait', width: 390, height: 844, dpr: 3, touch: true, mobile: true },
   { name: 'phone landscape', width: 844, height: 390, dpr: 3, touch: true, mobile: true },
   { name: 'tablet', width: 1024, height: 768, dpr: 2, touch: true, mobile: true },
-  { name: 'desktop', width: 1440, height: 900, dpr: 1, touch: false, mobile: false },
+  { name: 'desktop', width: 1440, height: 900, dpr: 1, touch: false, mobile: false }
 ];
 async function devices() {
   for (const d of DEVICES) {
     for (const g of GAMES) {
       const P = await open(`${BASE}/games/${g.slug}/index.html`, d);
       await sleep(500);
-      const r = await P.eval(`(()=>{const c=document.querySelector('canvas').getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+      const r =
+        await P.eval(`(()=>{const c=document.querySelector('canvas').getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
         const btns=[...document.querySelectorAll('.pad button,.fire,.btns button')].filter(b=>getComputedStyle(b).display!=='none'&&b.offsetParent).map(b=>b.getBoundingClientRect());
         const hit=btns.some(b=>b.left<c.right-2&&b.right>c.left+2&&b.top<c.bottom-2&&b.bottom>c.top+2);
         const off=btns.some(b=>b.left<-1||b.top<-1||b.right>vw+1||b.bottom>vh+1);
         return {coarse:matchMedia('(pointer:coarse)').matches,cw:Math.round(c.width),ch:Math.round(c.height),inside:c.left>=-1&&c.top>=-1&&c.right<=vw+1&&c.bottom<=vh+1,share:+(c.width*c.height/(vw*vh)).toFixed(2),btns:btns.length,hit,off,small:btns.some(b=>b.width<40||b.height<40),sx:document.documentElement.scrollWidth>vw+1}})()`);
-      const okTouch = d.touch ? r.coarse && r.btns > 0 && !r.hit && !r.off && !r.small : r.btns === 0;
+      const okTouch = d.touch
+        ? r.coarse && r.btns > 0 && !r.hit && !r.off && !r.small
+        : r.btns === 0;
       const ok = r.inside && !r.sx && okTouch && r.share > (d.touch ? 0.12 : 0.25);
-      check(ok, `devices: ${g.slug} on ${d.name} ${d.width}x${d.height}: screen ${r.cw}x${r.ch} (${Math.round(r.share * 100)}% of the window)${d.touch ? `, ${r.btns} touch buttons${r.hit ? ' COVER THE SCREEN' : ''}${r.off ? ' OFF SCREEN' : ''}${r.small ? ' TOO SMALL' : ''}` : ''}${r.inside ? '' : ', SCREEN CUT OFF'}${r.sx ? ', SIDEWAYS SCROLL' : ''}`);
+      check(
+        ok,
+        `devices: ${g.slug} on ${d.name} ${d.width}x${d.height}: screen ${r.cw}x${r.ch} (${Math.round(r.share * 100)}% of the window)${d.touch ? `, ${r.btns} touch buttons${r.hit ? ' COVER THE SCREEN' : ''}${r.off ? ' OFF SCREEN' : ''}${r.small ? ' TOO SMALL' : ''}` : ''}${r.inside ? '' : ', SCREEN CUT OFF'}${r.sx ? ', SIDEWAYS SCROLL' : ''}`
+      );
       // a tap (or click) starts the game; let it run a few seconds
-      const c = await P.eval(`(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [c.left+c.width/2,c.top+c.height/2]})()`);
-      if (d.touch) await P.tap(c[0], c[1]); else await P.key('Space', ' ');
+      const c = await P.eval(
+        `(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [c.left+c.width/2,c.top+c.height/2]})()`
+      );
+      if (d.touch) await P.tap(c[0], c[1]);
+      else await P.key('Space', ' ');
       await sleep(1200);
-      if (d.touch) await P.tap(c[0], c[1]); else await P.key('Space', ' ');
+      if (d.touch) await P.tap(c[0], c[1]);
+      else await P.key('Space', ' ');
       await sleep(2500);
       if (SHOTS) await P.shot(path.join(SHOTS, `${g.slug}-${d.name.replace(' ', '-')}.png`));
-      check(P.errors.length === 0, `devices: ${g.slug} on ${d.name}: starts and runs with no console errors${P.errors.length ? ': ' + P.errors.join(' | ') : ''}`);
+      check(
+        P.errors.length === 0,
+        `devices: ${g.slug} on ${d.name}: starts and runs with no console errors${P.errors.length ? ': ' + P.errors.join(' | ') : ''}`
+      );
       await P.close();
     }
     const C = await open(`${BASE}/controllers.html`, { ...d, init: FAKE_PADS });
-    await C.eval(`__plug(0)`); await C.eval(`__plug(1)`); await sleep(400);
-    const cr = await C.eval(`({sx:document.documentElement.scrollWidth>innerWidth+1,cards:__pads.count,w:Math.round(document.querySelector('.card').getBoundingClientRect().width)})`);
+    await C.eval(`__plug(0)`);
+    await C.eval(`__plug(1)`);
+    await sleep(400);
+    const cr = await C.eval(
+      `({sx:document.documentElement.scrollWidth>innerWidth+1,cards:__pads.count,w:Math.round(document.querySelector('.card').getBoundingClientRect().width)})`
+    );
     if (SHOTS) await C.shot(path.join(SHOTS, `controllers-${d.name.replace(' ', '-')}.png`));
-    check(!cr.sx && cr.cards === 2 && C.errors.length === 0, `devices: controller page on ${d.name}: ${cr.cards} cards ${cr.w} px wide, no sideways scroll${C.errors.length ? ', errors: ' + C.errors.join(' | ') : ''}`);
+    check(
+      !cr.sx && cr.cards === 2 && C.errors.length === 0,
+      `devices: controller page on ${d.name}: ${cr.cards} cards ${cr.w} px wide, no sideways scroll${C.errors.length ? ', errors: ' + C.errors.join(' | ') : ''}`
+    );
     await C.close();
     const L = await open(`${BASE}/index.html`, d);
     await sleep(1500);
-    const lr = await L.eval(`({sx:document.documentElement.scrollWidth>innerWidth+1,per:window.__vault.perRow(),live:!!document.querySelector('iframe')})`);
+    const lr = await L.eval(
+      `({sx:document.documentElement.scrollWidth>innerWidth+1,per:window.__vault.perRow(),live:!!document.querySelector('iframe')})`
+    );
     if (SHOTS) await L.shot(path.join(SHOTS, `lobby-${d.name.replace(' ', '-')}.png`));
-    check(!lr.sx && L.errors.length === 0, `devices: lobby on ${d.name}: ${lr.per} boxes a row, live demo ${lr.live ? 'on' : 'off'}, no sideways scroll${L.errors.length ? ', errors: ' + L.errors.join(' | ') : ''}`);
+    check(
+      !lr.sx && L.errors.length === 0,
+      `devices: lobby on ${d.name}: ${lr.per} boxes a row, live demo ${lr.live ? 'on' : 'off'}, no sideways scroll${L.errors.length ? ', errors: ' + L.errors.join(' | ') : ''}`
+    );
     await L.close();
   }
 }
@@ -332,9 +759,23 @@ try {
   else if (cmd === 'lobby') await lobby();
   else if (cmd === 'controllers') await controllers();
   else if (cmd === 'devices') await devices();
-  else if (cmd === 'all') { await devices(); await controllers(); await lobby(); } // the lobby test stops the server, so it goes last
-  else { console.log('usage: node tools/browser-check.mjs previews|lobby|controllers|devices|all [--shots dir] [--only slug,slug] [--at slug=secs]'); }
-} catch (e) { check(false, 'runtime error: ' + e.stack); }
+  else if (cmd === 'all') {
+    await devices();
+    await controllers();
+    await lobby();
+  } // the lobby test stops the server, so it goes last
+  else {
+    console.log(
+      'usage: node tools/browser-check.mjs previews|lobby|controllers|devices|all [--shots dir] [--only slug,slug] [--at slug=secs]'
+    );
+  }
+} catch (e) {
+  check(false, 'runtime error: ' + e.stack);
+}
 await cleanup();
-console.log(failed ? `\n${failed} check(s) failed:\n` + failures.map(m => '  FAIL ' + m).join('\n') : '\nAll checks passed');
+console.log(
+  failed
+    ? `\n${failed} check(s) failed:\n` + failures.map(m => '  FAIL ' + m).join('\n')
+    : '\nAll checks passed'
+);
 process.exit(failed ? 1 : 0);

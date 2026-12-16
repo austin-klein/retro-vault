@@ -1,0 +1,10 @@
+# Prettier formats the code (pages, scripts, styles). It leaves alone:
+# - the docs (Markdown tables and wording are written by hand)
+*.md
+# - files the sync script writes itself (offline file lists, fingerprints)
+sw.js
+.vault-state.json
+# - the game list, which must stay strict JSON between its brackets
+vault-games.js
+# - the npm lock file
+package-lock.json

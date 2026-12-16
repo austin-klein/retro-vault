@@ -1,21 +1,54 @@
-# Runs on every push and pull request: the sync (strict, so warnings fail too), every game's
-# test suite, a check that the generated files were committed, and the headless Chrome checks.
+# Runs on every push and pull request:
+#   formatting (Prettier), the sync (strict, so warnings fail too) with every game's test suite, a check that
+#   the generated files were committed, and the headless Chrome checks, on the pages as they are and on the
+#   minified site that `npm run build` makes.
+# On a push to main, if everything passes, it publishes the minified site to GitHub Pages
+# (the repository's Pages setting must be "Source: GitHub Actions").
 name: Checks
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Developer tools (Prettier and esbuild, pinned in package.json)
+        run: npm ci
+      - name: Code is formatted (run npm run format to fix)
+        run: npm run format:check
       - name: Sync check and every game's test suite
-        run: python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test --strict
+        run: python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test-all --strict
       - name: Generated files are up to date (run the sync and commit sw.js and vault-games.js)
         run: git diff --exit-code -- sw.js vault-games.js 'games/*/sw.js'
-      - name: Browser checks (headless Chrome)
+      - name: Browser checks on the pages as they are
         run: node tools/browser-check.mjs all
+      - name: Build the minified site
+        run: npm run build
+      - name: Browser checks on the minified site
+        run: node tools/browser-check.mjs all --root _site
+      - name: Keep the minified site for publishing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  publish:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

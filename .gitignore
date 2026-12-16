@@ -6,3 +6,6 @@
 __pycache__/
 *.pyc
 # .vault-state.json is kept on purpose: the sync uses it to warn when a game changed without a version bump
+# Developer tools (npm install) and the minified site that GitHub builds (npm run build)
+node_modules/
+_site/

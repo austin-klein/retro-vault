@@ -88,7 +88,7 @@ It checks:
 - no game folder is missing from the list
 - no game's files changed without its own `sw.js` version being bumped
 
-Then it rewrites the vault's offline file list and version in `sw.js` and updates the games table above. With `--test` it also runs every game's test suite and records the results in the table.
+Then it rewrites the vault's offline file list and version in `sw.js` and updates the games table above. With `--test` it also runs the test suites of the games that changed since they last passed (`--test-all` runs every one) and records the results in the table.
 
 ---
 

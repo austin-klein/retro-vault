@@ -13,7 +13,7 @@ Standard library only. Any problem: it exits quietly and never gets in the way.
 import hashlib, json, os, re, sys, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SKIP_DIRS = {'.git', 'node_modules', '__pycache__'}
+SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '_site'}  # _site: the built site (npm run build)
 SKIP_FILES = {'.DS_Store'}
 GENERATED = {'sw.js', '.vault-state.json'}           # rewritten by vault_sync.py
 QUIET_EXT = {'.png', '.jpg', '.gif', '.webp', '.ico'}  # pictures, icons, previews

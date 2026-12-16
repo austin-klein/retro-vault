@@ -1,0 +1,15 @@
+{
+  "name": "retro-vault",
+  "private": true,
+  "description": "Developer tools only. The games need none of this: every page plays as it is.",
+  "license": "MIT",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "node tools/build-site.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3"
+  }
+}

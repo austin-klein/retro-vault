@@ -18,27 +18,64 @@ const path = require('path');
 // The seed is printed first; run `SEED=<n> node tests/sim.js` to repeat that run (same bot moves, same enemies, same result).
 // The games and the tests share Math.random, and the harness clock is stepped by hand, so a seed fixes everything.
 let rngState = 0;
-function reseed(n) { rngState = n >>> 0; }
-Math.random = () => { // mulberry32
-  rngState = (rngState + 0x6D2B79F5) >>> 0; let t = rngState;
-  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+function reseed(n) {
+  rngState = n >>> 0;
+}
+Math.random = () => {
+  // mulberry32
+  rngState = (rngState + 0x6d2b79f5) >>> 0;
+  let t = rngState;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
-const SEED = process.env.SEED ? Number(process.env.SEED) >>> 0 : (Date.now() ^ (process.pid << 10)) >>> 0;
+const SEED = process.env.SEED
+  ? Number(process.env.SEED) >>> 0
+  : (Date.now() ^ (process.pid << 10)) >>> 0;
 reseed(SEED);
 console.log(`seed ${SEED}  (replay this exact run: SEED=${SEED} node tests/sim.js)`);
-process.on('exit', code => { if (code) console.log(`\nTo replay this run exactly: SEED=${SEED} node tests/sim.js`); });
+process.on('exit', code => {
+  if (code) console.log(`\nTo replay this run exactly: SEED=${SEED} node tests/sim.js`);
+});
 
 // A controller in the standard layout: buttons 0-16 released, sticks centred.
-const fakePad = index => ({ index, connected: true, mapping: 'standard', axes: [0, 0, 0, 0],
-  buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) });
-const setBtn = (pad, i, on) => { pad.buttons[i].pressed = on; pad.buttons[i].value = on ? 1 : 0; };
-const BTN = { A: 0, B: 1, X: 2, Y: 3, L1: 4, R1: 5, L2: 6, R2: 7, SELECT: 8, START: 9, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15 };
+const fakePad = index => ({
+  index,
+  connected: true,
+  mapping: 'standard',
+  axes: [0, 0, 0, 0],
+  buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 }))
+});
+const setBtn = (pad, i, on) => {
+  pad.buttons[i].pressed = on;
+  pad.buttons[i].value = on ? 1 : 0;
+};
+const BTN = {
+  A: 0,
+  B: 1,
+  X: 2,
+  Y: 3,
+  L1: 4,
+  R1: 5,
+  L2: 6,
+  R2: 7,
+  SELECT: 8,
+  START: 9,
+  UP: 12,
+  DOWN: 13,
+  LEFT: 14,
+  RIGHT: 15
+};
 
 // In-memory localStorage. Pass the same one to several boots to test settings shared between games.
 function memoryStorage() {
   const m = new Map();
-  return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), _map: m };
+  return {
+    getItem: k => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: k => m.delete(k),
+    _map: m
+  };
 }
 
 function forGame(dir) {
@@ -46,13 +83,45 @@ function forGame(dir) {
     const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
     const code = html.split('<script>')[1].split('</script>')[0];
     // Every 2D-context call is a no-op, except that arc/ellipse reject negative radii like a real browser does.
-    const bad = r => { if (!(r >= 0)) throw new Error('IndexSizeError: negative or NaN radius ' + r); };
+    const bad = r => {
+      if (!(r >= 0)) throw new Error('IndexSizeError: negative or NaN radius ' + r);
+    };
     let rec = null; // G.capture() records every piece of text drawn (Vault Pixel, from Press Start 2P: each letter is as wide as the font size)
-    const base = { arc(x, y, r) { bad(r); }, ellipse(x, y, rx, ry) { bad(rx); bad(ry); },
-      fillText(t, x, y) { if (rec) rec.push({ s: String(t), x, y, font: String(this.font || ''), align: this.textAlign || 'start' }); } };
-    const ctx = new Proxy(base, { get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => ((t[k] = v), true) });
-    const el = () => ({ width: 0, height: 0, textContent: '', hidden: false, style: {}, classList: { add() {}, remove() {} },
-      getContext: () => ctx, addEventListener() {}, setPointerCapture() {}, appendChild() {} });
+    const base = {
+      arc(x, y, r) {
+        bad(r);
+      },
+      ellipse(x, y, rx, ry) {
+        bad(rx);
+        bad(ry);
+      },
+      fillText(t, x, y) {
+        if (rec)
+          rec.push({
+            s: String(t),
+            x,
+            y,
+            font: String(this.font || ''),
+            align: this.textAlign || 'start'
+          });
+      }
+    };
+    const ctx = new Proxy(base, {
+      get: (t, k) => (k in t ? t[k] : () => {}),
+      set: (t, k, v) => ((t[k] = v), true)
+    });
+    const el = () => ({
+      width: 0,
+      height: 0,
+      textContent: '',
+      hidden: false,
+      style: {},
+      classList: { add() {}, remove() {} },
+      getContext: () => ctx,
+      addEventListener() {},
+      setPointerCapture() {},
+      appendChild() {}
+    });
     const els = {};
     const handlers = {};
     let now = 50; // performance.now() at script start; the first frame arrives with an earlier timestamp, as browsers allow
@@ -63,14 +132,23 @@ function forGame(dir) {
     const storage = opts.storage || memoryStorage();
     const sandbox = {
       navigator: { getGamepads: () => pads },
-      document: { getElementById: id => els[id] || (els[id] = el()), createElement: el, documentElement: el(), head: el() },
-      location: { hash: opts.hash || '', protocol: 'file:', href: 'file:///game/index.html' + (opts.hash || '') },
+      document: {
+        getElementById: id => els[id] || (els[id] = el()),
+        createElement: el,
+        documentElement: el(),
+        head: el()
+      },
+      location: {
+        hash: opts.hash || '',
+        protocol: 'file:',
+        href: 'file:///game/index.html' + (opts.hash || '')
+      },
       addEventListener: (n, f) => (handlers[n] = handlers[n] || []).push(f),
       localStorage: storage,
       performance: { now: () => now },
       requestAnimationFrame: f => frames.push(f),
       window: {},
-      globalThis: g,
+      globalThis: g
     };
     new Function(...Object.keys(sandbox), code)(...Object.values(sandbox));
     const api = g.__TEST__.api;
@@ -80,23 +158,76 @@ function forGame(dir) {
       pads,
       storage,
       els,
-      get s() { return api.s; },
+      get s() {
+        return api.s;
+      },
       fire: (name, ev = {}) => (handlers[name] || []).forEach(f => f(ev)),
       key: (code, down) => G.fire(down ? 'keydown' : 'keyup', { code, preventDefault() {} }),
-      step(n = 1) { for (let i = 0; i < n; i++) { now += 16.7; frames.shift()(first ? (first = false, now - 60) : now); } },
+      step(n = 1) {
+        for (let i = 0; i < n; i++) {
+          now += 16.7;
+          frames.shift()(first ? ((first = false), now - 60) : now);
+        }
+      },
       secs: n => G.step(Math.round(n * 60)),
       // Run fn and return the text it drew, as boxes on the game screen: {s, x0, x1, y0, y1}.
       capture(fn) {
-        rec = []; try { fn(); } finally { var r = rec; rec = null; }
-        return r.map(t => { const px = +((t.font.match(/(\d+)px/) || [])[1] || 8), w = t.s.length * px;
-          const x0 = /center/.test(t.align) ? t.x - w / 2 : /right|end/.test(t.align) ? t.x - w : t.x;
-          return { s: t.s, x0, x1: x0 + w, y0: t.y, y1: t.y + px }; });
+        rec = [];
+        try {
+          fn();
+        } finally {
+          var r = rec;
+          rec = null;
+        }
+        return r.map(t => {
+          const px = +((t.font.match(/(\d+)px/) || [])[1] || 8),
+            w = t.s.length * px;
+          const x0 = /center/.test(t.align)
+            ? t.x - w / 2
+            : /right|end/.test(t.align)
+              ? t.x - w
+              : t.x;
+          return { s: t.s, x0, x1: x0 + w, y0: t.y, y1: t.y + px };
+        });
       },
-      tap(code = 'Space') { G.key(code, true); G.step(2); G.key(code, false); G.step(1); },
-      release() { for (const c of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space', 'ShiftLeft', 'Enter']) G.key(c, false); },
-      plug(index) { const p = fakePad(index); pads[index] = p; G.fire('gamepadconnected', { gamepad: { index } }); return p; },
-      unplug(index) { pads[index] = undefined; G.fire('gamepaddisconnected', { gamepad: { index } }); },
-      press(p, b, n = 2) { setBtn(p, b, true); G.step(n); setBtn(p, b, false); G.step(1); },
+      tap(code = 'Space') {
+        G.key(code, true);
+        G.step(2);
+        G.key(code, false);
+        G.step(1);
+      },
+      release() {
+        for (const c of [
+          'KeyW',
+          'KeyA',
+          'KeyS',
+          'KeyD',
+          'ArrowLeft',
+          'ArrowRight',
+          'ArrowUp',
+          'ArrowDown',
+          'Space',
+          'ShiftLeft',
+          'Enter'
+        ])
+          G.key(c, false);
+      },
+      plug(index) {
+        const p = fakePad(index);
+        pads[index] = p;
+        G.fire('gamepadconnected', { gamepad: { index } });
+        return p;
+      },
+      unplug(index) {
+        pads[index] = undefined;
+        G.fire('gamepaddisconnected', { gamepad: { index } });
+      },
+      press(p, b, n = 2) {
+        setBtn(p, b, true);
+        G.step(n);
+        setBtn(p, b, false);
+        G.step(1);
+      }
     };
     return G;
   }
@@ -107,80 +238,220 @@ function forGame(dir) {
 // Call from a game's sim.js:  require('../../tools/harness').coreChecks(boot, check, { start })
 // where start(G) begins a game from the title screen.
 function coreChecks(boot, check, opts = {}) {
-  const start = opts.start || (G => { G.tap(); G.secs(0.5); });
+  const start =
+    opts.start ||
+    (G => {
+      G.tap();
+      G.secs(0.5);
+    });
   // Sound setting: muting in one game is remembered, and shared through the vault-wide settings record.
   const shared = memoryStorage();
   const G1 = boot({ storage: shared });
-  G1.key('KeyM', true); G1.step(); G1.key('KeyM', false); G1.step();
+  G1.key('KeyM', true);
+  G1.step();
+  G1.key('KeyM', false);
+  G1.step();
   const rec = JSON.parse(shared.getItem('retro-vault-settings') || '{}');
   const G2 = boot({ storage: shared });
-  check(G1.api.vc.muted && rec.muted === true && G2.api.vc.muted, 'vault core: M mutes, the setting is saved in retro-vault-settings, and the next game starts muted');
-  const G3 = boot({ storage: shared }); const p = G3.plug(0); G3.step(); G3.press(p, 8);
-  check(!G3.api.vc.muted && JSON.parse(shared.getItem('retro-vault-settings')).muted === false, 'vault core: Select on a controller unmutes and saves it');
+  check(
+    G1.api.vc.muted && rec.muted === true && G2.api.vc.muted,
+    'vault core: M mutes, the setting is saved in retro-vault-settings, and the next game starts muted'
+  );
+  const G3 = boot({ storage: shared });
+  const p = G3.plug(0);
+  G3.step();
+  G3.press(p, 8);
+  check(
+    !G3.api.vc.muted && JSON.parse(shared.getItem('retro-vault-settings')).muted === false,
+    'vault core: Select on a controller unmutes and saves it'
+  );
   // Controllers are read separately, by index.
-  const G4 = boot(); G4.plug(0); const p1 = G4.plug(1); G4.step(); setBtn(p1, 15, true); G4.step();
-  check(Object.keys(G4.api.vc.pads).length === 2 && G4.api.vc.pads[1].r && !G4.api.vc.pads[0].r && G4.api.vc.padMsgTxt === 'CONTROLLER 2 READY', 'vault core: two controllers are read separately (only controller 2 holds right)');
+  const G4 = boot();
+  G4.plug(0);
+  const p1 = G4.plug(1);
+  G4.step();
+  setBtn(p1, 15, true);
+  G4.step();
+  check(
+    Object.keys(G4.api.vc.pads).length === 2 &&
+      G4.api.vc.pads[1].r &&
+      !G4.api.vc.pads[0].r &&
+      G4.api.vc.padMsgTxt === 'CONTROLLER 2 READY',
+    'vault core: two controllers are read separately (only controller 2 holds right)'
+  );
   // Preview mode: plays itself without input, silent, saves nothing.
   const store = memoryStorage();
-  const P = boot({ hash: '#preview', storage: store }); P.plug(0); P.secs(opts.previewSecs || 12);
-  check(P.api.vc.preview && P.s.mode === 'play' && Object.keys(P.api.vc.pads).length === 0, `vault core: preview mode starts playing by itself and ignores controllers (mode ${P.s.mode})`);
-  check(store._map.size === 0 && !P.api.vc.card.shown, 'vault core: preview mode saves nothing (no high score, no settings) and shows no controls card');
+  const P = boot({ hash: '#preview', storage: store });
+  P.plug(0);
+  P.secs(opts.previewSecs || 12);
+  check(
+    P.api.vc.preview && P.s.mode === 'play' && Object.keys(P.api.vc.pads).length === 0,
+    `vault core: preview mode starts playing by itself and ignores controllers (mode ${P.s.mode})`
+  );
+  check(
+    store._map.size === 0 && !P.api.vc.card.shown,
+    'vault core: preview mode saves nothing (no high score, no settings) and shows no controls card'
+  );
   // Over 5 minutes the demo keeps itself busy: mostly in play, and it starts new games after game over.
-  let inPlay = 0, starts = 0, was = P.s.mode, best = 0;
+  let inPlay = 0,
+    starts = 0,
+    was = P.s.mode,
+    best = 0;
   for (let i = 0; i < 60 * 300; i++) {
-    P.step(); const m = P.s.mode; if (m === 'play') inPlay++; if (m === 'play' && was !== 'play') starts++; was = m;
+    P.step();
+    const m = P.s.mode;
+    if (m === 'play') inPlay++;
+    if (m === 'play' && was !== 'play') starts++;
+    was = m;
     if (opts.previewScore) best = Math.max(best, opts.previewScore(P));
   }
   const busy = inPlay / (60 * 300);
-  check(busy > 0.7 && (starts >= 1 || busy > 0.99), `vault core: the preview demo keeps playing (${Math.round(busy * 100)}% of 5 minutes in play, ${starts} restarts)`);
-  if (opts.previewScore) check(best > 0, `vault core: the preview demo scores points (best ${best})`);
+  check(
+    busy > 0.7 && (starts >= 1 || busy > 0.99),
+    `vault core: the preview demo keeps playing (${Math.round(busy * 100)}% of 5 minutes in play, ${starts} restarts)`
+  );
+  if (opts.previewScore)
+    check(best > 0, `vault core: the preview demo scores points (best ${best})`);
   // How-to-play card: the controls for what you're using, the first time a game opens, when paused and on H.
   const rows = G1.api.vc.controls || [];
-  check(rows.length >= 1 && rows.every(r => Array.isArray(r) && r.length === 4 && r.every(x => typeof x === 'string')) && rows.some(r => r[1]) && rows.some(r => r[2]) && rows.some(r => r[3]),
-    `controls card: the game lists its controls for keyboard, controller and touch (${rows.length} rows)`);
-  const cs = memoryStorage(), C1 = boot({ storage: cs }); C1.step();
-  const keyRows = rows.filter(r => r[1]), capsIn = (html, col) => rows.filter(r => r[col]).every(r => html.includes('<b>' + r[0] + '</b>') && r[col].split('|').every(t => '◀▶▲▼'.includes(t) || html.includes('>' + t + '<')));
-  check(C1.api.vc.card.shown && /HOW TO PLAY/.test(C1.api.vc.card.html) && capsIn(C1.api.vc.card.html, 1) && /PRESS ANY KEY/.test(C1.api.vc.card.html),
-    'controls card: shows by itself on the title the first time a game opens, with every keyboard control');
+  check(
+    rows.length >= 1 &&
+      rows.every(r => Array.isArray(r) && r.length === 4 && r.every(x => typeof x === 'string')) &&
+      rows.some(r => r[1]) &&
+      rows.some(r => r[2]) &&
+      rows.some(r => r[3]),
+    `controls card: the game lists its controls for keyboard, controller and touch (${rows.length} rows)`
+  );
+  const cs = memoryStorage(),
+    C1 = boot({ storage: cs });
+  C1.step();
+  const keyRows = rows.filter(r => r[1]),
+    capsIn = (html, col) =>
+      rows
+        .filter(r => r[col])
+        .every(
+          r =>
+            html.includes('<b>' + r[0] + '</b>') &&
+            r[col].split('|').every(t => '◀▶▲▼'.includes(t) || html.includes('>' + t + '<'))
+        );
+  check(
+    C1.api.vc.card.shown &&
+      /HOW TO PLAY/.test(C1.api.vc.card.html) &&
+      capsIn(C1.api.vc.card.html, 1) &&
+      /PRESS ANY KEY/.test(C1.api.vc.card.html),
+    'controls card: shows by itself on the title the first time a game opens, with every keyboard control'
+  );
   start(C1);
-  check(!C1.api.vc.card.shown && C1.s.mode !== 'title', `controls card: the first key both closes it and starts the game (mode ${C1.s.mode})`);
-  const C2 = boot({ storage: cs }); C2.step();
-  check(!C2.api.vc.card.shown, 'controls card: only the first time; the next visit opens straight to the title');
-  start(C2); C2.secs(1); for (let i = 0; i < 20 && C2.s.mode !== 'play'; i++) C2.secs(1); // two-player games: wait for the match to start
-  C2.tap('KeyP'); const pausedCard = C2.api.vc.card.shown && /PAUSED/.test(C2.api.vc.card.html) && /P TO PLAY ON/.test(C2.api.vc.card.html);
+  check(
+    !C1.api.vc.card.shown && C1.s.mode !== 'title',
+    `controls card: the first key both closes it and starts the game (mode ${C1.s.mode})`
+  );
+  const C2 = boot({ storage: cs });
+  C2.step();
+  check(
+    !C2.api.vc.card.shown,
+    'controls card: only the first time; the next visit opens straight to the title'
+  );
+  start(C2);
+  C2.secs(1);
+  for (let i = 0; i < 20 && C2.s.mode !== 'play'; i++) C2.secs(1); // two-player games: wait for the match to start
   C2.tap('KeyP');
-  check(pausedCard && !C2.api.vc.card.shown && !C2.s.paused, 'controls card: pausing shows it (P TO PLAY ON), resuming hides it');
-  C2.tap('KeyH'); const hOpen = C2.api.vc.card.shown && C2.s.paused; C2.tap('KeyH');
-  check(hOpen && !C2.api.vc.card.shown && !C2.s.paused, 'controls card: H pauses and shows it during play, H again plays on');
-  const cp = C2.plug(0); C2.step(); C2.press(cp, 9); const padCard = C2.api.vc.card.html; C2.press(cp, 9);
-  check(C2.api.vc.input === 'pad' && /START TO PLAY ON/.test(padCard) && capsIn(padCard, 2) && !C2.api.vc.card.shown,
-    'controls card: with a controller, Start pauses and the card switches to controller buttons');
+  const pausedCard =
+    C2.api.vc.card.shown &&
+    /PAUSED/.test(C2.api.vc.card.html) &&
+    /P TO PLAY ON/.test(C2.api.vc.card.html);
+  C2.tap('KeyP');
+  check(
+    pausedCard && !C2.api.vc.card.shown && !C2.s.paused,
+    'controls card: pausing shows it (P TO PLAY ON), resuming hides it'
+  );
+  C2.tap('KeyH');
+  const hOpen = C2.api.vc.card.shown && C2.s.paused;
+  C2.tap('KeyH');
+  check(
+    hOpen && !C2.api.vc.card.shown && !C2.s.paused,
+    'controls card: H pauses and shows it during play, H again plays on'
+  );
+  const cp = C2.plug(0);
+  C2.step();
+  C2.press(cp, 9);
+  const padCard = C2.api.vc.card.html;
+  C2.press(cp, 9);
+  check(
+    C2.api.vc.input === 'pad' &&
+      /START TO PLAY ON/.test(padCard) &&
+      capsIn(padCard, 2) &&
+      !C2.api.vc.card.shown,
+    'controls card: with a controller, Start pauses and the card switches to controller buttons'
+  );
   // Score display: with a huge score and high score (7 digits), both stay on screen and never overlap other text.
-  const SC = 8765430, HI = 9876540, slug = G1.api.vc.slug, hs = memoryStorage();
-  hs.setItem(slug + '-hi', String(HI)); hs.setItem('retro-vault-settings', JSON.stringify({ seen: { [slug]: 1 } }));
-  const D = boot({ storage: hs }), clash = [], shown = {};
+  const SC = 8765430,
+    HI = 9876540,
+    slug = G1.api.vc.slug,
+    hs = memoryStorage();
+  hs.setItem(slug + '-hi', String(HI));
+  hs.setItem('retro-vault-settings', JSON.stringify({ seen: { [slug]: 1 } }));
+  const D = boot({ storage: hs }),
+    clash = [],
+    shown = {};
   const look = (when, want) => {
-    const t = D.capture(() => D.step()), W = D.api.vc.W;
+    const t = D.capture(() => D.step()),
+      W = D.api.vc.W;
     for (const [name, v] of want) {
       const mine = t.filter(x => x.s.replace(/\D/g, '').includes(String(v).slice(0, 5)));
-      if (mine.length) shown[when + ' ' + name] = true; else clash.push(`${when}: no ${name} shown`);
+      if (mine.length) shown[when + ' ' + name] = true;
+      else clash.push(`${when}: no ${name} shown`);
       for (const a of mine) {
-        if (a.x0 < -0.5 || a.x1 > W + 0.5) clash.push(`${when}: "${a.s}" runs off the screen (${Math.round(a.x0)} to ${Math.round(a.x1)})`);
-        for (const b of t) if (b.s !== a.s && a.x0 < b.x1 - 0.5 && b.x0 < a.x1 - 0.5 && a.y0 < b.y1 - 0.5 && b.y0 < a.y1 - 0.5) clash.push(`${when}: "${a.s}" overlaps "${b.s}"`);
+        if (a.x0 < -0.5 || a.x1 > W + 0.5)
+          clash.push(
+            `${when}: "${a.s}" runs off the screen (${Math.round(a.x0)} to ${Math.round(a.x1)})`
+          );
+        for (const b of t)
+          if (
+            b.s !== a.s &&
+            a.x0 < b.x1 - 0.5 &&
+            b.x0 < a.x1 - 0.5 &&
+            a.y0 < b.y1 - 0.5 &&
+            b.y0 < a.y1 - 0.5
+          )
+            clash.push(`${when}: "${a.s}" overlaps "${b.s}"`);
       }
     }
   };
-  D.step(); look('title', [['high score', HI]]);
-  start(D); D.secs(1); for (let i = 0; i < 20 && D.s.mode !== 'play'; i++) D.secs(1);
-  D.api.set('score', SC); look('play', [['score', SC]]);
-  check(clash.length === 0, `score display: a 7-digit score and high score stay on screen and clear of other text${clash.length ? ': ' + [...new Set(clash)].slice(0, 4).join('; ') : ''}`);
+  D.step();
+  look('title', [['high score', HI]]);
+  start(D);
+  D.secs(1);
+  for (let i = 0; i < 20 && D.s.mode !== 'play'; i++) D.secs(1);
+  D.api.set('score', SC);
+  look('play', [['score', SC]]);
+  check(
+    clash.length === 0,
+    `score display: a 7-digit score and high score stay on screen and clear of other text${clash.length ? ': ' + [...new Set(clash)].slice(0, 4).join('; ') : ''}`
+  );
   // Repeatable runs: the same seed gives the same game, frame for frame.
-  const replay = n => { const keep = rngState; reseed(n); const R = boot({ hash: '#preview' }); R.secs(40); const r = JSON.stringify([R.s.mode, R.s.score, R.s.stage]); reseed(keep); return r; };
-  const r1 = replay(1234), r2 = replay(1234), r3 = replay(98765);
-  check(r1 === r2, `repeatable: the same seed plays the same 40-second demo twice (${r1})${r1 === r3 ? ' [a different seed happened to match too]' : ''}`);
+  const replay = n => {
+    const keep = rngState;
+    reseed(n);
+    const R = boot({ hash: '#preview' });
+    R.secs(40);
+    const r = JSON.stringify([R.s.mode, R.s.score, R.s.stage]);
+    reseed(keep);
+    return r;
+  };
+  const r1 = replay(1234),
+    r2 = replay(1234),
+    r3 = replay(98765);
+  check(
+    r1 === r2,
+    `repeatable: the same seed plays the same 40-second demo twice (${r1})${r1 === r3 ? ' [a different seed happened to match too]' : ''}`
+  );
   // Vault link: opened from the lobby (#vault), the game knows it.
   const V = boot({ hash: '#vault' });
-  check(V.api.vc.fromVault && !boot().api.vc.fromVault, 'vault core: #vault turns on the vault button and the way back');
+  check(
+    V.api.vc.fromVault && !boot().api.vc.fromVault,
+    'vault core: #vault turns on the vault button and the way back'
+  );
 }
 
 module.exports = { forGame, fakePad, setBtn, BTN, memoryStorage, coreChecks, reseed, SEED };

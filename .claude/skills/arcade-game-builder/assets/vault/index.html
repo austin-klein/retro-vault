@@ -1,326 +1,1149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Retro Vault</title>
-<meta name="claude:search" content="An arcade lobby of eight original retro browser games, laid out as a neon-lit wall of game boxes that each play a live demo. Pick a game with the keyboard, a game controller or touch, and play formation and fixed shooters, a maze chase, a lane-crossing game, a brick breaker, arcade football and party arena games, all in pixel art with chiptune sound.">
-<meta name="description" content="Retro Vault: an arcade of original retro browser games, playable with keyboard, controller or touch, online or offline.">
-<meta name="theme-color" content="#07050f">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Retro Vault">
-<style>
-/* Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the lobby works offline */
-@font-face{font-family:"Vault Pixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#07050f;--ink:#efeaff;--dim:#8c84c4;--pink:#ff3d7f;--cyan:#3fd8ff;--gold:#ffd23f;--focus:#3fd8ff}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:12px/1.6 "Vault Pixel",ui-monospace,monospace;
- background:radial-gradient(ellipse 70% 40% at 50% -8%,#2a1250 0,transparent 70%),radial-gradient(ellipse 60% 30% at 50% 108%,#10204a 0,transparent 70%),var(--bg);
- padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,24px);padding:clamp(12px,2.6vh,30px) clamp(10px,3vw,36px)}
-/* neon sign */
-.sign{text-align:center}
-.sign h1{margin:0;font-weight:400;font-size:clamp(24px,5.4vw,60px);line-height:1.15;letter-spacing:4px;color:#fff;
- text-shadow:0 0 4px #fff,0 0 12px var(--pink),0 0 28px var(--pink),0 0 52px var(--pink);animation:flick 7s infinite}
-.sign h1 b{font-weight:400;text-shadow:0 0 4px #fff,0 0 12px var(--cyan),0 0 28px var(--cyan),0 0 52px var(--cyan);animation:flick2 9s infinite}
-.sign p{margin:10px 0 0;color:var(--gold);font-size:clamp(9px,1.3vw,13px);letter-spacing:3px}
-@keyframes flick{0%,91%,95%,100%{opacity:1}92%,94%{opacity:.5}}
-@keyframes flick2{0%,60%,63%,100%{opacity:1}61%{opacity:.35}}
-/* the game wall: one identical box per game, the title above it */
-.wall{width:100%;max-width:1240px;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(140px,19vw,230px),1fr));gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0}
-.wall li{display:flex;min-width:0}
-.box{--m:#ff3d7f;--t:#ffd23f;position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none;cursor:pointer;outline:none}
-.box .bt{display:block;text-align:center;font-size:clamp(9px,1.1vw,13px);letter-spacing:1px;color:var(--t);text-shadow:0 0 8px var(--m),2px 2px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
-.box .mon{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;background:#000;padding:7px;
- box-shadow:inset 0 0 0 2px #ffffff14,0 0 0 2px #0008,0 12px 30px #000c;transition:transform .15s,box-shadow .15s}
-.box .scr{position:relative;display:block;width:100%;height:100%;border-radius:5px;overflow:hidden;background:#000}
-.box img,.box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.box img{object-fit:contain;image-rendering:pixelated}
-.box iframe{opacity:0;transition:opacity .4s;pointer-events:none;background:#000}
-.box iframe.live{opacity:1}
-.box .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0000002a 2px 3px);box-shadow:inset 0 0 40px #000a}
-.box .go{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-size:clamp(8px,.9vw,11px);color:#fff;text-shadow:0 0 6px var(--m),2px 2px 0 #000;visibility:hidden;pointer-events:none}
-.box .bt small{font-size:.75em;color:#fffa;text-shadow:none}
-.box.on .mon{transform:translateY(-4px) scale(1.035);box-shadow:inset 0 0 0 2px var(--t),0 0 0 3px var(--t),0 0 30px var(--m),0 18px 40px #000d}
-.box.on .go{visibility:visible;animation:blink 1s steps(1) infinite}
-.box:focus-visible .mon{outline:3px solid var(--focus);outline-offset:5px}
-.box.soon{--m:#2a2350;--t:#6f66a8;cursor:default;opacity:.6}
-.box.soon .scr{display:grid;place-items:center;color:#6f66a8;font-size:clamp(22px,3vw,40px)}
-@keyframes blink{50%{opacity:0}}
-/* details of the selected game */
-.info{width:100%;max-width:1240px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 18px;align-items:center;padding:12px 16px;border-radius:10px;background:#ffffff0a;box-shadow:inset 0 0 0 2px #ffffff12}
-.info h2{margin:0;font-weight:400;font-size:clamp(12px,1.5vw,18px);color:var(--t,#ffd23f);text-shadow:0 0 10px var(--m,#ff3d7f)}
-.info .genre{color:var(--dim);font-size:9px}
-.info .pitch{grid-column:1/3;margin:0;font-size:9px;line-height:1.8;color:#fffd}
-.info .hi{grid-row:1/3;grid-column:3;text-align:center;font-size:9px;color:var(--dim)}
-.info .hi em{display:block;margin-top:6px;font-style:normal;font-size:clamp(11px,1.3vw,15px);color:#fff}
-.info .tags{grid-column:1/4;display:flex;flex-wrap:wrap;gap:6px}
-.info .tags span{padding:4px 7px;border-radius:5px;background:#0006;font-size:8px;color:#d8d2ff}
-.info .tags b{font-weight:400;color:var(--cyan)}
-/* footer */
-.foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;text-align:center}
-.help{color:var(--dim);font-size:10px;width:100%;margin:0}
-.help b{font-weight:400;color:var(--cyan)}
-.pill{min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:#ffffff14;color:#fff;font:inherit;font-size:11px;cursor:pointer;box-shadow:0 0 0 2px #ffffff22}
-.pill:hover{background:#ffffff24}
-a.pill{display:inline-flex;align-items:center;text-decoration:none}
-.pill:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.pill[hidden]{display:none}
-.count{color:var(--dim);font-size:9px;width:100%;margin:0}
-.msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 16px;border-radius:8px;background:#000c;color:var(--cyan);font-size:11px;pointer-events:none;opacity:0;transition:opacity .3s}
-.msg.show{opacity:1}
-@media (max-width:560px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:1fr auto}.info .pitch{grid-column:1/3}.info .hi{grid-row:1;grid-column:2}.info .tags{grid-column:1/3}.help .k{display:none}}
-@media (pointer:coarse){.help .k{display:none}}
-@media (prefers-reduced-motion:reduce){.sign h1,.sign h1 b,.box.on .go{animation:none}.box .mon{transition:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="sign">
-    <h1>RETRO <b>VAULT</b></h1>
-    <p>CHOOSE YOUR GAME</p>
-  </header>
-  <ul class="wall" id="wall" aria-label="Games"></ul>
-  <section class="info" id="info" aria-live="polite"></section>
-  <footer class="foot">
-    <p class="help" id="help"><span class="k"><b>ARROWS</b> CHOOSE &nbsp; <b>ENTER</b> PLAY &nbsp; <b>M</b> SOUND &nbsp; <b>N</b> MUSIC &nbsp; <b>C</b> CONTROLLER TEST &nbsp; <b>F</b> FULL SCREEN &nbsp; </span>TAP A GAME TO PLAY</p>
-    <button class="pill" id="snd">SOUND ON</button>
-    <button class="pill" id="mus">MUSIC ON</button>
-    <a class="pill" id="pads" href="controllers.html">CONTROLLERS</a>
-    <button class="pill" id="fs">FULL SCREEN</button>
-    <button class="pill" id="inst" hidden>INSTALL</button>
-    <p class="count" id="count"></p>
-  </footer>
-</div>
-<div class="msg" id="msg" role="status"></div>
-<script src="vault-games.js"></script>
-<script>
-{
-/* ---------- shared settings: the same record every game reads (localStorage 'retro-vault-settings') ---------- */
-const SKEY='retro-vault-settings';
-function settings(){let o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
- if(!o||typeof o!=='object'){o={};try{const old=localStorage.getItem('retro-vault-muted');if(old!=null){o.muted=old==='1';localStorage.setItem(SKEY,JSON.stringify(o));localStorage.removeItem('retro-vault-muted')}}catch(e){}}
- return o}
-function saveSettings(p){const o=Object.assign(settings(),p);try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}return o}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Retro Vault</title>
+    <meta
+      name="claude:search"
+      content="An arcade lobby of eight original retro browser games, laid out as a neon-lit wall of game boxes that each play a live demo. Pick a game with the keyboard, a game controller or touch, and play formation and fixed shooters, a maze chase, a lane-crossing game, a brick breaker, arcade football and party arena games, all in pixel art with chiptune sound."
+    />
+    <meta
+      name="description"
+      content="Retro Vault: an arcade of original retro browser games, playable with keyboard, controller or touch, online or offline."
+    />
+    <meta name="theme-color" content="#07050f" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Retro Vault" />
+    <style>
+      /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the lobby works offline */
+      @font-face {
+        font-family: 'Vault Pixel';
+        src: url(data:font/woff2;base64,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)
+          format('woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #07050f;
+        --ink: #efeaff;
+        --dim: #8c84c4;
+        --pink: #ff3d7f;
+        --cyan: #3fd8ff;
+        --gold: #ffd23f;
+        --focus: #3fd8ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--bg);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        color: var(--ink);
+        font:
+          12px/1.6 'Vault Pixel',
+          ui-monospace,
+          monospace;
+        background:
+          radial-gradient(ellipse 70% 40% at 50% -8%, #2a1250 0, transparent 70%),
+          radial-gradient(ellipse 60% 30% at 50% 108%, #10204a 0, transparent 70%), var(--bg);
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+      .wrap {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(10px, 2.4vh, 24px);
+        padding: clamp(12px, 2.6vh, 30px) clamp(10px, 3vw, 36px);
+      }
+      /* neon sign */
+      .sign {
+        text-align: center;
+      }
+      .sign h1 {
+        margin: 0;
+        font-weight: 400;
+        font-size: clamp(24px, 5.4vw, 60px);
+        line-height: 1.15;
+        letter-spacing: 4px;
+        color: #fff;
+        text-shadow:
+          0 0 4px #fff,
+          0 0 12px var(--pink),
+          0 0 28px var(--pink),
+          0 0 52px var(--pink);
+        animation: flick 7s infinite;
+      }
+      .sign h1 b {
+        font-weight: 400;
+        text-shadow:
+          0 0 4px #fff,
+          0 0 12px var(--cyan),
+          0 0 28px var(--cyan),
+          0 0 52px var(--cyan);
+        animation: flick2 9s infinite;
+      }
+      .sign p {
+        margin: 10px 0 0;
+        color: var(--gold);
+        font-size: clamp(9px, 1.3vw, 13px);
+        letter-spacing: 3px;
+      }
+      @keyframes flick {
+        0%,
+        91%,
+        95%,
+        100% {
+          opacity: 1;
+        }
+        92%,
+        94% {
+          opacity: 0.5;
+        }
+      }
+      @keyframes flick2 {
+        0%,
+        60%,
+        63%,
+        100% {
+          opacity: 1;
+        }
+        61% {
+          opacity: 0.35;
+        }
+      }
+      /* the game wall: one identical box per game, the title above it */
+      .wall {
+        width: 100%;
+        max-width: 1240px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 19vw, 230px), 1fr));
+        gap: clamp(14px, 2.4vw, 30px);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .wall li {
+        display: flex;
+        min-width: 0;
+      }
+      .box {
+        --m: #ff3d7f;
+        --t: #ffd23f;
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+        outline: none;
+      }
+      .box .bt {
+        display: block;
+        text-align: center;
+        font-size: clamp(9px, 1.1vw, 13px);
+        letter-spacing: 1px;
+        color: var(--t);
+        text-shadow:
+          0 0 8px var(--m),
+          2px 2px 0 #000;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 0 2px;
+      }
+      .box .mon {
+        position: relative;
+        display: block;
+        aspect-ratio: 4/3;
+        border-radius: 10px;
+        background: #000;
+        padding: 7px;
+        box-shadow:
+          inset 0 0 0 2px #ffffff14,
+          0 0 0 2px #0008,
+          0 12px 30px #000c;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .box .scr {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        overflow: hidden;
+        background: #000;
+      }
+      .box img,
+      .box iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+      .box img {
+        object-fit: contain;
+        image-rendering: pixelated;
+      }
+      .box iframe {
+        opacity: 0;
+        transition: opacity 0.4s;
+        pointer-events: none;
+        background: #000;
+      }
+      .box iframe.live {
+        opacity: 1;
+      }
+      .box .scan {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(transparent 0 2px, #0000002a 2px 3px);
+        box-shadow: inset 0 0 40px #000a;
+      }
+      .box .go {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 8%;
+        text-align: center;
+        font-size: clamp(8px, 0.9vw, 11px);
+        color: #fff;
+        text-shadow:
+          0 0 6px var(--m),
+          2px 2px 0 #000;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .box .bt small {
+        font-size: 0.75em;
+        color: #fffa;
+        text-shadow: none;
+      }
+      .box.on .mon {
+        transform: translateY(-4px) scale(1.035);
+        box-shadow:
+          inset 0 0 0 2px var(--t),
+          0 0 0 3px var(--t),
+          0 0 30px var(--m),
+          0 18px 40px #000d;
+      }
+      .box.on .go {
+        visibility: visible;
+        animation: blink 1s steps(1) infinite;
+      }
+      .box:focus-visible .mon {
+        outline: 3px solid var(--focus);
+        outline-offset: 5px;
+      }
+      .box.soon {
+        --m: #2a2350;
+        --t: #6f66a8;
+        cursor: default;
+        opacity: 0.6;
+      }
+      .box.soon .scr {
+        display: grid;
+        place-items: center;
+        color: #6f66a8;
+        font-size: clamp(22px, 3vw, 40px);
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      /* details of the selected game */
+      .info {
+        width: 100%;
+        max-width: 1240px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 6px 18px;
+        align-items: center;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: #ffffff0a;
+        box-shadow: inset 0 0 0 2px #ffffff12;
+      }
+      .info h2 {
+        margin: 0;
+        font-weight: 400;
+        font-size: clamp(12px, 1.5vw, 18px);
+        color: var(--t, #ffd23f);
+        text-shadow: 0 0 10px var(--m, #ff3d7f);
+      }
+      .info .genre {
+        color: var(--dim);
+        font-size: 9px;
+      }
+      .info .pitch {
+        grid-column: 1/3;
+        margin: 0;
+        font-size: 9px;
+        line-height: 1.8;
+        color: #fffd;
+      }
+      .info .hi {
+        grid-row: 1/3;
+        grid-column: 3;
+        text-align: center;
+        font-size: 9px;
+        color: var(--dim);
+      }
+      .info .hi em {
+        display: block;
+        margin-top: 6px;
+        font-style: normal;
+        font-size: clamp(11px, 1.3vw, 15px);
+        color: #fff;
+      }
+      .info .tags {
+        grid-column: 1/4;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .info .tags span {
+        padding: 4px 7px;
+        border-radius: 5px;
+        background: #0006;
+        font-size: 8px;
+        color: #d8d2ff;
+      }
+      .info .tags b {
+        font-weight: 400;
+        color: var(--cyan);
+      }
+      /* footer */
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 14px;
+        text-align: center;
+      }
+      .help {
+        color: var(--dim);
+        font-size: 10px;
+        width: 100%;
+        margin: 0;
+      }
+      .help b {
+        font-weight: 400;
+        color: var(--cyan);
+      }
+      .pill {
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: #ffffff14;
+        color: #fff;
+        font: inherit;
+        font-size: 11px;
+        cursor: pointer;
+        box-shadow: 0 0 0 2px #ffffff22;
+      }
+      .pill:hover {
+        background: #ffffff24;
+      }
+      a.pill {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .pill:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .pill[hidden] {
+        display: none;
+      }
+      .count {
+        color: var(--dim);
+        font-size: 9px;
+        width: 100%;
+        margin: 0;
+      }
+      .msg {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: #000c;
+        color: var(--cyan);
+        font-size: 11px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .msg.show {
+        opacity: 1;
+      }
+      @media (max-width: 560px) {
+        .wall {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .info {
+          grid-template-columns: 1fr auto;
+        }
+        .info .pitch {
+          grid-column: 1/3;
+        }
+        .info .hi {
+          grid-row: 1;
+          grid-column: 2;
+        }
+        .info .tags {
+          grid-column: 1/3;
+        }
+        .help .k {
+          display: none;
+        }
+      }
+      @media (pointer: coarse) {
+        .help .k {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sign h1,
+        .sign h1 b,
+        .box.on .go {
+          animation: none;
+        }
+        .box .mon {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="sign">
+        <h1>RETRO <b>VAULT</b></h1>
+        <p>CHOOSE YOUR GAME</p>
+      </header>
+      <ul class="wall" id="wall" aria-label="Games"></ul>
+      <section class="info" id="info" aria-live="polite"></section>
+      <footer class="foot">
+        <p class="help" id="help">
+          <span class="k"
+            ><b>ARROWS</b> CHOOSE &nbsp; <b>ENTER</b> PLAY &nbsp; <b>M</b> SOUND &nbsp;
+            <b>N</b> MUSIC &nbsp; <b>C</b> CONTROLLER TEST &nbsp; <b>F</b> FULL SCREEN &nbsp; </span
+          >TAP A GAME TO PLAY
+        </p>
+        <button class="pill" id="snd">SOUND ON</button>
+        <button class="pill" id="mus">MUSIC ON</button>
+        <a class="pill" id="pads" href="controllers.html">CONTROLLERS</a>
+        <button class="pill" id="fs">FULL SCREEN</button>
+        <button class="pill" id="inst" hidden>INSTALL</button>
+        <p class="count" id="count"></p>
+      </footer>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <script src="vault-games.js"></script>
+    <script>
+      {
+        /* ---------- shared settings: the same record every game reads (localStorage 'retro-vault-settings') ---------- */
+        const SKEY = 'retro-vault-settings';
+        function settings() {
+          let o = null;
+          try {
+            o = JSON.parse(localStorage.getItem(SKEY) || 'null');
+          } catch (e) {}
+          if (!o || typeof o !== 'object') {
+            o = {};
+            try {
+              const old = localStorage.getItem('retro-vault-muted');
+              if (old != null) {
+                o.muted = old === '1';
+                localStorage.setItem(SKEY, JSON.stringify(o));
+                localStorage.removeItem('retro-vault-muted');
+              }
+            } catch (e) {}
+          }
+          return o;
+        }
+        function saveSettings(p) {
+          const o = Object.assign(settings(), p);
+          try {
+            localStorage.setItem(SKEY, JSON.stringify(o));
+          } catch (e) {}
+          return o;
+        }
 
-/* ---------- build the wall from vault-games.js ---------- */
-const GAMES=window.VAULT_GAMES||[];
-const wall=document.getElementById('wall'),info=document.getElementById('info');
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const best=g=>{let v=0;try{v=+localStorage.getItem(g.hiKey)||0}catch(e){}return Math.max(v,+g.hiDefault||0)};
-const touch=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
-const calm=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-wall.innerHTML=GAMES.map(g=>{const c=g.colors||{};
- return `<li><a class="box" href="games/${esc(g.slug)}/index.html#vault" data-slug="${esc(g.slug)}" style="--m:${esc(c.marquee)};--t:${esc(c.title)}">
-  <span class="bt">${esc(g.title.toUpperCase())}${g.players&&g.players!=='1'?` <small>${esc(g.players)}P</small>`:''}</span>
-  <span class="mon"><span class="scr"><img src="games/${esc(g.slug)}/preview.png" alt="${esc(g.title)} preview" onerror="this.onerror=null;this.src='games/${esc(g.slug)}/icons/icon-192.png'"><span class="scan"></span><span class="go">PRESS START</span></span></span>
- </a></li>`}).join('')+
- `<li aria-hidden="true"><div class="box soon"><span class="bt">COMING SOON</span><span class="mon"><span class="scr">?</span></span></div></li>`;
-document.getElementById('count').textContent=GAMES.length+(GAMES.length===1?' GAME':' GAMES')+' IN THE VAULT';
-const boxes=[...wall.querySelectorAll('a.box')];
+        /* ---------- build the wall from vault-games.js ---------- */
+        const GAMES = window.VAULT_GAMES || [];
+        const wall = document.getElementById('wall'),
+          info = document.getElementById('info');
+        const esc = s =>
+          String(s == null ? '' : s).replace(
+            /[&<>"]/g,
+            c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
+          );
+        const best = g => {
+          let v = 0;
+          try {
+            v = +localStorage.getItem(g.hiKey) || 0;
+          } catch (e) {}
+          return Math.max(v, +g.hiDefault || 0);
+        };
+        const touch = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
+        const calm =
+          typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
+        wall.innerHTML =
+          GAMES.map(g => {
+            const c = g.colors || {};
+            return `<li><a class="box" href="games/${esc(g.slug)}/index.html#vault" data-slug="${esc(
+              g.slug
+            )}" style="--m:${esc(c.marquee)};--t:${esc(c.title)}">
+  <span class="bt">${esc(g.title.toUpperCase())}${
+    g.players && g.players !== '1' ? ` <small>${esc(g.players)}P</small>` : ''
+  }</span>
+  <span class="mon"><span class="scr"><img src="games/${esc(g.slug)}/preview.png" alt="${esc(
+    g.title
+  )} preview" onerror="this.onerror=null;this.src='games/${esc(
+    g.slug
+  )}/icons/icon-192.png'"><span class="scan"></span><span class="go">PRESS START</span></span></span>
+ </a></li>`;
+          }).join('') +
+          `<li aria-hidden="true"><div class="box soon"><span class="bt">COMING SOON</span><span class="mon"><span class="scr">?</span></span></div></li>`;
+        document.getElementById('count').textContent =
+          GAMES.length + (GAMES.length === 1 ? ' GAME' : ' GAMES') + ' IN THE VAULT';
+        const boxes = [...wall.querySelectorAll('a.box')];
 
-/* ---------- details strip for the selected game ---------- */
-let hadPad=false;
-function showInfo(g){
- if(!g){info.innerHTML='';return}
- const c=g.colors||{},ct=g.controls||{},how=hadPad?ct.pad:touch?ct.touch:ct.keys;
- info.style.setProperty('--m',c.marquee||'');info.style.setProperty('--t',c.title||'');
- info.innerHTML=`<h2>${esc(g.title.toUpperCase())}</h2><span class="genre">${esc((g.genre||'').toUpperCase())}</span>
-  <p class="pitch">${esc((g.pitch||'').toUpperCase())}</p>
+        /* ---------- details strip for the selected game ---------- */
+        let hadPad = false;
+        function showInfo(g) {
+          if (!g) {
+            info.innerHTML = '';
+            return;
+          }
+          const c = g.colors || {},
+            ct = g.controls || {},
+            how = hadPad ? ct.pad : touch ? ct.touch : ct.keys;
+          info.style.setProperty('--m', c.marquee || '');
+          info.style.setProperty('--t', c.title || '');
+          info.innerHTML = `<h2>${esc(g.title.toUpperCase())}</h2><span class="genre">${esc(
+            (g.genre || '').toUpperCase()
+          )}</span>
+  <p class="pitch">${esc((g.pitch || '').toUpperCase())}</p>
   <span class="hi">HIGH SCORE<em>${best(g)}</em></span>
-  <span class="tags"><span><b>PLAYERS</b> ${esc(g.players||'1')}</span>${how?`<span><b>${hadPad?'CONTROLLER':touch?'TOUCH':'KEYS'}</b> ${esc(how.toUpperCase())}</span>`:''}${g.version?`<span><b>VERSION</b> ${esc(String(g.version).replace(/^.*-v/,'V'))}</span>`:''}</span>`;
-}
+  <span class="tags"><span><b>PLAYERS</b> ${esc(g.players || '1')}</span>${
+    how
+      ? `<span><b>${hadPad ? 'CONTROLLER' : touch ? 'TOUCH' : 'KEYS'}</b> ${esc(
+          how.toUpperCase()
+        )}</span>`
+      : ''
+  }${
+    g.version ? `<span><b>VERSION</b> ${esc(String(g.version).replace(/^.*-v/, 'V'))}</span>` : ''
+  }</span>`;
+        }
 
-/* ---------- live preview: only the selected box runs its game (#preview: silent, plays itself) ---------- */
-// Every other box shows its still picture (games/<slug>/preview.png), so the lobby stays light.
-let liveT=0,live=null;
-function goLive(i){
- clearTimeout(liveT);
- if(live){const old=live;live=null;old.classList.remove('live');setTimeout(()=>old.remove(),400)}
- if(calm||!boxes[i])return;
- liveT=setTimeout(()=>{
-  const scr=boxes[i].querySelector('.scr'),f=document.createElement('iframe');
-  f.src='games/'+boxes[i].dataset.slug+'/index.html#preview';f.title='';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.loading='eager';
-  f.addEventListener('load',()=>setTimeout(()=>{if(live===f)f.classList.add('live')},900)); // wait for the demo to get going
-  scr.insertBefore(f,scr.querySelector('.scan'));live=f;
- },350);
-}
+        /* ---------- live preview: only the selected box runs its game (#preview: silent, plays itself) ---------- */
+        // Every other box shows its still picture (games/<slug>/preview.png), so the lobby stays light.
+        let liveT = 0,
+          live = null;
+        function goLive(i) {
+          clearTimeout(liveT);
+          if (live) {
+            const old = live;
+            live = null;
+            old.classList.remove('live');
+            setTimeout(() => old.remove(), 400);
+          }
+          if (calm || !boxes[i]) return;
+          liveT = setTimeout(() => {
+            const scr = boxes[i].querySelector('.scr'),
+              f = document.createElement('iframe');
+            f.src = 'games/' + boxes[i].dataset.slug + '/index.html#preview';
+            f.title = '';
+            f.tabIndex = -1;
+            f.setAttribute('aria-hidden', 'true');
+            f.loading = 'eager';
+            f.addEventListener('load', () =>
+              setTimeout(() => {
+                if (live === f) f.classList.add('live');
+              }, 900)
+            ); // wait for the demo to get going
+            scr.insertBefore(f, scr.querySelector('.scan'));
+            live = f;
+          }, 350);
+        }
 
-/* ---------- sound (synthesized, starts on first input) ---------- */
-// One AudioContext for the move/start sounds and the music. 'volume' and 'muted' come from the shared settings.
-let ac=null,out=null;
-const cur=settings();
-let muted=!!cur.muted,musicOn=cur.music!==false,volume=vol(cur);
-function vol(o){const v=o.volume==null?1:+o.volume;return v>=0&&v<=1?v:1}
-const sndBtn=document.getElementById('snd'),musBtn=document.getElementById('mus');
-const showSnd=()=>{sndBtn.textContent=muted?'SOUND OFF':'SOUND ON';musBtn.textContent=musicOn?'MUSIC ON':'MUSIC OFF'};showSnd();
-function initAudio(){
- if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=volume;out.connect(ac.destination)}catch(e){ac=null}}
- if(ac&&ac.state==='suspended'&&!document.hidden)ac.resume().catch(()=>{});
- music.sync();
-}
-function tone(f,d,type='square',v=.06,at=0,slide=0){
- if(!ac||muted)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();
- o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
- g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
-const SFX={move(){tone(660,.06);tone(990,.05,'square',.04,.05)},
- go(){[523,659,784,1047].forEach((f,i)=>tone(f,.12,'square',.06,i*.07));tone(130,.35,'triangle',.12,0,260)}};
+        /* ---------- sound (synthesized, starts on first input) ---------- */
+        // One AudioContext for the move/start sounds and the music. 'volume' and 'muted' come from the shared settings.
+        let ac = null,
+          out = null;
+        const cur = settings();
+        let muted = !!cur.muted,
+          musicOn = cur.music !== false,
+          volume = vol(cur);
+        function vol(o) {
+          const v = o.volume == null ? 1 : +o.volume;
+          return v >= 0 && v <= 1 ? v : 1;
+        }
+        const sndBtn = document.getElementById('snd'),
+          musBtn = document.getElementById('mus');
+        const showSnd = () => {
+          sndBtn.textContent = muted ? 'SOUND OFF' : 'SOUND ON';
+          musBtn.textContent = musicOn ? 'MUSIC ON' : 'MUSIC OFF';
+        };
+        showSnd();
+        function initAudio() {
+          if (!ac) {
+            try {
+              ac = new (window.AudioContext || window.webkitAudioContext)();
+              out = ac.createGain();
+              out.gain.value = volume;
+              out.connect(ac.destination);
+            } catch (e) {
+              ac = null;
+            }
+          }
+          if (ac && ac.state === 'suspended' && !document.hidden) ac.resume().catch(() => {});
+          music.sync();
+        }
+        function tone(f, d, type = 'square', v = 0.06, at = 0, slide = 0) {
+          if (!ac || muted) return;
+          const t = ac.currentTime + at,
+            o = ac.createOscillator(),
+            g = ac.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(f, t);
+          if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+          g.gain.setValueAtTime(v, t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+          o.connect(g).connect(out);
+          o.start(t);
+          o.stop(t + d + 0.02);
+        }
+        const SFX = {
+          move() {
+            tone(660, 0.06);
+            tone(990, 0.05, 'square', 0.04, 0.05);
+          },
+          go() {
+            [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.12, 'square', 0.06, i * 0.07));
+            tone(130, 0.35, 'triangle', 0.12, 0, 260);
+          }
+        };
 
-/* ---------- lobby music: an original looping chiptune, synthesized as it plays ---------- */
-// The shared settings record holds its switch ('music', on unless set to false); the shared mute silences it too.
-// It starts with the first key, click, tap or controller press (browsers block sound before that), fades out when
-// a game or the controller test opens, and pauses while the tab is hidden. 16 bars at 120 BPM, about 32 seconds a loop.
-const music=(()=>{
- const freq=n=>{const m=/^([A-G])(#?)(\d)$/.exec(n);return 440*Math.pow(2,(12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0)-69)/12)};
- // bass root, bass octave, then the three arpeggio notes
- const CHORD={Am:['A2','A3','C4','E4','A4'],F:['F2','F3','A3','C4','F4'],C:['C3','C4','E4','G4','C5'],G:['G2','G3','B3','D4','G4'],E:['E2','E3','G#3','B3','E4'],Em:['E2','E3','G3','B3','E4']};
- // one bar per line: its chord, then the tune in eighth notes ("-" holds the note before, "." is a rest)
- const SONG=[
-  ['Am','E5 - - C5 D5 E5 - .'],['F','F5 - E5 D5 C5 - A4 .'],['C','G4 - C5 - E5 - G5 -'],['G','F5 E5 D5 - B4 - G4 .'],
-  ['Am','E5 - - C5 D5 E5 - A5'],['F','- - G5 F5 E5 - C5 .'],['G','D5 - B4 - G4 - D5 -'],['E','E5 - - - G#4 - B4 .'],
-  ['F','A5 - G5 - F5 - C5 -'],['G','D6 - B5 - G5 - D5 -'],['Em','E5 - G5 - B5 - G5 E5'],['Am','A5 - - - E5 - C5 -'],
-  ['F','F5 - A5 - C6 - A5 F5'],['G','G5 - B5 - D6 - B5 G5'],['Am','A5 - E5 - C5 - E5 -'],['E','G#5 - - - E5 - B4 .']];
- const STEP=60/120/4,LEN=SONG.length*16,LEVEL=.5;
- const lead=new Array(LEN).fill(null); // lead[16th step] = [frequency, length in 16ths]
- let last=null;SONG.flatMap(b=>b[1].split(' ')).forEach((tk,i)=>{if(tk==='-'){if(last)last[1]+=2}else if(tk==='.')last=null;else{last=[freq(tk),2];lead[i*2]=last}});
- let bus=null,next=0,step=0,noiseBuf=null,steps=0;
- function voice(f,t,d,type,v,to=f){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+d);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.linearRampToValueAtTime(v*.55,t+d*.75);g.gain.linearRampToValueAtTime(0,t+d);
-  o.connect(g).connect(bus);o.start(t);o.stop(t+d+.02)}
- function hiss(t,d,v,type,f){if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
-  const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;fl.type=type;fl.frequency.value=f;
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(bus);s.start(t);s.stop(t+d+.02)}
- function play(i,t){
-  const bar=Math.floor(i/16),s=i%16,c=CHORD[SONG[bar][0]].map(freq),b=bar>=8; // b: the second half, a little busier
-  if(lead[i])voice(lead[i][0],t,lead[i][1]*STEP*.95,'square',.045);
-  if(s%2===0)voice(s%4===0?c[0]:c[1],t,STEP*1.8,'triangle',.16);                     // bass: root and octave in eighths
-  voice(c[2+(s%4===3?1:s%4)]*2,t,STEP*.8,'square',b?.016:.01);                          // arpeggio in sixteenths
-  if(s===0||s===8||(b&&s===11))voice(150,t,.16,'sine',.32,42);                         // kick
-  if(s===4||s===12){hiss(t,.14,.09,'bandpass',2200);voice(190,t,.06,'triangle',.06,120)} // snare
-  if(b?s%2===0:s%4===2)hiss(t,.04,.025,'highpass',7000);                               // hi-hat
-  steps++;
- }
- function tick(){
-  if(!bus||!ac)return;
-  if(next<ac.currentTime-.1)next=ac.currentTime+.03; // fell behind (a stall): skip ahead rather than pile up
-  while(next<ac.currentTime+.2){play(step,next);next+=STEP;step=(step+1)%LEN}
- }
- setInterval(tick,40);
- function start(){bus=ac.createGain();bus.connect(out);const t=ac.currentTime;bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(LEVEL,t+.5);next=t+.05;step=0;tick()}
- function stop(){const b=bus;bus=null;const t=ac.currentTime;b.gain.cancelScheduledValues(t);b.gain.setValueAtTime(b.gain.value,t);b.gain.linearRampToValueAtTime(0,t+.25);setTimeout(()=>b.disconnect(),400)}
- return {
-  sync(){const want=!!ac&&musicOn&&!muted&&!leaving;if(want&&!bus)start();else if(!want&&bus)stop()},
-  state:()=>({on:musicOn,playing:!!bus,running:!!ac&&ac.state==='running',bar:Math.floor(step/16)+1,steps})
- };
-})();
+        /* ---------- lobby music: an original looping chiptune, synthesized as it plays ---------- */
+        // The shared settings record holds its switch ('music', on unless set to false); the shared mute silences it too.
+        // It starts with the first key, click, tap or controller press (browsers block sound before that), fades out when
+        // a game or the controller test opens, and pauses while the tab is hidden. 16 bars at 120 BPM, about 32 seconds a loop.
+        const music = (() => {
+          const freq = n => {
+            const m = /^([A-G])(#?)(\d)$/.exec(n);
+            return (
+              440 *
+              Math.pow(
+                2,
+                (12 * (+m[3] + 1) +
+                  { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] +
+                  (m[2] ? 1 : 0) -
+                  69) /
+                  12
+              )
+            );
+          };
+          // bass root, bass octave, then the three arpeggio notes
+          const CHORD = {
+            Am: ['A2', 'A3', 'C4', 'E4', 'A4'],
+            F: ['F2', 'F3', 'A3', 'C4', 'F4'],
+            C: ['C3', 'C4', 'E4', 'G4', 'C5'],
+            G: ['G2', 'G3', 'B3', 'D4', 'G4'],
+            E: ['E2', 'E3', 'G#3', 'B3', 'E4'],
+            Em: ['E2', 'E3', 'G3', 'B3', 'E4']
+          };
+          // one bar per line: its chord, then the tune in eighth notes ("-" holds the note before, "." is a rest)
+          const SONG = [
+            ['Am', 'E5 - - C5 D5 E5 - .'],
+            ['F', 'F5 - E5 D5 C5 - A4 .'],
+            ['C', 'G4 - C5 - E5 - G5 -'],
+            ['G', 'F5 E5 D5 - B4 - G4 .'],
+            ['Am', 'E5 - - C5 D5 E5 - A5'],
+            ['F', '- - G5 F5 E5 - C5 .'],
+            ['G', 'D5 - B4 - G4 - D5 -'],
+            ['E', 'E5 - - - G#4 - B4 .'],
+            ['F', 'A5 - G5 - F5 - C5 -'],
+            ['G', 'D6 - B5 - G5 - D5 -'],
+            ['Em', 'E5 - G5 - B5 - G5 E5'],
+            ['Am', 'A5 - - - E5 - C5 -'],
+            ['F', 'F5 - A5 - C6 - A5 F5'],
+            ['G', 'G5 - B5 - D6 - B5 G5'],
+            ['Am', 'A5 - E5 - C5 - E5 -'],
+            ['E', 'G#5 - - - E5 - B4 .']
+          ];
+          const STEP = 60 / 120 / 4,
+            LEN = SONG.length * 16,
+            LEVEL = 0.5;
+          const lead = new Array(LEN).fill(null); // lead[16th step] = [frequency, length in 16ths]
+          let last = null;
+          SONG.flatMap(b => b[1].split(' ')).forEach((tk, i) => {
+            if (tk === '-') {
+              if (last) last[1] += 2;
+            } else if (tk === '.') last = null;
+            else {
+              last = [freq(tk), 2];
+              lead[i * 2] = last;
+            }
+          });
+          let bus = null,
+            next = 0,
+            step = 0,
+            noiseBuf = null,
+            steps = 0;
+          function voice(f, t, d, type, v, to = f) {
+            const o = ac.createOscillator(),
+              g = ac.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(f, t);
+            if (to !== f) o.frequency.exponentialRampToValueAtTime(to, t + d);
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(v, t + 0.006);
+            g.gain.linearRampToValueAtTime(v * 0.55, t + d * 0.75);
+            g.gain.linearRampToValueAtTime(0, t + d);
+            o.connect(g).connect(bus);
+            o.start(t);
+            o.stop(t + d + 0.02);
+          }
+          function hiss(t, d, v, type, f) {
+            if (!noiseBuf) {
+              noiseBuf = ac.createBuffer(1, ac.sampleRate / 2, ac.sampleRate);
+              const a = noiseBuf.getChannelData(0);
+              for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
+            }
+            const s = ac.createBufferSource(),
+              fl = ac.createBiquadFilter(),
+              g = ac.createGain();
+            s.buffer = noiseBuf;
+            fl.type = type;
+            fl.frequency.value = f;
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            s.connect(fl).connect(g).connect(bus);
+            s.start(t);
+            s.stop(t + d + 0.02);
+          }
+          function play(i, t) {
+            const bar = Math.floor(i / 16),
+              s = i % 16,
+              c = CHORD[SONG[bar][0]].map(freq),
+              b = bar >= 8; // b: the second half, a little busier
+            if (lead[i]) voice(lead[i][0], t, lead[i][1] * STEP * 0.95, 'square', 0.045);
+            if (s % 2 === 0) voice(s % 4 === 0 ? c[0] : c[1], t, STEP * 1.8, 'triangle', 0.16); // bass: root and octave in eighths
+            voice(c[2 + (s % 4 === 3 ? 1 : s % 4)] * 2, t, STEP * 0.8, 'square', b ? 0.016 : 0.01); // arpeggio in sixteenths
+            if (s === 0 || s === 8 || (b && s === 11)) voice(150, t, 0.16, 'sine', 0.32, 42); // kick
+            if (s === 4 || s === 12) {
+              hiss(t, 0.14, 0.09, 'bandpass', 2200);
+              voice(190, t, 0.06, 'triangle', 0.06, 120);
+            } // snare
+            if (b ? s % 2 === 0 : s % 4 === 2) hiss(t, 0.04, 0.025, 'highpass', 7000); // hi-hat
+            steps++;
+          }
+          function tick() {
+            if (!bus || !ac) return;
+            if (next < ac.currentTime - 0.1) next = ac.currentTime + 0.03; // fell behind (a stall): skip ahead rather than pile up
+            while (next < ac.currentTime + 0.2) {
+              play(step, next);
+              next += STEP;
+              step = (step + 1) % LEN;
+            }
+          }
+          setInterval(tick, 40);
+          function start() {
+            bus = ac.createGain();
+            bus.connect(out);
+            const t = ac.currentTime;
+            bus.gain.setValueAtTime(0, t);
+            bus.gain.linearRampToValueAtTime(LEVEL, t + 0.5);
+            next = t + 0.05;
+            step = 0;
+            tick();
+          }
+          function stop() {
+            const b = bus;
+            bus = null;
+            const t = ac.currentTime;
+            b.gain.cancelScheduledValues(t);
+            b.gain.setValueAtTime(b.gain.value, t);
+            b.gain.linearRampToValueAtTime(0, t + 0.25);
+            setTimeout(() => b.disconnect(), 400);
+          }
+          return {
+            sync() {
+              const want = !!ac && musicOn && !muted && !leaving;
+              if (want && !bus) start();
+              else if (!want && bus) stop();
+            },
+            state: () => ({
+              on: musicOn,
+              playing: !!bus,
+              running: !!ac && ac.state === 'running',
+              bar: Math.floor(step / 16) + 1,
+              steps
+            })
+          };
+        })();
 
-function toggleMute(){muted=!!saveSettings({muted:!muted}).muted;showSnd();music.sync()}
-function toggleMusic(){musicOn=saveSettings({music:!musicOn}).music;showSnd();initAudio();say(musicOn?'MUSIC ON':'MUSIC OFF');music.sync()}
-sndBtn.addEventListener('click',()=>{initAudio();toggleMute()});
-musBtn.addEventListener('click',toggleMusic);
-addEventListener('pointerdown',initAudio); // the first click or tap anywhere may start the music
-addEventListener('storage',e=>{if(!e||e.key===SKEY){const o=settings();muted=!!o.muted;musicOn=o.music!==false;volume=vol(o);if(out)out.gain.value=volume;showSnd();music.sync()}}); // a game in another tab changed it
-document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else ac.resume().catch(()=>{})}); // no music from a hidden tab
+        function toggleMute() {
+          muted = !!saveSettings({ muted: !muted }).muted;
+          showSnd();
+          music.sync();
+        }
+        function toggleMusic() {
+          musicOn = saveSettings({ music: !musicOn }).music;
+          showSnd();
+          initAudio();
+          say(musicOn ? 'MUSIC ON' : 'MUSIC OFF');
+          music.sync();
+        }
+        sndBtn.addEventListener('click', () => {
+          initAudio();
+          toggleMute();
+        });
+        musBtn.addEventListener('click', toggleMusic);
+        addEventListener('pointerdown', initAudio); // the first click or tap anywhere may start the music
+        addEventListener('storage', e => {
+          if (!e || e.key === SKEY) {
+            const o = settings();
+            muted = !!o.muted;
+            musicOn = o.music !== false;
+            volume = vol(o);
+            if (out) out.gain.value = volume;
+            showSnd();
+            music.sync();
+          }
+        }); // a game in another tab changed it
+        document.addEventListener('visibilitychange', () => {
+          if (!ac) return;
+          if (document.hidden) ac.suspend().catch(() => {});
+          else ac.resume().catch(() => {});
+        }); // no music from a hidden tab
 
-/* ---------- choosing and launching ---------- */
-let sel=0,leaving=false;
-const fromHash=decodeURIComponent((location.hash||'').slice(1));
-if(fromHash){const i=boxes.findIndex(c=>c.dataset.slug===fromHash);if(i>=0)sel=i}
-function setSel(i,snd,noScroll,force){
- if(!boxes.length)return;i=Math.max(0,Math.min(boxes.length-1,i));
- const changed=i!==sel;if(snd&&changed)SFX.move();sel=i;
- boxes.forEach((c,k)=>c.classList.toggle('on',k===sel));
- if(document.activeElement!==boxes[sel]&&document.activeElement&&document.activeElement.classList.contains('box'))boxes[sel].focus({preventScroll:true});
- if(!noScroll)boxes[sel].scrollIntoView({block:'nearest',inline:'nearest',behavior:calm?'auto':'smooth'});
- showInfo(GAMES[sel]);if(changed||force)goLive(sel);
-}
-// boxes per row, so up/down move between rows
-function perRow(){if(boxes.length<2)return 1;const top=boxes[0].getBoundingClientRect().top;let n=0;for(const c of boxes){if(Math.abs(c.getBoundingClientRect().top-top)<20)n++;else break}return Math.max(1,n)}
-function move(dx,dy){if(leaving)return;setSel(sel+dx+dy*perRow(),true)}
-function launch(i){
- if(leaving||!boxes[i])return;leaving=true;setSel(i,false);initAudio();SFX.go();music.sync();
- const href=boxes[i].href;setTimeout(()=>{location.href=href},muted||!ac?60:320);
- setTimeout(()=>{leaving=false},2500); // if navigation was blocked, allow another try
-}
-// the controller test page (controllers.html) comes back to the same game
-const padsLink=document.getElementById('pads');
-function openPads(){if(leaving)return;leaving=true;music.sync();const slug=boxes[sel]?boxes[sel].dataset.slug:'';setTimeout(()=>{location.href='controllers.html'+(slug?'#'+slug:'')},muted||!ac?60:260);setTimeout(()=>{leaving=false},2500)}
-padsLink.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();openPads()});
-boxes.forEach((c,i)=>{
- c.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();launch(i)});
- c.addEventListener('mouseenter',()=>{if(i!==sel)setSel(i,true,true)});
- c.addEventListener('focus',()=>{if(i!==sel)setSel(i,false)});
-});
-window.addEventListener('pageshow',e=>{leaving=false;if(e&&e.persisted){const o=settings();muted=!!o.muted;musicOn=o.music!==false;showSnd();showInfo(GAMES[sel]);goLive(sel);if(ac)initAudio()}}); // back button returns here from the cache
+        /* ---------- choosing and launching ---------- */
+        let sel = 0,
+          leaving = false;
+        const fromHash = decodeURIComponent((location.hash || '').slice(1));
+        if (fromHash) {
+          const i = boxes.findIndex(c => c.dataset.slug === fromHash);
+          if (i >= 0) sel = i;
+        }
+        function setSel(i, snd, noScroll, force) {
+          if (!boxes.length) return;
+          i = Math.max(0, Math.min(boxes.length - 1, i));
+          const changed = i !== sel;
+          if (snd && changed) SFX.move();
+          sel = i;
+          boxes.forEach((c, k) => c.classList.toggle('on', k === sel));
+          if (
+            document.activeElement !== boxes[sel] &&
+            document.activeElement &&
+            document.activeElement.classList.contains('box')
+          )
+            boxes[sel].focus({ preventScroll: true });
+          if (!noScroll)
+            boxes[sel].scrollIntoView({
+              block: 'nearest',
+              inline: 'nearest',
+              behavior: calm ? 'auto' : 'smooth'
+            });
+          showInfo(GAMES[sel]);
+          if (changed || force) goLive(sel);
+        }
+        // boxes per row, so up/down move between rows
+        function perRow() {
+          if (boxes.length < 2) return 1;
+          const top = boxes[0].getBoundingClientRect().top;
+          let n = 0;
+          for (const c of boxes) {
+            if (Math.abs(c.getBoundingClientRect().top - top) < 20) n++;
+            else break;
+          }
+          return Math.max(1, n);
+        }
+        function move(dx, dy) {
+          if (leaving) return;
+          setSel(sel + dx + dy * perRow(), true);
+        }
+        function launch(i) {
+          if (leaving || !boxes[i]) return;
+          leaving = true;
+          setSel(i, false);
+          initAudio();
+          SFX.go();
+          music.sync();
+          const href = boxes[i].href;
+          setTimeout(
+            () => {
+              location.href = href;
+            },
+            muted || !ac ? 60 : 320
+          );
+          setTimeout(() => {
+            leaving = false;
+          }, 2500); // if navigation was blocked, allow another try
+        }
+        // the controller test page (controllers.html) comes back to the same game
+        const padsLink = document.getElementById('pads');
+        function openPads() {
+          if (leaving) return;
+          leaving = true;
+          music.sync();
+          const slug = boxes[sel] ? boxes[sel].dataset.slug : '';
+          setTimeout(
+            () => {
+              location.href = 'controllers.html' + (slug ? '#' + slug : '');
+            },
+            muted || !ac ? 60 : 260
+          );
+          setTimeout(() => {
+            leaving = false;
+          }, 2500);
+        }
+        padsLink.addEventListener('click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+          e.preventDefault();
+          openPads();
+        });
+        boxes.forEach((c, i) => {
+          c.addEventListener('click', e => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+            e.preventDefault();
+            launch(i);
+          });
+          c.addEventListener('mouseenter', () => {
+            if (i !== sel) setSel(i, true, true);
+          });
+          c.addEventListener('focus', () => {
+            if (i !== sel) setSel(i, false);
+          });
+        });
+        window.addEventListener('pageshow', e => {
+          leaving = false;
+          if (e && e.persisted) {
+            const o = settings();
+            muted = !!o.muted;
+            musicOn = o.music !== false;
+            showSnd();
+            showInfo(GAMES[sel]);
+            goLive(sel);
+            if (ac) initAudio();
+          }
+        }); // back button returns here from the cache
 
-/* ---------- keyboard ---------- */
-const KEYS={ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0],ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1]};
-addEventListener('keydown',e=>{
- if(e.altKey||e.metaKey||e.ctrlKey)return;
- initAudio();
- if(KEYS[e.code]){e.preventDefault();move(...KEYS[e.code]);return}
- if(e.code==='Enter'||e.code==='Space'||e.code==='KeyZ'||e.code==='KeyX'){
-  if(e.target&&(e.target.tagName==='BUTTON'||e.target.tagName==='A'&&!e.target.classList.contains('box')))return; // let the footer buttons work with the keyboard
-  e.preventDefault();launch(sel);return}
- if(e.code==='KeyM')toggleMute();
- if(e.code==='KeyN')toggleMusic();
- if(e.code==='KeyC'){e.preventDefault();openPads()}
- if(e.code==='KeyF')toggleFS();
-});
+        /* ---------- keyboard ---------- */
+        const KEYS = {
+          ArrowLeft: [-1, 0],
+          KeyA: [-1, 0],
+          ArrowRight: [1, 0],
+          KeyD: [1, 0],
+          ArrowUp: [0, -1],
+          KeyW: [0, -1],
+          ArrowDown: [0, 1],
+          KeyS: [0, 1]
+        };
+        addEventListener('keydown', e => {
+          if (e.altKey || e.metaKey || e.ctrlKey) return;
+          initAudio();
+          if (KEYS[e.code]) {
+            e.preventDefault();
+            move(...KEYS[e.code]);
+            return;
+          }
+          if (e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyZ' || e.code === 'KeyX') {
+            if (
+              e.target &&
+              (e.target.tagName === 'BUTTON' ||
+                (e.target.tagName === 'A' && !e.target.classList.contains('box')))
+            )
+              return; // let the footer buttons work with the keyboard
+            e.preventDefault();
+            launch(sel);
+            return;
+          }
+          if (e.code === 'KeyM') toggleMute();
+          if (e.code === 'KeyN') toggleMusic();
+          if (e.code === 'KeyC') {
+            e.preventDefault();
+            openPads();
+          }
+          if (e.code === 'KeyF') toggleFS();
+        });
 
-/* ---------- full screen ---------- */
-const fsBtn=document.getElementById('fs');
-const canFS=!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
-function toggleFS(){if(!canFS)return;try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{fsBtn.hidden=true})}catch(e){fsBtn.hidden=true}}
-if(canFS)fsBtn.addEventListener('click',toggleFS);else fsBtn.hidden=true;
-document.addEventListener('fullscreenchange',()=>fsBtn.textContent=document.fullscreenElement?'EXIT FULL':'FULL SCREEN');
+        /* ---------- full screen ---------- */
+        const fsBtn = document.getElementById('fs');
+        const canFS = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+        function toggleFS() {
+          if (!canFS) return;
+          try {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else
+              document.documentElement.requestFullscreen().catch(() => {
+                fsBtn.hidden = true;
+              });
+          } catch (e) {
+            fsBtn.hidden = true;
+          }
+        }
+        if (canFS) fsBtn.addEventListener('click', toggleFS);
+        else fsBtn.hidden = true;
+        document.addEventListener(
+          'fullscreenchange',
+          () => (fsBtn.textContent = document.fullscreenElement ? 'EXIT FULL' : 'FULL SCREEN')
+        );
 
-/* ---------- controller ---------- */
-// Standard layout: d-pad or left stick to choose (holding repeats), A or Start to play, Select to mute,
-// Y for music on/off, X for the controller test page.
-const help=document.getElementById('help'),helpKB=help.innerHTML;
-const msg=document.getElementById('msg');let msgT=0;
-function say(t){msg.textContent=t;msg.classList.add('show');clearTimeout(msgT);msgT=setTimeout(()=>msg.classList.remove('show'),1800)}
-let padWas={},repeatAt=0;
-function pollPad(now){
- let list=[];try{list=navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){}
- let pad=null;for(const g of list)if(g&&g.connected&&(!pad||(g.mapping==='standard'&&pad.mapping!=='standard')))pad=g;
- if(!!pad!==hadPad){hadPad=!!pad;say(pad?'CONTROLLER READY':'CONTROLLER OFF');showInfo(GAMES[sel]);
-  help.innerHTML=pad?'<b>D-PAD</b> CHOOSE &nbsp; <b>A</b> PLAY &nbsp; <b>SELECT</b> SOUND &nbsp; <b>Y</b> MUSIC &nbsp; <b>X</b> CONTROLLER TEST':helpKB}
- if(!pad){padWas={};return}
- const b=i=>{const x=pad.buttons[i];return!!x&&(x.pressed||x.value>.5)},ax=i=>pad.axes[i]||0,DZ=.5;
- const press=(n,on)=>{const was=padWas[n];padWas[n]=on;if(on&&!was)initAudio();return on&&!was};
- const dir=[(b(15)||ax(0)>DZ)-(b(14)||ax(0)<-DZ),(b(13)||ax(1)>DZ)-(b(12)||ax(1)<-DZ)];
- const held=dir[0]||dir[1];
- if(press('dir',!!held)){move(dir[0],dir[0]?0:dir[1]);repeatAt=now+420}
- else if(held&&now>repeatAt){move(dir[0],dir[0]?0:dir[1]);repeatAt=now+160}
- if(press('a',b(0))||press('start',b(9)))launch(sel);
- if(press('sel',b(8)))toggleMute();
- if(press('y',b(3)))toggleMusic();
- if(press('x',b(2)))openPads();
-}
-function frame(now){pollPad(now);requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+        /* ---------- controller ---------- */
+        // Standard layout: d-pad or left stick to choose (holding repeats), A or Start to play, Select to mute,
+        // Y for music on/off, X for the controller test page.
+        const help = document.getElementById('help'),
+          helpKB = help.innerHTML;
+        const msg = document.getElementById('msg');
+        let msgT = 0;
+        function say(t) {
+          msg.textContent = t;
+          msg.classList.add('show');
+          clearTimeout(msgT);
+          msgT = setTimeout(() => msg.classList.remove('show'), 1800);
+        }
+        let padWas = {},
+          repeatAt = 0;
+        function pollPad(now) {
+          let list = [];
+          try {
+            list = navigator.getGamepads ? Array.from(navigator.getGamepads()) : [];
+          } catch (e) {}
+          let pad = null;
+          for (const g of list)
+            if (
+              g &&
+              g.connected &&
+              (!pad || (g.mapping === 'standard' && pad.mapping !== 'standard'))
+            )
+              pad = g;
+          if (!!pad !== hadPad) {
+            hadPad = !!pad;
+            say(pad ? 'CONTROLLER READY' : 'CONTROLLER OFF');
+            showInfo(GAMES[sel]);
+            help.innerHTML = pad
+              ? '<b>D-PAD</b> CHOOSE &nbsp; <b>A</b> PLAY &nbsp; <b>SELECT</b> SOUND &nbsp; <b>Y</b> MUSIC &nbsp; <b>X</b> CONTROLLER TEST'
+              : helpKB;
+          }
+          if (!pad) {
+            padWas = {};
+            return;
+          }
+          const b = i => {
+              const x = pad.buttons[i];
+              return !!x && (x.pressed || x.value > 0.5);
+            },
+            ax = i => pad.axes[i] || 0,
+            DZ = 0.5;
+          const press = (n, on) => {
+            const was = padWas[n];
+            padWas[n] = on;
+            if (on && !was) initAudio();
+            return on && !was;
+          };
+          const dir = [
+            (b(15) || ax(0) > DZ) - (b(14) || ax(0) < -DZ),
+            (b(13) || ax(1) > DZ) - (b(12) || ax(1) < -DZ)
+          ];
+          const held = dir[0] || dir[1];
+          if (press('dir', !!held)) {
+            move(dir[0], dir[0] ? 0 : dir[1]);
+            repeatAt = now + 420;
+          } else if (held && now > repeatAt) {
+            move(dir[0], dir[0] ? 0 : dir[1]);
+            repeatAt = now + 160;
+          }
+          if (press('a', b(0)) || press('start', b(9))) launch(sel);
+          if (press('sel', b(8))) toggleMute();
+          if (press('y', b(3))) toggleMusic();
+          if (press('x', b(2))) openPads();
+        }
+        function frame(now) {
+          pollPad(now);
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
 
-/* ---------- install as an app ---------- */
-// Chrome/Edge/Android offer an install prompt; Safari uses Share > Add to Home Screen instead.
-const instBtn=document.getElementById('inst');let deferred=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;instBtn.hidden=false});
-instBtn.addEventListener('click',()=>{if(!deferred)return;deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;instBtn.hidden=true})});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+        /* ---------- install as an app ---------- */
+        // Chrome/Edge/Android offer an install prompt; Safari uses Share > Add to Home Screen instead.
+        const instBtn = document.getElementById('inst');
+        let deferred = null;
+        addEventListener('beforeinstallprompt', e => {
+          e.preventDefault();
+          deferred = e;
+          instBtn.hidden = false;
+        });
+        instBtn.addEventListener('click', () => {
+          if (!deferred) return;
+          deferred.prompt();
+          deferred.userChoice.finally(() => {
+            deferred = null;
+            instBtn.hidden = true;
+          });
+        });
+        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol))
+          navigator.serviceWorker.register('sw.js').catch(() => {});
 
-/* ---------- lobby test hook (tools/browser-check.mjs reads it; harmless otherwise) ---------- */
-window.__vault={get sel(){return sel},get slug(){return boxes[sel]&&boxes[sel].dataset.slug},get live(){return live&&live.getAttribute('src')},get muted(){return muted},get music(){return music.state()},toggleMusic,perRow,move,launch:()=>launch(sel)};
+        /* ---------- lobby test hook (tools/browser-check.mjs reads it; harmless otherwise) ---------- */
+        window.__vault = {
+          get sel() {
+            return sel;
+          },
+          get slug() {
+            return boxes[sel] && boxes[sel].dataset.slug;
+          },
+          get live() {
+            return live && live.getAttribute('src');
+          },
+          get muted() {
+            return muted;
+          },
+          get music() {
+            return music.state();
+          },
+          toggleMusic,
+          perRow,
+          move,
+          launch: () => launch(sel)
+        };
 
-setSel(sel,false,true,true);
-if(document.fonts&&document.fonts.load)document.fonts.load('12px "Vault Pixel"').then(()=>setSel(sel,false,true)).catch(()=>{});
-}
-</script>
-</body>
+        setSel(sel, false, true, true);
+        if (document.fonts && document.fonts.load)
+          document.fonts
+            .load('12px "Vault Pixel"')
+            .then(() => setSel(sel, false, true))
+            .catch(() => {});
+      }
+    </script>
+  </body>
 </html>

@@ -1,38 +1,47 @@
 {
  "starswarm": {
-  "hash": "7f7725fd210134101b97fa287205bed7acd7ab09",
-  "version": "starswarm-v15"
+  "hash": "b522586e79646ef746a27eada859e548f6f9179f",
+  "version": "starswarm-v17",
+  "tested": "c27cdf0b8f2f909f88b0aeb31ba290e0973a572b"
  },
  "hivefall": {
-  "hash": "13eed26441cd9cf3d0d8872307cb5692f0e189f8",
-  "version": "hivefall-v11"
+  "hash": "8aec7d6619b7fa29efd32132ab98bc85c44c1183",
+  "version": "hivefall-v13",
+  "tested": "49499047eefef635682722c6b91682f522fa03f5"
  },
  "glowbug": {
-  "hash": "fa4ee8f8d5f2abd767161ff36e45876d839f77d5",
-  "version": "glowbug-v8"
+  "hash": "b688d51ed0e69ec38edd2529d3826bef2df94d8e",
+  "version": "glowbug-v10",
+  "tested": "250f75487dfff4e3f0f0cb0a3293c3462741b17d"
  },
  "lavaleap": {
-  "hash": "79e1836e0a27c899d43d142a969583e16270932a",
-  "version": "lavaleap-v6"
+  "hash": "192e9cee776e409fc2026113dda6c3ff19e31e0a",
+  "version": "lavaleap-v8",
+  "tested": "6d3c1e1f7a54350aa97c8d2eb790795ed834ad5d"
  },
  "bumperbrawl": {
-  "hash": "7fe0828809b2ad1f0b6de34b9dce11c1045fe2a5",
-  "version": "bumperbrawl-v7"
+  "hash": "fff3c362cb69e4d1c9d1784ef1968e7fd318267c",
+  "version": "bumperbrawl-v9",
+  "tested": "e11aae41f6620f032a3c115314a007f2c1aef8d5"
  },
  "endzonerush": {
-  "hash": "81d1c4859b10bd258d6b38e6c5a079159905a2c3",
-  "version": "endzonerush-v14"
+  "hash": "104dccc2d7929d246b25835c63b1022beaa5ad01",
+  "version": "endzonerush-v16",
+  "tested": "cb867efb9fc8d29c1507ac26160a4bfcc9e74455"
  },
  "shatterwall": {
-  "hash": "0f0270d717aabecdb60da642533036c9f6c8b557",
-  "version": "shatterwall-v5"
+  "hash": "c762667bd1c2ae97a2a32f2ac90ef6d733ba3a65",
+  "version": "shatterwall-v7",
+  "tested": "11f1ad034116e7be6d3f7f8630427d402a5cc946"
  },
  "cornered": {
-  "hash": "f4b8e3da8aadc090fd6d3c0d961b87f0ad4060b6",
-  "version": "cornered-v2"
+  "hash": "ae5d9a55cb4593087c00ff388334db5990a62389",
+  "version": "cornered-v4",
+  "tested": "baa9d5c5b1b70e1427fbd26567e25336338a5fba"
  },
  "driftfire": {
-  "hash": "5dc42536336f78adf03d6abc6686b7aa812a577b",
-  "version": "driftfire-v1"
+  "hash": "4e79fe98c4ccac40e5c04e0fd098063624d32d34",
+  "version": "driftfire-v3",
+  "tested": "a0cc5ebdbb24323dbdb92ca2d34eae9cd2e8739b"
  }
 }

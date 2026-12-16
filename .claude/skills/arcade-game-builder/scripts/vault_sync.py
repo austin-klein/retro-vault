@@ -2,7 +2,7 @@
 """Keep the Retro Vault (the arcade lobby in the vault folder) in step with its games.
 
 Usage:
-    python3 vault_sync.py <vault-folder> [--test] [--core] [--seed] [--strict]
+    python3 vault_sync.py <vault-folder> [--test | --test-all | --test=<slug>,<slug>] [--core] [--seed] [--strict]
 
 What it does:
   1. Reads <vault-folder>/vault-games.js and checks every entry: required fields, and that the
@@ -19,8 +19,11 @@ What it does:
      plus a preview demo (#preview) and the shared test harness. It also keeps each entry's "version" in
      vault-games.js equal to the game's sw.js VERSION.
   6. Warns when the skill's starter copies (assets/vault/: lobby, tools) differ from the live ones.
-  With --test it also runs each game's `node tests/sim.js` and records the result in the table
-  (without --test the previous results are kept).
+  With --test it also runs `node tests/sim.js` for each game whose tests could have changed since its suite last
+  passed: its index.html, its tests/sim.js or the shared tools/harness.js (a change to the shared core changes every
+  game's index.html, so every game runs then). Games that haven't changed keep their last result in the table.
+  --test-all runs every game's suite (the GitHub check does); --test=<slug>,<slug> runs just those games.
+  Without any of these the previous results are kept.
   With --strict any WARNING also fails the run (exit 1), as the GitHub check does.
   With --core it first copies tools/vault-core.js into every game (then bump each game's sw.js VERSION).
   With --seed it copies the live lobby files (index.html, controllers.html, manifest) and tools/ back into the skill's
@@ -40,13 +43,40 @@ def core_block(html):
     a = html.find(CORE_START)
     b = html.find(CORE_END)
     return (a, b + len(CORE_END)) if a >= 0 and b > a else None
+
+
+def core_for(html, blk, core):
+    """tools/vault-core.js as it should appear at blk: every line indented like the line the core starts on
+    (a game's script sits inside a { ... } block, so its copy of the core is indented one level)."""
+    indent = html[html.rfind('\n', 0, blk[0]) + 1:blk[0]]
+    if indent.strip():
+        indent = ''
+    lines = core.split('\n')
+    return lines[0] + ''.join('\n' + (indent + l if l else l) for l in lines[1:])
+
+
+def flat(code):
+    """Code with all spacing removed, so checks for a snippet don't depend on how the code is formatted."""
+    return re.sub(r'\s+', '', code)
+
+
+def test_fingerprint(root, slug):
+    """What a game's test results depend on: its page, its tests and the shared harness."""
+    h = hashlib.sha1()
+    for p in (os.path.join(root, 'games', slug, 'index.html'), os.path.join(root, 'games', slug, 'tests', 'sim.js'),
+              os.path.join(root, 'tools', 'harness.js')):
+        if os.path.isfile(p):
+            h.update(open(p, 'rb').read())
+    return h.hexdigest()
 GAME_FILES = ['index.html', 'manifest.webmanifest']
 ICONS = ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png']
 
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    run_tests = '--test' in sys.argv
+    test_all = '--test-all' in sys.argv
+    named = [x for a in sys.argv if a.startswith('--test=') for x in a[7:].split(',') if x]
+    run_tests = test_all or bool(named) or '--test' in sys.argv
     copy_core = '--core' in sys.argv
     seed = '--seed' in sys.argv
     if len(args) != 1:
@@ -105,24 +135,27 @@ def main():
             if not blk:
                 errors.append(f'{slug}: index.html has no shared vault core (VAULT CORE markers); see the skill\'s template')
             elif core is not None:
-                if copy_core and html[blk[0]:blk[1]] != core:
-                    html = html[:blk[0]] + core + html[blk[1]:]
-                    print(f'core copied into games/{slug}/index.html (bump games/{slug}/sw.js VERSION)')
-                elif html[blk[0]:blk[1]] != core:
+                # Compared without spacing: Prettier indents and wraps the copy inside a page differently from
+                # tools/vault-core.js, and that must not count as a difference.
+                if copy_core and flat(html[blk[0]:blk[1]]) != flat(core):
+                    html = html[:blk[0]] + core_for(html, blk, core) + html[blk[1]:]
+                    print(f'core copied into games/{slug}/index.html (bump games/{slug}/sw.js VERSION, then npm run format)')
+                elif flat(html[blk[0]:blk[1]]) != flat(core):
                     errors.append(f'{slug}: its vault core differs from tools/vault-core.js; edit tools/vault-core.js and run with --core')
-            fixed = re.sub(r"(vaultCore\(\{slug:SLUG,version:')[^']*(')", lambda mm: mm.group(1) + sw_ver + mm.group(2), html, count=1)
+            fixed = re.sub(r"(vaultCore\(\{\s*slug:\s*SLUG,\s*version:\s*')[^']*(')", lambda mm: mm.group(1) + sw_ver + mm.group(2), html, count=1)
             if sw_ver and fixed != html or (blk and copy_core):
                 open(page, 'w', encoding='utf-8').write(fixed)
                 html = fixed
-            if blk and "vaultCore({slug:SLUG,version:'" not in html:
+            fl = flat(html)
+            if blk and "vaultCore({slug:SLUG,version:'" not in fl:
                 errors.append(f'{slug}: configure the core as  const VC=vaultCore({{slug:SLUG,version:\'...\',...}})')
-            if 'function demo(' not in html or 'if(VC.preview)demo()' not in html:
+            if 'functiondemo(' not in fl or 'if(VC.preview)demo()' not in fl:
                 warnings.append(f'{slug}: no preview demo (function demo() called as if(VC.preview)demo() in the frame loop); its lobby box will only show a still picture')
-            if 'if(VC.preview)return;' not in html.split('const saveHi')[1][:80] if 'const saveHi' in html else True:
+            if 'if(VC.preview)return;' not in fl.split('constsaveHi')[1][:80] if 'constsaveHi' in fl else True:
                 warnings.append(f'{slug}: saveHi() should start with if(VC.preview)return; so the demo never saves a high score')
-            if ' controls:[[' not in html or 'paused:()=>' not in html or 'pause:on=>' not in html:
+            if 'controls:[[' not in fl or 'paused:()=>' not in fl or 'pause:on=>' not in fl:
                 warnings.append(f'{slug}: the vaultCore({{...}}) call needs controls:[[...]] rows and paused:/pause: so the how-to-play card can list its controls and show on pause')
-            if 'globalThis.__TEST__.api={vc:VC' not in html:
+            if 'globalThis.__TEST__.api={vc:VC' not in fl:
                 warnings.append(f'{slug}: test hook should start  globalThis.__TEST__.api={{vc:VC, ...}}  (the shared core checks need it)')
         sim = os.path.join(folder, 'tests', 'sim.js')
         if os.path.isfile(sim) and "require('../../../tools/harness')" not in open(sim).read():
@@ -138,6 +171,8 @@ def main():
         if os.path.isfile(os.path.join(gdir, d, 'index.html')) and os.path.isfile(os.path.join(gdir, d, 'sw.js')) and d not in seen:
             warnings.append(f'games/{d}/ looks like a game but is not in vault-games.js')
     for d in sorted(os.listdir(root)):
+        if d in ('_site', 'node_modules'):  # the built site (npm run build) and the developer tools
+            continue
         if os.path.isfile(os.path.join(root, d, 'index.html')) and os.path.isfile(os.path.join(root, d, 'sw.js')):
             warnings.append(f'{d}/ looks like a game at the top level; games belong in games/{d}/')
 
@@ -198,7 +233,8 @@ def main():
     else:
         open(sw_path, 'w').write(sw)
 
-    # 4. README games table
+    # 4. README games table (and, with --test, the suites of games that changed)
+    ran, tested = [], {}
     readme_path = os.path.join(root, 'README.md')
     if os.path.isfile(readme_path):
         readme = open(readme_path).read()
@@ -210,11 +246,19 @@ def main():
                 old_tests[mm.group(1)] = cells[-2]
         rows = ['| Game | Genre | Players | About | Tests | Added |', '|---|---|---|---|---|---|']
         for g in games:
-            status = old_tests.get(g['slug'], 'not run').strip()
-            if run_tests:
-                status = run_suite(root, g['slug'])
+            slug = g['slug']
+            status = old_tests.get(slug, 'not run').strip()
+            fp = test_fingerprint(root, slug)
+            last = (state.get(slug) or {}).get('tested')
+            if run_tests and (test_all or slug in named or (not named and (last != fp or 'pass' not in status))):
+                status = run_suite(root, slug)
+                ran.append(slug)
                 if status.startswith('FAILED'):
-                    errors.append(f'{g["slug"]}: tests {status}')
+                    errors.append(f'{slug}: tests {status}')
+                else:
+                    tested[slug] = fp
+            elif last:
+                tested[slug] = last
             link = g.get('url')
             title = f'[{g["title"]}](games/{g["slug"]}/)' + (f' ([play]({link}))' if link else '')
             rows.append(f'| {title} | {g["genre"]} | {g.get("players", "1")} | {g.get("pitch", "")} | {status} | {g["added"]} |')
@@ -246,15 +290,26 @@ def main():
         if core is not None and os.path.isfile(tpl):
             th = open(tpl, encoding='utf-8').read()
             tb = core_block(th)
-            if tb and th[tb[0]:tb[1]] != core:
+            if tb and flat(th[tb[0]:tb[1]]) != flat(core):
                 if seed:
-                    open(tpl, 'w', encoding='utf-8').write(th[:tb[0]] + core + th[tb[1]:])
+                    open(tpl, 'w', encoding='utf-8').write(th[:tb[0]] + core_for(th, tb, core) + th[tb[1]:])
                     print('starter copy updated: the vault core inside assets/template.html')
                 else:
                     warnings.append('the vault core inside the skill\'s assets/template.html differs from tools/vault-core.js; run with --seed')
 
-    if not errors:
-        json.dump(new_state, open(state_path, 'w'), indent=1)
+    # Save the fingerprints. After an error, keep the old file fingerprints (so the "bump VERSION" warning
+    # isn't lost), but still record which suites passed, so they don't have to run again.
+    out = new_state if not errors else {k: dict(state.get(k) or {}) for k in new_state}
+    for slug in out:
+        out[slug].pop('tested', None)
+        if slug in tested:
+            out[slug]['tested'] = tested[slug]
+    json.dump(out, open(state_path, 'w'), indent=1)
+    if run_tests:
+        skipped = [g['slug'] for g in games if g['slug'] not in ran]
+        print(f'tests: ran {len(ran)}' + (f' ({", ".join(ran)})' if ran else '')
+              + (f'; {len(skipped)} unchanged since their suite last passed, not run again (--test-all runs every game)' if skipped and not named else '')
+              + (f'; {len(skipped)} not named' if skipped and named else ''))
     for w in warnings:
         print('WARNING', w)
     for e in errors:

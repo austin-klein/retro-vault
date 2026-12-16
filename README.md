@@ -32,7 +32,7 @@ Every name, sprite, sound effect, tune and line of text is original. The games p
 
 ## What makes it work
 
-- **One file per game.** Each game is a single HTML file of about 50–85 KB with its pixel font built in. Sprites are drawn from text strings and every sound is synthesized with the Web Audio API, so there are no image or audio files, no libraries and no build step. A game runs from a double-click, from any web host, or installed as an app.
+- **One file per game.** Each game is a single HTML file, written as readable, formatted code, with its pixel font built in. The website serves a minified copy, so each game is only about 20–30 KB to download. Sprites are drawn from text strings and every sound is synthesized with the Web Audio API, so there are no image or audio files, no libraries and no build step. A game runs from a double-click, from any web host, or installed as an app.
 - **One shared core.** The same block of code is copied into every game. It handles keyboard input, up to four controllers read separately, touch controls that appear only on touch screens, the shared sound setting, the on-screen controls card, screen scaling, full screen and the self-playing demo. A sync script checks that every copy is identical.
 - **Plays offline, installs like an app.** A service worker keeps the lobby and every game. Its file list and version fingerprint are generated, so an installed copy updates whenever anything changes.
 - **Local multiplayer.** Bumper Brawl and Cornered take up to four players, and Endzone Rush two, on controllers or sharing one keyboard.
@@ -93,7 +93,7 @@ The vault can be installed as an app with its own icon. It opens full screen and
 
 **Other ways:**
 - **Copy the folder** to any computer and open `index.html`. Everything works except installing; no internet is needed.
-- **Host your own copy:** the folder works as it is on any https host. On GitHub, fork this repository and turn on Pages (Settings → Pages → deploy from the `main` branch). For a quick try on your own computer, run `python3 -m http.server 8790` in this folder and open http://localhost:8790.
+- **Host your own copy:** the folder works as it is on any https host. On GitHub, fork this repository and turn on Pages with Settings → Pages → Source: **GitHub Actions**; the included check then tests and publishes a minified copy on every push to `main`. (Pages set to deploy from the `main` branch also works: it serves the readable pages as they are.) For a quick try on your own computer, run `python3 -m http.server 8790` in this folder and open http://localhost:8790.
 - **Install a single game:** each game folder can also be hosted and installed on its own (see that game's README).
 
 ### Playing on a TV
@@ -113,6 +113,7 @@ The games themselves are light. A check in headless Chrome on 2026-12-14 found e
 Nothing counts as done until the automated checks pass, and GitHub runs them on every push and pull request.
 
 - **A test suite for every game** (643 checks across the nine games; the table above has each game's count). Each suite runs the game's real code in Node against a fake canvas, DOM, storage and clock. A bot plays it for 30 simulated minutes, and the suite checks the screen flow, keyboard and controller input, each game's signature mechanics, and that score text never overlaps other text, even at 7 digits.
+- **Only what changed is retested.** Locally, a game's suite runs again only when its page, its tests or the shared test code changed, so editing one game doesn't mean waiting for all nine. GitHub still runs every suite on every push, and runs the browser checks again on the minified copy before publishing it.
 - **Repeatable runs.** All randomness comes from one seed printed at the start of each run, so any failure can be replayed exactly with `SEED=<n> node tests/sim.js`.
 - **Real-browser checks (125).** Headless Chrome, driven directly over the DevTools Protocol with no test framework, checks the lobby, the controller page (with fake controllers plugged in), offline play, and every game on emulated phones, a tablet and a desktop.
 - **Tests as a tuning tool.** The suites measure the games as well as pass or fail them. They showed the first computer gunners in Cornered ending rounds in 1–3 seconds (now about 6–12), and kick returns in Endzone Rush going all the way 1 time in 6 (kick coverage was sped up after tuning over 64 kickoffs).

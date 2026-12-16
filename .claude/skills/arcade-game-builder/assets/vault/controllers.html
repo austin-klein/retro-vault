@@ -1,219 +1,787 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Controller Test · Retro Vault</title>
-<meta name="description" content="Retro Vault controller test: shows every connected game controller, its buttons, sticks and triggers, and what the vault's games will read from it.">
-<meta name="theme-color" content="#07050f">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<style>
-/* Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the page works offline */
-@font-face{font-family:"Vault Pixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#07050f;--ink:#efeaff;--dim:#8c84c4;--pink:#ff3d7f;--cyan:#3fd8ff;--gold:#ffd23f;--off:#2a2350;--focus:#3fd8ff}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:12px/1.6 "Vault Pixel",ui-monospace,monospace;
- background:radial-gradient(ellipse 70% 40% at 50% -8%,#2a1250 0,transparent 70%),var(--bg);
- padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(12px,2.6vh,28px) clamp(10px,3vw,36px);display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px)}
-header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
-h1{margin:0;text-align:center;font-weight:400;font-size:clamp(14px,3vw,30px);letter-spacing:3px;color:#fff;text-shadow:0 0 4px #fff,0 0 12px var(--cyan),0 0 28px var(--cyan)}
-.count{color:var(--gold);font-size:9px;text-align:right;min-width:9em}
-.pill{min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:#ffffff14;color:#fff;font:inherit;font-size:10px;cursor:pointer;box-shadow:0 0 0 2px #ffffff22;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.pill:hover{background:#ffffff24}
-.pill:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.pill[disabled]{opacity:.45;cursor:default}
-.intro{margin:0;padding:14px 16px;border-radius:10px;background:#ffffff0a;box-shadow:inset 0 0 0 2px #ffffff12;font-size:9px;line-height:2;color:#fffd}
-.intro b{font-weight:400;color:var(--cyan)}
-.wait{text-align:center;padding:clamp(24px,8vh,80px) 10px;color:var(--dim);font-size:11px;line-height:2.2}
-.wait em{font-style:normal;color:#fff;animation:blink 1.2s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(12px,2vw,22px)}
-.card{--c:#ff3d7f;padding:14px;border-radius:12px;background:#ffffff08;box-shadow:inset 0 0 0 2px #ffffff14;display:flex;flex-direction:column;gap:10px;min-width:0;transition:box-shadow .15s}
-.card.hot{box-shadow:inset 0 0 0 2px var(--c),0 0 18px var(--c)}
-.card h2{margin:0;font-weight:400;font-size:13px;color:var(--c);text-shadow:0 0 10px var(--c)}
-.card .name{font-size:8px;color:#fffc;line-height:1.8;word-break:break-word}
-.card .name small{display:block;color:var(--dim);font-size:7px}
-.tag{display:inline-block;margin-top:4px;padding:3px 6px;border-radius:4px;background:#0006;font-size:7px;color:var(--cyan)}
-.tag.warn{color:var(--gold)}
-svg{width:100%;height:auto;display:block}
-svg .body{fill:#15112b;stroke:#ffffff26;stroke-width:2}
-svg .k{fill:var(--off);stroke:#ffffff33;stroke-width:1}
-svg .k.on{fill:var(--c);stroke:#fff}
-svg .well{fill:#0b0918;stroke:#ffffff33}
-svg .dz{fill:none;stroke:#ffffff40;stroke-dasharray:2 2}
-svg .fill{fill:var(--c)}
-svg text{font-family:"Vault Pixel",ui-monospace,monospace;font-size:6px;fill:#fffa;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.row>b{font-weight:400;font-size:7px;color:var(--dim);margin-right:2px}
-.chip{padding:5px 7px;border-radius:5px;background:#0006;font-size:7px;color:#fff6}
-.chip.on{background:var(--c);color:#000}
-.sticks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stick{font-size:7px;line-height:1.9;color:#fffc}
-.stick .meter{position:relative;height:8px;border-radius:4px;background:#0008;overflow:hidden;margin:3px 0}
-.stick .meter i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
-.stick .meter u{position:absolute;top:0;bottom:0;left:35%;width:2px;background:#fff8}
-.stick .st{color:var(--dim)}
-.stick .st.mv{color:var(--gold)}
-details{font-size:7px;color:var(--dim)}
-summary{cursor:pointer;padding:4px 0}
-summary:focus-visible{outline:2px solid var(--focus)}
-.raw{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.raw span{min-width:26px;padding:4px 3px;border-radius:4px;text-align:center;background:#0006;color:#fff8;position:relative;overflow:hidden}
-.raw span.on{color:#000;background:var(--c)}
-.raw.axes span{min-width:70px}
-.rumble{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.rumble .pill{min-height:40px;font-size:8px;padding:6px 10px}
-.rumble p{margin:0;font-size:7px;color:var(--dim);line-height:1.8}
-footer{color:var(--dim);font-size:8px;line-height:2;text-align:center}
-footer b{font-weight:400;color:var(--cyan)}
-.leave{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 16px;border-radius:8px;background:#000d;color:var(--gold);font-size:10px;pointer-events:none;opacity:0;transition:opacity .2s}
-.leave.show{opacity:1}
-@media (max-width:560px){header{grid-template-columns:auto 1fr}.count{grid-column:1/3;text-align:center}.sticks{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.wait em{animation:none}.card{transition:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <a class="pill" id="back" href="index.html">&#9664; VAULT</a>
-    <h1>CONTROLLER TEST</h1>
-    <span class="count" id="count" aria-live="polite">0 CONNECTED</span>
-  </header>
-  <p class="intro">PLUG IN OR PAIR YOUR CONTROLLERS, THEN <b>PRESS A BUTTON ON EACH ONE</b>. BROWSERS HIDE A CONTROLLER UNTIL ONE OF ITS BUTTONS IS PRESSED ON THE PAGE. EACH CONTROLLER GETS ITS OWN CARD: BUTTONS LIGHT UP, STICKS AND TRIGGERS MOVE, AND <b>GAMES SEE</b> SHOWS WHAT THE VAULT'S GAMES WILL READ FROM IT.</p>
-  <div class="wait" id="wait">NO CONTROLLERS YET<br><em>PRESS ANY BUTTON ON A CONTROLLER</em></div>
-  <main class="grid" id="grid" aria-live="polite"></main>
-  <footer><b>ESC</b> OR <b>VAULT</b> GOES BACK &nbsp; ON A CONTROLLER, HOLD <b>START + SELECT</b><br>PRESS <b>L1 + R1</b> TOGETHER TO RUMBLE THAT CONTROLLER</footer>
-</div>
-<div class="leave" id="leave" role="status"></div>
-<script>
-{
-/* Retro Vault controller test. Reads every controller with navigator.getGamepads() once a frame, like the
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Controller Test · Retro Vault</title>
+    <meta
+      name="description"
+      content="Retro Vault controller test: shows every connected game controller, its buttons, sticks and triggers, and what the vault's games will read from it."
+    />
+    <meta name="theme-color" content="#07050f" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <style>
+      /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the page works offline */
+      @font-face {
+        font-family: 'Vault Pixel';
+        src: url(data:font/woff2;base64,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)
+          format('woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #07050f;
+        --ink: #efeaff;
+        --dim: #8c84c4;
+        --pink: #ff3d7f;
+        --cyan: #3fd8ff;
+        --gold: #ffd23f;
+        --off: #2a2350;
+        --focus: #3fd8ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--bg);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        color: var(--ink);
+        font:
+          12px/1.6 'Vault Pixel',
+          ui-monospace,
+          monospace;
+        background:
+          radial-gradient(ellipse 70% 40% at 50% -8%, #2a1250 0, transparent 70%), var(--bg);
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: clamp(12px, 2.6vh, 28px) clamp(10px, 3vw, 36px);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(12px, 2.2vh, 22px);
+      }
+      header {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 12px;
+      }
+      h1 {
+        margin: 0;
+        text-align: center;
+        font-weight: 400;
+        font-size: clamp(14px, 3vw, 30px);
+        letter-spacing: 3px;
+        color: #fff;
+        text-shadow:
+          0 0 4px #fff,
+          0 0 12px var(--cyan),
+          0 0 28px var(--cyan);
+      }
+      .count {
+        color: var(--gold);
+        font-size: 9px;
+        text-align: right;
+        min-width: 9em;
+      }
+      .pill {
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: #ffffff14;
+        color: #fff;
+        font: inherit;
+        font-size: 10px;
+        cursor: pointer;
+        box-shadow: 0 0 0 2px #ffffff22;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pill:hover {
+        background: #ffffff24;
+      }
+      .pill:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .pill[disabled] {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .intro {
+        margin: 0;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: #ffffff0a;
+        box-shadow: inset 0 0 0 2px #ffffff12;
+        font-size: 9px;
+        line-height: 2;
+        color: #fffd;
+      }
+      .intro b {
+        font-weight: 400;
+        color: var(--cyan);
+      }
+      .wait {
+        text-align: center;
+        padding: clamp(24px, 8vh, 80px) 10px;
+        color: var(--dim);
+        font-size: 11px;
+        line-height: 2.2;
+      }
+      .wait em {
+        font-style: normal;
+        color: #fff;
+        animation: blink 1.2s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        gap: clamp(12px, 2vw, 22px);
+      }
+      .card {
+        --c: #ff3d7f;
+        padding: 14px;
+        border-radius: 12px;
+        background: #ffffff08;
+        box-shadow: inset 0 0 0 2px #ffffff14;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+        transition: box-shadow 0.15s;
+      }
+      .card.hot {
+        box-shadow:
+          inset 0 0 0 2px var(--c),
+          0 0 18px var(--c);
+      }
+      .card h2 {
+        margin: 0;
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--c);
+        text-shadow: 0 0 10px var(--c);
+      }
+      .card .name {
+        font-size: 8px;
+        color: #fffc;
+        line-height: 1.8;
+        word-break: break-word;
+      }
+      .card .name small {
+        display: block;
+        color: var(--dim);
+        font-size: 7px;
+      }
+      .tag {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 3px 6px;
+        border-radius: 4px;
+        background: #0006;
+        font-size: 7px;
+        color: var(--cyan);
+      }
+      .tag.warn {
+        color: var(--gold);
+      }
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      svg .body {
+        fill: #15112b;
+        stroke: #ffffff26;
+        stroke-width: 2;
+      }
+      svg .k {
+        fill: var(--off);
+        stroke: #ffffff33;
+        stroke-width: 1;
+      }
+      svg .k.on {
+        fill: var(--c);
+        stroke: #fff;
+      }
+      svg .well {
+        fill: #0b0918;
+        stroke: #ffffff33;
+      }
+      svg .dz {
+        fill: none;
+        stroke: #ffffff40;
+        stroke-dasharray: 2 2;
+      }
+      svg .fill {
+        fill: var(--c);
+      }
+      svg text {
+        font-family: 'Vault Pixel', ui-monospace, monospace;
+        font-size: 6px;
+        fill: #fffa;
+        text-anchor: middle;
+        dominant-baseline: central;
+        pointer-events: none;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .row > b {
+        font-weight: 400;
+        font-size: 7px;
+        color: var(--dim);
+        margin-right: 2px;
+      }
+      .chip {
+        padding: 5px 7px;
+        border-radius: 5px;
+        background: #0006;
+        font-size: 7px;
+        color: #fff6;
+      }
+      .chip.on {
+        background: var(--c);
+        color: #000;
+      }
+      .sticks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .stick {
+        font-size: 7px;
+        line-height: 1.9;
+        color: #fffc;
+      }
+      .stick .meter {
+        position: relative;
+        height: 8px;
+        border-radius: 4px;
+        background: #0008;
+        overflow: hidden;
+        margin: 3px 0;
+      }
+      .stick .meter i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background: var(--c);
+      }
+      .stick .meter u {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 35%;
+        width: 2px;
+        background: #fff8;
+      }
+      .stick .st {
+        color: var(--dim);
+      }
+      .stick .st.mv {
+        color: var(--gold);
+      }
+      details {
+        font-size: 7px;
+        color: var(--dim);
+      }
+      summary {
+        cursor: pointer;
+        padding: 4px 0;
+      }
+      summary:focus-visible {
+        outline: 2px solid var(--focus);
+      }
+      .raw {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 6px;
+      }
+      .raw span {
+        min-width: 26px;
+        padding: 4px 3px;
+        border-radius: 4px;
+        text-align: center;
+        background: #0006;
+        color: #fff8;
+        position: relative;
+        overflow: hidden;
+      }
+      .raw span.on {
+        color: #000;
+        background: var(--c);
+      }
+      .raw.axes span {
+        min-width: 70px;
+      }
+      .rumble {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .rumble .pill {
+        min-height: 40px;
+        font-size: 8px;
+        padding: 6px 10px;
+      }
+      .rumble p {
+        margin: 0;
+        font-size: 7px;
+        color: var(--dim);
+        line-height: 1.8;
+      }
+      footer {
+        color: var(--dim);
+        font-size: 8px;
+        line-height: 2;
+        text-align: center;
+      }
+      footer b {
+        font-weight: 400;
+        color: var(--cyan);
+      }
+      .leave {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: #000d;
+        color: var(--gold);
+        font-size: 10px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .leave.show {
+        opacity: 1;
+      }
+      @media (max-width: 560px) {
+        header {
+          grid-template-columns: auto 1fr;
+        }
+        .count {
+          grid-column: 1/3;
+          text-align: center;
+        }
+        .sticks {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wait em {
+          animation: none;
+        }
+        .card {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="pill" id="back" href="index.html">&#9664; VAULT</a>
+        <h1>CONTROLLER TEST</h1>
+        <span class="count" id="count" aria-live="polite">0 CONNECTED</span>
+      </header>
+      <p class="intro">
+        PLUG IN OR PAIR YOUR CONTROLLERS, THEN <b>PRESS A BUTTON ON EACH ONE</b>. BROWSERS HIDE A
+        CONTROLLER UNTIL ONE OF ITS BUTTONS IS PRESSED ON THE PAGE. EACH CONTROLLER GETS ITS OWN
+        CARD: BUTTONS LIGHT UP, STICKS AND TRIGGERS MOVE, AND <b>GAMES SEE</b> SHOWS WHAT THE
+        VAULT'S GAMES WILL READ FROM IT.
+      </p>
+      <div class="wait" id="wait">
+        NO CONTROLLERS YET<br /><em>PRESS ANY BUTTON ON A CONTROLLER</em>
+      </div>
+      <main class="grid" id="grid" aria-live="polite"></main>
+      <footer>
+        <b>ESC</b> OR <b>VAULT</b> GOES BACK &nbsp; ON A CONTROLLER, HOLD <b>START + SELECT</b
+        ><br />PRESS <b>L1 + R1</b> TOGETHER TO RUMBLE THAT CONTROLLER
+      </footer>
+    </div>
+    <div class="leave" id="leave" role="status"></div>
+    <script>
+      {
+        /* Retro Vault controller test. Reads every controller with navigator.getGamepads() once a frame, like the
    vault core does in each game, and draws one card per controller. Silent, saves nothing. */
-const COLORS=['#ff3d7f','#3fd8ff','#ffd23f','#7dff6a','#c18bff','#ff9a3d','#6af2d4','#ff6af0'];
-const DZ=.35; // the vault core's stick dead zone
-// the vault core's default action map (tools/vault-core.js); a few games add their own buttons
-const ACT=[['FIRE',[0,2,3,5,7]],['BACK',[1]],['START',[9]],['SOUND',[8]]];
-const NAMES=['A','B','X','Y','L1','R1','L2','R2','SELECT','START','L3','R3','UP','DOWN','LEFT','RIGHT','HOME'];
-const $=id=>document.getElementById(id);
-const grid=$('grid'),wait=$('wait'),count=$('count'),leaveMsg=$('leave');
+        const COLORS = [
+          '#ff3d7f',
+          '#3fd8ff',
+          '#ffd23f',
+          '#7dff6a',
+          '#c18bff',
+          '#ff9a3d',
+          '#6af2d4',
+          '#ff6af0'
+        ];
+        const DZ = 0.35; // the vault core's stick dead zone
+        // the vault core's default action map (tools/vault-core.js); a few games add their own buttons
+        const ACT = [
+          ['FIRE', [0, 2, 3, 5, 7]],
+          ['BACK', [1]],
+          ['START', [9]],
+          ['SOUND', [8]]
+        ];
+        const NAMES = [
+          'A',
+          'B',
+          'X',
+          'Y',
+          'L1',
+          'R1',
+          'L2',
+          'R2',
+          'SELECT',
+          'START',
+          'L3',
+          'R3',
+          'UP',
+          'DOWN',
+          'LEFT',
+          'RIGHT',
+          'HOME'
+        ];
+        const $ = id => document.getElementById(id);
+        const grid = $('grid'),
+          wait = $('wait'),
+          count = $('count'),
+          leaveMsg = $('leave');
 
-// back to the lobby, to the game that was selected there (controllers.html#<slug>)
-const slug=/^#[a-z0-9-]+$/.test(location.hash)?location.hash.slice(1):'';
-const HOME='index.html'+(slug?'#'+slug:'');
-$('back').href=HOME;
-const goHome=()=>{location.href=HOME};
-addEventListener('keydown',e=>{if(e.code==='Escape'){e.preventDefault();goHome()}});
+        // back to the lobby, to the game that was selected there (controllers.html#<slug>)
+        const slug = /^#[a-z0-9-]+$/.test(location.hash) ? location.hash.slice(1) : '';
+        const HOME = 'index.html' + (slug ? '#' + slug : '');
+        $('back').href = HOME;
+        const goHome = () => {
+          location.href = HOME;
+        };
+        addEventListener('keydown', e => {
+          if (e.code === 'Escape') {
+            e.preventDefault();
+            goHome();
+          }
+        });
 
-/* ---------- the picture of a controller (standard layout) ---------- */
-function svg(){
- const R=(b,x,y,w,h,rx,t)=>`<rect data-b="${b}" class="k" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2}">${t}</text>`:'');
- const C=(b,x,y,r,t)=>`<circle data-b="${b}" class="k" cx="${x}" cy="${y}" r="${r}"/>`+(t?`<text x="${x}" y="${y}">${t}</text>`:'');
- const trig=(b,x,t)=>`<clipPath id="CLIP${b}"><rect x="${x}" y="4" width="44" height="20" rx="5"/></clipPath><rect class="k" data-tb="${b}" x="${x}" y="4" width="44" height="20" rx="5"/><rect class="fill" data-t="${b}" clip-path="url(#CLIP${b})" x="${x}" y="24" width="44" height="0"/><text x="${x+22}" y="14">${t}</text>`;
- const stick=(i,x,y,b,t)=>`<circle class="well" cx="${x}" cy="${y}" r="20"/><circle class="dz" cx="${x}" cy="${y}" r="${20*DZ}"/><circle data-b="${b}" data-s="${i}" class="k" cx="${x}" cy="${y}" r="8"/><text x="${x}" y="${y+28}">${t}</text>`;
- return `<svg viewBox="0 0 300 196" role="img" aria-label="controller picture">
-  ${trig(6,58,'L2')}${trig(7,198,'R2')}
-  ${R(4,52,26,56,12,6,'L1')}${R(5,192,26,56,12,6,'R1')}
+        /* ---------- the picture of a controller (standard layout) ---------- */
+        function svg() {
+          const R = (b, x, y, w, h, rx, t) =>
+            `<rect data-b="${b}" class="k" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>` +
+            (t ? `<text x="${x + w / 2}" y="${y + h / 2}">${t}</text>` : '');
+          const C = (b, x, y, r, t) =>
+            `<circle data-b="${b}" class="k" cx="${x}" cy="${y}" r="${r}"/>` +
+            (t ? `<text x="${x}" y="${y}">${t}</text>` : '');
+          const trig = (b, x, t) =>
+            `<clipPath id="CLIP${b}"><rect x="${x}" y="4" width="44" height="20" rx="5"/></clipPath><rect class="k" data-tb="${b}" x="${x}" y="4" width="44" height="20" rx="5"/><rect class="fill" data-t="${b}" clip-path="url(#CLIP${b})" x="${x}" y="24" width="44" height="0"/><text x="${
+              x + 22
+            }" y="14">${t}</text>`;
+          const stick = (i, x, y, b, t) =>
+            `<circle class="well" cx="${x}" cy="${y}" r="20"/><circle class="dz" cx="${x}" cy="${y}" r="${
+              20 * DZ
+            }"/><circle data-b="${b}" data-s="${i}" class="k" cx="${x}" cy="${y}" r="8"/><text x="${x}" y="${
+              y + 28
+            }">${t}</text>`;
+          return `<svg viewBox="0 0 300 196" role="img" aria-label="controller picture">
+  ${trig(6, 58, 'L2')}${trig(7, 198, 'R2')}
+  ${R(4, 52, 26, 56, 12, 6, 'L1')}${R(5, 192, 26, 56, 12, 6, 'R1')}
   <path class="body" d="M70 40H230C268 40 290 70 292 110C295 150 282 182 258 182C238 182 226 164 212 150H88C74 164 62 182 42 182C18 182 5 150 8 110C10 70 32 40 70 40Z"/>
   <rect class="k" x="71" y="81" width="18" height="18"/>
-  ${R(12,71,63,18,18,3,'')}${R(13,71,99,18,18,3,'')}${R(14,53,81,18,18,3,'')}${R(15,89,81,18,18,3,'')}
-  ${R(8,120,70,22,10,5,'')}${R(9,158,70,22,10,5,'')}<text x="131" y="88">SEL</text><text x="169" y="88">START</text>
-  ${C(16,150,104,7,'')}
-  ${C(3,222,66,10,'Y')}${C(0,222,114,10,'A')}${C(2,198,90,10,'X')}${C(1,246,90,10,'B')}
-  ${stick(0,112,140,10,'L3')}${stick(1,188,140,11,'R3')}
+  ${R(12, 71, 63, 18, 18, 3, '')}${R(13, 71, 99, 18, 18, 3, '')}${R(14, 53, 81, 18, 18, 3, '')}${R(
+    15,
+    89,
+    81,
+    18,
+    18,
+    3,
+    ''
+  )}
+  ${R(8, 120, 70, 22, 10, 5, '')}${R(
+    9,
+    158,
+    70,
+    22,
+    10,
+    5,
+    ''
+  )}<text x="131" y="88">SEL</text><text x="169" y="88">START</text>
+  ${C(16, 150, 104, 7, '')}
+  ${C(3, 222, 66, 10, 'Y')}${C(0, 222, 114, 10, 'A')}${C(2, 198, 90, 10, 'X')}${C(
+    1,
+    246,
+    90,
+    10,
+    'B'
+  )}
+  ${stick(0, 112, 140, 10, 'L3')}${stick(1, 188, 140, 11, 'R3')}
  </svg>`;
-}
+        }
 
-/* ---------- one card per controller ---------- */
-const cards={}; // by gamepad index
-const fmt=v=>(v<0?'-':'+')+Math.abs(v).toFixed(2);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function rumbleOf(g){const v=g&&g.vibrationActuator;return v&&typeof v.playEffect==='function'?v:null}
-function rumble(idx,ms,s){const c=cards[idx],g=c&&c.gp,v=rumbleOf(g);if(!v)return false;try{v.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:s*.6}).catch(()=>{})}catch(e){return false}return true}
-function makeCard(g){
- const el=document.createElement('section');el.className='card';el.style.setProperty('--c',COLORS[g.index%COLORS.length]);
- const m=/^(.*?)\s*\((.*)\)\s*$/.exec(g.id||''),name=m&&m[1]?m[1]:(g.id||'UNKNOWN CONTROLLER'),detail=m?m[2]:'';
- const std=g.mapping==='standard';
- el.innerHTML=`<h2>CONTROLLER ${g.index+1}</h2>
-  <div class="name">${esc(name)}${detail?`<small>${esc(detail)}</small>`:''}
-   <span class="tag${std?'':' warn'}">${std?'STANDARD LAYOUT':'NON-STANDARD LAYOUT: THE PICTURE MAY NOT MATCH, USE THE RAW LIST'}</span></div>
+        /* ---------- one card per controller ---------- */
+        const cards = {}; // by gamepad index
+        const fmt = v => (v < 0 ? '-' : '+') + Math.abs(v).toFixed(2);
+        const esc = s =>
+          String(s).replace(
+            /[&<>"]/g,
+            c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
+          );
+        function rumbleOf(g) {
+          const v = g && g.vibrationActuator;
+          return v && typeof v.playEffect === 'function' ? v : null;
+        }
+        function rumble(idx, ms, s) {
+          const c = cards[idx],
+            g = c && c.gp,
+            v = rumbleOf(g);
+          if (!v) return false;
+          try {
+            v.playEffect('dual-rumble', {
+              duration: ms,
+              strongMagnitude: s,
+              weakMagnitude: s * 0.6
+            }).catch(() => {});
+          } catch (e) {
+            return false;
+          }
+          return true;
+        }
+        function makeCard(g) {
+          const el = document.createElement('section');
+          el.className = 'card';
+          el.style.setProperty('--c', COLORS[g.index % COLORS.length]);
+          const m = /^(.*?)\s*\((.*)\)\s*$/.exec(g.id || ''),
+            name = m && m[1] ? m[1] : g.id || 'UNKNOWN CONTROLLER',
+            detail = m ? m[2] : '';
+          const std = g.mapping === 'standard';
+          el.innerHTML = `<h2>CONTROLLER ${g.index + 1}</h2>
+  <div class="name">${esc(name)}${detail ? `<small>${esc(detail)}</small>` : ''}
+   <span class="tag${std ? '' : ' warn'}">${
+     std ? 'STANDARD LAYOUT' : 'NON-STANDARD LAYOUT: THE PICTURE MAY NOT MATCH, USE THE RAW LIST'
+   }</span></div>
   ${svg()}
-  <div class="row" data-games><b>GAMES SEE</b><span class="chip" data-move>MOVE: NONE</span>${ACT.map(a=>`<span class="chip" data-act="${a[0]}">${a[0]}</span>`).join('')}</div>
-  <div class="sticks">${['LEFT','RIGHT'].map((n,i)=>`<div class="stick" data-stick="${i}"><span>${n} STICK <span data-xy>X +0.00 Y +0.00</span></span><div class="meter"><i></i><u title="dead zone"></u></div><span class="st">CENTRED</span></div>`).join('')}</div>
-  <div class="rumble">${rumbleOf(g)?`<button class="pill" data-rumble=".35">RUMBLE SOFT</button><button class="pill" data-rumble="1">RUMBLE STRONG</button>`:`<p>NO RUMBLE: THIS BROWSER OR CONTROLLER DOESN'T OFFER IT.</p>`}</div>
-  <details><summary>RAW BUTTONS AND AXES (${g.buttons.length} BUTTONS, ${g.axes.length} AXES)</summary>
-   <div class="raw" data-rawb>${g.buttons.map((_,i)=>`<span title="${NAMES[i]||''}">${i}</span>`).join('')}</div>
-   <div class="raw axes" data-rawa>${g.axes.map((_,i)=>`<span>A${i} +0.00</span>`).join('')}</div></details>`;
- const q=s=>el.querySelector(s),qa=s=>[...el.querySelectorAll(s)];
- const c={el,gp:g,btn:qa('[data-b]'),trig:qa('[data-t]'),knob:qa('[data-s]'),move:q('[data-move]'),act:qa('[data-act]'),
-  stick:qa('[data-stick]').map(s=>({xy:s.querySelector('[data-xy]'),bar:s.querySelector('.meter i'),st:s.querySelector('.st')})),
-  rawb:qa('[data-rawb] span'),rawa:qa('[data-rawa] span'),both:false};
- qa('[data-rumble]').forEach(b=>b.addEventListener('click',()=>rumble(g.index,b.dataset.rumble>.5?500:250,+b.dataset.rumble)));
- return c;
-}
+  <div class="row" data-games><b>GAMES SEE</b><span class="chip" data-move>MOVE: NONE</span>${ACT.map(
+    a => `<span class="chip" data-act="${a[0]}">${a[0]}</span>`
+  ).join('')}</div>
+  <div class="sticks">${['LEFT', 'RIGHT']
+    .map(
+      (n, i) =>
+        `<div class="stick" data-stick="${i}"><span>${n} STICK <span data-xy>X +0.00 Y +0.00</span></span><div class="meter"><i></i><u title="dead zone"></u></div><span class="st">CENTRED</span></div>`
+    )
+    .join('')}</div>
+  <div class="rumble">${
+    rumbleOf(g)
+      ? `<button class="pill" data-rumble=".35">RUMBLE SOFT</button><button class="pill" data-rumble="1">RUMBLE STRONG</button>`
+      : `<p>NO RUMBLE: THIS BROWSER OR CONTROLLER DOESN'T OFFER IT.</p>`
+  }</div>
+  <details><summary>RAW BUTTONS AND AXES (${g.buttons.length} BUTTONS, ${
+    g.axes.length
+  } AXES)</summary>
+   <div class="raw" data-rawb>${g.buttons
+     .map((_, i) => `<span title="${NAMES[i] || ''}">${i}</span>`)
+     .join('')}</div>
+   <div class="raw axes" data-rawa>${g.axes
+     .map((_, i) => `<span>A${i} +0.00</span>`)
+     .join('')}</div></details>`;
+          const q = s => el.querySelector(s),
+            qa = s => [...el.querySelectorAll(s)];
+          const c = {
+            el,
+            gp: g,
+            btn: qa('[data-b]'),
+            trig: qa('[data-t]'),
+            knob: qa('[data-s]'),
+            move: q('[data-move]'),
+            act: qa('[data-act]'),
+            stick: qa('[data-stick]').map(s => ({
+              xy: s.querySelector('[data-xy]'),
+              bar: s.querySelector('.meter i'),
+              st: s.querySelector('.st')
+            })),
+            rawb: qa('[data-rawb] span'),
+            rawa: qa('[data-rawa] span'),
+            both: false
+          };
+          qa('[data-rumble]').forEach(b =>
+            b.addEventListener('click', () =>
+              rumble(g.index, b.dataset.rumble > 0.5 ? 500 : 250, +b.dataset.rumble)
+            )
+          );
+          return c;
+        }
 
-/* ---------- read every controller, once a frame ---------- */
-let hold=0,lastT=0;
-function frame(now){
- const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;
- let list=[];try{list=navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){}
- const seen={};let leaving=false;
- for(const g of list){
-  if(!g||!g.connected)continue;seen[g.index]=1;
-  let c=cards[g.index];
-  if(c&&(c.gp.id!==g.id||c.gp.buttons.length!==g.buttons.length||c.gp.axes.length!==g.axes.length)){c.el.remove();c=null}
-  if(!c){c=cards[g.index]=makeCard(g);
-   const after=Object.keys(cards).map(Number).filter(i=>i>g.index&&cards[i].el.parentNode).sort((a,b)=>a-b)[0];
-   grid.insertBefore(c.el,after!=null?cards[after].el:null);
-   rumble(g.index,200,.5);} // a short buzz shows which controller in your hand is which card
-  c.gp=g;update(c,g,dt);
-  if(c.held(8)&&c.held(9))leaving=true;
- }
- for(const i in cards)if(!seen[i]){cards[i].el.remove();delete cards[i]}
- const n=Object.keys(cards).length;
- count.textContent=n+' CONNECTED';wait.hidden=n>0;
- // hold Start + Select for a second to go back to the lobby
- hold=leaving?hold+dt:0;
- leaveMsg.textContent='KEEP HOLDING TO LEAVE';leaveMsg.classList.toggle('show',hold>.15);
- if(hold>=1){hold=-99;goHome()}
- requestAnimationFrame(frame);
-}
-function update(c,g,dt){
- const val=i=>{const b=g.buttons[i];return b?(typeof b==='object'?+b.value||0:+b||0):0};
- const on=i=>{const b=g.buttons[i];return!!b&&(typeof b==='object'?b.pressed||b.value>.5:b>.5)};
- c.held=on;
- let any=false;
- c.btn.forEach(e=>{const p=on(+e.dataset.b);e.classList.toggle('on',p);if(p)any=true});
- c.trig.forEach(e=>{const h=20*Math.min(1,val(+e.dataset.t));e.setAttribute('y',24-h);e.setAttribute('height',h)});
- c.rawb.forEach((e,i)=>{const p=on(i),v=val(i);e.classList.toggle('on',p);e.style.boxShadow=!p&&v>.02?`inset 0 -${Math.round(v*16)}px 0 #ffffff40`:'';if(p)any=true});
- c.rawa.forEach((e,i)=>{const v=g.axes[i]||0;e.textContent='A'+i+' '+fmt(v);if(Math.abs(v)>.2)any=true});
- // sticks: position, distance from centre, and whether games count it as a move
- for(let s=0;s<2;s++){
-  const ax=g.axes[s*2]||0,ay=g.axes[s*2+1]||0,m=Math.min(1,Math.hypot(ax,ay)),k=c.knob[s],st=c.stick[s];
-  if(k){k.setAttribute('cx',(s?188:112)+ax*14);k.setAttribute('cy',140+ay*14)}
-  st.xy.textContent='X '+fmt(ax)+' Y '+fmt(ay);st.bar.style.width=Math.round(m*100)+'%';
-  const moving=m>=DZ;st.st.textContent=m<.05?'CENTRED':moving?'PAST THE DEAD ZONE: GAMES MOVE':'INSIDE THE DEAD ZONE: GAMES IGNORE IT';st.st.classList.toggle('mv',moving);
- }
- // what the vault core makes of it: left stick with a radial dead zone, the d-pad overriding it
- const ax=g.axes[0]||0,ay=g.axes[1]||0;let x=0,y=0;
- if(Math.hypot(ax,ay)>=DZ){x=ax;y=ay}
- const dx=(on(15)?1:0)-(on(14)?1:0),dy=(on(13)?1:0)-(on(12)?1:0);if(dx||dy){x=dx;y=dy}
- const dir=[y<-.4?'UP':y>.4?'DOWN':'',x<-.4?'LEFT':x>.4?'RIGHT':''].filter(Boolean).join(' ');
- c.move.textContent='MOVE: '+(dir||'NONE');c.move.classList.toggle('on',!!dir);
- c.act.forEach(e=>{const a=ACT.find(a=>a[0]===e.dataset.act);e.classList.toggle('on',a[1].some(on))});
- // L1 + R1 together: rumble this controller
- const both=on(4)&&on(5);if(both&&!c.both)rumble(g.index,400,.8);c.both=both;
- // the card glows while anything on it is in use
- c.el.classList.toggle('hot',any||!!dir);
-}
-requestAnimationFrame(frame);
+        /* ---------- read every controller, once a frame ---------- */
+        let hold = 0,
+          lastT = 0;
+        function frame(now) {
+          const dt = Math.min(0.1, (now - (lastT || now)) / 1000);
+          lastT = now;
+          let list = [];
+          try {
+            list = navigator.getGamepads ? Array.from(navigator.getGamepads()) : [];
+          } catch (e) {}
+          const seen = {};
+          let leaving = false;
+          for (const g of list) {
+            if (!g || !g.connected) continue;
+            seen[g.index] = 1;
+            let c = cards[g.index];
+            if (
+              c &&
+              (c.gp.id !== g.id ||
+                c.gp.buttons.length !== g.buttons.length ||
+                c.gp.axes.length !== g.axes.length)
+            ) {
+              c.el.remove();
+              c = null;
+            }
+            if (!c) {
+              c = cards[g.index] = makeCard(g);
+              const after = Object.keys(cards)
+                .map(Number)
+                .filter(i => i > g.index && cards[i].el.parentNode)
+                .sort((a, b) => a - b)[0];
+              grid.insertBefore(c.el, after != null ? cards[after].el : null);
+              rumble(g.index, 200, 0.5);
+            } // a short buzz shows which controller in your hand is which card
+            c.gp = g;
+            update(c, g, dt);
+            if (c.held(8) && c.held(9)) leaving = true;
+          }
+          for (const i in cards)
+            if (!seen[i]) {
+              cards[i].el.remove();
+              delete cards[i];
+            }
+          const n = Object.keys(cards).length;
+          count.textContent = n + ' CONNECTED';
+          wait.hidden = n > 0;
+          // hold Start + Select for a second to go back to the lobby
+          hold = leaving ? hold + dt : 0;
+          leaveMsg.textContent = 'KEEP HOLDING TO LEAVE';
+          leaveMsg.classList.toggle('show', hold > 0.15);
+          if (hold >= 1) {
+            hold = -99;
+            goHome();
+          }
+          requestAnimationFrame(frame);
+        }
+        function update(c, g, dt) {
+          const val = i => {
+            const b = g.buttons[i];
+            return b ? (typeof b === 'object' ? +b.value || 0 : +b || 0) : 0;
+          };
+          const on = i => {
+            const b = g.buttons[i];
+            return !!b && (typeof b === 'object' ? b.pressed || b.value > 0.5 : b > 0.5);
+          };
+          c.held = on;
+          let any = false;
+          c.btn.forEach(e => {
+            const p = on(+e.dataset.b);
+            e.classList.toggle('on', p);
+            if (p) any = true;
+          });
+          c.trig.forEach(e => {
+            const h = 20 * Math.min(1, val(+e.dataset.t));
+            e.setAttribute('y', 24 - h);
+            e.setAttribute('height', h);
+          });
+          c.rawb.forEach((e, i) => {
+            const p = on(i),
+              v = val(i);
+            e.classList.toggle('on', p);
+            e.style.boxShadow =
+              !p && v > 0.02 ? `inset 0 -${Math.round(v * 16)}px 0 #ffffff40` : '';
+            if (p) any = true;
+          });
+          c.rawa.forEach((e, i) => {
+            const v = g.axes[i] || 0;
+            e.textContent = 'A' + i + ' ' + fmt(v);
+            if (Math.abs(v) > 0.2) any = true;
+          });
+          // sticks: position, distance from centre, and whether games count it as a move
+          for (let s = 0; s < 2; s++) {
+            const ax = g.axes[s * 2] || 0,
+              ay = g.axes[s * 2 + 1] || 0,
+              m = Math.min(1, Math.hypot(ax, ay)),
+              k = c.knob[s],
+              st = c.stick[s];
+            if (k) {
+              k.setAttribute('cx', (s ? 188 : 112) + ax * 14);
+              k.setAttribute('cy', 140 + ay * 14);
+            }
+            st.xy.textContent = 'X ' + fmt(ax) + ' Y ' + fmt(ay);
+            st.bar.style.width = Math.round(m * 100) + '%';
+            const moving = m >= DZ;
+            st.st.textContent =
+              m < 0.05
+                ? 'CENTRED'
+                : moving
+                  ? 'PAST THE DEAD ZONE: GAMES MOVE'
+                  : 'INSIDE THE DEAD ZONE: GAMES IGNORE IT';
+            st.st.classList.toggle('mv', moving);
+          }
+          // what the vault core makes of it: left stick with a radial dead zone, the d-pad overriding it
+          const ax = g.axes[0] || 0,
+            ay = g.axes[1] || 0;
+          let x = 0,
+            y = 0;
+          if (Math.hypot(ax, ay) >= DZ) {
+            x = ax;
+            y = ay;
+          }
+          const dx = (on(15) ? 1 : 0) - (on(14) ? 1 : 0),
+            dy = (on(13) ? 1 : 0) - (on(12) ? 1 : 0);
+          if (dx || dy) {
+            x = dx;
+            y = dy;
+          }
+          const dir = [
+            y < -0.4 ? 'UP' : y > 0.4 ? 'DOWN' : '',
+            x < -0.4 ? 'LEFT' : x > 0.4 ? 'RIGHT' : ''
+          ]
+            .filter(Boolean)
+            .join(' ');
+          c.move.textContent = 'MOVE: ' + (dir || 'NONE');
+          c.move.classList.toggle('on', !!dir);
+          c.act.forEach(e => {
+            const a = ACT.find(a => a[0] === e.dataset.act);
+            e.classList.toggle('on', a[1].some(on));
+          });
+          // L1 + R1 together: rumble this controller
+          const both = on(4) && on(5);
+          if (both && !c.both) rumble(g.index, 400, 0.8);
+          c.both = both;
+          // the card glows while anything on it is in use
+          c.el.classList.toggle('hot', any || !!dir);
+        }
+        requestAnimationFrame(frame);
 
-/* ---------- test hook (tools/browser-check.mjs reads it; harmless otherwise) ---------- */
-window.__pads={get count(){return Object.keys(cards).length},card:i=>cards[i]&&cards[i].el,get home(){return HOME}};
-}
-</script>
-</body>
+        /* ---------- test hook (tools/browser-check.mjs reads it; harmless otherwise) ---------- */
+        window.__pads = {
+          get count() {
+            return Object.keys(cards).length;
+          },
+          card: i => cards[i] && cards[i].el,
+          get home() {
+            return HOME;
+          }
+        };
+      }
+    </script>
+  </body>
 </html>

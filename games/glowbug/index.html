@@ -1,816 +1,2711 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Glowbug</title>
-<meta name="claude:search" content="Glowbug is an original retro arcade maze game. Steer a firefly through a night-time hedge garden, eat every glow seed and dodge four spiders that each hunt in their own way; sunberries dazzle them so you can turn the tables. Pixel art, synthesized sound, keyboard, controller and touch controls.">
-<!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#12301f">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Glowbug">
-<style>
-/* Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
-@font-face{font-family:"Vault Pixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#06100c;--ink:#eafff0;--cab:#12301f;--edge:#2b6b45;--marq:#3a1f6e;--title:#e6ff6a;--shadow:#140a2a;--btn:#d9f7c8;--btnS:#6fa35a;--fire:#e6ff6a;--fireS:#7a9a1a;--focus:#c8ff4a}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--cab);color:var(--ink);font:13px/1.4 "Vault Pixel",ui-monospace,monospace;overflow:hidden}
-/* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Glowbug</title>
+    <meta
+      name="claude:search"
+      content="Glowbug is an original retro arcade maze game. Steer a firefly through a night-time hedge garden, eat every glow seed and dodge four spiders that each hunt in their own way; sunberries dazzle them so you can turn the tables. Pixel art, synthesized sound, keyboard, controller and touch controls."
+    />
+    <!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#12301f" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Glowbug" />
+    <style>
+      /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
+      @font-face {
+        font-family: 'Vault Pixel';
+        src: url(data:font/woff2;base64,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)
+          format('woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #06100c;
+        --ink: #eafff0;
+        --cab: #12301f;
+        --edge: #2b6b45;
+        --marq: #3a1f6e;
+        --title: #e6ff6a;
+        --shadow: #140a2a;
+        --btn: #d9f7c8;
+        --btnS: #6fa35a;
+        --fire: #e6ff6a;
+        --fireS: #7a9a1a;
+        --focus: #c8ff4a;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--cab);
+        color: var(--ink);
+        font:
+          13px/1.4 'Vault Pixel',
+          ui-monospace,
+          monospace;
+        overflow: hidden;
+      }
+      /* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
    On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
-.cab{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.marq{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;background:var(--marq);border-bottom:3px solid var(--title)}
-h1{flex:1;margin:0;text-align:center;font-size:clamp(14px,2.6vw,24px);line-height:1.05;font-weight:400;color:var(--title);text-shadow:2px 2px 0 var(--shadow);letter-spacing:2px;white-space:nowrap;overflow:hidden}
-.mb{flex:none;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:#0000003a;color:#fff;font:inherit;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
-.mb[hidden]{display:none}
-.stage{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);grid-template-areas:"pad scr fire";align-items:center;gap:12px;padding:10px}
-.screen{grid-area:scr;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center}
-.bezel{position:relative;padding:6px;background:#05030f;border-radius:12px;box-shadow:0 0 0 3px var(--edge),0 20px 60px #000c}
-canvas{display:block;width:224px;height:288px;background:#000;border-radius:6px;touch-action:none;cursor:pointer;image-rendering:pixelated}
-.scan{position:absolute;inset:6px;border-radius:6px;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0000002e 2px 3px);box-shadow:inset 0 0 50px #000a}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.pad{grid-area:pad;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
-.pad.h{grid-template-columns:repeat(2,66px);grid-template-rows:66px}
-.dir{width:100%;height:100%;border:0;border-radius:50%;background:var(--btn);box-shadow:0 5px 0 var(--btnS);display:grid;place-items:center;touch-action:none;cursor:pointer}
-.dir::before{content:"";width:18px;height:20px;background:var(--cab);clip-path:polygon(100% 0,0 50%,100% 100%)}
-#br::before{clip-path:polygon(0 0,100% 50%,0 100%)}
-#bu::before{width:20px;height:18px;clip-path:polygon(50% 0,100% 100%,0 100%)}
-#bd::before{width:20px;height:18px;clip-path:polygon(0 0,100% 0,50% 100%)}
-#bu{grid-area:1/2}#bl{grid-area:2/1}#bd{grid-area:2/2}#br{grid-area:2/3}
-.pad.h #bl{grid-area:1/1}.pad.h #br{grid-area:1/2}
-.fire{grid-area:fire;display:none;width:84px;height:84px;border:0;border-radius:50%;background:var(--fire);box-shadow:0 6px 0 var(--fireS);color:#fff;font-size:13px;touch-action:none;cursor:pointer}
-.dir:active,.fire:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
-@media (pointer:coarse){.pad{display:grid}.fire{display:block}}
-@media (pointer:coarse) and (orientation:portrait){.stage{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"scr scr" "pad fire";padding-bottom:18px}.pad{justify-self:start}.fire{justify-self:end}}
-@media (max-width:430px){h1{display:none}.marq{justify-content:space-between}}
-@media (pointer:coarse) and (orientation:portrait){.stage{grid-template-areas:"scr scr" "pad pad"}.pad{justify-self:center}}
-@media (max-height:500px){.marq{min-height:36px;padding:2px 8px}.mb{min-height:32px;padding:4px 8px;font-size:11px}.stage{padding:6px}}
-</style>
-</head>
-<body>
-<main class="cab">
-  <header class="marq">
-    <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
-    <h1>GLOWBUG</h1>
-    <button class="mb" id="snd">SOUND ON</button>
-    <button class="mb" id="fs" aria-label="Full screen">FULL</button>
-  </header>
-  <div class="stage">
-    <div class="pad">
-      <button class="dir" id="bu" aria-label="Move up"></button>
-      <button class="dir" id="bl" aria-label="Move left"></button>
-      <button class="dir" id="bd" aria-label="Move down"></button>
-      <button class="dir" id="br" aria-label="Move right"></button>
-    </div>
-    <div class="screen" id="screen">
-      <div class="bezel"><canvas id="scr" aria-label="Glowbug game screen"></canvas><div class="scan"></div></div>
-    </div>
-  </div>
-</main>
+      .cab {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+      .marq {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 4px 10px;
+        background: var(--marq);
+        border-bottom: 3px solid var(--title);
+      }
+      h1 {
+        flex: 1;
+        margin: 0;
+        text-align: center;
+        font-size: clamp(14px, 2.6vw, 24px);
+        line-height: 1.05;
+        font-weight: 400;
+        color: var(--title);
+        text-shadow: 2px 2px 0 var(--shadow);
+        letter-spacing: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .mb {
+        flex: none;
+        min-height: 40px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #0000003a;
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+      }
+      .mb[hidden] {
+        display: none;
+      }
+      .stage {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-areas: 'pad scr fire';
+        align-items: center;
+        gap: 12px;
+        padding: 10px;
+      }
+      .screen {
+        grid-area: scr;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .bezel {
+        position: relative;
+        padding: 6px;
+        background: #05030f;
+        border-radius: 12px;
+        box-shadow:
+          0 0 0 3px var(--edge),
+          0 20px 60px #000c;
+      }
+      canvas {
+        display: block;
+        width: 224px;
+        height: 288px;
+        background: #000;
+        border-radius: 6px;
+        touch-action: none;
+        cursor: pointer;
+        image-rendering: pixelated;
+      }
+      .scan {
+        position: absolute;
+        inset: 6px;
+        border-radius: 6px;
+        pointer-events: none;
+        background: repeating-linear-gradient(transparent 0 2px, #0000002e 2px 3px);
+        box-shadow: inset 0 0 50px #000a;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .pad {
+        grid-area: pad;
+        display: none;
+        grid-template-columns: repeat(3, 58px);
+        grid-template-rows: repeat(2, 58px);
+        gap: 6px;
+      }
+      .pad.h {
+        grid-template-columns: repeat(2, 66px);
+        grid-template-rows: 66px;
+      }
+      .dir {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 50%;
+        background: var(--btn);
+        box-shadow: 0 5px 0 var(--btnS);
+        display: grid;
+        place-items: center;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dir::before {
+        content: '';
+        width: 18px;
+        height: 20px;
+        background: var(--cab);
+        clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      }
+      #br::before {
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      #bu::before {
+        width: 20px;
+        height: 18px;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      #bd::before {
+        width: 20px;
+        height: 18px;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+      #bu {
+        grid-area: 1/2;
+      }
+      #bl {
+        grid-area: 2/1;
+      }
+      #bd {
+        grid-area: 2/2;
+      }
+      #br {
+        grid-area: 2/3;
+      }
+      .pad.h #bl {
+        grid-area: 1/1;
+      }
+      .pad.h #br {
+        grid-area: 1/2;
+      }
+      .fire {
+        grid-area: fire;
+        display: none;
+        width: 84px;
+        height: 84px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--fire);
+        box-shadow: 0 6px 0 var(--fireS);
+        color: #fff;
+        font-size: 13px;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dir:active,
+      .fire:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #0006;
+      }
+      @media (pointer: coarse) {
+        .pad {
+          display: grid;
+        }
+        .fire {
+          display: block;
+        }
+      }
+      @media (pointer: coarse) and (orientation: portrait) {
+        .stage {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: minmax(0, 1fr) auto;
+          grid-template-areas: 'scr scr' 'pad fire';
+          padding-bottom: 18px;
+        }
+        .pad {
+          justify-self: start;
+        }
+        .fire {
+          justify-self: end;
+        }
+      }
+      @media (max-width: 430px) {
+        h1 {
+          display: none;
+        }
+        .marq {
+          justify-content: space-between;
+        }
+      }
+      @media (pointer: coarse) and (orientation: portrait) {
+        .stage {
+          grid-template-areas: 'scr scr' 'pad pad';
+        }
+        .pad {
+          justify-self: center;
+        }
+      }
+      @media (max-height: 500px) {
+        .marq {
+          min-height: 36px;
+          padding: 2px 8px;
+        }
+        .mb {
+          min-height: 32px;
+          padding: 4px 8px;
+          font-size: 11px;
+        }
+        .stage {
+          padding: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cab">
+      <header class="marq">
+        <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
+        <h1>GLOWBUG</h1>
+        <button class="mb" id="snd">SOUND ON</button>
+        <button class="mb" id="fs" aria-label="Full screen">FULL</button>
+      </header>
+      <div class="stage">
+        <div class="pad">
+          <button class="dir" id="bu" aria-label="Move up"></button>
+          <button class="dir" id="bl" aria-label="Move left"></button>
+          <button class="dir" id="bd" aria-label="Move down"></button>
+          <button class="dir" id="br" aria-label="Move right"></button>
+        </div>
+        <div class="screen" id="screen">
+          <div class="bezel">
+            <canvas id="scr" aria-label="Glowbug game screen"></canvas>
+            <div class="scan"></div>
+          </div>
+        </div>
+      </div>
+    </main>
 
-<script>
-{
-/* Glowbug: an original maze chase. 224x288 portrait screen; the maze is a 28x31 grid of 8 px tiles from y=24. */
-let S=3;const W=224,H=288;
-const cv=document.getElementById('scr'),ctx=cv.getContext('2d');
-cv.width=W*S;cv.height=H*S;
-const F8='8px "Vault Pixel", monospace',F16='16px "Vault Pixel", monospace';
-const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const HI_KEY='glowbug-hi';
-let hi=10000;try{hi=+localStorage.getItem(HI_KEY)||10000}catch(e){}
-const saveHi=()=>{if(VC.preview)return;try{localStorage.setItem(HI_KEY,String(hi))}catch(e){}};
-const TICK=1/60,TS=8,MW=28,MH=31,OY=24,V=76,TUN=14;
-const DX=[0,-1,0,1],DY=[-1,0,1,0],ROT=[0,-Math.PI/2,Math.PI,Math.PI/2]; // directions: 0 up, 1 left, 2 down, 3 right
+    <script>
+      {
+        /* Glowbug: an original maze chase. 224x288 portrait screen; the maze is a 28x31 grid of 8 px tiles from y=24. */
+        let S = 3;
+        const W = 224,
+          H = 288;
+        const cv = document.getElementById('scr'),
+          ctx = cv.getContext('2d');
+        cv.width = W * S;
+        cv.height = H * S;
+        const F8 = '8px "Vault Pixel", monospace',
+          F16 = '16px "Vault Pixel", monospace';
+        const rnd = (a, b) => a + Math.random() * (b - a),
+          clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+        const HI_KEY = 'glowbug-hi';
+        let hi = 10000;
+        try {
+          hi = +localStorage.getItem(HI_KEY) || 10000;
+        } catch (e) {}
+        const saveHi = () => {
+          if (VC.preview) return;
+          try {
+            localStorage.setItem(HI_KEY, String(hi));
+          } catch (e) {}
+        };
+        const TICK = 1 / 60,
+          TS = 8,
+          MW = 28,
+          MH = 31,
+          OY = 24,
+          V = 76,
+          TUN = 14;
+        const DX = [0, -1, 0, 1],
+          DY = [-1, 0, 1, 0],
+          ROT = [0, -Math.PI / 2, Math.PI, Math.PI / 2]; // directions: 0 up, 1 left, 2 down, 3 right
 
-/* ---------- the maze (original layout) ---------- */
-// # hedge, . glow seed, o sunberry, (space) open path with no seed, - burrow gate (silk), H inside the burrow.
-// Row 14 is the tunnel: leaving one side brings you in on the other.
-// Three gardens take turns, three levels each (mazeFor). They share the burrow and the rows around it (8-20).
-const MAZE_A=[
- '############################',
- '#............##............#',
- '#o####.#####.##.#####.####o#',
- '#.####.#####.##.#####.####.#',
- '#.####.#####.##.#####.####.#',
- '#..........................#',
- '#.####.##.########.##.####.#',
- '#.####.##.########.##.####.#',
- '#......##....##....##......#',
- '######.#####.##.#####.######',
- '######.#####.##.#####.######',
- '######.##          ##.######',
- '######.## ###--### ##.######',
- '######.## #HHHHHH# ##.######',
- '      .   #HHHHHH#   .      ',
- '######.## #HHHHHH# ##.######',
- '######.## ######## ##.######',
- '######.##          ##.######',
- '######.## ######## ##.######',
- '######.## ######## ##.######',
- '#........ ...##... ........#',
- '#.####.#####.##.#####.####.#',
- '#o####.#####.##.#####.####o#',
- '#...##................##...#',
- '###.#####.########.#####.###',
- '###.#####.########.#####.###',
- '#.........##....##.........#',
- '#.#######.##.##.##.#######.#',
- '#.#######.##.##.##.#######.#',
- '#..........................#',
- '############################'
-];
-const MAZE_B=[
- '############################',
- '#.........##....##.........#',
- '#o###.###.##.##.##.###.###o#',
- '#.###.###.##.##.##.###.###.#',
- '#..........................#',
- '#.####.##.########.##.####.#',
- '#.####.##.########.##.####.#',
- '#.####.##.########.##.####.#',
- '#......##....##....##......#',
- '######.#####.##.#####.######',
- '######.#####.##.#####.######',
- '######.##          ##.######',
- '######.## ###--### ##.######',
- '######.## #HHHHHH# ##.######',
- '      .   #HHHHHH#   .      ',
- '######.## #HHHHHH# ##.######',
- '######.## ######## ##.######',
- '######.##          ##.######',
- '######.## ######## ##.######',
- '######.## ######## ##.######',
- '#........ ...##... ........#',
- '#.###.###.##.##.##.###.###.#',
- '#o###.###.##.##.##.###.###o#',
- '#..........................#',
- '###.#####.##.##.##.#####.###',
- '###.#####.##.##.##.#####.###',
- '#......##..........##......#',
- '#.####.#####.##.#####.####.#',
- '#.####.#####.##.#####.####.#',
- '#..........................#',
- '############################'
-];
-const MAZE_C=[
- '############################',
- '#....##..............##....#',
- '#.##.##.####.##.####.##.##.#',
- '#.##.##.####.##.####.##.##.#',
- '#o........................o#',
- '#.####.##.##.##.##.##.####.#',
- '#.####.##.##.##.##.##.####.#',
- '#.####.##.##.##.##.##.####.#',
- '#......##....##....##......#',
- '######.#####.##.#####.######',
- '######.#####.##.#####.######',
- '######.##          ##.######',
- '######.## ###--### ##.######',
- '######.## #HHHHHH# ##.######',
- '      .   #HHHHHH#   .      ',
- '######.## #HHHHHH# ##.######',
- '######.## ######## ##.######',
- '######.##          ##.######',
- '######.## ######## ##.######',
- '######.## ######## ##.######',
- '#........ ...##... ........#',
- '#.####.##.##.##.##.##.####.#',
- '#.####.##.##.##.##.##.####.#',
- '#o........................o#',
- '#.###.###.########.###.###.#',
- '#.###.###.########.###.###.#',
- '#............##............#',
- '#.###.######.##.######.###.#',
- '#.###.######.##.######.###.#',
- '#..........................#',
- '############################'
-];
-const MAZES=[MAZE_A,MAZE_B,MAZE_C];
-// hedge colours per garden: [hedge, speckle light, speckle dark, rim, shade]
-const HEDGE=[['#14401f','#1f5c2c','#0c2d15','#57d173','#2a7f42'],['#123a46','#1d5466','#0a2530','#4fc8d8','#257f92'],['#2e1a44','#46286a','#1c0f2c','#b07ad8','#6a3f96']];
-const mazeFor=lv=>Math.floor((lv-1)/3)%MAZES.length;   // levels 1-3 first garden, 4-6 second, 7-9 third, then round again
-let mazeI=0,MAZE=MAZES[0];
-const cell=(c,r)=>{if(r===TUN&&(c<0||c>=MW))return' ';if(c<0||c>=MW||r<0||r>=MH)return'#';return MAZE[r][c]};
-const open=(c,r)=>{const ch=cell(c,r);return ch==='.'||ch===' '||ch==='o'};
-const tx=x=>Math.floor(x/TS),ty=y=>Math.floor((y-OY)/TS),cxOf=c=>c*TS+4,cyOf=r=>OY+r*TS+4;
-const dots=new Uint8Array(MW*MH);let dotsLeft=0,dotsTotal=0,dotsEaten=0;
-function fillDots(){dotsLeft=0;for(let r=0;r<MH;r++)for(let c=0;c<MW;c++){const ch=MAZE[r][c],v=ch==='.'?1:ch==='o'?2:0;dots[r*MW+c]=v;if(v)dotsLeft++}dotsTotal=dotsLeft;dotsEaten=0}
+        /* ---------- the maze (original layout) ---------- */
+        // # hedge, . glow seed, o sunberry, (space) open path with no seed, - burrow gate (silk), H inside the burrow.
+        // Row 14 is the tunnel: leaving one side brings you in on the other.
+        // Three gardens take turns, three levels each (mazeFor). They share the burrow and the rows around it (8-20).
+        const MAZE_A = [
+          '############################',
+          '#............##............#',
+          '#o####.#####.##.#####.####o#',
+          '#.####.#####.##.#####.####.#',
+          '#.####.#####.##.#####.####.#',
+          '#..........................#',
+          '#.####.##.########.##.####.#',
+          '#.####.##.########.##.####.#',
+          '#......##....##....##......#',
+          '######.#####.##.#####.######',
+          '######.#####.##.#####.######',
+          '######.##          ##.######',
+          '######.## ###--### ##.######',
+          '######.## #HHHHHH# ##.######',
+          '      .   #HHHHHH#   .      ',
+          '######.## #HHHHHH# ##.######',
+          '######.## ######## ##.######',
+          '######.##          ##.######',
+          '######.## ######## ##.######',
+          '######.## ######## ##.######',
+          '#........ ...##... ........#',
+          '#.####.#####.##.#####.####.#',
+          '#o####.#####.##.#####.####o#',
+          '#...##................##...#',
+          '###.#####.########.#####.###',
+          '###.#####.########.#####.###',
+          '#.........##....##.........#',
+          '#.#######.##.##.##.#######.#',
+          '#.#######.##.##.##.#######.#',
+          '#..........................#',
+          '############################'
+        ];
+        const MAZE_B = [
+          '############################',
+          '#.........##....##.........#',
+          '#o###.###.##.##.##.###.###o#',
+          '#.###.###.##.##.##.###.###.#',
+          '#..........................#',
+          '#.####.##.########.##.####.#',
+          '#.####.##.########.##.####.#',
+          '#.####.##.########.##.####.#',
+          '#......##....##....##......#',
+          '######.#####.##.#####.######',
+          '######.#####.##.#####.######',
+          '######.##          ##.######',
+          '######.## ###--### ##.######',
+          '######.## #HHHHHH# ##.######',
+          '      .   #HHHHHH#   .      ',
+          '######.## #HHHHHH# ##.######',
+          '######.## ######## ##.######',
+          '######.##          ##.######',
+          '######.## ######## ##.######',
+          '######.## ######## ##.######',
+          '#........ ...##... ........#',
+          '#.###.###.##.##.##.###.###.#',
+          '#o###.###.##.##.##.###.###o#',
+          '#..........................#',
+          '###.#####.##.##.##.#####.###',
+          '###.#####.##.##.##.#####.###',
+          '#......##..........##......#',
+          '#.####.#####.##.#####.####.#',
+          '#.####.#####.##.#####.####.#',
+          '#..........................#',
+          '############################'
+        ];
+        const MAZE_C = [
+          '############################',
+          '#....##..............##....#',
+          '#.##.##.####.##.####.##.##.#',
+          '#.##.##.####.##.####.##.##.#',
+          '#o........................o#',
+          '#.####.##.##.##.##.##.####.#',
+          '#.####.##.##.##.##.##.####.#',
+          '#.####.##.##.##.##.##.####.#',
+          '#......##....##....##......#',
+          '######.#####.##.#####.######',
+          '######.#####.##.#####.######',
+          '######.##          ##.######',
+          '######.## ###--### ##.######',
+          '######.## #HHHHHH# ##.######',
+          '      .   #HHHHHH#   .      ',
+          '######.## #HHHHHH# ##.######',
+          '######.## ######## ##.######',
+          '######.##          ##.######',
+          '######.## ######## ##.######',
+          '######.## ######## ##.######',
+          '#........ ...##... ........#',
+          '#.####.##.##.##.##.##.####.#',
+          '#.####.##.##.##.##.##.####.#',
+          '#o........................o#',
+          '#.###.###.########.###.###.#',
+          '#.###.###.########.###.###.#',
+          '#............##............#',
+          '#.###.######.##.######.###.#',
+          '#.###.######.##.######.###.#',
+          '#..........................#',
+          '############################'
+        ];
+        const MAZES = [MAZE_A, MAZE_B, MAZE_C];
+        // hedge colours per garden: [hedge, speckle light, speckle dark, rim, shade]
+        const HEDGE = [
+          ['#14401f', '#1f5c2c', '#0c2d15', '#57d173', '#2a7f42'],
+          ['#123a46', '#1d5466', '#0a2530', '#4fc8d8', '#257f92'],
+          ['#2e1a44', '#46286a', '#1c0f2c', '#b07ad8', '#6a3f96']
+        ];
+        const mazeFor = lv => Math.floor((lv - 1) / 3) % MAZES.length; // levels 1-3 first garden, 4-6 second, 7-9 third, then round again
+        let mazeI = 0,
+          MAZE = MAZES[0];
+        const cell = (c, r) => {
+          if (r === TUN && (c < 0 || c >= MW)) return ' ';
+          if (c < 0 || c >= MW || r < 0 || r >= MH) return '#';
+          return MAZE[r][c];
+        };
+        const open = (c, r) => {
+          const ch = cell(c, r);
+          return ch === '.' || ch === ' ' || ch === 'o';
+        };
+        const tx = x => Math.floor(x / TS),
+          ty = y => Math.floor((y - OY) / TS),
+          cxOf = c => c * TS + 4,
+          cyOf = r => OY + r * TS + 4;
+        const dots = new Uint8Array(MW * MH);
+        let dotsLeft = 0,
+          dotsTotal = 0,
+          dotsEaten = 0;
+        function fillDots() {
+          dotsLeft = 0;
+          for (let r = 0; r < MH; r++)
+            for (let c = 0; c < MW; c++) {
+              const ch = MAZE[r][c],
+                v = ch === '.' ? 1 : ch === 'o' ? 2 : 0;
+              dots[r * MW + c] = v;
+              if (v) dotsLeft++;
+            }
+          dotsTotal = dotsLeft;
+          dotsEaten = 0;
+        }
 
-/* ---------- pixel sprites (original designs) ---------- */
-const PAL={w:'#f4f6ff',k:'#120c2c'};
-function mk(rows,map={}){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch!=='.'){x.fillStyle=map[ch]||PAL[ch]||'#f0f';x.fillRect(i,j,1,1)}}});return c}
-// Glowbug, the player: a firefly seen from above, facing up; spr() rotates it. Two wing frames.
-const BUGC={a:'#e8c070',h:'#d9893b',e:'#ffffff',w:'#9fd4ff',b:'#b8783a',g:'#c8ff4a',G:'#f7ffc0'};
-const BUG=[
- ["..a.....a..","...a...a...","....hhh....","...heheh...",".ww.bbb.ww.","wwwwbbbwwww","wwwwbbbwwww",".wwwbbbwww.","..wwgggww..","...ggGgg...","...gGGGg...","....ggg....",".....g....."],
- ["..a.....a..","...a...a...","....hhh....","...heheh...","...wbbbw...","..wwbbbww..",".wwwbbbwww.",".wwwbbbwww.","..wwgggww..","...ggGgg...","...gGGGg...","....ggg....",".....g....."]];
-// Spiders: one body, two leg frames, a personal marking ('d'); eyes are drawn on top so they can look where the spider is going.
-const SPI=[
- ["..l.......l..","...l.....l...","l...bbbbb...l",".l.bbbbbbb.l.","..lbbbbbbbl..","lllbbbbbbblll","..lbbbbbbbl..",".l.bbbbbbb.l.","l...bbbbb...l","...l.bbb.l...","..l.......l.."],
- ["...l.....l...","..l.......l..",".l..bbbbb..l.","l..bbbbbbb..l",".llbbbbbbbll.","...bbbbbbb...",".llbbbbbbbll.","l..bbbbbbb..l",".l..bbbbb..l.","..l..bbb..l..","...l.....l..."]];
-const MARKS=[[[6,4],[7,5],[8,6],[7,7],[6,8]],[[6,4],[6,5],[6,6],[6,7],[6,8],[8,5],[8,6],[8,7]],[[6,4],[6,8],[7,6],[8,4],[8,8]],[[7,5],[7,6],[7,7],[8,4],[8,8]]];
-const markRows=(rows,m)=>rows.map((r,j)=>r.split('').map((ch,i)=>ch==='b'&&m.some(([y,x])=>y===j&&x===i)?'d':ch).join(''));
-const CAST=[
- {name:'SNAPPER',nick:'HUNTER',col:{b:'#ff4f6d',l:'#a3243c',d:'#ffd0d8'},corner:[25,-3],home:112},
- {name:'LURK',nick:'AMBUSHER',col:{b:'#2fd1b5',l:'#167a6a',d:'#c8fff4'},corner:[2,-3],home:112},
- {name:'TANGLE',nick:'TRICKSTER',col:{b:'#b05cff',l:'#5f2a99',d:'#f0d8ff'},corner:[27,31],home:96},
- {name:'MOPE',nick:'DAYDREAMER',col:{b:'#e8b878',l:'#8a6236',d:'#fff0d0'},corner:[0,31],home:128}];
-const DAZ={b:'#3438a8',l:'#1c1e5c',d:'#5a60d8'},DAZ2={b:'#e8ecff',l:'#9aa0d8',d:'#ffffff'};
-const WEB=["..www..",".wcwcw.","wcwwwcw","wwcwcww","wcwwwcw",".wcwcw.","..www.."];
-const BERRY=["..gg..",".rrrr.","rrRrrr","rRrrrr","rrrrrr",".rrrr."];
-const p10=r=>r.map(s=>s.padEnd(10,'.'));
-// Garden treats (bonus items), one kind per level band.
-const TREATS=[
- {n:'ACORN',p:100,r:p10(["....nn","..cccccc",".cCcCcCcc",".cccccccc","..tttttt","..tTtttt","..tTtttt","...tttt","....tt",""]),c:{n:'#5a3a1a',c:'#7a4a22',C:'#9c6630',t:'#d9a35a',T:'#f0c78a'}},
- {n:'RASPBERRY',p:300,r:p10(["....gg","...gGg","..rrrrr",".rRrrRrr",".rrrRrrr",".rRrrrRr","..rrRrr","...rrr","",""]),c:{r:'#e8335a',R:'#ff8aa5',g:'#3ec25a',G:'#8af08a'}},
- {n:'TOADSTOOL',p:500,r:p10(["...mmmm",".mmWmmWmm","mmmmmmWmmm","mWmmmmmmWm","mmmmmmmmmm","...ssss","...sSss","...ssss","..ssssss",""]),c:{m:'#e0313a',W:'#ffffff',s:'#f2e6cc',S:'#d8c8a8'}},
- {n:'PINECONE',p:700,r:p10(["....gg","...pPpp","..pPpPpp","..ppPpPp",".pPpPpPpp",".ppPpPpPp","..pPpPpp","..ppPpPp","...pPpp","....pp"]),c:{p:'#8a5a2b',P:'#c48a4a',g:'#3ec25a'}},
- {n:'HONEYCOMB',p:1000,r:p10(["..yyyyyy",".yYyyYyyy","yYyyyyYyyy","yyyYyyyyYy","yYyyyyYyyy","yyyYyyyyYy",".yyyyYyyy","..yyyyyy","...dddd","....dd"]),c:{y:'#ffc12e',Y:'#c77d10',d:'#ffdf6e'}},
- {n:'DEWDROP',p:2000,r:p10(["....u","....u","...uuu","...uUu","..uuUuu","..uUuuu",".uuUuuuu",".uuuuuuu","..uuuuu","...uuu"]),c:{u:'#4fb8ff',U:'#d8f2ff'}},
- {n:'LANTERN',p:3000,r:p10(["....kk","...kkkk","..oooooo",".oOooooOo",".oOoYYoOo",".oOoYYoOo",".oOooooOo","..oooooo","...kkkk","....rr"]),c:{o:'#ff8a2a',O:'#c4561a',Y:'#fff3a0',k:'#6a4a2a',r:'#ff4040'}},
- {n:'MOONSTONE',p:5000,r:p10(["..mmmm",".mmmMm","mmmm","mmm","mmm","mmm","mmmm",".mmmmm..m","..mmmmmmm","...mmmmm"]),c:{m:'#ffe27a',M:'#fff8d0'}}];
-const SPR={
- bug:BUG.map(r=>mk(r,BUGC)),
- spider:CAST.map((c,i)=>SPI.map(r=>mk(markRows(r,MARKS[i]),c.col))),
- daz:SPI.map(r=>mk(r,DAZ)),daz2:SPI.map(r=>mk(r,DAZ2)),
- web:mk(WEB,{w:'#f2f0ff',c:'#9b97c9'}),
- berry:mk(BERRY,{r:'#ff6a2a',R:'#ffd0a0',g:'#3ec25a'}),
- treat:TREATS.map(t=>mk(t.r,t.c))};
-function spr(img,x,y,rot=0){ctx.save();ctx.translate(Math.round(x*S)/S,Math.round(y*S)/S);if(rot)ctx.rotate(rot);ctx.drawImage(img,-(img.width>>1),-(img.height>>1));ctx.restore()}
-function txt(s,x,y,c='#fff',al='left',f=F8){ctx.font=f;ctx.textBaseline='top';ctx.textAlign=al;ctx.fillStyle=c;ctx.fillText(s,x,y)}
-// The hedges are drawn once into an offscreen canvas (plus a white-rimmed copy for the level-clear flash).
-function renderMaze(flash){
- const c=document.createElement('canvas');c.width=W;c.height=MH*TS;const x=c.getContext('2d');
- x.fillStyle='#070d0b';x.fillRect(0,0,W,MH*TS);
- const solid=(q,r)=>cell(q,r)==='#';
- for(let r=0;r<MH;r++)for(let q=0;q<MW;q++){
-  if(!solid(q,r))continue;
-  const px=q*TS,py=r*TS,house=r>=12&&r<=16&&q>=10&&q<=17;
-  const hc=HEDGE[mazeI];x.fillStyle=house?'#2a3150':hc[0];x.fillRect(px,py,TS,TS);
-  if(!house)for(let i=0;i<64;i++){const hx=i&7,hy=i>>3,h=(((px+hx)*73856093)^((py+hy)*19349663))>>>0;if(h%7===0){x.fillStyle=h%3?hc[1]:hc[2];x.fillRect(px+hx,py+hy,1,1)}}
-  const rim=flash?'#f4fff0':house?'#8a93c8':hc[3],shade=flash?'#c8f0c8':house?'#4a5280':hc[4];
-  if(!solid(q,r-1)){x.fillStyle=rim;x.fillRect(px,py,TS,1)}
-  if(!solid(q-1,r)){x.fillStyle=rim;x.fillRect(px,py,1,TS)}
-  if(!solid(q,r+1)){x.fillStyle=shade;x.fillRect(px,py+7,TS,1)}
-  if(!solid(q+1,r)){x.fillStyle=shade;x.fillRect(px+7,py,1,TS)}
- }
- x.fillStyle='#0d1020';x.fillRect(13*TS,12*TS,16,8);
- x.fillStyle='#e9e4ff';for(let i=0;i<16;i+=2)x.fillRect(13*TS+i,12*TS+3,1,1);x.fillRect(13*TS,12*TS+4,16,1);
- return c;
-}
-const MAZE_IMGS=MAZES.map((m,i)=>{mazeI=i;MAZE=m;return[renderMaze(false),renderMaze(true)]});mazeI=0;MAZE=MAZES[0]; // [normal, flashing] picture of each garden
+        /* ---------- pixel sprites (original designs) ---------- */
+        const PAL = { w: '#f4f6ff', k: '#120c2c' };
+        function mk(rows, map = {}) {
+          const c = document.createElement('canvas');
+          c.width = rows[0].length;
+          c.height = rows.length;
+          const x = c.getContext('2d');
+          rows.forEach((r, j) => {
+            for (let i = 0; i < r.length; i++) {
+              const ch = r[i];
+              if (ch !== '.') {
+                x.fillStyle = map[ch] || PAL[ch] || '#f0f';
+                x.fillRect(i, j, 1, 1);
+              }
+            }
+          });
+          return c;
+        }
+        // Glowbug, the player: a firefly seen from above, facing up; spr() rotates it. Two wing frames.
+        const BUGC = {
+          a: '#e8c070',
+          h: '#d9893b',
+          e: '#ffffff',
+          w: '#9fd4ff',
+          b: '#b8783a',
+          g: '#c8ff4a',
+          G: '#f7ffc0'
+        };
+        const BUG = [
+          [
+            '..a.....a..',
+            '...a...a...',
+            '....hhh....',
+            '...heheh...',
+            '.ww.bbb.ww.',
+            'wwwwbbbwwww',
+            'wwwwbbbwwww',
+            '.wwwbbbwww.',
+            '..wwgggww..',
+            '...ggGgg...',
+            '...gGGGg...',
+            '....ggg....',
+            '.....g.....'
+          ],
+          [
+            '..a.....a..',
+            '...a...a...',
+            '....hhh....',
+            '...heheh...',
+            '...wbbbw...',
+            '..wwbbbww..',
+            '.wwwbbbwww.',
+            '.wwwbbbwww.',
+            '..wwgggww..',
+            '...ggGgg...',
+            '...gGGGg...',
+            '....ggg....',
+            '.....g.....'
+          ]
+        ];
+        // Spiders: one body, two leg frames, a personal marking ('d'); eyes are drawn on top so they can look where the spider is going.
+        const SPI = [
+          [
+            '..l.......l..',
+            '...l.....l...',
+            'l...bbbbb...l',
+            '.l.bbbbbbb.l.',
+            '..lbbbbbbbl..',
+            'lllbbbbbbblll',
+            '..lbbbbbbbl..',
+            '.l.bbbbbbb.l.',
+            'l...bbbbb...l',
+            '...l.bbb.l...',
+            '..l.......l..'
+          ],
+          [
+            '...l.....l...',
+            '..l.......l..',
+            '.l..bbbbb..l.',
+            'l..bbbbbbb..l',
+            '.llbbbbbbbll.',
+            '...bbbbbbb...',
+            '.llbbbbbbbll.',
+            'l..bbbbbbb..l',
+            '.l..bbbbb..l.',
+            '..l..bbb..l..',
+            '...l.....l...'
+          ]
+        ];
+        const MARKS = [
+          [
+            [6, 4],
+            [7, 5],
+            [8, 6],
+            [7, 7],
+            [6, 8]
+          ],
+          [
+            [6, 4],
+            [6, 5],
+            [6, 6],
+            [6, 7],
+            [6, 8],
+            [8, 5],
+            [8, 6],
+            [8, 7]
+          ],
+          [
+            [6, 4],
+            [6, 8],
+            [7, 6],
+            [8, 4],
+            [8, 8]
+          ],
+          [
+            [7, 5],
+            [7, 6],
+            [7, 7],
+            [8, 4],
+            [8, 8]
+          ]
+        ];
+        const markRows = (rows, m) =>
+          rows.map((r, j) =>
+            r
+              .split('')
+              .map((ch, i) => (ch === 'b' && m.some(([y, x]) => y === j && x === i) ? 'd' : ch))
+              .join('')
+          );
+        const CAST = [
+          {
+            name: 'SNAPPER',
+            nick: 'HUNTER',
+            col: { b: '#ff4f6d', l: '#a3243c', d: '#ffd0d8' },
+            corner: [25, -3],
+            home: 112
+          },
+          {
+            name: 'LURK',
+            nick: 'AMBUSHER',
+            col: { b: '#2fd1b5', l: '#167a6a', d: '#c8fff4' },
+            corner: [2, -3],
+            home: 112
+          },
+          {
+            name: 'TANGLE',
+            nick: 'TRICKSTER',
+            col: { b: '#b05cff', l: '#5f2a99', d: '#f0d8ff' },
+            corner: [27, 31],
+            home: 96
+          },
+          {
+            name: 'MOPE',
+            nick: 'DAYDREAMER',
+            col: { b: '#e8b878', l: '#8a6236', d: '#fff0d0' },
+            corner: [0, 31],
+            home: 128
+          }
+        ];
+        const DAZ = { b: '#3438a8', l: '#1c1e5c', d: '#5a60d8' },
+          DAZ2 = { b: '#e8ecff', l: '#9aa0d8', d: '#ffffff' };
+        const WEB = ['..www..', '.wcwcw.', 'wcwwwcw', 'wwcwcww', 'wcwwwcw', '.wcwcw.', '..www..'];
+        const BERRY = ['..gg..', '.rrrr.', 'rrRrrr', 'rRrrrr', 'rrrrrr', '.rrrr.'];
+        const p10 = r => r.map(s => s.padEnd(10, '.'));
+        // Garden treats (bonus items), one kind per level band.
+        const TREATS = [
+          {
+            n: 'ACORN',
+            p: 100,
+            r: p10([
+              '....nn',
+              '..cccccc',
+              '.cCcCcCcc',
+              '.cccccccc',
+              '..tttttt',
+              '..tTtttt',
+              '..tTtttt',
+              '...tttt',
+              '....tt',
+              ''
+            ]),
+            c: { n: '#5a3a1a', c: '#7a4a22', C: '#9c6630', t: '#d9a35a', T: '#f0c78a' }
+          },
+          {
+            n: 'RASPBERRY',
+            p: 300,
+            r: p10([
+              '....gg',
+              '...gGg',
+              '..rrrrr',
+              '.rRrrRrr',
+              '.rrrRrrr',
+              '.rRrrrRr',
+              '..rrRrr',
+              '...rrr',
+              '',
+              ''
+            ]),
+            c: { r: '#e8335a', R: '#ff8aa5', g: '#3ec25a', G: '#8af08a' }
+          },
+          {
+            n: 'TOADSTOOL',
+            p: 500,
+            r: p10([
+              '...mmmm',
+              '.mmWmmWmm',
+              'mmmmmmWmmm',
+              'mWmmmmmmWm',
+              'mmmmmmmmmm',
+              '...ssss',
+              '...sSss',
+              '...ssss',
+              '..ssssss',
+              ''
+            ]),
+            c: { m: '#e0313a', W: '#ffffff', s: '#f2e6cc', S: '#d8c8a8' }
+          },
+          {
+            n: 'PINECONE',
+            p: 700,
+            r: p10([
+              '....gg',
+              '...pPpp',
+              '..pPpPpp',
+              '..ppPpPp',
+              '.pPpPpPpp',
+              '.ppPpPpPp',
+              '..pPpPpp',
+              '..ppPpPp',
+              '...pPpp',
+              '....pp'
+            ]),
+            c: { p: '#8a5a2b', P: '#c48a4a', g: '#3ec25a' }
+          },
+          {
+            n: 'HONEYCOMB',
+            p: 1000,
+            r: p10([
+              '..yyyyyy',
+              '.yYyyYyyy',
+              'yYyyyyYyyy',
+              'yyyYyyyyYy',
+              'yYyyyyYyyy',
+              'yyyYyyyyYy',
+              '.yyyyYyyy',
+              '..yyyyyy',
+              '...dddd',
+              '....dd'
+            ]),
+            c: { y: '#ffc12e', Y: '#c77d10', d: '#ffdf6e' }
+          },
+          {
+            n: 'DEWDROP',
+            p: 2000,
+            r: p10([
+              '....u',
+              '....u',
+              '...uuu',
+              '...uUu',
+              '..uuUuu',
+              '..uUuuu',
+              '.uuUuuuu',
+              '.uuuuuuu',
+              '..uuuuu',
+              '...uuu'
+            ]),
+            c: { u: '#4fb8ff', U: '#d8f2ff' }
+          },
+          {
+            n: 'LANTERN',
+            p: 3000,
+            r: p10([
+              '....kk',
+              '...kkkk',
+              '..oooooo',
+              '.oOooooOo',
+              '.oOoYYoOo',
+              '.oOoYYoOo',
+              '.oOooooOo',
+              '..oooooo',
+              '...kkkk',
+              '....rr'
+            ]),
+            c: { o: '#ff8a2a', O: '#c4561a', Y: '#fff3a0', k: '#6a4a2a', r: '#ff4040' }
+          },
+          {
+            n: 'MOONSTONE',
+            p: 5000,
+            r: p10([
+              '..mmmm',
+              '.mmmMm',
+              'mmmm',
+              'mmm',
+              'mmm',
+              'mmm',
+              'mmmm',
+              '.mmmmm..m',
+              '..mmmmmmm',
+              '...mmmmm'
+            ]),
+            c: { m: '#ffe27a', M: '#fff8d0' }
+          }
+        ];
+        const SPR = {
+          bug: BUG.map(r => mk(r, BUGC)),
+          spider: CAST.map((c, i) => SPI.map(r => mk(markRows(r, MARKS[i]), c.col))),
+          daz: SPI.map(r => mk(r, DAZ)),
+          daz2: SPI.map(r => mk(r, DAZ2)),
+          web: mk(WEB, { w: '#f2f0ff', c: '#9b97c9' }),
+          berry: mk(BERRY, { r: '#ff6a2a', R: '#ffd0a0', g: '#3ec25a' }),
+          treat: TREATS.map(t => mk(t.r, t.c))
+        };
+        function spr(img, x, y, rot = 0) {
+          ctx.save();
+          ctx.translate(Math.round(x * S) / S, Math.round(y * S) / S);
+          if (rot) ctx.rotate(rot);
+          ctx.drawImage(img, -(img.width >> 1), -(img.height >> 1));
+          ctx.restore();
+        }
+        function txt(s, x, y, c = '#fff', al = 'left', f = F8) {
+          ctx.font = f;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = al;
+          ctx.fillStyle = c;
+          ctx.fillText(s, x, y);
+        }
+        // The hedges are drawn once into an offscreen canvas (plus a white-rimmed copy for the level-clear flash).
+        function renderMaze(flash) {
+          const c = document.createElement('canvas');
+          c.width = W;
+          c.height = MH * TS;
+          const x = c.getContext('2d');
+          x.fillStyle = '#070d0b';
+          x.fillRect(0, 0, W, MH * TS);
+          const solid = (q, r) => cell(q, r) === '#';
+          for (let r = 0; r < MH; r++)
+            for (let q = 0; q < MW; q++) {
+              if (!solid(q, r)) continue;
+              const px = q * TS,
+                py = r * TS,
+                house = r >= 12 && r <= 16 && q >= 10 && q <= 17;
+              const hc = HEDGE[mazeI];
+              x.fillStyle = house ? '#2a3150' : hc[0];
+              x.fillRect(px, py, TS, TS);
+              if (!house)
+                for (let i = 0; i < 64; i++) {
+                  const hx = i & 7,
+                    hy = i >> 3,
+                    h = (((px + hx) * 73856093) ^ ((py + hy) * 19349663)) >>> 0;
+                  if (h % 7 === 0) {
+                    x.fillStyle = h % 3 ? hc[1] : hc[2];
+                    x.fillRect(px + hx, py + hy, 1, 1);
+                  }
+                }
+              const rim = flash ? '#f4fff0' : house ? '#8a93c8' : hc[3],
+                shade = flash ? '#c8f0c8' : house ? '#4a5280' : hc[4];
+              if (!solid(q, r - 1)) {
+                x.fillStyle = rim;
+                x.fillRect(px, py, TS, 1);
+              }
+              if (!solid(q - 1, r)) {
+                x.fillStyle = rim;
+                x.fillRect(px, py, 1, TS);
+              }
+              if (!solid(q, r + 1)) {
+                x.fillStyle = shade;
+                x.fillRect(px, py + 7, TS, 1);
+              }
+              if (!solid(q + 1, r)) {
+                x.fillStyle = shade;
+                x.fillRect(px + 7, py, 1, TS);
+              }
+            }
+          x.fillStyle = '#0d1020';
+          x.fillRect(13 * TS, 12 * TS, 16, 8);
+          x.fillStyle = '#e9e4ff';
+          for (let i = 0; i < 16; i += 2) x.fillRect(13 * TS + i, 12 * TS + 3, 1, 1);
+          x.fillRect(13 * TS, 12 * TS + 4, 16, 1);
+          return c;
+        }
+        const MAZE_IMGS = MAZES.map((m, i) => {
+          mazeI = i;
+          MAZE = m;
+          return [renderMaze(false), renderMaze(true)];
+        });
+        mazeI = 0;
+        MAZE = MAZES[0]; // [normal, flashing] picture of each garden
 
-/* ---------- sound (synthesized) ---------- */
+        /* ---------- sound (synthesized) ---------- */
 
-/* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
-   tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
-   to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
-function vaultCore(cfg){
- const has=n=>typeof globalThis[n]!=='undefined'||(typeof window!=='undefined'&&window&&typeof window[n]!=='undefined');
- const doc=typeof document!=='undefined'?document:null,loc=typeof location!=='undefined'?location:{hash:'',protocol:'file:'};
- let AC=null,master=null,NB=null; // audio (see sound below)
- const $=id=>doc&&doc.getElementById?doc.getElementById(id):null,clamp=(v,a,b)=>v<a?a:v>b?b:v;
- const VC={slug:cfg.slug,version:cfg.version||'',W:cfg.W,H:cfg.H,S:3,fromVault:loc.hash==='#vault',preview:loc.hash==='#preview',
-  touch:typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches,muted:false,volume:1,
-  pad:null,pads:{},padMsg:0,padMsgTxt:''};
+        /* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
+     tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+     to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
+        function vaultCore(cfg) {
+          const has = n =>
+            typeof globalThis[n] !== 'undefined' ||
+            (typeof window !== 'undefined' && window && typeof window[n] !== 'undefined');
+          const doc = typeof document !== 'undefined' ? document : null,
+            loc = typeof location !== 'undefined' ? location : { hash: '', protocol: 'file:' };
+          let AC = null,
+            master = null,
+            NB = null; // audio (see sound below)
+          const $ = id => (doc && doc.getElementById ? doc.getElementById(id) : null),
+            clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+          const VC = {
+            slug: cfg.slug,
+            version: cfg.version || '',
+            W: cfg.W,
+            H: cfg.H,
+            S: 3,
+            fromVault: loc.hash === '#vault',
+            preview: loc.hash === '#preview',
+            touch: typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches,
+            muted: false,
+            volume: 1,
+            pad: null,
+            pads: {},
+            padMsg: 0,
+            padMsgTxt: ''
+          };
 
- /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
- const SKEY='retro-vault-settings';
- VC.settings=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}return o&&typeof o==='object'?o:{}};
- VC.saveSettings=p=>{const o=Object.assign(VC.settings(),p);if(!VC.preview)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}apply(o);return o};
- const sndBtn=$('snd');
- function apply(o){VC.muted=!!o.muted;VC.volume=o.volume==null?1:clamp(+o.volume||0,0,1);if(master)master.gain.value=.5*VC.volume;if(sndBtn)sndBtn.textContent=VC.muted?'SOUND OFF':'SOUND ON'}
- apply(VC.settings());
- if(typeof addEventListener==='function')addEventListener('storage',e=>{if(!e||e.key===SKEY)apply(VC.settings())}); // another tab or the lobby changed it
+          /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
+          const SKEY = 'retro-vault-settings';
+          VC.settings = () => {
+            let o = null;
+            try {
+              o = JSON.parse(localStorage.getItem(SKEY) || 'null');
+            } catch (e) {}
+            return o && typeof o === 'object' ? o : {};
+          };
+          VC.saveSettings = p => {
+            const o = Object.assign(VC.settings(), p);
+            if (!VC.preview)
+              try {
+                localStorage.setItem(SKEY, JSON.stringify(o));
+              } catch (e) {}
+            apply(o);
+            return o;
+          };
+          const sndBtn = $('snd');
+          function apply(o) {
+            VC.muted = !!o.muted;
+            VC.volume = o.volume == null ? 1 : clamp(+o.volume || 0, 0, 1);
+            if (master) master.gain.value = 0.5 * VC.volume;
+            if (sndBtn) sndBtn.textContent = VC.muted ? 'SOUND OFF' : 'SOUND ON';
+          }
+          apply(VC.settings());
+          if (typeof addEventListener === 'function')
+            addEventListener('storage', e => {
+              if (!e || e.key === SKEY) apply(VC.settings());
+            }); // another tab or the lobby changed it
 
- /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
- VC.initAudio=()=>{if(VC.preview)return;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5*VC.volume;master.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})};
- VC.tone=(f1,f2,d,type='square',v=.1,dl=0)=>{if(!AC||VC.muted||VC.preview)return;const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)};
- VC.noise=(d,v=.2,f=1500)=>{if(!AC||VC.muted||VC.preview)return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=AC.currentTime,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;fl.type='lowpass';fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(80,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+d+.05)};
- VC.melody=(ns,step,type='square',v=.06)=>{ns.forEach((n,i)=>{if(n)VC.tone(n,n*.995,step*.9,type,v,i*step)})};
- VC.toggleMute=()=>{VC.saveSettings({muted:!VC.muted})};
- if(sndBtn&&sndBtn.addEventListener)sndBtn.addEventListener('click',()=>{VC.initAudio();VC.toggleMute()});
+          /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
+          VC.initAudio = () => {
+            if (VC.preview) return;
+            if (!AC) {
+              try {
+                AC = new (window.AudioContext || window.webkitAudioContext)();
+                master = AC.createGain();
+                master.gain.value = 0.5 * VC.volume;
+                master.connect(AC.destination);
+              } catch (e) {
+                AC = null;
+              }
+            }
+            if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+          };
+          VC.tone = (f1, f2, d, type = 'square', v = 0.1, dl = 0) => {
+            if (!AC || VC.muted || VC.preview) return;
+            const t = AC.currentTime + dl,
+              o = AC.createOscillator(),
+              g = AC.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(f1, t);
+            o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            o.connect(g);
+            g.connect(master);
+            o.start(t);
+            o.stop(t + d + 0.05);
+          };
+          VC.noise = (d, v = 0.2, f = 1500) => {
+            if (!AC || VC.muted || VC.preview) return;
+            if (!NB) {
+              NB = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+              const a = NB.getChannelData(0);
+              for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
+            }
+            const t = AC.currentTime,
+              s = AC.createBufferSource(),
+              fl = AC.createBiquadFilter(),
+              g = AC.createGain();
+            s.buffer = NB;
+            fl.type = 'lowpass';
+            fl.frequency.setValueAtTime(f, t);
+            fl.frequency.exponentialRampToValueAtTime(80, t + d);
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            s.connect(fl);
+            fl.connect(g);
+            g.connect(master);
+            s.start(t);
+            s.stop(t + d + 0.05);
+          };
+          VC.melody = (ns, step, type = 'square', v = 0.06) => {
+            ns.forEach((n, i) => {
+              if (n) VC.tone(n, n * 0.995, step * 0.9, type, v, i * step);
+            });
+          };
+          VC.toggleMute = () => {
+            VC.saveSettings({ muted: !VC.muted });
+          };
+          if (sndBtn && sndBtn.addEventListener)
+            sndBtn.addEventListener('click', () => {
+              VC.initAudio();
+              VC.toggleMute();
+            });
 
- /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
- const scrBox=$('screen');
- VC.fit=()=>{
-  if(!scrBox||!scrBox.clientWidth||!cfg.canvas)return;const m=VC.preview?0:12;
-  const k=Math.max(.5,Math.min((scrBox.clientWidth-m)/cfg.W,(scrBox.clientHeight-m)/cfg.H));
-  cfg.canvas.style.width=Math.floor(cfg.W*k)+'px';cfg.canvas.style.height=Math.floor(cfg.H*k)+'px';
-  if(VC.fitCard)VC.fitCard(cfg.W*k,cfg.H*k);
-  const s=Math.max(2,Math.min(6,Math.ceil(k*((typeof window!=='undefined'&&window.devicePixelRatio)||1))));
-  if(s!==VC.S){VC.S=s;if(cfg.setScale)cfg.setScale(s)}
- };
- if(has('ResizeObserver')&&scrBox){const ro=new ResizeObserver(VC.fit);ro.observe(scrBox)}
+          /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
+          const scrBox = $('screen');
+          VC.fit = () => {
+            if (!scrBox || !scrBox.clientWidth || !cfg.canvas) return;
+            const m = VC.preview ? 0 : 12;
+            const k = Math.max(
+              0.5,
+              Math.min((scrBox.clientWidth - m) / cfg.W, (scrBox.clientHeight - m) / cfg.H)
+            );
+            cfg.canvas.style.width = Math.floor(cfg.W * k) + 'px';
+            cfg.canvas.style.height = Math.floor(cfg.H * k) + 'px';
+            if (VC.fitCard) VC.fitCard(cfg.W * k, cfg.H * k);
+            const s = Math.max(
+              2,
+              Math.min(
+                6,
+                Math.ceil(k * ((typeof window !== 'undefined' && window.devicePixelRatio) || 1))
+              )
+            );
+            if (s !== VC.S) {
+              VC.S = s;
+              if (cfg.setScale) cfg.setScale(s);
+            }
+          };
+          if (has('ResizeObserver') && scrBox) {
+            const ro = new ResizeObserver(VC.fit);
+            ro.observe(scrBox);
+          }
 
- /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
- const VAULT='../../index.html',homeBtn=$('home'); // games live in <vault>/games/<slug>/
- if(homeBtn&&VC.fromVault){homeBtn.hidden=false;homeBtn.href=VAULT+'#'+cfg.slug}
- VC.goVault=()=>{if(!VC.fromVault)return false;try{location.href=VAULT+'#'+cfg.slug}catch(e){}return true};
+          /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
+          const VAULT = '../../index.html',
+            homeBtn = $('home'); // games live in <vault>/games/<slug>/
+          if (homeBtn && VC.fromVault) {
+            homeBtn.hidden = false;
+            homeBtn.href = VAULT + '#' + cfg.slug;
+          }
+          VC.goVault = () => {
+            if (!VC.fromVault) return false;
+            try {
+              location.href = VAULT + '#' + cfg.slug;
+            } catch (e) {}
+            return true;
+          };
 
- /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
- const fsBtn=$('fs');
- VC.canFS=!!(doc&&doc.fullscreenEnabled&&doc.documentElement&&doc.documentElement.requestFullscreen);
- VC.toggleFS=()=>{if(!VC.canFS)return;try{if(doc.fullscreenElement)doc.exitFullscreen();else doc.documentElement.requestFullscreen().catch(()=>{if(fsBtn)fsBtn.hidden=true})}catch(e){if(fsBtn)fsBtn.hidden=true}};
- if(fsBtn){if(VC.canFS&&fsBtn.addEventListener)fsBtn.addEventListener('click',VC.toggleFS);else fsBtn.hidden=true}
+          /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
+          const fsBtn = $('fs');
+          VC.canFS = !!(
+            doc &&
+            doc.fullscreenEnabled &&
+            doc.documentElement &&
+            doc.documentElement.requestFullscreen
+          );
+          VC.toggleFS = () => {
+            if (!VC.canFS) return;
+            try {
+              if (doc.fullscreenElement) doc.exitFullscreen();
+              else
+                doc.documentElement.requestFullscreen().catch(() => {
+                  if (fsBtn) fsBtn.hidden = true;
+                });
+            } catch (e) {
+              if (fsBtn) fsBtn.hidden = true;
+            }
+          };
+          if (fsBtn) {
+            if (VC.canFS && fsBtn.addEventListener) fsBtn.addEventListener('click', VC.toggleFS);
+            else fsBtn.hidden = true;
+          }
 
- /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
- if(VC.preview&&doc&&doc.documentElement&&doc.createElement){
-  doc.documentElement.classList.add('vc-preview');const st=doc.createElement('style');
-  st.textContent='.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
-  (doc.head||doc.documentElement).appendChild(st);
- }
+          /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
+          if (VC.preview && doc && doc.documentElement && doc.createElement) {
+            doc.documentElement.classList.add('vc-preview');
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
+            (doc.head || doc.documentElement).appendChild(st);
+          }
 
- /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
- /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
-    0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
- const BTN=Object.assign({start:[9]},cfg.buttons||{fire:[0,2,3,5,7],back:[1]}),prev={},DZ=.35;
- if(typeof addEventListener==='function'){
-  addEventListener('gamepadconnected',e=>{if(VC.preview)return;VC.input='pad';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'READY'});
-  addEventListener('gamepaddisconnected',e=>{if(VC.preview)return;if(VC.input==='pad')VC.input=VC.touch?'touch':'keys';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'OFF'});
- }
- // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
- VC.poll=()=>{
-  let list=[];if(!VC.preview)try{list=typeof navigator!=='undefined'&&navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){}
-  const seen={};VC.pad=null;
-  list.forEach((g,i)=>{
-   if(!g||!g.connected)return;const id=g.index!=null?g.index:i;seen[id]=1;
-   if(!VC.pad||(g.mapping==='standard'&&VC.pad.mapping!=='standard'))VC.pad=g;
-   const b=n=>{const x=g.buttons[n];return!!x&&(x.pressed||x.value>.5)};
-   const ax=g.axes[0]||0,ay=g.axes[1]||0,mg=Math.hypot(ax,ay);let x=0,y=0;
-   if(mg>=DZ){const k=Math.min(1,(mg-DZ)/.55)/mg;x=ax*k;y=ay*k}
-   const dx=(b(15)?1:0)-(b(14)?1:0),dy=(b(13)?1:0)-(b(12)?1:0);if(dx||dy){x=dx;y=dy}
-   const pv=prev[id]||{},held={},hit={};
-   for(const a in BTN){held[a]=BTN[a].some(b);hit[a]=held[a]&&!pv[a]}
-   const sel=b(8);if(sel&&!pv.__sel)VC.toggleMute();held.__sel=sel;
-   if(Object.keys(hit).some(a=>hit[a])||(sel&&!pv.__sel)){VC.initAudio();VC.input='pad';VC.card.intro=false} // any press closes the first-time card
-   else if(mg>=DZ||dx||dy)VC.input='pad';
-   prev[id]=held;
-   VC.pads[id]={id,src:'p'+id,gp:g,x,y,l:b(14)||ax<-.4,r:b(15)||ax>.4,u:b(12)||ay<-.4,d:b(13)||ay>.4,held,hit};
-  });
-  for(const id in VC.pads)if(!seen[id]){delete VC.pads[id];delete prev[id]}
- };
- // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
- VC.anyPad=()=>{const r={x:0,y:0,l:false,r:false,u:false,d:false,held:{},hit:{}};
-  for(const id in VC.pads){const p=VC.pads[id];r.x+=p.x;r.y+=p.y;for(const k of 'lrud')r[k]=r[k]||p[k];for(const a in p.held){r.held[a]=r.held[a]||p.held[a];r.hit[a]=r.hit[a]||p.hit[a]}}
-  r.x=clamp(r.x,-1,1);r.y=clamp(r.y,-1,1);return r};
- // Rumble one controller ('p0'..'p3') or, with no source, every controller.
- VC.rumble=(src,ms,s)=>{for(const id in VC.pads){if(src&&src!=='p'+id)continue;try{const v=VC.pads[id].gp.vibrationActuator;if(v&&v.playEffect)v.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:s*.6}).catch(()=>{})}catch(e){}}};
+          /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
+          /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
+      0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
+          const BTN = Object.assign(
+              { start: [9] },
+              cfg.buttons || { fire: [0, 2, 3, 5, 7], back: [1] }
+            ),
+            prev = {},
+            DZ = 0.35;
+          if (typeof addEventListener === 'function') {
+            addEventListener('gamepadconnected', e => {
+              if (VC.preview) return;
+              VC.input = 'pad';
+              VC.padMsg = 2.5;
+              VC.padMsgTxt =
+                'CONTROLLER ' + (e && e.gamepad ? e.gamepad.index + 1 + ' ' : '') + 'READY';
+            });
+            addEventListener('gamepaddisconnected', e => {
+              if (VC.preview) return;
+              if (VC.input === 'pad') VC.input = VC.touch ? 'touch' : 'keys';
+              VC.padMsg = 2.5;
+              VC.padMsgTxt =
+                'CONTROLLER ' + (e && e.gamepad ? e.gamepad.index + 1 + ' ' : '') + 'OFF';
+            });
+          }
+          // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
+          VC.poll = () => {
+            let list = [];
+            if (!VC.preview)
+              try {
+                list =
+                  typeof navigator !== 'undefined' && navigator.getGamepads
+                    ? Array.from(navigator.getGamepads())
+                    : [];
+              } catch (e) {}
+            const seen = {};
+            VC.pad = null;
+            list.forEach((g, i) => {
+              if (!g || !g.connected) return;
+              const id = g.index != null ? g.index : i;
+              seen[id] = 1;
+              if (!VC.pad || (g.mapping === 'standard' && VC.pad.mapping !== 'standard'))
+                VC.pad = g;
+              const b = n => {
+                const x = g.buttons[n];
+                return !!x && (x.pressed || x.value > 0.5);
+              };
+              const ax = g.axes[0] || 0,
+                ay = g.axes[1] || 0,
+                mg = Math.hypot(ax, ay);
+              let x = 0,
+                y = 0;
+              if (mg >= DZ) {
+                const k = Math.min(1, (mg - DZ) / 0.55) / mg;
+                x = ax * k;
+                y = ay * k;
+              }
+              const dx = (b(15) ? 1 : 0) - (b(14) ? 1 : 0),
+                dy = (b(13) ? 1 : 0) - (b(12) ? 1 : 0);
+              if (dx || dy) {
+                x = dx;
+                y = dy;
+              }
+              const pv = prev[id] || {},
+                held = {},
+                hit = {};
+              for (const a in BTN) {
+                held[a] = BTN[a].some(b);
+                hit[a] = held[a] && !pv[a];
+              }
+              const sel = b(8);
+              if (sel && !pv.__sel) VC.toggleMute();
+              held.__sel = sel;
+              if (Object.keys(hit).some(a => hit[a]) || (sel && !pv.__sel)) {
+                VC.initAudio();
+                VC.input = 'pad';
+                VC.card.intro = false;
+              } // any press closes the first-time card
+              else if (mg >= DZ || dx || dy) VC.input = 'pad';
+              prev[id] = held;
+              VC.pads[id] = {
+                id,
+                src: 'p' + id,
+                gp: g,
+                x,
+                y,
+                l: b(14) || ax < -0.4,
+                r: b(15) || ax > 0.4,
+                u: b(12) || ay < -0.4,
+                d: b(13) || ay > 0.4,
+                held,
+                hit
+              };
+            });
+            for (const id in VC.pads)
+              if (!seen[id]) {
+                delete VC.pads[id];
+                delete prev[id];
+              }
+          };
+          // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
+          VC.anyPad = () => {
+            const r = { x: 0, y: 0, l: false, r: false, u: false, d: false, held: {}, hit: {} };
+            for (const id in VC.pads) {
+              const p = VC.pads[id];
+              r.x += p.x;
+              r.y += p.y;
+              for (const k of 'lrud') r[k] = r[k] || p[k];
+              for (const a in p.held) {
+                r.held[a] = r.held[a] || p.held[a];
+                r.hit[a] = r.hit[a] || p.hit[a];
+              }
+            }
+            r.x = clamp(r.x, -1, 1);
+            r.y = clamp(r.y, -1, 1);
+            return r;
+          };
+          // Rumble one controller ('p0'..'p3') or, with no source, every controller.
+          VC.rumble = (src, ms, s) => {
+            for (const id in VC.pads) {
+              if (src && src !== 'p' + id) continue;
+              try {
+                const v = VC.pads[id].gp.vibrationActuator;
+                if (v && v.playEffect)
+                  v.playEffect('dual-rumble', {
+                    duration: ms,
+                    strongMagnitude: s,
+                    weakMagnitude: s * 0.6
+                  }).catch(() => {});
+              } catch (e) {}
+            }
+          };
 
- /* ---- how to play: one controls card for every game, over the game screen ---- */
- /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
-    plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
-    and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
-    does its usual job. The game gives:
-      controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
-                '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
-      paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
- VC.input=VC.touch?'touch':'keys';VC.controls=cfg.controls||[];
- VC.card={intro:false,shown:false,html:''};
- let card=null,cardKey='',helpBtn=null;
- const COL={keys:1,pad:2,touch:3},ARW={'◀':'l','▶':'r','▲':'u','▼':'d'};
- const SHARED={keys:[['P','PAUSE'],['M','SOUND'],['F','FULL SCREEN'],['H','THIS CARD']],pad:[['START','PAUSE + THIS CARD'],['SELECT','SOUND']],touch:[['?','PAUSE + THIS CARD']]};
- const caps=s=>s.split('|').map(t=>ARW[t]?'<i class="vc-k vc-a vc-'+ARW[t]+'"></i>':'<i class="vc-k">'+t+'</i>').join('');
- function cardHTML(paused){
-  const c=COL[VC.input]||1,rows=(cfg.controls||[]).filter(r=>r[c]).map(r=>'<span>'+caps(r[c])+'</span><b>'+r[0]+'</b>').join('');
-  const sh=SHARED[VC.input].map(([k,w])=>'<em>'+caps(k)+' '+w+'</em>').join('');
-  const foot=paused?{keys:'P TO PLAY ON',pad:'START TO PLAY ON',touch:'TAP TO PLAY ON'}:{keys:'PRESS ANY KEY',pad:'PRESS ANY BUTTON',touch:'TAP TO GO'};
-  return '<h2>'+(paused?'PAUSED':'HOW TO PLAY')+'</h2><div class="vc-g">'+rows+'</div><div class="vc-s">'+sh+'</div><div class="vc-f">'+foot[VC.input]+'</div>';
- }
- VC.help=()=>{ // H or ?: open or close the card (during play it pauses and resumes the game)
-  if(VC.preview)return;if(VC.card.intro){VC.card.intro=false;return}
-  if(cfg.paused&&cfg.paused()){if(cfg.pause)cfg.pause(false);return}
-  if(!(cfg.pause&&cfg.pause(true)))VC.card.intro=true;
- };
- function cardTick(){ // every frame: show, hide or redraw the card
-  const p=!!(cfg.paused&&cfg.paused());VC.card.shown=!VC.preview&&(VC.card.intro||p);
-  if(VC.card.shown){const key=(p?'p':'i')+VC.input;if(key!==cardKey){cardKey=key;VC.card.html=cardHTML(p);if(card)card.innerHTML=VC.card.html}}else cardKey='';
-  if(card&&card.hidden===VC.card.shown)card.hidden=!VC.card.shown;
- }
- if(!VC.preview&&doc&&doc.createElement){
-  const st=doc.createElement('style');
-  st.textContent='.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}'+
-   '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}'+
-   '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}'+
-   '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}'+
-   '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}'+
-   '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
-  (doc.head||doc.documentElement).appendChild(st);
-  card=doc.createElement('div');card.className='vc-card';card.hidden=true;
-  const host=cfg.canvas&&cfg.canvas.parentNode;if(host&&host.appendChild)host.appendChild(card);
-  helpBtn=doc.createElement('button');helpBtn.className='mb';helpBtn.id='help';helpBtn.textContent='?';helpBtn.title='How to play (H)';
-  if(helpBtn.setAttribute)helpBtn.setAttribute('aria-label','How to play');
-  if(sndBtn&&sndBtn.parentNode&&sndBtn.parentNode.insertBefore)sndBtn.parentNode.insertBefore(helpBtn,sndBtn);
-  if(helpBtn.addEventListener)helpBtn.addEventListener('click',()=>{VC.initAudio();VC.help();if(helpBtn.blur)helpBtn.blur()});
-  if(doc.addEventListener)doc.addEventListener('pointerdown',e=>{VC.input=e.pointerType==='mouse'?'keys':'touch';if(e.target!==helpBtn)VC.card.intro=false},true);
-  const seen=VC.settings().seen||{};if(!seen[cfg.slug]){VC.card.intro=true;VC.saveSettings({seen:Object.assign({},seen,{[cfg.slug]:1})})}
- }
- if(typeof addEventListener==='function')addEventListener('keydown',e=>{if(VC.preview||!e)return;VC.input='keys';
-  if(e.code==='KeyH'){VC.help();return}VC.card.intro=false},true);
- VC.fitCard=(w,h)=>{if(card)card.style.fontSize=clamp(Math.floor(Math.min(w/25,h/24)),7,16)+'px'};
+          /* ---- how to play: one controls card for every game, over the game screen ---- */
+          /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
+      plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
+      and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
+      does its usual job. The game gives:
+        controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
+                  '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
+        paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
+          VC.input = VC.touch ? 'touch' : 'keys';
+          VC.controls = cfg.controls || [];
+          VC.card = { intro: false, shown: false, html: '' };
+          let card = null,
+            cardKey = '',
+            helpBtn = null;
+          const COL = { keys: 1, pad: 2, touch: 3 },
+            ARW = { '◀': 'l', '▶': 'r', '▲': 'u', '▼': 'd' };
+          const SHARED = {
+            keys: [
+              ['P', 'PAUSE'],
+              ['M', 'SOUND'],
+              ['F', 'FULL SCREEN'],
+              ['H', 'THIS CARD']
+            ],
+            pad: [
+              ['START', 'PAUSE + THIS CARD'],
+              ['SELECT', 'SOUND']
+            ],
+            touch: [['?', 'PAUSE + THIS CARD']]
+          };
+          const caps = s =>
+            s
+              .split('|')
+              .map(t =>
+                ARW[t]
+                  ? '<i class="vc-k vc-a vc-' + ARW[t] + '"></i>'
+                  : '<i class="vc-k">' + t + '</i>'
+              )
+              .join('');
+          function cardHTML(paused) {
+            const c = COL[VC.input] || 1,
+              rows = (cfg.controls || [])
+                .filter(r => r[c])
+                .map(r => '<span>' + caps(r[c]) + '</span><b>' + r[0] + '</b>')
+                .join('');
+            const sh = SHARED[VC.input]
+              .map(([k, w]) => '<em>' + caps(k) + ' ' + w + '</em>')
+              .join('');
+            const foot = paused
+              ? { keys: 'P TO PLAY ON', pad: 'START TO PLAY ON', touch: 'TAP TO PLAY ON' }
+              : { keys: 'PRESS ANY KEY', pad: 'PRESS ANY BUTTON', touch: 'TAP TO GO' };
+            return (
+              '<h2>' +
+              (paused ? 'PAUSED' : 'HOW TO PLAY') +
+              '</h2><div class="vc-g">' +
+              rows +
+              '</div><div class="vc-s">' +
+              sh +
+              '</div><div class="vc-f">' +
+              foot[VC.input] +
+              '</div>'
+            );
+          }
+          VC.help = () => {
+            // H or ?: open or close the card (during play it pauses and resumes the game)
+            if (VC.preview) return;
+            if (VC.card.intro) {
+              VC.card.intro = false;
+              return;
+            }
+            if (cfg.paused && cfg.paused()) {
+              if (cfg.pause) cfg.pause(false);
+              return;
+            }
+            if (!(cfg.pause && cfg.pause(true))) VC.card.intro = true;
+          };
+          function cardTick() {
+            // every frame: show, hide or redraw the card
+            const p = !!(cfg.paused && cfg.paused());
+            VC.card.shown = !VC.preview && (VC.card.intro || p);
+            if (VC.card.shown) {
+              const key = (p ? 'p' : 'i') + VC.input;
+              if (key !== cardKey) {
+                cardKey = key;
+                VC.card.html = cardHTML(p);
+                if (card) card.innerHTML = VC.card.html;
+              }
+            } else cardKey = '';
+            if (card && card.hidden === VC.card.shown) card.hidden = !VC.card.shown;
+          }
+          if (!VC.preview && doc && doc.createElement) {
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}' +
+              '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}' +
+              '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}' +
+              '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}' +
+              '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}' +
+              '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
+            (doc.head || doc.documentElement).appendChild(st);
+            card = doc.createElement('div');
+            card.className = 'vc-card';
+            card.hidden = true;
+            const host = cfg.canvas && cfg.canvas.parentNode;
+            if (host && host.appendChild) host.appendChild(card);
+            helpBtn = doc.createElement('button');
+            helpBtn.className = 'mb';
+            helpBtn.id = 'help';
+            helpBtn.textContent = '?';
+            helpBtn.title = 'How to play (H)';
+            if (helpBtn.setAttribute) helpBtn.setAttribute('aria-label', 'How to play');
+            if (sndBtn && sndBtn.parentNode && sndBtn.parentNode.insertBefore)
+              sndBtn.parentNode.insertBefore(helpBtn, sndBtn);
+            if (helpBtn.addEventListener)
+              helpBtn.addEventListener('click', () => {
+                VC.initAudio();
+                VC.help();
+                if (helpBtn.blur) helpBtn.blur();
+              });
+            if (doc.addEventListener)
+              doc.addEventListener(
+                'pointerdown',
+                e => {
+                  VC.input = e.pointerType === 'mouse' ? 'keys' : 'touch';
+                  if (e.target !== helpBtn) VC.card.intro = false;
+                },
+                true
+              );
+            const seen = VC.settings().seen || {};
+            if (!seen[cfg.slug]) {
+              VC.card.intro = true;
+              VC.saveSettings({ seen: Object.assign({}, seen, { [cfg.slug]: 1 }) });
+            }
+          }
+          if (typeof addEventListener === 'function')
+            addEventListener(
+              'keydown',
+              e => {
+                if (VC.preview || !e) return;
+                VC.input = 'keys';
+                if (e.code === 'KeyH') {
+                  VC.help();
+                  return;
+                }
+                VC.card.intro = false;
+              },
+              true
+            );
+          VC.fitCard = (w, h) => {
+            if (card)
+              card.style.fontSize = clamp(Math.floor(Math.min(w / 25, h / 24)), 7, 16) + 'px';
+          };
 
- /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
- let last=typeof performance!=='undefined'?performance.now():0;
- VC.dt=now=>{const d=clamp((now-last)/1000,0,.033);last=now;VC.padMsg=Math.max(0,VC.padMsg-d);cardTick();return d};
+          /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
+          let last = typeof performance !== 'undefined' ? performance.now() : 0;
+          VC.dt = now => {
+            const d = clamp((now - last) / 1000, 0, 0.033);
+            last = now;
+            VC.padMsg = Math.max(0, VC.padMsg - d);
+            cardTick();
+            return d;
+          };
 
- /* ---- offline install: register sw.js over http(s), never in preview ---- */
- VC.registerSW=()=>{if(!VC.preview&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(loc.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})};
+          /* ---- offline install: register sw.js over http(s), never in preview ---- */
+          VC.registerSW = () => {
+            if (
+              !VC.preview &&
+              typeof navigator !== 'undefined' &&
+              'serviceWorker' in navigator &&
+              /^https?:$/.test(loc.protocol)
+            )
+              navigator.serviceWorker.register('sw.js').catch(() => {});
+          };
 
- VC.fit();
- return VC;
-}
-/* ==== END VAULT CORE ==== */
-const SLUG='glowbug';
-const VC=vaultCore({slug:SLUG,version:'glowbug-v8',W,H,canvas:cv,setScale:s=>{S=s;cv.width=W*S;cv.height=H*S},
- controls:[['STEER','▲|▼|◀|▶','D-PAD|STICK','SWIPE']], // the how-to-play card: [what it does, keyboard, controller, touch]
- paused:()=>paused,pause:on=>{if(mode!=='play')return false;paused=on;return true},
- buttons:{fire:[0,2,3,5,7],back:[1]}}); // B (1) fires in play and goes back to the vault on menus
-const {initAudio,tone,noise,melody,toggleMute,goVault,toggleFS,fromVault,touch}=VC;
-let seedAlt=false;
-const SFX={
- seed(){seedAlt=!seedAlt;tone(seedAlt?660:880,seedAlt?880:660,.05,'triangle',.05)},
- berry(){melody([523,784,1047,1568],.05,'triangle',.07)},
- eat(){tone(300,1600,.25,'square',.05);tone(600,2400,.22,'triangle',.04,.05)},
- treat(){melody([880,1109,1319,1760,1319,1760],.05,'square',.04)},
- die(){melody([988,932,880,831,784,740,698,659,622,587,554,523],.09,'triangle',.07);tone(1600,200,1.1,'sine',.04)},
- life(){melody([1047,1319,1568,2093,1568,2093],.07,'square',.045)},
- clear(){melody([784,988,1175,1568,1175,1568,2093],.08,'square',.05)},
- beat(f){tone(f,f*.85,.14,'triangle',.035)},
- woozy(){tone(110,170,.16,'square',.025)},
- home(){tone(1200,1800,.04,'sine',.03)},
- flare(){tone(200,1800,.6,'sawtooth',.04)},
- boing(){tone(500,150,.3,'triangle',.08);tone(150,400,.2,'triangle',.06,.3)},
- start(){melody([523,0,659,784,659,0,523,0,587,0,698,880,698,0,587,0,659,784,880,1047,880,784,659,0,698,0,587,0,523,0,0,0],.13,'square',.045);
-  melody([131,0,196,0,147,0,220,0,165,0,220,0,175,0,131,0],.26,'triangle',.1)}
-};
+          VC.fit();
+          return VC;
+        }
+        /* ==== END VAULT CORE ==== */
+        const SLUG = 'glowbug';
+        const VC = vaultCore({
+          slug: SLUG,
+          version: 'glowbug-v10',
+          W,
+          H,
+          canvas: cv,
+          setScale: s => {
+            S = s;
+            cv.width = W * S;
+            cv.height = H * S;
+          },
+          controls: [['STEER', '▲|▼|◀|▶', 'D-PAD|STICK', 'SWIPE']], // the how-to-play card: [what it does, keyboard, controller, touch]
+          paused: () => paused,
+          pause: on => {
+            if (mode !== 'play') return false;
+            paused = on;
+            return true;
+          },
+          buttons: { fire: [0, 2, 3, 5, 7], back: [1] }
+        }); // B (1) fires in play and goes back to the vault on menus
+        const { initAudio, tone, noise, melody, toggleMute, goVault, toggleFS, fromVault, touch } =
+          VC;
+        let seedAlt = false;
+        const SFX = {
+          seed() {
+            seedAlt = !seedAlt;
+            tone(seedAlt ? 660 : 880, seedAlt ? 880 : 660, 0.05, 'triangle', 0.05);
+          },
+          berry() {
+            melody([523, 784, 1047, 1568], 0.05, 'triangle', 0.07);
+          },
+          eat() {
+            tone(300, 1600, 0.25, 'square', 0.05);
+            tone(600, 2400, 0.22, 'triangle', 0.04, 0.05);
+          },
+          treat() {
+            melody([880, 1109, 1319, 1760, 1319, 1760], 0.05, 'square', 0.04);
+          },
+          die() {
+            melody(
+              [988, 932, 880, 831, 784, 740, 698, 659, 622, 587, 554, 523],
+              0.09,
+              'triangle',
+              0.07
+            );
+            tone(1600, 200, 1.1, 'sine', 0.04);
+          },
+          life() {
+            melody([1047, 1319, 1568, 2093, 1568, 2093], 0.07, 'square', 0.045);
+          },
+          clear() {
+            melody([784, 988, 1175, 1568, 1175, 1568, 2093], 0.08, 'square', 0.05);
+          },
+          beat(f) {
+            tone(f, f * 0.85, 0.14, 'triangle', 0.035);
+          },
+          woozy() {
+            tone(110, 170, 0.16, 'square', 0.025);
+          },
+          home() {
+            tone(1200, 1800, 0.04, 'sine', 0.03);
+          },
+          flare() {
+            tone(200, 1800, 0.6, 'sawtooth', 0.04);
+          },
+          boing() {
+            tone(500, 150, 0.3, 'triangle', 0.08);
+            tone(150, 400, 0.2, 'triangle', 0.06, 0.3);
+          },
+          start() {
+            melody(
+              [
+                523, 0, 659, 784, 659, 0, 523, 0, 587, 0, 698, 880, 698, 0, 587, 0, 659, 784, 880,
+                1047, 880, 784, 659, 0, 698, 0, 587, 0, 523, 0, 0, 0
+              ],
+              0.13,
+              'square',
+              0.045
+            );
+            melody(
+              [131, 0, 196, 0, 147, 0, 220, 0, 165, 0, 220, 0, 175, 0, 131, 0],
+              0.26,
+              'triangle',
+              0.1
+            );
+          }
+        };
 
-/* ---------- game state ---------- */
-let mode='title',modeT=0,level=0,score=0,lives=2,bonusGiven=false,paused=false,clock=0,acc=0;
-let act='ready',actT=0,actLen=0;                 // inside play: ready -> go -> (dead | clear -> inter) -> ...
-let phaseI=0,phaseT=0,fright=0,frightLen=0,chain=0,freeze=0,idleT=0,ambT=0,treat=null,tapWant=-1;
-let houseDots=[0,0,0,0],useGlobal=false,globalDots=0;
-const stats={seeds:0,spiders:0,treats:0};
-const P={x:112,y:212,dir:1,want:1,moving:true,state:'alive',t:0,anim:0,halt:false};
-const G=CAST.map((c,i)=>({i,x:0,y:0,dir:1,state:'house',fright:false,anim:0,bob:1,hideT:0,halt:false}));
-let parts=[],pops=[];
-const stars=[];for(let i=0;i<50;i++)stars.push({x:Math.random()*W,y:Math.random()*H,c:['#fff','#c8ff4a','#ffe9a0','#9fd4ff'][i%4],ph:Math.random()*6});
-const INTER=[2,5,9,13];
+        /* ---------- game state ---------- */
+        let mode = 'title',
+          modeT = 0,
+          level = 0,
+          score = 0,
+          lives = 2,
+          bonusGiven = false,
+          paused = false,
+          clock = 0,
+          acc = 0;
+        let act = 'ready',
+          actT = 0,
+          actLen = 0; // inside play: ready -> go -> (dead | clear -> inter) -> ...
+        let phaseI = 0,
+          phaseT = 0,
+          fright = 0,
+          frightLen = 0,
+          chain = 0,
+          freeze = 0,
+          idleT = 0,
+          ambT = 0,
+          treat = null,
+          tapWant = -1;
+        let houseDots = [0, 0, 0, 0],
+          useGlobal = false,
+          globalDots = 0;
+        const stats = { seeds: 0, spiders: 0, treats: 0 };
+        const P = {
+          x: 112,
+          y: 212,
+          dir: 1,
+          want: 1,
+          moving: true,
+          state: 'alive',
+          t: 0,
+          anim: 0,
+          halt: false
+        };
+        const G = CAST.map((c, i) => ({
+          i,
+          x: 0,
+          y: 0,
+          dir: 1,
+          state: 'house',
+          fright: false,
+          anim: 0,
+          bob: 1,
+          hideT: 0,
+          halt: false
+        }));
+        let parts = [],
+          pops = [];
+        const stars = [];
+        for (let i = 0; i < 50; i++)
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            c: ['#fff', '#c8ff4a', '#ffe9a0', '#9fd4ff'][i % 4],
+            ph: Math.random() * 6
+          });
+        const INTER = [2, 5, 9, 13];
 
-// Level tables (speeds are fractions of V px/s; times in seconds).
-const spd=n=>n===1?{p:.8,pf:.9,g:.75,gf:.5,gt:.4}:n<5?{p:.9,pf:.95,g:.85,gf:.55,gt:.45}:n<21?{p:1,pf:1,g:.95,gf:.6,gt:.5}:{p:.9,pf:.9,g:.95,gf:.6,gt:.5};
-const FRIGHT=[6,5,4,3,2.5,5,2,2,1.5,4,2,1.5,1,3,1,1,0,1];
-const frightTime=n=>n<=FRIGHT.length?FRIGHT[n-1]:0;
-const phases=n=>n===1?[7,20,7,20,5,20,5,Infinity]:n<5?[7,20,7,20,5,60,1,Infinity]:[5,20,5,20,5,60,1,Infinity];
-const houseLimit=n=>n===1?[0,0,30,60]:n===2?[0,0,0,50]:[0,0,0,0];
-const hungry1=()=>Math.min(60,20+10*Math.floor((level-1)/2)),hungry2=()=>hungry1()/2;
-const treatFor=n=>n<=1?0:n<=2?1:n<=4?2:n<=6?3:n<=8?4:n<=10?5:n<=12?6:7;
+        // Level tables (speeds are fractions of V px/s; times in seconds).
+        const spd = n =>
+          n === 1
+            ? { p: 0.8, pf: 0.9, g: 0.75, gf: 0.5, gt: 0.4 }
+            : n < 5
+              ? { p: 0.9, pf: 0.95, g: 0.85, gf: 0.55, gt: 0.45 }
+              : n < 21
+                ? { p: 1, pf: 1, g: 0.95, gf: 0.6, gt: 0.5 }
+                : { p: 0.9, pf: 0.9, g: 0.95, gf: 0.6, gt: 0.5 };
+        const FRIGHT = [6, 5, 4, 3, 2.5, 5, 2, 2, 1.5, 4, 2, 1.5, 1, 3, 1, 1, 0, 1];
+        const frightTime = n => (n <= FRIGHT.length ? FRIGHT[n - 1] : 0);
+        const phases = n =>
+          n === 1
+            ? [7, 20, 7, 20, 5, 20, 5, Infinity]
+            : n < 5
+              ? [7, 20, 7, 20, 5, 60, 1, Infinity]
+              : [5, 20, 5, 20, 5, 60, 1, Infinity];
+        const houseLimit = n => (n === 1 ? [0, 0, 30, 60] : n === 2 ? [0, 0, 0, 50] : [0, 0, 0, 0]);
+        const hungry1 = () => Math.min(60, 20 + 10 * Math.floor((level - 1) / 2)),
+          hungry2 = () => hungry1() / 2;
+        const treatFor = n =>
+          n <= 1
+            ? 0
+            : n <= 2
+              ? 1
+              : n <= 4
+                ? 2
+                : n <= 6
+                  ? 3
+                  : n <= 8
+                    ? 4
+                    : n <= 10
+                      ? 5
+                      : n <= 12
+                        ? 6
+                        : 7;
 
-function newGame(){score=0;lives=2;bonusGiven=false;level=0;stats.seeds=stats.spiders=stats.treats=0;paused=false;mode='play';modeT=0;parts=[];pops=[];SFX.start();nextLevel(true)}
-function nextLevel(first){level++;mazeI=mazeFor(level);MAZE=MAZES[mazeI];fillDots();houseDots=[0,0,0,0];useGlobal=false;globalDots=0;treat=null;resetActors();act='ready';actT=0;actLen=first?4.3:2}
-function resetActors(){
- Object.assign(P,{x:112,y:cyOf(23),dir:1,want:1,moving:true,state:'alive',t:0,anim:0});
- G.forEach((g,i)=>Object.assign(g,i===0?{x:112,y:cyOf(11),dir:1,state:'roam'}:{x:CAST[i].home,y:140,dir:0,state:'house'},{fright:false,anim:0,bob:i%2?1:-1,hideT:0}));
- phaseI=0;phaseT=0;fright=0;freeze=0;idleT=0;chain=0;tapWant=-1;
-}
-function gameOver(){mode='over';modeT=0;if(score>=hi)hi=score;saveHi()}
-function addScore(n){score+=n;if(!bonusGiven&&score>=10000){bonusGiven=true;lives++;SFX.life();pop('EXTRA BUG',W/2,cyOf(17))}if(score>hi)hi=score}
-function pop(s,x,y){pops.push({s:String(s),x,y,t:0})}
-function burst(x,y,cols,n=14,sp=50){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=rnd(15,sp);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(.25,.6),c:cols[i%cols.length],s:Math.random()<.3?2:1})}}
-function killPlayer(){if(P.state!=='alive')return;P.state='dead';P.t=0;act='dead';actT=0;fright=0;treat=null;for(const g of G)g.fright=false;SFX.die();rumble(500,.8)}
+        function newGame() {
+          score = 0;
+          lives = 2;
+          bonusGiven = false;
+          level = 0;
+          stats.seeds = stats.spiders = stats.treats = 0;
+          paused = false;
+          mode = 'play';
+          modeT = 0;
+          parts = [];
+          pops = [];
+          SFX.start();
+          nextLevel(true);
+        }
+        function nextLevel(first) {
+          level++;
+          mazeI = mazeFor(level);
+          MAZE = MAZES[mazeI];
+          fillDots();
+          houseDots = [0, 0, 0, 0];
+          useGlobal = false;
+          globalDots = 0;
+          treat = null;
+          resetActors();
+          act = 'ready';
+          actT = 0;
+          actLen = first ? 4.3 : 2;
+        }
+        function resetActors() {
+          Object.assign(P, {
+            x: 112,
+            y: cyOf(23),
+            dir: 1,
+            want: 1,
+            moving: true,
+            state: 'alive',
+            t: 0,
+            anim: 0
+          });
+          G.forEach((g, i) =>
+            Object.assign(
+              g,
+              i === 0
+                ? { x: 112, y: cyOf(11), dir: 1, state: 'roam' }
+                : { x: CAST[i].home, y: 140, dir: 0, state: 'house' },
+              { fright: false, anim: 0, bob: i % 2 ? 1 : -1, hideT: 0 }
+            )
+          );
+          phaseI = 0;
+          phaseT = 0;
+          fright = 0;
+          freeze = 0;
+          idleT = 0;
+          chain = 0;
+          tapWant = -1;
+        }
+        function gameOver() {
+          mode = 'over';
+          modeT = 0;
+          if (score >= hi) hi = score;
+          saveHi();
+        }
+        function addScore(n) {
+          score += n;
+          if (!bonusGiven && score >= 10000) {
+            bonusGiven = true;
+            lives++;
+            SFX.life();
+            pop('EXTRA BUG', W / 2, cyOf(17));
+          }
+          if (score > hi) hi = score;
+        }
+        function pop(s, x, y) {
+          pops.push({ s: String(s), x, y, t: 0 });
+        }
+        function burst(x, y, cols, n = 14, sp = 50) {
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * Math.PI * 2,
+              v = rnd(15, sp);
+            parts.push({
+              x,
+              y,
+              vx: Math.cos(a) * v,
+              vy: Math.sin(a) * v,
+              l: rnd(0.25, 0.6),
+              c: cols[i % cols.length],
+              s: Math.random() < 0.3 ? 2 : 1
+            });
+          }
+        }
+        function killPlayer() {
+          if (P.state !== 'alive') return;
+          P.state = 'dead';
+          P.t = 0;
+          act = 'dead';
+          actT = 0;
+          fright = 0;
+          treat = null;
+          for (const g of G) g.fright = false;
+          SFX.die();
+          rumble(500, 0.8);
+        }
 
-/* ---------- movement on the tile grid ---------- */
-// Everything moves along corridor centre lines. move() walks e forward by dist pixels; each time it reaches
-// the centre of a tile it calls turn(e), which may change e.dir or stop (e.halt). Reversing is allowed anywhere.
-function wrap(e){if(e.x<-8)e.x+=W+16;else if(e.x>W+8)e.x-=W+16}
-function move(e,dist,turn){
- for(let guard=0;guard<6&&dist>1e-6;guard++){
-  const c=tx(e.x),r=ty(e.y),cx=cxOf(c),cy=cyOf(r);
-  let toC=[e.y-cy,e.x-cx,cy-e.y,cx-e.x][e.dir];
-  if(toC<=1e-6){ // leaving a tile centre: never head into a hedge (matters when an actor is placed straight onto a centre)
-   if(!open(c+DX[e.dir],r+DY[e.dir])){turn(e);if(e.halt){e.halt=false;return}if(!open(c+DX[e.dir],r+DY[e.dir]))return}
-   toC+=TS}
-  if(dist>=toC){
-   e.x+=DX[e.dir]*toC;e.y+=DY[e.dir]*toC;dist-=toC;
-   e.x=Math.round((e.x-4)/TS)*TS+4;e.y=Math.round((e.y-OY-4)/TS)*TS+OY+4;wrap(e);
-   turn(e);if(e.halt){e.halt=false;return}
-  }else{e.x+=DX[e.dir]*dist;e.y+=DY[e.dir]*dist;dist=0;wrap(e)}
- }
-}
-function playerTurn(p){const c=tx(p.x),r=ty(p.y);
- if(open(c+DX[p.want],r+DY[p.want]))p.dir=p.want;
- else if(!open(c+DX[p.dir],r+DY[p.dir])){p.moving=false;p.halt=true}}
-// Cornering: a turn asked for up to CORNER px before (or after) a junction's centre starts at once. The glowbug cuts
-// the corner diagonally, sliding back onto the centre line while it already moves the new way. Spiders never do this.
-const CORNER=3;
-function cornerTurn(p){
- if(p.want===p.dir||p.want===(p.dir+2)%4)return;
- const c=tx(p.x),r=ty(p.y),off=DX[p.dir]?cxOf(c)-p.x:cyOf(r)-p.y;
- if(Math.abs(off)<1e-6||Math.abs(off)>CORNER||!open(c+DX[p.want],r+DY[p.want]))return;
- p.dir=p.want;
-}
-function slide(p,d){ // ease back onto the centre line of the corridor (only needed after cutting a corner)
- if(DX[p.dir]){const c=cyOf(ty(p.y)),k=c-p.y;p.y=Math.abs(k)<=d?c:p.y+Math.sign(k)*d}else{const c=cxOf(tx(p.x)),k=c-p.x;p.x=Math.abs(k)<=d?c:p.x+Math.sign(k)*d}
-}
-function playerStep(dt){
- const held=[K.u,K.l,K.d,K.r].map((v,d)=>v?d:-1).filter(d=>d>=0);
- if(held.length)P.want=held.find(d=>d!==P.dir)??held[0];
- if(tapWant>=0){P.want=tapWant;tapWant=-1}
- if(P.moving&&P.want===(P.dir+2)%4)P.dir=P.want;
- if(P.moving)cornerTurn(P);
- if(!P.moving){const c=tx(P.x),r=ty(P.y);if(open(c+DX[P.want],r+DY[P.want])){P.dir=P.want;P.moving=true}else return}
- const s=spd(level),d=V*(fright>0?s.pf:s.p)*dt;move(P,d,playerTurn);slide(P,d);P.anim+=dt;
- eatAt(tx(P.x),ty(P.y));
-}
+        /* ---------- movement on the tile grid ---------- */
+        // Everything moves along corridor centre lines. move() walks e forward by dist pixels; each time it reaches
+        // the centre of a tile it calls turn(e), which may change e.dir or stop (e.halt). Reversing is allowed anywhere.
+        function wrap(e) {
+          if (e.x < -8) e.x += W + 16;
+          else if (e.x > W + 8) e.x -= W + 16;
+        }
+        function move(e, dist, turn) {
+          for (let guard = 0; guard < 6 && dist > 1e-6; guard++) {
+            const c = tx(e.x),
+              r = ty(e.y),
+              cx = cxOf(c),
+              cy = cyOf(r);
+            let toC = [e.y - cy, e.x - cx, cy - e.y, cx - e.x][e.dir];
+            if (toC <= 1e-6) {
+              // leaving a tile centre: never head into a hedge (matters when an actor is placed straight onto a centre)
+              if (!open(c + DX[e.dir], r + DY[e.dir])) {
+                turn(e);
+                if (e.halt) {
+                  e.halt = false;
+                  return;
+                }
+                if (!open(c + DX[e.dir], r + DY[e.dir])) return;
+              }
+              toC += TS;
+            }
+            if (dist >= toC) {
+              e.x += DX[e.dir] * toC;
+              e.y += DY[e.dir] * toC;
+              dist -= toC;
+              e.x = Math.round((e.x - 4) / TS) * TS + 4;
+              e.y = Math.round((e.y - OY - 4) / TS) * TS + OY + 4;
+              wrap(e);
+              turn(e);
+              if (e.halt) {
+                e.halt = false;
+                return;
+              }
+            } else {
+              e.x += DX[e.dir] * dist;
+              e.y += DY[e.dir] * dist;
+              dist = 0;
+              wrap(e);
+            }
+          }
+        }
+        function playerTurn(p) {
+          const c = tx(p.x),
+            r = ty(p.y);
+          if (open(c + DX[p.want], r + DY[p.want])) p.dir = p.want;
+          else if (!open(c + DX[p.dir], r + DY[p.dir])) {
+            p.moving = false;
+            p.halt = true;
+          }
+        }
+        // Cornering: a turn asked for up to CORNER px before (or after) a junction's centre starts at once. The glowbug cuts
+        // the corner diagonally, sliding back onto the centre line while it already moves the new way. Spiders never do this.
+        const CORNER = 3;
+        function cornerTurn(p) {
+          if (p.want === p.dir || p.want === (p.dir + 2) % 4) return;
+          const c = tx(p.x),
+            r = ty(p.y),
+            off = DX[p.dir] ? cxOf(c) - p.x : cyOf(r) - p.y;
+          if (
+            Math.abs(off) < 1e-6 ||
+            Math.abs(off) > CORNER ||
+            !open(c + DX[p.want], r + DY[p.want])
+          )
+            return;
+          p.dir = p.want;
+        }
+        function slide(p, d) {
+          // ease back onto the centre line of the corridor (only needed after cutting a corner)
+          if (DX[p.dir]) {
+            const c = cyOf(ty(p.y)),
+              k = c - p.y;
+            p.y = Math.abs(k) <= d ? c : p.y + Math.sign(k) * d;
+          } else {
+            const c = cxOf(tx(p.x)),
+              k = c - p.x;
+            p.x = Math.abs(k) <= d ? c : p.x + Math.sign(k) * d;
+          }
+        }
+        function playerStep(dt) {
+          const held = [K.u, K.l, K.d, K.r].map((v, d) => (v ? d : -1)).filter(d => d >= 0);
+          if (held.length) P.want = held.find(d => d !== P.dir) ?? held[0];
+          if (tapWant >= 0) {
+            P.want = tapWant;
+            tapWant = -1;
+          }
+          if (P.moving && P.want === (P.dir + 2) % 4) P.dir = P.want;
+          if (P.moving) cornerTurn(P);
+          if (!P.moving) {
+            const c = tx(P.x),
+              r = ty(P.y);
+            if (open(c + DX[P.want], r + DY[P.want])) {
+              P.dir = P.want;
+              P.moving = true;
+            } else return;
+          }
+          const s = spd(level),
+            d = V * (fright > 0 ? s.pf : s.p) * dt;
+          move(P, d, playerTurn);
+          slide(P, d);
+          P.anim += dt;
+          eatAt(tx(P.x), ty(P.y));
+        }
 
-/* ---------- the spiders ---------- */
-// Scatter: each heads for its own corner. Chase: each picks a different target tile (target()).
-// At every tile centre a spider takes the open direction (never straight back) whose next tile is closest to its target.
-function target(g){
- if(g.state==='eaten')return[13,11];
- const pc=tx(P.x),pr=ty(P.y);
- const chase=phaseI%2===1||(g.i===0&&dotsLeft<=hungry1());
- if(!chase)return CAST[g.i].corner.slice();
- if(g.i===0)return[pc,pr];                                         // Snapper: straight at you
- if(g.i===1)return[pc+DX[P.dir]*4,pr+DY[P.dir]*4];                 // Lurk: 4 tiles ahead of you
- if(g.i===2){const qc=pc+DX[P.dir]*2,qr=pr+DY[P.dir]*2,s=G[0];return[qc*2-tx(s.x),qr*2-ty(s.y)]} // Tangle: mirror of Snapper around 2 tiles ahead
- return Math.hypot(tx(g.x)-pc,ty(g.y)-pr)>8?[pc,pr]:CAST[3].corner.slice(); // Mope: chases only from afar
-}
-function ghostSpeed(g){
- const s=spd(level);
- if(g.state==='eaten'||g.state==='enter')return V*2;
- if(g.state==='house'||g.state==='leave')return V*.5;
- const c=tx(g.x),r=ty(g.y);
- if(r===TUN&&(c<=5||c>=22))return V*s.gt;
- if(g.fright)return V*s.gf;
- let f=s.g;if(g.i===0){if(dotsLeft<=hungry2())f+=.1;else if(dotsLeft<=hungry1())f+=.05}
- return V*f;
-}
-function ghostTurn(g){
- const c=tx(g.x),r=ty(g.y);
- if(g.state==='eaten'&&r===11&&(c===13||c===14)){g.x=112;g.state='enter';g.halt=true;return}
- const opts=[];for(let d=0;d<4;d++){if(d===(g.dir+2)%4)continue;if(open(c+DX[d],r+DY[d]))opts.push(d)}
- if(!opts.length){g.dir=(g.dir+2)%4;return}
- if(g.fright){g.dir=opts[Math.random()*opts.length|0];return}
- const[tc,tr]=target(g);let best=opts[0],bd=Infinity;
- for(const d of opts){const dd=(c+DX[d]-tc)**2+(r+DY[d]-tr)**2;if(dd<bd){bd=dd;best=d}}
- g.dir=best;
-}
-function ghostStep(g,dt){
- g.anim+=dt;if(g.hideT>0){g.hideT-=dt;return}
- const sp=ghostSpeed(g)*dt;
- if(g.state==='house'){g.y+=g.bob*sp;if(g.y<136||g.y>144){g.bob=-g.bob;g.y=clamp(g.y,136,144)}return}
- if(g.state==='leave'){if(Math.abs(g.x-112)>.01)g.x+=Math.sign(112-g.x)*Math.min(sp,Math.abs(112-g.x));else{g.y-=sp;if(g.y<=cyOf(11)){g.y=cyOf(11);g.state='roam';g.dir=1}}return}
- if(g.state==='enter'){g.y+=sp;if(g.y>=140){g.y=140;g.state='leave';g.fright=false}return}
- move(g,sp,ghostTurn);
-}
-function releaseCheck(dt){
- const g=G.find(q=>q.state==='house');if(!g)return;
- idleT+=dt;
- const lim=useGlobal?[0,7,17,32][g.i]:houseLimit(level)[g.i],cnt=useGlobal?globalDots:houseDots[g.i];
- if(cnt>=lim||idleT>=(level<5?4:3)){g.state='leave';idleT=0;if(useGlobal&&g.i===3)useGlobal=false}
-}
+        /* ---------- the spiders ---------- */
+        // Scatter: each heads for its own corner. Chase: each picks a different target tile (target()).
+        // At every tile centre a spider takes the open direction (never straight back) whose next tile is closest to its target.
+        function target(g) {
+          if (g.state === 'eaten') return [13, 11];
+          const pc = tx(P.x),
+            pr = ty(P.y);
+          const chase = phaseI % 2 === 1 || (g.i === 0 && dotsLeft <= hungry1());
+          if (!chase) return CAST[g.i].corner.slice();
+          if (g.i === 0) return [pc, pr]; // Snapper: straight at you
+          if (g.i === 1) return [pc + DX[P.dir] * 4, pr + DY[P.dir] * 4]; // Lurk: 4 tiles ahead of you
+          if (g.i === 2) {
+            const qc = pc + DX[P.dir] * 2,
+              qr = pr + DY[P.dir] * 2,
+              s = G[0];
+            return [qc * 2 - tx(s.x), qr * 2 - ty(s.y)];
+          } // Tangle: mirror of Snapper around 2 tiles ahead
+          return Math.hypot(tx(g.x) - pc, ty(g.y) - pr) > 8 ? [pc, pr] : CAST[3].corner.slice(); // Mope: chases only from afar
+        }
+        function ghostSpeed(g) {
+          const s = spd(level);
+          if (g.state === 'eaten' || g.state === 'enter') return V * 2;
+          if (g.state === 'house' || g.state === 'leave') return V * 0.5;
+          const c = tx(g.x),
+            r = ty(g.y);
+          if (r === TUN && (c <= 5 || c >= 22)) return V * s.gt;
+          if (g.fright) return V * s.gf;
+          let f = s.g;
+          if (g.i === 0) {
+            if (dotsLeft <= hungry2()) f += 0.1;
+            else if (dotsLeft <= hungry1()) f += 0.05;
+          }
+          return V * f;
+        }
+        function ghostTurn(g) {
+          const c = tx(g.x),
+            r = ty(g.y);
+          if (g.state === 'eaten' && r === 11 && (c === 13 || c === 14)) {
+            g.x = 112;
+            g.state = 'enter';
+            g.halt = true;
+            return;
+          }
+          const opts = [];
+          for (let d = 0; d < 4; d++) {
+            if (d === (g.dir + 2) % 4) continue;
+            if (open(c + DX[d], r + DY[d])) opts.push(d);
+          }
+          if (!opts.length) {
+            g.dir = (g.dir + 2) % 4;
+            return;
+          }
+          if (g.fright) {
+            g.dir = opts[(Math.random() * opts.length) | 0];
+            return;
+          }
+          const [tc, tr] = target(g);
+          let best = opts[0],
+            bd = Infinity;
+          for (const d of opts) {
+            const dd = (c + DX[d] - tc) ** 2 + (r + DY[d] - tr) ** 2;
+            if (dd < bd) {
+              bd = dd;
+              best = d;
+            }
+          }
+          g.dir = best;
+        }
+        function ghostStep(g, dt) {
+          g.anim += dt;
+          if (g.hideT > 0) {
+            g.hideT -= dt;
+            return;
+          }
+          const sp = ghostSpeed(g) * dt;
+          if (g.state === 'house') {
+            g.y += g.bob * sp;
+            if (g.y < 136 || g.y > 144) {
+              g.bob = -g.bob;
+              g.y = clamp(g.y, 136, 144);
+            }
+            return;
+          }
+          if (g.state === 'leave') {
+            if (Math.abs(g.x - 112) > 0.01)
+              g.x += Math.sign(112 - g.x) * Math.min(sp, Math.abs(112 - g.x));
+            else {
+              g.y -= sp;
+              if (g.y <= cyOf(11)) {
+                g.y = cyOf(11);
+                g.state = 'roam';
+                g.dir = 1;
+              }
+            }
+            return;
+          }
+          if (g.state === 'enter') {
+            g.y += sp;
+            if (g.y >= 140) {
+              g.y = 140;
+              g.state = 'leave';
+              g.fright = false;
+            }
+            return;
+          }
+          move(g, sp, ghostTurn);
+        }
+        function releaseCheck(dt) {
+          const g = G.find(q => q.state === 'house');
+          if (!g) return;
+          idleT += dt;
+          const lim = useGlobal ? [0, 7, 17, 32][g.i] : houseLimit(level)[g.i],
+            cnt = useGlobal ? globalDots : houseDots[g.i];
+          if (cnt >= lim || idleT >= (level < 5 ? 4 : 3)) {
+            g.state = 'leave';
+            idleT = 0;
+            if (useGlobal && g.i === 3) useGlobal = false;
+          }
+        }
 
-/* ---------- eating, power, treats ---------- */
-function eatAt(c,r){
- if(c<0||c>=MW||r<0||r>=MH)return;const k=r*MW+c,d=dots[k];if(!d)return;
- dots[k]=0;dotsLeft--;dotsEaten++;stats.seeds++;idleT=0;
- if(useGlobal)globalDots++;else{const g=G.find(q=>q.state==='house');if(g)houseDots[g.i]++}
- if(d===1){addScore(10);SFX.seed()}else{addScore(50);power()}
- if(dotsEaten===70||dotsEaten===170)treat={k:treatFor(level),t:rnd(9,10)};
- if(dotsLeft===0){act='clear';actT=0;treat=null;SFX.clear()}
-}
-function power(){
- const ft=frightTime(level);chain=0;SFX.berry();parts.push({ring:1,x:P.x,y:P.y,r:2,l:.4,c:'#ffd0a0'});
- for(const g of G){if(g.state==='roam')g.dir=(g.dir+2)%4;if(ft>0&&g.state!=='eaten'&&g.state!=='enter')g.fright=true}
- if(ft>0){fright=ft;frightLen=ft}
-}
-function collide(){
- for(const g of G){
-  if(g.state!=='roam'||g.hideT>0)continue;
-  if(Math.abs(g.x-P.x)>=6||Math.abs(g.y-P.y)>=6)continue;
-  if(g.fright){
-   const pts=200<<chain;chain=Math.min(chain+1,3);g.fright=false;g.state='eaten';g.hideT=.6;freeze=.6;
-   stats.spiders++;addScore(pts);pop(pts,g.x,g.y);burst(g.x,g.y,['#e8ecff','#5a60d8','#c8ff4a']);SFX.eat();
-  }else{killPlayer();return}
- }
-}
+        /* ---------- eating, power, treats ---------- */
+        function eatAt(c, r) {
+          if (c < 0 || c >= MW || r < 0 || r >= MH) return;
+          const k = r * MW + c,
+            d = dots[k];
+          if (!d) return;
+          dots[k] = 0;
+          dotsLeft--;
+          dotsEaten++;
+          stats.seeds++;
+          idleT = 0;
+          if (useGlobal) globalDots++;
+          else {
+            const g = G.find(q => q.state === 'house');
+            if (g) houseDots[g.i]++;
+          }
+          if (d === 1) {
+            addScore(10);
+            SFX.seed();
+          } else {
+            addScore(50);
+            power();
+          }
+          if (dotsEaten === 70 || dotsEaten === 170) treat = { k: treatFor(level), t: rnd(9, 10) };
+          if (dotsLeft === 0) {
+            act = 'clear';
+            actT = 0;
+            treat = null;
+            SFX.clear();
+          }
+        }
+        function power() {
+          const ft = frightTime(level);
+          chain = 0;
+          SFX.berry();
+          parts.push({ ring: 1, x: P.x, y: P.y, r: 2, l: 0.4, c: '#ffd0a0' });
+          for (const g of G) {
+            if (g.state === 'roam') g.dir = (g.dir + 2) % 4;
+            if (ft > 0 && g.state !== 'eaten' && g.state !== 'enter') g.fright = true;
+          }
+          if (ft > 0) {
+            fright = ft;
+            frightLen = ft;
+          }
+        }
+        function collide() {
+          for (const g of G) {
+            if (g.state !== 'roam' || g.hideT > 0) continue;
+            if (Math.abs(g.x - P.x) >= 6 || Math.abs(g.y - P.y) >= 6) continue;
+            if (g.fright) {
+              const pts = 200 << chain;
+              chain = Math.min(chain + 1, 3);
+              g.fright = false;
+              g.state = 'eaten';
+              g.hideT = 0.6;
+              freeze = 0.6;
+              stats.spiders++;
+              addScore(pts);
+              pop(pts, g.x, g.y);
+              burst(g.x, g.y, ['#e8ecff', '#5a60d8', '#c8ff4a']);
+              SFX.eat();
+            } else {
+              killPlayer();
+              return;
+            }
+          }
+        }
 
-/* ---------- screen size and cabinet buttons ---------- */
-// The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
-const ctlLine=()=>fromVault&&(clock*.5|0)%2?(pad?'B: BACK TO VAULT':touch?'TAP VAULT TO GO BACK':'ESC: BACK TO VAULT'):(pad?'D-PAD OR STICK MOVES':touch?'SWIPE OR BUTTONS MOVE':'ARROWS OR WASD MOVE');
+        /* ---------- screen size and cabinet buttons ---------- */
+        // The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
+        const ctlLine = () =>
+          fromVault && ((clock * 0.5) | 0) % 2
+            ? pad
+              ? 'B: BACK TO VAULT'
+              : touch
+                ? 'TAP VAULT TO GO BACK'
+                : 'ESC: BACK TO VAULT'
+            : pad
+              ? 'D-PAD OR STICK MOVES'
+              : touch
+                ? 'SWIPE OR BUTTONS MOVE'
+                : 'ARROWS OR WASD MOVE';
 
-/* ---------- input ---------- */
-// Keyboard and touch fill KB, a controller fills PAD; K is their combination, rebuilt every frame. Game code reads only K and edge.
-// The glowbug keeps going in its direction until a wall; a held, tapped or swiped direction is taken at the next opening
-// (tapWant remembers a quick tap or swipe that came and went between two frames).
-const K={l:false,r:false,u:false,d:false,f:false},KB={...K},PAD={...K};let edge=false;
-const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'f',KeyZ:'f',KeyX:'f',Enter:'f'};
-const TAPD={u:0,l:1,d:2,r:3};
-addEventListener('keydown',ev=>{const k=KM[ev.code];if(k){ev.preventDefault();initAudio();if(k==='f'&&!KB.f)edge=true;KB[k]=true;if(k in TAPD)tapWant=TAPD[k]}
- if(ev.code==='KeyP'&&mode==='play')paused=!paused;if(ev.code==='KeyM')toggleMute();
- if(ev.code==='KeyF')toggleFS();if(ev.code==='Escape'){if(mode==='play')paused=true;else goVault()}});
-addEventListener('keyup',ev=>{const k=KM[ev.code];if(k)KB[k]=false});
-addEventListener('blur',()=>{if(VC.preview)return;for(const k in K)K[k]=KB[k]=PAD[k]=false;if(mode==='play')paused=true});
-function hold(id,k){const b=document.getElementById(id);if(!b)return;const off=()=>{KB[k]=false};
- b.addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();if(k==='f'&&!KB.f)edge=true;KB[k]=true;if(k in TAPD)tapWant=TAPD[k];if(mode!=='play')edge=true;try{b.setPointerCapture(ev.pointerId)}catch(e){}});
- ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,off));b.addEventListener('contextmenu',ev=>ev.preventDefault())}
-hold('bl','l');hold('br','r');hold('bu','u');hold('bd','d');
-// Swipe on the screen to steer (phones); a tap starts the game or resumes.
-let sw=null;
-cv.addEventListener('pointerdown',ev=>{initAudio();sw={x:ev.clientX,y:ev.clientY};if(paused)paused=false;else if(mode!=='play')edge=true});
-cv.addEventListener('pointermove',ev=>{if(!sw)return;const dx=ev.clientX-sw.x,dy=ev.clientY-sw.y;if(Math.max(Math.abs(dx),Math.abs(dy))<14)return;
- tapWant=Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2);sw={x:ev.clientX,y:ev.clientY}});
-['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,()=>{sw=null}));
+        /* ---------- input ---------- */
+        // Keyboard and touch fill KB, a controller fills PAD; K is their combination, rebuilt every frame. Game code reads only K and edge.
+        // The glowbug keeps going in its direction until a wall; a held, tapped or swiped direction is taken at the next opening
+        // (tapWant remembers a quick tap or swipe that came and went between two frames).
+        const K = { l: false, r: false, u: false, d: false, f: false },
+          KB = { ...K },
+          PAD = { ...K };
+        let edge = false;
+        const KM = {
+          ArrowLeft: 'l',
+          KeyA: 'l',
+          ArrowRight: 'r',
+          KeyD: 'r',
+          ArrowUp: 'u',
+          KeyW: 'u',
+          ArrowDown: 'd',
+          KeyS: 'd',
+          Space: 'f',
+          KeyZ: 'f',
+          KeyX: 'f',
+          Enter: 'f'
+        };
+        const TAPD = { u: 0, l: 1, d: 2, r: 3 };
+        addEventListener('keydown', ev => {
+          const k = KM[ev.code];
+          if (k) {
+            ev.preventDefault();
+            initAudio();
+            if (k === 'f' && !KB.f) edge = true;
+            KB[k] = true;
+            if (k in TAPD) tapWant = TAPD[k];
+          }
+          if (ev.code === 'KeyP' && mode === 'play') paused = !paused;
+          if (ev.code === 'KeyM') toggleMute();
+          if (ev.code === 'KeyF') toggleFS();
+          if (ev.code === 'Escape') {
+            if (mode === 'play') paused = true;
+            else goVault();
+          }
+        });
+        addEventListener('keyup', ev => {
+          const k = KM[ev.code];
+          if (k) KB[k] = false;
+        });
+        addEventListener('blur', () => {
+          if (VC.preview) return;
+          for (const k in K) K[k] = KB[k] = PAD[k] = false;
+          if (mode === 'play') paused = true;
+        });
+        function hold(id, k) {
+          const b = document.getElementById(id);
+          if (!b) return;
+          const off = () => {
+            KB[k] = false;
+          };
+          b.addEventListener('pointerdown', ev => {
+            ev.preventDefault();
+            initAudio();
+            if (k === 'f' && !KB.f) edge = true;
+            KB[k] = true;
+            if (k in TAPD) tapWant = TAPD[k];
+            if (mode !== 'play') edge = true;
+            try {
+              b.setPointerCapture(ev.pointerId);
+            } catch (e) {}
+          });
+          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n =>
+            b.addEventListener(n, off)
+          );
+          b.addEventListener('contextmenu', ev => ev.preventDefault());
+        }
+        hold('bl', 'l');
+        hold('br', 'r');
+        hold('bu', 'u');
+        hold('bd', 'd');
+        // Swipe on the screen to steer (phones); a tap starts the game or resumes.
+        let sw = null;
+        cv.addEventListener('pointerdown', ev => {
+          initAudio();
+          sw = { x: ev.clientX, y: ev.clientY };
+          if (paused) paused = false;
+          else if (mode !== 'play') edge = true;
+        });
+        cv.addEventListener('pointermove', ev => {
+          if (!sw) return;
+          const dx = ev.clientX - sw.x,
+            dy = ev.clientY - sw.y;
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < 14) return;
+          tapWant = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : dy < 0 ? 0 : 2;
+          sw = { x: ev.clientX, y: ev.clientY };
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(n =>
+          cv.addEventListener(n, () => {
+            sw = null;
+          })
+        );
 
-/* ---------- controllers (Gamepad API, through the vault core) ---------- */
-/* VC.poll() reads every controller (standard layout); a 1-player game combines them. D-pad or left stick moves,
+        /* ---------- controllers (Gamepad API, through the vault core) ---------- */
+        /* VC.poll() reads every controller (standard layout); a 1-player game combines them. D-pad or left stick moves,
    A, X, Y, R1 or R2 is the action (B too during play), B goes back to the vault on menus, Start pauses, Select mutes. */
-let pad=null;const padWas={};
-function pollPad(){
- VC.poll();pad=VC.pad;const A=VC.anyPad(),back=mode!=='play'&&fromVault,was=(n,on)=>{const w=padWas[n];padWas[n]=on;return on&&!w};
- PAD.l=A.l;PAD.r=A.r;PAD.u=A.u;PAD.d=A.d;PAD.f=!!(A.held.fire||(A.held.back&&!back));
- if(A.hit.back&&back)goVault();
- for(const k of ['l','r','u','d'])was(k,PAD[k]);
- if(was('f',PAD.f)){if(paused)paused=false;else edge=true}
- if(A.hit.start){if(mode==='play')paused=!paused;else edge=true}
-}
-const rumble=(ms,s)=>VC.rumble(null,ms,s);
+        let pad = null;
+        const padWas = {};
+        function pollPad() {
+          VC.poll();
+          pad = VC.pad;
+          const A = VC.anyPad(),
+            back = mode !== 'play' && fromVault,
+            was = (n, on) => {
+              const w = padWas[n];
+              padWas[n] = on;
+              return on && !w;
+            };
+          PAD.l = A.l;
+          PAD.r = A.r;
+          PAD.u = A.u;
+          PAD.d = A.d;
+          PAD.f = !!(A.held.fire || (A.held.back && !back));
+          if (A.hit.back && back) goVault();
+          for (const k of ['l', 'r', 'u', 'd']) was(k, PAD[k]);
+          if (was('f', PAD.f)) {
+            if (paused) paused = false;
+            else edge = true;
+          }
+          if (A.hit.start) {
+            if (mode === 'play') paused = !paused;
+            else edge = true;
+          }
+        }
+        const rumble = (ms, s) => VC.rumble(null, ms, s);
 
-/* ---------- update ---------- */
-function ambience(dt){
- ambT-=dt;if(ambT>0)return;
- const left=dotsTotal?1-dotsLeft/dotsTotal:0;
- if(G.some(g=>g.state==='eaten'||g.state==='enter')){SFX.home();ambT=.09}
- else if(fright>0){SFX.woozy();ambT=.2}
- else{SFX.beat(150+170*left);ambT=.42-.14*left}
-}
-function play(dt){ // one fixed tick while act==='go'
- if(freeze>0){freeze-=dt;for(const g of G)if(g.hideT>0)g.hideT-=dt;return}
- if(fright>0){fright-=dt;if(fright<=0){fright=0;for(const g of G)g.fright=false}}
- else{phaseT+=dt;const ph=phases(level);if(phaseT>=ph[phaseI]){phaseT=0;phaseI++;for(const g of G)if(g.state==='roam')g.dir=(g.dir+2)%4}}
- releaseCheck(dt);
- playerStep(dt);if(act!=='go')return;
- collide();if(act!=='go')return;
- for(const g of G)ghostStep(g,dt);
- collide();
- if(treat){treat.t-=dt;if(treat.t<=0)treat=null;else if(Math.abs(P.x-112)<6&&Math.abs(P.y-cyOf(17))<5){const t=TREATS[treat.k];addScore(t.p);stats.treats++;pop(t.p,112,cyOf(17));burst(112,cyOf(17),['#ffe27a','#fff','#c8ff4a']);SFX.treat();treat=null}}
- ambience(dt);
-}
-function world(dt){
- for(const p of parts){p.l-=dt;if(p.ring)p.r+=dt*60;else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96}}
- parts=parts.filter(p=>p.l>0);for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1.2);
- if(mode!=='play')return;
- actT+=dt;
- if(act==='ready'){if(actT>=actLen){act='go';actT=0;ambT=0}}
- else if(act==='go')play(dt);
- else if(act==='dead'){P.t+=dt;if(P.t<.05)burst(P.x,P.y,['#c8ff4a','#f7ffc0','#9fd4ff'],24,60);
-  if(actT>2.4){if(lives>0){lives--;resetActors();useGlobal=true;globalDots=0;act='ready';actT=0;actLen=2}else gameOver()}}
- else if(act==='clear'){if(actT>2.6){if(INTER.includes(level)){act='inter';actT=0}else nextLevel()}}
- else if(act==='inter'){const t=actT;if(Math.abs(t-3.2)<dt/2)SFX.flare();if(Math.abs(t-4.9)<dt/2)SFX.boing();if(t>8)nextLevel()}
-}
-function update(dt){
- clock+=dt;modeT+=dt;
- if(mode==='title'){if(edge)newGame();return}
- if(mode==='results'){if((edge&&modeT>1)||modeT>12){mode='title';modeT=0}return}
- if(paused)return;
- acc+=dt;while(acc>=TICK){acc-=TICK;world(TICK)}
- if(mode==='over'&&modeT>3.5){mode='results';modeT=0}
-}
+        /* ---------- update ---------- */
+        function ambience(dt) {
+          ambT -= dt;
+          if (ambT > 0) return;
+          const left = dotsTotal ? 1 - dotsLeft / dotsTotal : 0;
+          if (G.some(g => g.state === 'eaten' || g.state === 'enter')) {
+            SFX.home();
+            ambT = 0.09;
+          } else if (fright > 0) {
+            SFX.woozy();
+            ambT = 0.2;
+          } else {
+            SFX.beat(150 + 170 * left);
+            ambT = 0.42 - 0.14 * left;
+          }
+        }
+        function play(dt) {
+          // one fixed tick while act==='go'
+          if (freeze > 0) {
+            freeze -= dt;
+            for (const g of G) if (g.hideT > 0) g.hideT -= dt;
+            return;
+          }
+          if (fright > 0) {
+            fright -= dt;
+            if (fright <= 0) {
+              fright = 0;
+              for (const g of G) g.fright = false;
+            }
+          } else {
+            phaseT += dt;
+            const ph = phases(level);
+            if (phaseT >= ph[phaseI]) {
+              phaseT = 0;
+              phaseI++;
+              for (const g of G) if (g.state === 'roam') g.dir = (g.dir + 2) % 4;
+            }
+          }
+          releaseCheck(dt);
+          playerStep(dt);
+          if (act !== 'go') return;
+          collide();
+          if (act !== 'go') return;
+          for (const g of G) ghostStep(g, dt);
+          collide();
+          if (treat) {
+            treat.t -= dt;
+            if (treat.t <= 0) treat = null;
+            else if (Math.abs(P.x - 112) < 6 && Math.abs(P.y - cyOf(17)) < 5) {
+              const t = TREATS[treat.k];
+              addScore(t.p);
+              stats.treats++;
+              pop(t.p, 112, cyOf(17));
+              burst(112, cyOf(17), ['#ffe27a', '#fff', '#c8ff4a']);
+              SFX.treat();
+              treat = null;
+            }
+          }
+          ambience(dt);
+        }
+        function world(dt) {
+          for (const p of parts) {
+            p.l -= dt;
+            if (p.ring) p.r += dt * 60;
+            else {
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.vx *= 0.96;
+              p.vy *= 0.96;
+            }
+          }
+          parts = parts.filter(p => p.l > 0);
+          for (const p of pops) p.t += dt;
+          pops = pops.filter(p => p.t < 1.2);
+          if (mode !== 'play') return;
+          actT += dt;
+          if (act === 'ready') {
+            if (actT >= actLen) {
+              act = 'go';
+              actT = 0;
+              ambT = 0;
+            }
+          } else if (act === 'go') play(dt);
+          else if (act === 'dead') {
+            P.t += dt;
+            if (P.t < 0.05) burst(P.x, P.y, ['#c8ff4a', '#f7ffc0', '#9fd4ff'], 24, 60);
+            if (actT > 2.4) {
+              if (lives > 0) {
+                lives--;
+                resetActors();
+                useGlobal = true;
+                globalDots = 0;
+                act = 'ready';
+                actT = 0;
+                actLen = 2;
+              } else gameOver();
+            }
+          } else if (act === 'clear') {
+            if (actT > 2.6) {
+              if (INTER.includes(level)) {
+                act = 'inter';
+                actT = 0;
+              } else nextLevel();
+            }
+          } else if (act === 'inter') {
+            const t = actT;
+            if (Math.abs(t - 3.2) < dt / 2) SFX.flare();
+            if (Math.abs(t - 4.9) < dt / 2) SFX.boing();
+            if (t > 8) nextLevel();
+          }
+        }
+        function update(dt) {
+          clock += dt;
+          modeT += dt;
+          if (mode === 'title') {
+            if (edge) newGame();
+            return;
+          }
+          if (mode === 'results') {
+            if ((edge && modeT > 1) || modeT > 12) {
+              mode = 'title';
+              modeT = 0;
+            }
+            return;
+          }
+          if (paused) return;
+          acc += dt;
+          while (acc >= TICK) {
+            acc -= TICK;
+            world(TICK);
+          }
+          if (mode === 'over' && modeT > 3.5) {
+            mode = 'results';
+            modeT = 0;
+          }
+        }
 
-/* ---------- drawing ---------- */
-function bugAt(x,y,dir,fr,alpha=1){
- ctx.globalAlpha=alpha*(.16+.05*Math.sin(clock*9));ctx.fillStyle='#d8ff5a';ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();
- ctx.globalAlpha=alpha;spr(SPR.bug[fr],x,y,ROT[dir]);ctx.globalAlpha=1;
-}
-function spiderAt(g){
- const fr=(g.anim*8|0)&1;
- if(g.state==='eaten'||g.state==='enter'){spr(SPR.web,g.x,g.y,(g.anim*10)%(Math.PI*2));return}
- if(g.fright){const flash=fright<2&&(fright*5|0)%2===0;spr((flash?SPR.daz2:SPR.daz)[fr],g.x,g.y);
-  ctx.fillStyle=flash?'#c8304a':'#ffe9a0';ctx.fillRect(g.x-3,g.y-2,1,1);ctx.fillRect(g.x+2,g.y-2,1,1);for(let i=-3;i<=3;i+=2)ctx.fillRect(g.x+i,g.y+2+((i+3)/2&1),1,1);return}
- spr(SPR.spider[g.i][fr],g.x,g.y);
- const ex=DX[g.dir],ey=DY[g.dir];
- for(const o of[-3,1]){ctx.fillStyle='#fff';ctx.fillRect(g.x+o,g.y-3,2,2);ctx.fillStyle='#120c2c';ctx.fillRect(g.x+o+(ex>0?1:ex<0?0:(o<0?1:0)),g.y-3+(ey>0?1:0),1,1)}
- if(g.i===3){ctx.fillStyle='#8a6236';ctx.fillRect(g.x-3,g.y-4,2,1);ctx.fillRect(g.x+1,g.y-4,2,1)} // Mope's sleepy lids
-}
-function hud(){
- if((clock*2|0)%2===0||mode!=='play')txt('1UP',24,1,'#e6ff6a');txt(String(score).padStart(2,'0'),64,10,'#fff','right'); // right-aligned: it grows to the left, never into the high score
- txt('HIGH SCORE',W/2,1,'#e6ff6a','center');txt(String(hi),W/2,10,'#fff','center');
- if(mode==='title'||mode==='results')return;
- for(let i=0;i<Math.min(lives,6);i++)spr(SPR.bug[0],12+i*14,H-8,ROT[1]);
- for(let l=Math.max(1,level-6),i=0;l<=level;l++,i++)spr(SPR.treat[treatFor(l)],W-10-(level-l)*13,H-8);
-}
-function title(){
- txt('GLOWBUG',W/2+1,31,'#3a1f6e','center',F16);txt('GLOWBUG',W/2,30,'#e6ff6a','center',F16);
- txt('A NIGHT GARDEN CHASE',W/2,52,'#9fd4ff','center');
- bugAt(W/2+Math.sin(clock*1.3)*70,72,Math.cos(clock*1.3)>0?3:1,(clock*8|0)&1);
- txt('THE SPIDERS',W/2,88,'#ffe9a0','center');
- CAST.forEach((c,i)=>{const y=104+i*17;spr(SPR.spider[i][(clock*4|0)&1],34,y+3);txt(c.name,50,y,c.col.b);txt(c.nick,W-18,y,'#8fa89a','right')});
- ctx.fillStyle='#ffe9a0';ctx.fillRect(43,177,2,2);txt('10',52,174,'#fff');
- if((clock*4|0)%2===0)spr(SPR.berry,120,178);txt('50',130,174,'#fff');
- spr(SPR.daz[(clock*4|0)&1],34,196);txt('200 400 800 1600',50,193,'#9fa4ff');
- txt('EAT EVERY GLOW SEED.',W/2,212,'#c8ff4a','center');txt('SUNBERRIES DAZZLE SPIDERS!',W/2,222,'#ff9a5a','center');
- if((clock*1.6|0)%2===0)txt(pad?'PRESS START':'PRESS SPACE OR TAP',W/2,240,'#e6ff6a','center');
- txt('EXTRA BUG AT 10000',W/2,256,'#57d173','center');
- txt(ctlLine(),W/2,H-16,'#b9c7ee','center');
-}
-function results(){
- txt('RESULTS',W/2,70,'#e6ff6a','center');
- [['GLOW SEEDS',stats.seeds],['SPIDERS EATEN',stats.spiders],['TREATS',stats.treats],['FINAL SCORE',score],['LEVEL REACHED',level]].forEach(([a,b],i)=>{txt(a,20,104+i*20,'#eafff0');txt(String(b),W-20,104+i*20,'#ffe9a0','right')});
- if(modeT>1&&(clock*1.6|0)%2===0)txt(pad?'PRESS START':'PRESS SPACE OR TAP',W/2,H-54,'#e6ff6a','center');
-}
-function interlude(t){
- // An original skit: Snapper chases the glowbug, the glowbug flares, Snapper flees and ends up hanging in its own web.
- const y=150;ctx.fillStyle='#14401f';ctx.fillRect(0,y+12,W,4);ctx.fillStyle='#57d173';ctx.fillRect(0,y+12,W,1);
- ctx.fillStyle='#fff8d0';ctx.beginPath();ctx.arc(176,70,14,0,7);ctx.fill();ctx.fillStyle='#000';ctx.beginPath();ctx.arc(170,66,13,0,7);ctx.fill();
- const sn={i:0,x:0,y,dir:1,state:'roam',fright:false,anim:t};
- if(t<3.2){const bx=240-t*50;bugAt(bx,y,1,(t*8|0)&1);sn.x=bx+42;spiderAt(sn)}
- else if(t<4.6){const k=t-3.2,bx=80;
-  ctx.globalAlpha=Math.max(0,.5-k*.3);ctx.fillStyle='#f7ffc0';ctx.beginPath();ctx.arc(bx,y,8+k*40,0,7);ctx.fill();ctx.globalAlpha=1;
-  bugAt(bx,y,3,(t*8|0)&1);sn.x=122+k*90;sn.fright=true;sn.dir=3;spiderAt(sn)}
- else{const k=t-4.6,bx=80+Math.max(0,k-1.6)*60;bugAt(bx,y,3,(t*8|0)&1);
-  const dy=Math.min(110,k*160),sy=20+dy+Math.sin(k*9)*Math.max(0,3-k)*2;
-  ctx.fillStyle='#e9e4ff';ctx.fillRect(160,0,1,sy-4);
-  ctx.strokeStyle='#e9e4ff';ctx.globalAlpha=.6;ctx.beginPath();ctx.moveTo(152,sy-6);ctx.lineTo(168,sy+6);ctx.moveTo(168,sy-6);ctx.lineTo(152,sy+6);ctx.moveTo(150,sy);ctx.lineTo(170,sy);ctx.stroke();ctx.globalAlpha=1;
-  spr(SPR.spider[0][(t*6|0)&1],160,sy,Math.PI);
-  if(k>1)txt('ALL TANGLED UP!',W/2,200,'#ff4f6d','center')}
- txt('INTERLUDE',W/2,40,'#9fd4ff','center');
-}
-function draw(){
- ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
- scene();
- if(VC.padMsg>0)txt(VC.padMsgTxt,W/2,H-30,'#57d173','center');
-}
-function scene(){
- for(const s of stars)if(Math.sin(clock*2+s.ph)>.2){ctx.fillStyle=s.c;ctx.fillRect(s.x|0,s.y|0,1,1)}
- if(mode==='title'){title();hud();return}
- if(mode==='results'){results();hud();return}
- if(act==='inter'){ctx.fillStyle='#03060a';ctx.fillRect(0,OY,W,MH*TS);interlude(actT);hud();return}
- const flash=act==='clear'&&actT>.8&&((actT-.8)*5|0)%2===0;
- ctx.drawImage(MAZE_IMGS[mazeI][flash?1:0],0,OY);
- for(let r=0;r<MH;r++)for(let c=0;c<MW;c++){const d=dots[r*MW+c];if(!d)continue;const x=cxOf(c),y=cyOf(r);
-  if(d===1){ctx.fillStyle='#ffe9a0';ctx.fillRect(x-1,y-1,2,2)}else if(act!=='go'||(clock*4|0)%2===0)spr(SPR.berry,x,y)}
- if(treat)spr(SPR.treat[treat.k],112,cyOf(17));
- const showG=act==='ready'||act==='go'||(act==='dead'&&P.t<.6);
- if(showG)for(const g of G)if(g.hideT<=0)spiderAt(g);
- if(P.state==='alive'){if(!(act==='clear'&&actT>.8))bugAt(P.x,P.y,P.dir,P.moving?(P.anim*12|0)&1:0)}
- else if(P.t<1.8)bugAt(P.x,P.y,P.dir,(P.t*20|0)&1,Math.max(0,1-P.t/1.8));
- for(const p of parts){ctx.globalAlpha=Math.min(1,p.l*3);if(p.ring){ctx.strokeStyle=p.c;ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke()}else{ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)}}ctx.globalAlpha=1;
- for(const p of pops)txt(p.s,p.x,p.y-6-p.t*8,'#9fd4ff','center');
- if(act==='ready')txt('GET SET!',W/2,cyOf(17)-3,'#e6ff6a','center');
- if(mode==='over')txt('GAME OVER',W/2,cyOf(17)-3,'#ff4f6d','center');
- if(paused){ctx.fillStyle='#000a';ctx.fillRect(0,0,W,H);txt('PAUSED',W/2,H/2-10,'#e6ff6a','center');txt('P OR TAP TO RESUME',W/2,H/2+10,'#eafff0','center')}
- hud();
-}
+        /* ---------- drawing ---------- */
+        function bugAt(x, y, dir, fr, alpha = 1) {
+          ctx.globalAlpha = alpha * (0.16 + 0.05 * Math.sin(clock * 9));
+          ctx.fillStyle = '#d8ff5a';
+          ctx.beginPath();
+          ctx.arc(x, y, 10, 0, 7);
+          ctx.fill();
+          ctx.globalAlpha = alpha;
+          spr(SPR.bug[fr], x, y, ROT[dir]);
+          ctx.globalAlpha = 1;
+        }
+        function spiderAt(g) {
+          const fr = ((g.anim * 8) | 0) & 1;
+          if (g.state === 'eaten' || g.state === 'enter') {
+            spr(SPR.web, g.x, g.y, (g.anim * 10) % (Math.PI * 2));
+            return;
+          }
+          if (g.fright) {
+            const flash = fright < 2 && ((fright * 5) | 0) % 2 === 0;
+            spr((flash ? SPR.daz2 : SPR.daz)[fr], g.x, g.y);
+            ctx.fillStyle = flash ? '#c8304a' : '#ffe9a0';
+            ctx.fillRect(g.x - 3, g.y - 2, 1, 1);
+            ctx.fillRect(g.x + 2, g.y - 2, 1, 1);
+            for (let i = -3; i <= 3; i += 2)
+              ctx.fillRect(g.x + i, g.y + 2 + (((i + 3) / 2) & 1), 1, 1);
+            return;
+          }
+          spr(SPR.spider[g.i][fr], g.x, g.y);
+          const ex = DX[g.dir],
+            ey = DY[g.dir];
+          for (const o of [-3, 1]) {
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(g.x + o, g.y - 3, 2, 2);
+            ctx.fillStyle = '#120c2c';
+            ctx.fillRect(
+              g.x + o + (ex > 0 ? 1 : ex < 0 ? 0 : o < 0 ? 1 : 0),
+              g.y - 3 + (ey > 0 ? 1 : 0),
+              1,
+              1
+            );
+          }
+          if (g.i === 3) {
+            ctx.fillStyle = '#8a6236';
+            ctx.fillRect(g.x - 3, g.y - 4, 2, 1);
+            ctx.fillRect(g.x + 1, g.y - 4, 2, 1);
+          } // Mope's sleepy lids
+        }
+        function hud() {
+          if (((clock * 2) | 0) % 2 === 0 || mode !== 'play') txt('1UP', 24, 1, '#e6ff6a');
+          txt(String(score).padStart(2, '0'), 64, 10, '#fff', 'right'); // right-aligned: it grows to the left, never into the high score
+          txt('HIGH SCORE', W / 2, 1, '#e6ff6a', 'center');
+          txt(String(hi), W / 2, 10, '#fff', 'center');
+          if (mode === 'title' || mode === 'results') return;
+          for (let i = 0; i < Math.min(lives, 6); i++) spr(SPR.bug[0], 12 + i * 14, H - 8, ROT[1]);
+          for (let l = Math.max(1, level - 6), i = 0; l <= level; l++, i++)
+            spr(SPR.treat[treatFor(l)], W - 10 - (level - l) * 13, H - 8);
+        }
+        function title() {
+          txt('GLOWBUG', W / 2 + 1, 31, '#3a1f6e', 'center', F16);
+          txt('GLOWBUG', W / 2, 30, '#e6ff6a', 'center', F16);
+          txt('A NIGHT GARDEN CHASE', W / 2, 52, '#9fd4ff', 'center');
+          bugAt(
+            W / 2 + Math.sin(clock * 1.3) * 70,
+            72,
+            Math.cos(clock * 1.3) > 0 ? 3 : 1,
+            ((clock * 8) | 0) & 1
+          );
+          txt('THE SPIDERS', W / 2, 88, '#ffe9a0', 'center');
+          CAST.forEach((c, i) => {
+            const y = 104 + i * 17;
+            spr(SPR.spider[i][((clock * 4) | 0) & 1], 34, y + 3);
+            txt(c.name, 50, y, c.col.b);
+            txt(c.nick, W - 18, y, '#8fa89a', 'right');
+          });
+          ctx.fillStyle = '#ffe9a0';
+          ctx.fillRect(43, 177, 2, 2);
+          txt('10', 52, 174, '#fff');
+          if (((clock * 4) | 0) % 2 === 0) spr(SPR.berry, 120, 178);
+          txt('50', 130, 174, '#fff');
+          spr(SPR.daz[((clock * 4) | 0) & 1], 34, 196);
+          txt('200 400 800 1600', 50, 193, '#9fa4ff');
+          txt('EAT EVERY GLOW SEED.', W / 2, 212, '#c8ff4a', 'center');
+          txt('SUNBERRIES DAZZLE SPIDERS!', W / 2, 222, '#ff9a5a', 'center');
+          if (((clock * 1.6) | 0) % 2 === 0)
+            txt(pad ? 'PRESS START' : 'PRESS SPACE OR TAP', W / 2, 240, '#e6ff6a', 'center');
+          txt('EXTRA BUG AT 10000', W / 2, 256, '#57d173', 'center');
+          txt(ctlLine(), W / 2, H - 16, '#b9c7ee', 'center');
+        }
+        function results() {
+          txt('RESULTS', W / 2, 70, '#e6ff6a', 'center');
+          [
+            ['GLOW SEEDS', stats.seeds],
+            ['SPIDERS EATEN', stats.spiders],
+            ['TREATS', stats.treats],
+            ['FINAL SCORE', score],
+            ['LEVEL REACHED', level]
+          ].forEach(([a, b], i) => {
+            txt(a, 20, 104 + i * 20, '#eafff0');
+            txt(String(b), W - 20, 104 + i * 20, '#ffe9a0', 'right');
+          });
+          if (modeT > 1 && ((clock * 1.6) | 0) % 2 === 0)
+            txt(pad ? 'PRESS START' : 'PRESS SPACE OR TAP', W / 2, H - 54, '#e6ff6a', 'center');
+        }
+        function interlude(t) {
+          // An original skit: Snapper chases the glowbug, the glowbug flares, Snapper flees and ends up hanging in its own web.
+          const y = 150;
+          ctx.fillStyle = '#14401f';
+          ctx.fillRect(0, y + 12, W, 4);
+          ctx.fillStyle = '#57d173';
+          ctx.fillRect(0, y + 12, W, 1);
+          ctx.fillStyle = '#fff8d0';
+          ctx.beginPath();
+          ctx.arc(176, 70, 14, 0, 7);
+          ctx.fill();
+          ctx.fillStyle = '#000';
+          ctx.beginPath();
+          ctx.arc(170, 66, 13, 0, 7);
+          ctx.fill();
+          const sn = { i: 0, x: 0, y, dir: 1, state: 'roam', fright: false, anim: t };
+          if (t < 3.2) {
+            const bx = 240 - t * 50;
+            bugAt(bx, y, 1, ((t * 8) | 0) & 1);
+            sn.x = bx + 42;
+            spiderAt(sn);
+          } else if (t < 4.6) {
+            const k = t - 3.2,
+              bx = 80;
+            ctx.globalAlpha = Math.max(0, 0.5 - k * 0.3);
+            ctx.fillStyle = '#f7ffc0';
+            ctx.beginPath();
+            ctx.arc(bx, y, 8 + k * 40, 0, 7);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            bugAt(bx, y, 3, ((t * 8) | 0) & 1);
+            sn.x = 122 + k * 90;
+            sn.fright = true;
+            sn.dir = 3;
+            spiderAt(sn);
+          } else {
+            const k = t - 4.6,
+              bx = 80 + Math.max(0, k - 1.6) * 60;
+            bugAt(bx, y, 3, ((t * 8) | 0) & 1);
+            const dy = Math.min(110, k * 160),
+              sy = 20 + dy + Math.sin(k * 9) * Math.max(0, 3 - k) * 2;
+            ctx.fillStyle = '#e9e4ff';
+            ctx.fillRect(160, 0, 1, sy - 4);
+            ctx.strokeStyle = '#e9e4ff';
+            ctx.globalAlpha = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(152, sy - 6);
+            ctx.lineTo(168, sy + 6);
+            ctx.moveTo(168, sy - 6);
+            ctx.lineTo(152, sy + 6);
+            ctx.moveTo(150, sy);
+            ctx.lineTo(170, sy);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            spr(SPR.spider[0][((t * 6) | 0) & 1], 160, sy, Math.PI);
+            if (k > 1) txt('ALL TANGLED UP!', W / 2, 200, '#ff4f6d', 'center');
+          }
+          txt('INTERLUDE', W / 2, 40, '#9fd4ff', 'center');
+        }
+        function draw() {
+          ctx.setTransform(S, 0, 0, S, 0, 0);
+          ctx.imageSmoothingEnabled = false;
+          ctx.fillStyle = '#000';
+          ctx.fillRect(0, 0, W, H);
+          scene();
+          if (VC.padMsg > 0) txt(VC.padMsgTxt, W / 2, H - 30, '#57d173', 'center');
+        }
+        function scene() {
+          for (const s of stars)
+            if (Math.sin(clock * 2 + s.ph) > 0.2) {
+              ctx.fillStyle = s.c;
+              ctx.fillRect(s.x | 0, s.y | 0, 1, 1);
+            }
+          if (mode === 'title') {
+            title();
+            hud();
+            return;
+          }
+          if (mode === 'results') {
+            results();
+            hud();
+            return;
+          }
+          if (act === 'inter') {
+            ctx.fillStyle = '#03060a';
+            ctx.fillRect(0, OY, W, MH * TS);
+            interlude(actT);
+            hud();
+            return;
+          }
+          const flash = act === 'clear' && actT > 0.8 && (((actT - 0.8) * 5) | 0) % 2 === 0;
+          ctx.drawImage(MAZE_IMGS[mazeI][flash ? 1 : 0], 0, OY);
+          for (let r = 0; r < MH; r++)
+            for (let c = 0; c < MW; c++) {
+              const d = dots[r * MW + c];
+              if (!d) continue;
+              const x = cxOf(c),
+                y = cyOf(r);
+              if (d === 1) {
+                ctx.fillStyle = '#ffe9a0';
+                ctx.fillRect(x - 1, y - 1, 2, 2);
+              } else if (act !== 'go' || ((clock * 4) | 0) % 2 === 0) spr(SPR.berry, x, y);
+            }
+          if (treat) spr(SPR.treat[treat.k], 112, cyOf(17));
+          const showG = act === 'ready' || act === 'go' || (act === 'dead' && P.t < 0.6);
+          if (showG) for (const g of G) if (g.hideT <= 0) spiderAt(g);
+          if (P.state === 'alive') {
+            if (!(act === 'clear' && actT > 0.8))
+              bugAt(P.x, P.y, P.dir, P.moving ? ((P.anim * 12) | 0) & 1 : 0);
+          } else if (P.t < 1.8)
+            bugAt(P.x, P.y, P.dir, ((P.t * 20) | 0) & 1, Math.max(0, 1 - P.t / 1.8));
+          for (const p of parts) {
+            ctx.globalAlpha = Math.min(1, p.l * 3);
+            if (p.ring) {
+              ctx.strokeStyle = p.c;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, 7);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = p.c;
+              ctx.fillRect(p.x, p.y, p.s, p.s);
+            }
+          }
+          ctx.globalAlpha = 1;
+          for (const p of pops) txt(p.s, p.x, p.y - 6 - p.t * 8, '#9fd4ff', 'center');
+          if (act === 'ready') txt('GET SET!', W / 2, cyOf(17) - 3, '#e6ff6a', 'center');
+          if (mode === 'over') txt('GAME OVER', W / 2, cyOf(17) - 3, '#ff4f6d', 'center');
+          if (paused) {
+            ctx.fillStyle = '#000a';
+            ctx.fillRect(0, 0, W, H);
+            txt('PAUSED', W / 2, H / 2 - 10, '#e6ff6a', 'center');
+            txt('P OR TAP TO RESUME', W / 2, H / 2 + 10, '#eafff0', 'center');
+          }
+          hud();
+        }
 
-/* ---------- test hook ---------- */
-/* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser. */
-if(globalThis.__TEST__)globalThis.__TEST__.api={vc:VC,
- get s(){return{fromVault,mode,modeT,level,stage:level,act,actT,score,lives,paused,muted:VC.muted,padMsg:VC.padMsg,P,G,dotsLeft,dotsTotal,dotsEaten,fright,phaseI,phaseT,treat,bonusGiven,stats,freeze,chain,useGlobal,input:{...K}}},
- set(k,v){if(k==='lives')lives=v;else if(k==='score')score=v;else if(k==='phaseI'){phaseI=v;phaseT=0}else if(k==='dotsEaten')dotsEaten=v},
- newGame,nextLevel,killPlayer,goVault,addScore,power,target,ghostSpeed,eatAt,
- get maze(){return MAZE},MAZES,mazeFor,get mazeI(){return mazeI},open,tx,ty,cxOf,cyOf,consts:{W,H,OY,TS,MW,MH,TUN},
- dot:(c,r)=>dots[r*MW+c],
- clearDotsExcept(keep){let n=0;for(let i=0;i<dots.length;i++)if(dots[i]){if(n<keep){n++;continue}dots[i]=0;dotsLeft--;dotsEaten++}},
- placePlayer(c,r,dir){Object.assign(P,{x:cxOf(c),y:cyOf(r),dir,want:dir,moving:true})},
- placeGhost(i,c,r,dir,state='roam'){Object.assign(G[i],{x:cxOf(c),y:cyOf(r),dir,state,hideT:0})},
- skipReady(){if(act==='ready'){act='go';actT=0}}
-};
+        /* ---------- test hook ---------- */
+        /* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser. */
+        if (globalThis.__TEST__)
+          globalThis.__TEST__.api = {
+            vc: VC,
+            get s() {
+              return {
+                fromVault,
+                mode,
+                modeT,
+                level,
+                stage: level,
+                act,
+                actT,
+                score,
+                lives,
+                paused,
+                muted: VC.muted,
+                padMsg: VC.padMsg,
+                P,
+                G,
+                dotsLeft,
+                dotsTotal,
+                dotsEaten,
+                fright,
+                phaseI,
+                phaseT,
+                treat,
+                bonusGiven,
+                stats,
+                freeze,
+                chain,
+                useGlobal,
+                input: { ...K }
+              };
+            },
+            set(k, v) {
+              if (k === 'lives') lives = v;
+              else if (k === 'score') score = v;
+              else if (k === 'phaseI') {
+                phaseI = v;
+                phaseT = 0;
+              } else if (k === 'dotsEaten') dotsEaten = v;
+            },
+            newGame,
+            nextLevel,
+            killPlayer,
+            goVault,
+            addScore,
+            power,
+            target,
+            ghostSpeed,
+            eatAt,
+            get maze() {
+              return MAZE;
+            },
+            MAZES,
+            mazeFor,
+            get mazeI() {
+              return mazeI;
+            },
+            open,
+            tx,
+            ty,
+            cxOf,
+            cyOf,
+            consts: { W, H, OY, TS, MW, MH, TUN },
+            dot: (c, r) => dots[r * MW + c],
+            clearDotsExcept(keep) {
+              let n = 0;
+              for (let i = 0; i < dots.length; i++)
+                if (dots[i]) {
+                  if (n < keep) {
+                    n++;
+                    continue;
+                  }
+                  dots[i] = 0;
+                  dotsLeft--;
+                  dotsEaten++;
+                }
+            },
+            placePlayer(c, r, dir) {
+              Object.assign(P, { x: cxOf(c), y: cyOf(r), dir, want: dir, moving: true });
+            },
+            placeGhost(i, c, r, dir, state = 'roam') {
+              Object.assign(G[i], { x: cxOf(c), y: cyOf(r), dir, state, hideT: 0 });
+            },
+            skipReady() {
+              if (act === 'ready') {
+                act = 'go';
+                actT = 0;
+              }
+            }
+          };
 
-/* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
-// Breadth-first search through the maze to the nearest seed (or a dazzled spider), treating tiles near a
-// dangerous spider as blocked, and holds the direction of the first step. Menus are skipped after a moment.
-const DEMO_D=[[0,-1,'u'],[-1,0,'l'],[0,1,'d'],[1,0,'r']];
-function demo(){
- if(mode!=='play'){if(modeT>1.2)edge=true;return}
- if(act!=='go')return;
- const pc=tx(P.x),pr=ty(P.y);if(pc<0||pc>=MW)return;
- const danger=new Set(),prey=new Set();
- for(const g of G){if(g.state!=='roam')continue;const gc=tx(g.x),gr=ty(g.y);
-  if(g.fright&&fright>1.2){prey.add(gr*MW+((gc+MW)%MW));continue}if(g.fright)continue;
-  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(Math.abs(dx)+Math.abs(dy)<=2)danger.add((gr+dy)*MW+((gc+dx+MW)%MW))}
- const start=pr*MW+pc,from=new Map([[start,-1]]),q=[[pc,pr]];let goal=null;
- for(let h=0;h<q.length&&goal==null;h++){const [c,r]=q[h];
-  for(let d=0;d<4;d++){const nc=(c+DEMO_D[d][0]+MW)%MW,nr=r+DEMO_D[d][1],k=nr*MW+nc;
-   if(from.has(k)||!open(nc,nr)||danger.has(k))continue;from.set(k,h===0?d:from.get(r*MW+c));
-   if(dots[k]||prey.has(k)){goal=k;break}q.push([nc,nr])}}
- let d=goal!=null?from.get(goal):-1;
- if(d<0){let best=-1;for(let k=0;k<4;k++){const nc=pc+DEMO_D[k][0],nr=pr+DEMO_D[k][1];if(!open(nc,nr))continue;
-  const far=Math.min(...G.filter(g=>g.state==='roam'&&!g.fright).map(g=>Math.abs(tx(g.x)-nc)+Math.abs(ty(g.y)-nr)),99);if(far>best){best=far;d=k}}}
- for(let k=0;k<4;k++)PAD[DEMO_D[k][2]]=k===d;
-}
+        /* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
+        // Breadth-first search through the maze to the nearest seed (or a dazzled spider), treating tiles near a
+        // dangerous spider as blocked, and holds the direction of the first step. Menus are skipped after a moment.
+        const DEMO_D = [
+          [0, -1, 'u'],
+          [-1, 0, 'l'],
+          [0, 1, 'd'],
+          [1, 0, 'r']
+        ];
+        function demo() {
+          if (mode !== 'play') {
+            if (modeT > 1.2) edge = true;
+            return;
+          }
+          if (act !== 'go') return;
+          const pc = tx(P.x),
+            pr = ty(P.y);
+          if (pc < 0 || pc >= MW) return;
+          const danger = new Set(),
+            prey = new Set();
+          for (const g of G) {
+            if (g.state !== 'roam') continue;
+            const gc = tx(g.x),
+              gr = ty(g.y);
+            if (g.fright && fright > 1.2) {
+              prey.add(gr * MW + ((gc + MW) % MW));
+              continue;
+            }
+            if (g.fright) continue;
+            for (let dy = -2; dy <= 2; dy++)
+              for (let dx = -2; dx <= 2; dx++)
+                if (Math.abs(dx) + Math.abs(dy) <= 2)
+                  danger.add((gr + dy) * MW + ((gc + dx + MW) % MW));
+          }
+          const start = pr * MW + pc,
+            from = new Map([[start, -1]]),
+            q = [[pc, pr]];
+          let goal = null;
+          for (let h = 0; h < q.length && goal == null; h++) {
+            const [c, r] = q[h];
+            for (let d = 0; d < 4; d++) {
+              const nc = (c + DEMO_D[d][0] + MW) % MW,
+                nr = r + DEMO_D[d][1],
+                k = nr * MW + nc;
+              if (from.has(k) || !open(nc, nr) || danger.has(k)) continue;
+              from.set(k, h === 0 ? d : from.get(r * MW + c));
+              if (dots[k] || prey.has(k)) {
+                goal = k;
+                break;
+              }
+              q.push([nc, nr]);
+            }
+          }
+          let d = goal != null ? from.get(goal) : -1;
+          if (d < 0) {
+            let best = -1;
+            for (let k = 0; k < 4; k++) {
+              const nc = pc + DEMO_D[k][0],
+                nr = pr + DEMO_D[k][1];
+              if (!open(nc, nr)) continue;
+              const far = Math.min(
+                ...G.filter(g => g.state === 'roam' && !g.fright).map(
+                  g => Math.abs(tx(g.x) - nc) + Math.abs(ty(g.y) - nr)
+                ),
+                99
+              );
+              if (far > best) {
+                best = far;
+                d = k;
+              }
+            }
+          }
+          for (let k = 0; k < 4; k++) PAD[DEMO_D[k][2]] = k === d;
+        }
 
-function frame(now){const dt=VC.dt(now);pollPad();if(VC.preview)demo();for(const k in K)K[k]=KB[k]||PAD[k];update(dt);edge=false;draw();requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-if(document.fonts&&document.fonts.load)document.fonts.load(F8).catch(()=>{});
+        function frame(now) {
+          const dt = VC.dt(now);
+          pollPad();
+          if (VC.preview) demo();
+          for (const k in K) K[k] = KB[k] || PAD[k];
+          update(dt);
+          edge = false;
+          draw();
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+        if (document.fonts && document.fonts.load) document.fonts.load(F8).catch(() => {});
 
-/* ---------- offline install ---------- */
-VC.registerSW();
-}
-</script>
-</body>
+        /* ---------- offline install ---------- */
+        VC.registerSW();
+      }
+    </script>
+  </body>
 </html>

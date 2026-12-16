@@ -3,10 +3,11 @@
 An open-source (MIT) arcade of original browser games: a lobby (`index.html`), a controller test page (`controllers.html`) and one folder per game under `games/<slug>/`. [README.md](README.md) is the front page for players; [CONTRIBUTING.md](CONTRIBUTING.md) is the developer guide; [TESTING.md](TESTING.md) is the test log; [LATER.md](LATER.md) is the roadmap and the hands-on checklist.
 
 ## Ground rules
-- **Every page is one light, self-contained HTML file.** It has no build step and loads nothing from the internet: the font is built in, sounds are synthesized with Web Audio and sprites are drawn from text. It must work from a double-click (`file://`), any web host, or an install. The built-in font is **Vault Pixel**, a renamed subset of Press Start 2P; its license, `FONT-LICENSE.txt`, goes wherever the vault goes. Never embed a font under its reserved original name.
+- **Every page is one light, self-contained HTML file.** It plays as it is, with no build step, and loads nothing from the internet (the site's minified copy is only a smaller download of the same page): the font is built in, sounds are synthesized with Web Audio and sprites are drawn from text. It must work from a double-click (`file://`), any web host, or an install. The built-in font is **Vault Pixel**, a renamed subset of Press Start 2P; its license, `FONT-LICENSE.txt`, goes wherever the vault goes. Never embed a font under its reserved original name.
 - **Everything is original.** Games may play in a classic genre, but names, art, sound, music and wording are new, with no real brands, teams or players. **Never name the classic a game plays like, or its maker**, in the game, its README, `vault-games.js` or any doc meant for players: describe the genre instead (the sync warns if `like`/`likeYear` fields come back).
 - **Keyboard, controller and touch all work everywhere.** Touch buttons appear only on touch screens. Every game teaches its controls with the shared controls card (drawn by the vault core from the `controls` rows in its `vaultCore({...})` call: first visit, pause, H or the ? button). A new or changed control means updating those rows too.
 - **Shared settings live in one record**, `localStorage['retro-vault-settings']` (`muted`, `volume`, `music`, and `seen`: which games have shown their first-time controls card). Mute anywhere silences everything.
+- **Code is formatted by Prettier** (settings in `.prettierrc.json`, what it skips in `.prettierignore`): after editing, run `npm run format` (once per computer, `npm install` gets the pinned Prettier and esbuild). The GitHub check fails if anything isn't formatted. Readable code lives in the repository; the public site serves a minified copy that `npm run build` makes (`_site/`), so players still get small downloads.
 - **Build new games with the `arcade-game-builder` skill** (`.claude/skills/arcade-game-builder/`, the only copy). Follow its steps, including adding the game to the lobby (step 6b).
 
 ## Where things live
@@ -19,17 +20,22 @@ An open-source (MIT) arcade of original browser games: a lobby (`index.html`), a
 | One game | `games/<slug>/index.html` | bump `games/<slug>/sw.js` VERSION, `node tests/sim.js` in its folder, sync |
 | Tests / browser checks | `tools/harness.js`, `tools/browser-check.mjs` | sync with `--seed` |
 | Offline file list | nothing: the sync script writes `sw.js` FILES and VERSION | |
+| Formatting, the minified site | `.prettierrc.json`, `.prettierignore`, `tools/build-site.mjs`, `package.json` (pinned versions) | `npm run format`, `npm run build`, `browser-check.mjs all --root _site` |
 
 ## Commands (run from the vault folder)
 ```
 python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py .           # check + rewrite sw.js and the README games table
-python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test    # same, and run every game's test suite
+python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test    # same, and run the suites of games that changed since they last passed
+    --test-all  every game's suite     --test=<slug>,<slug>  just those games
     --core  copy tools/vault-core.js into every game     --seed  refresh the skill's starter copies after lobby/tools changes
-    --strict  warnings fail too (what the GitHub check runs: --test --strict)
+    --strict  warnings fail too (what the GitHub check runs: --test-all --strict)
 node tools/browser-check.mjs lobby|controllers|devices|previews|all          # headless Chrome checks (--shots <dir>, --only <slug>)
 cd games/<slug> && node tests/sim.js                                           # one game's suite (prints its seed)
 cd games/<slug> && SEED=<n> node tests/sim.js                                  # replay that exact run
 python3 -m http.server 8790                                                    # play it served locally
+npm install                                                                    # once: the pinned Prettier and esbuild (developer tools only)
+npm run format                                                                 # format the code (npm run format:check only checks)
+npm run build                                                                  # the minified site in _site/ (what GitHub publishes)
 ```
 Fix every `ERROR` and `WARNING` the sync prints. A change is done when the sync is clean, the affected tests and browser checks pass, and you've looked at the screenshots when something visual changed.
 
@@ -52,6 +58,6 @@ Write in plain words: the maintainer plays and directs but doesn't read code, an
 
 ## Publishing
 - **GitHub:** this folder is the public, open-source repository `austin-klein/retro-vault` (MIT; the font keeps its own license). Commit and push when the user asks. Every push and pull request runs the GitHub check (`.github/workflows/checks.yml`: the sync with `--test --strict`, generated files committed, browser checks); keep it green.
-- **The playable site** is GitHub Pages from `main`: https://austin-klein.github.io/retro-vault/. It updates by itself a minute or so after a push; after a change players will see, open it and check it.
+- **The playable site** is https://austin-klein.github.io/retro-vault/. On every push to `main`, the GitHub check builds the minified copy (`npm run build`), runs the browser checks on it, and publishes it to GitHub Pages (Pages setting: Source: GitHub Actions). It updates a few minutes after a push, once the check is green; after a change players will see, open it and check it.
 - **Never commit** personal details, secrets or `.claude/settings.local.json`. Commits use GitHub's noreply address (set in this repository's git config).
 - **Memory:** user preferences and decisions go in Claude's memory, not in this file. Facts about the code belong in the docs above.
