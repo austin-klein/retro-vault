@@ -159,10 +159,12 @@ async function lobby() {
   await P.key('ArrowDown'); await sleep(200);
   const afterDown = await P.eval(`window.__vault.sel`);
   check(afterDown === Math.min(GAMES.length - 1, 1 + per), `lobby: Down moves one row (${per} per row, now box ${afterDown + 1})`);
-  await P.key('ArrowUp'); await P.key('ArrowLeft'); await sleep(200);
-  // lobby music: starts with the first key press, keeps playing, has its own switch in the shared settings
-  const m1 = await P.eval(`window.__vault.music`); await sleep(1000); const m2 = await P.eval(`window.__vault.music`);
-  check(m1.on && m1.playing && m1.running && m2.steps >= m1.steps + 6, `lobby: the music starts after the first key press and keeps time (${m2.steps - m1.steps} sixteenth-note steps in 1 s at 120 BPM, bar ${m2.bar})`);
+  await P.key('ArrowUp'); await P.key('ArrowLeft'); await sleep(1200);
+  // lobby music: starts with the first key press, keeps playing, has its own switch in the shared settings.
+  // Measured once the new demo has loaded: loading it can stall the page, and the music skips ahead after a stall
+  // rather than play a burst of late notes, which made a 1-second count straight after the key press fail now and then.
+  const m1 = await P.eval(`window.__vault.music`); await sleep(2000); const m2 = await P.eval(`window.__vault.music`);
+  check(m1.on && m1.playing && m1.running && m2.steps >= m1.steps + 12, `lobby: the music starts after the first key press and keeps time (${m2.steps - m1.steps} sixteenth-note steps in 2 s at 120 BPM, 16 expected, bar ${m2.bar})`);
   await P.key('KeyN'); await sleep(100);
   const m3 = await P.eval(`window.__vault.music`), rec0 = JSON.parse(await P.eval(`localStorage.getItem('retro-vault-settings')`) || '{}');
   check(!m3.on && !m3.playing && rec0.music === false && await P.eval(`document.getElementById('mus').textContent`) === 'MUSIC OFF', `lobby: N turns the music off and saves it in the shared settings (${JSON.stringify(rec0)})`);

@@ -1,0 +1,17 @@
+{
+  "name": "Driftfire",
+  "short_name": "Driftfire",
+  "description": "Fly through endless asteroids and enemy ships, grab power-ups and survive as long as you can.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#06081a",
+  "theme_color": "#101a3a",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

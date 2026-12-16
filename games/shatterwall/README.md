@@ -5,8 +5,7 @@ An original arcade brick breaker in the style of the 1970s and 80s bat-and-ball 
 The name, sprites, sounds, music and the ten brick walls are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
-- **In the Retro Vault:** https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M (the lobby with every game; the same files are in `../`).
-- **Hosted copy:** https://claude.ai/artifact/1wFJSXohJKVgkdxsWGrSuf (private to you until you share it). After editing the file, republish it to update this copy.
+- **Play online:** https://austin-klein.github.io/retro-vault/games/shatterwall/ , or pick it in the Retro Vault lobby: https://austin-klein.github.io/retro-vault/ (the same files are in `../`).
 - **Run tests:** `node tests/sim.js` from this folder. It takes about 7 seconds and needs Node only.
 - **Install on a device:** see [Install on a device](#install-on-a-device) below.
 
@@ -50,7 +49,6 @@ Shatterwall is a web app that can be installed: it gets its own icon, opens full
 
 Other ways:
 - **Just copy `index.html`** to a computer and open it: everything works, including offline, but there's no app icon and no offline cache (not needed for a local file).
-- **The claude.ai hosted copy** plays in the browser, but its viewer doesn't allow the offline helper, so it can't be installed as an offline app from there. Controllers have not been checked inside that viewer.
 
 ---
 

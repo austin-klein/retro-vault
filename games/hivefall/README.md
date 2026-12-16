@@ -5,8 +5,7 @@ An original arcade fixed shooter in the style of late-1970s march-and-descend sh
 The name, sprites, sounds, music, shield shapes and courier scoring table are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
-- **In the Retro Vault:** https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M (the lobby with every game; the same files are in `../`).
-- **Hosted copy:** https://claude.ai/artifact/JcUeuCwTtQrnyceiE2dy81 (private to you until you share it). After editing the files, republish them to update this copy.
+- **Play online:** https://austin-klein.github.io/retro-vault/games/hivefall/ , or pick it in the Retro Vault lobby: https://austin-klein.github.io/retro-vault/ (the same files are in `../`).
 - **Run tests:** `node tests/sim.js` from this folder. It takes about 3 seconds and needs Node only.
 - **Install on a device:** see [Install on a device](#install-on-a-device) below.
 
@@ -50,7 +49,6 @@ Hivefall is a web app that can be installed: it gets its own icon, opens full sc
 
 Other ways:
 - **Just copy `index.html`** to a computer and open it: everything works, including offline, but there's no app icon and no offline cache (not needed for a local file).
-- **The claude.ai hosted copy** plays in the browser, but its viewer doesn't allow the offline helper, so it can't be installed as an offline app from there. Whether controllers work inside that viewer hasn't been checked.
 
 ---
 

@@ -2,7 +2,7 @@
 // lobby and every game in it, so the whole arcade starts with no connection.
 // Do not edit VERSION or FILES by hand: vault_sync.py rewrites them from the files on disk
 // (VERSION is a fingerprint of every file, so any change makes installed copies update).
-const VERSION = 'retro-vault-3f26acd258';
+const VERSION = 'retro-vault-8f56918d5c';
 const FILES = [
   // FILES:START
   './',
@@ -70,6 +70,13 @@ const FILES = [
   './games/cornered/icons/maskable-512.png',
   './games/cornered/icons/apple-touch-icon.png',
   './games/cornered/preview.png',
+  './games/driftfire/index.html',
+  './games/driftfire/manifest.webmanifest',
+  './games/driftfire/icons/icon-192.png',
+  './games/driftfire/icons/icon-512.png',
+  './games/driftfire/icons/maskable-512.png',
+  './games/driftfire/icons/apple-touch-icon.png',
+  './games/driftfire/preview.png',
   // FILES:END
 ];
 

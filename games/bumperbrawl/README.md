@@ -5,8 +5,7 @@ An original party arena game for 1 to 4 players, in the spirit of couch "sumo" g
 The name, sprites, sounds, music and arenas are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
-- **In the Retro Vault:** open `../../index.html` and pick the BUMPER BRAWL cabinet or the hosted vault: https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M.
-- **Hosted copy:** https://claude.ai/artifact/T85RXNMHBd9d8sdvuEeKy2 (private to you until you share it). After editing the file, republish it to update this copy. Its viewer doesn't allow the offline helper, so install from your own https host instead.
+- **Play online:** https://austin-klein.github.io/retro-vault/games/bumperbrawl/ , or pick it in the Retro Vault lobby: https://austin-klein.github.io/retro-vault/ (the same files are in `../`).
 - **Run tests:** `node tests/sim.js` from this folder. It takes about 60 seconds and needs Node only.
 - **Install on a device:** see [Install on a device](#install-on-a-device) below.
 

@@ -5,8 +5,7 @@ An original arcade shoot-'em-up in the style of early-1980s formation shooters. 
 The name, sprites, sounds, music and flight paths are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
-- **In the Retro Vault:** https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M (the lobby with every game; the same files are in `../`).
-- **Hosted copy:** https://claude.ai/artifact/D6x58zVejfhgVhJ6YK9g3d (private to you until you share it). After editing the file, republish it to update this copy.
+- **Play online:** https://austin-klein.github.io/retro-vault/games/starswarm/ , or pick it in the Retro Vault lobby: https://austin-klein.github.io/retro-vault/ (the same files are in `../`).
 - **Run tests:** `node tests/sim.js` from this folder. It takes about 3 seconds and needs Node only.
 - **Install on a device:** see [Install on a device](#install-on-a-device) below.
 
@@ -50,7 +49,6 @@ Starswarm is a web app that can be installed: it gets its own icon, opens full s
 
 Other ways:
 - **Just copy `index.html`** to a computer and open it: everything works, including offline, but there's no app icon and no offline cache (not needed for a local file).
-- **The claude.ai hosted copy** plays in the browser, but its viewer doesn't allow the offline helper, so it can't be installed as an offline app from there. Whether controllers work inside that viewer hasn't been checked.
 
 ---
 
@@ -296,7 +294,6 @@ Also confirmed during development (by hand-written checks, not in the harness):
 - A full play session by a person: difficulty, how the controls feel, and how the sounds feel. (The real-browser check above only covered loading, drawing and a few seconds of play.)
 - A real physical controller (only the fake one in the harness), rumble, and whether a controller press alone is enough for the browser to start sound.
 - Actually installing it as an app on a phone, tablet or computer from an https host.
-- Controllers inside the claude.ai viewer.
 - Touch controls on a real phone or tablet, and the page layout at different screen sizes.
 - Sound output (the harness has no audio; the `SFX` calls do nothing there).
 - Saving the high score in a real browser.

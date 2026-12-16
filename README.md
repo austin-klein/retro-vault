@@ -21,11 +21,12 @@ The lobby is a wall of arcade boxes. The selected box plays a live, silent demo 
 | [Endzone Rush](games/endzonerush/) | Arcade football | 1-2 | Seven-on-seven gridiron: secretly call a play, guess the other side's, then throw, juke and mash free of tacklers. Climb the CPU ladder or go head to head. | 84 checks pass (2026-12-15) | 2026-12-13 |
 | [Shatterwall](games/shatterwall/) | Brick breaker | 1 | Steer a skimmer, bounce a glowing spark into walls of crystal bricks and catch falling capsules for a wide skimmer, triple sparks, lasers and more. Ten hand-made walls, then round again faster. | 55 checks pass (2026-12-15) | 2026-12-14 |
 | [Cornered](games/cornered/) | Arena shooter | 1-4 | One hit and you're out. Duck behind pillars, bank shots off the walls and roll through fire while the walls close in. Solo against the CPU, or up to four players. | 89 checks pass (2026-12-15) | 2026-12-14 |
+| [Driftfire](games/driftfire/) | Survival space shooter | 1 | Fly anywhere on the screen through endless rocks and enemy ships, grab shields, rapid fire and multi-shot, and see how long you can last as every level gets harder. | 63 checks pass (2026-12-15) | 2026-12-15 |
 <!-- GAMES:END -->
 
 Each game folder has its own README: controls, features, how the code is laid out, test results and ideas for the future.
 
-![All eight games](docs/games.png)
+![All nine games](docs/games.png)
 
 Every name, sprite, sound effect, tune and line of text is original. The games play in golden-age arcade genres, but none of them copies a real game's look, characters or branding.
 
@@ -111,9 +112,9 @@ The games themselves are light. A check in headless Chrome on 2026-12-14 found e
 
 Nothing counts as done until the automated checks pass, and GitHub runs them on every push and pull request.
 
-- **A test suite for every game** (580 checks across the eight games; the table above has each game's count). Each suite runs the game's real code in Node against a fake canvas, DOM, storage and clock. A bot plays it for 30 simulated minutes, and the suite checks the screen flow, keyboard and controller input, each game's signature mechanics, and that score text never overlaps other text, even at 7 digits.
+- **A test suite for every game** (643 checks across the nine games; the table above has each game's count). Each suite runs the game's real code in Node against a fake canvas, DOM, storage and clock. A bot plays it for 30 simulated minutes, and the suite checks the screen flow, keyboard and controller input, each game's signature mechanics, and that score text never overlaps other text, even at 7 digits.
 - **Repeatable runs.** All randomness comes from one seed printed at the start of each run, so any failure can be replayed exactly with `SEED=<n> node tests/sim.js`.
-- **Real-browser checks (117).** Headless Chrome, driven directly over the DevTools Protocol with no test framework, checks the lobby, the controller page (with fake controllers plugged in), offline play, and every game on emulated phones, a tablet and a desktop.
+- **Real-browser checks (125).** Headless Chrome, driven directly over the DevTools Protocol with no test framework, checks the lobby, the controller page (with fake controllers plugged in), offline play, and every game on emulated phones, a tablet and a desktop.
 - **Tests as a tuning tool.** The suites measure the games as well as pass or fail them. They showed the first computer gunners in Cornered ending rounds in 1–3 seconds (now about 6–12), and kick returns in Endzone Rush going all the way 1 time in 6 (kick coverage was sped up after tuning over 64 kickoffs).
 
 The full test log is in [TESTING.md](TESTING.md). What automated checks can't cover (real controllers, real phones, listening) is the hands-on checklist in [LATER.md](LATER.md).

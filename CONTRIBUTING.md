@@ -31,7 +31,7 @@ With [Claude Code](https://claude.com/claude-code), ask for "a new Retro Vault g
 | `LATER.md` | The roadmap: everything deferred, plus the hands-on checklist for real controllers and phones. |
 | `LICENSE`, `FONT-LICENSE.txt` | MIT for everything except the font; the SIL Open Font License for the built-in font (see "Licenses" below). |
 | `.github/workflows/checks.yml` | The GitHub check that runs on every push and pull request (see "Checks"). |
-| `docs/` | Pictures for the README: the lobby GIF, all eight games, a phone, the controller page. |
+| `docs/` | Pictures for the README: the lobby GIF, every game, a phone, the controller page. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Installing the vault as an app and playing offline. `sw.js` keeps a copy of the lobby and every game. Its file list and version are written by the sync script; don't edit them by hand. |
 | `.vault-state.json` | Notes for the sync script (a fingerprint of each game), used to warn when a game changed but its own version wasn't bumped. Keep it in git, so the warning works on any copy. |

@@ -5,8 +5,7 @@ An original 7-on-7 arcade football game in the style of late-1980s arcade footba
 The name, teams, sprites, sounds, music, playbook and screens are all original designs, with no real leagues, teams or players. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
-- **In the Retro Vault:** open `../../index.html` and pick the ENDZONE RUSH cabinet, or use the hosted vault: https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M.
-- **Hosted copy:** https://claude.ai/artifact/S4E4Do5BzzCTyYSeDHuW2P (private to you until you share it). After editing the file, republish it to update this copy. Its viewer doesn't allow the offline helper, so install from your own https host instead.
+- **Play online:** https://austin-klein.github.io/retro-vault/games/endzonerush/ , or pick it in the Retro Vault lobby: https://austin-klein.github.io/retro-vault/ (the same files are in `../`).
 - **Run tests:** `node tests/sim.js` from this folder. It takes about 5 seconds and needs Node only.
 - **Install on a device:** see [Install on a device](#install-on-a-device) below.
 

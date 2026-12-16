@@ -34,6 +34,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 ## Ideas from the arcade review
 
 - **Play counts and "last played":** count plays per game and show "last played" and "most played" in the details strip; maybe a "recently played" sort.
+- **Retake `docs/lobby.gif`** so it shows all nine boxes (it was made with a Chrome screencast and Pillow in a scratch Python environment; the still picture `docs/games.png` is current).
 - **Genre sorting and filters:** once there are more games. The `genre`, `players` and `screen` fields are already in `vault-games.js`.
 - **Attract mode on the title screens:** after a minute on its title screen, each game runs its own preview demo with a "DEMO" label. The `demo()` functions already exist.
 - **Live hint bars:** Endzone Rush shows what each button does right now in a bar under the field. The controls card now covers the basics everywhere; a hint bar would mostly help games with modes where the buttons change meaning (Shatterwall's lasers, for example).
@@ -80,5 +81,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - [ ] Endzone Rush kick returns by hand: is it fun to run one back, and can a person break long returns too often (computer returns average about 25 yards)?
 - [ ] Cornered played by people: is NORMAL a fair first game (a player who stands still lasts about 2–4 seconds)? Can you dodge 165 px/s bullets by eye? Does aiming by moving feel good on the keyboard, and is Shift-to-aim easy to find? Two players on one keyboard: comfortable, or too cramped? Do the walls close in too soon (30 s)?
 - [ ] Glowbug: does cornering feel smoother? Are the blue and violet gardens fair at levels 4–9?
+- [ ] Driftfire played by people: how long does a first game last (aim: a few minutes)? Do weavers at level 2 and brutes at level 3 come too soon? Are comet warnings long enough to react to? Are power-ups too rare or too common (about one every 15–30 seconds)? Does the bottom hull bar read clearly?
+- [ ] Driftfire on a phone: are four arrow buttons plus FIRE comfortable for flying in every direction, or would drag-to-fly be better?
 - [ ] Play Shatterwall for a while: do walls take too long (the bot needs 1–5 minutes each)? Do the capsules come often enough?
 - [ ] Listening: every game's sounds (Shatterwall's brick notes climb with the rows), the lobby's move/start sounds, and the lobby music (is it pleasant on a loop, too loud next to the sound effects, does it fade out cleanly when a game opens?).

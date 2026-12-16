@@ -183,5 +183,28 @@ window.VAULT_GAMES = [
     "added": "2026-12-14",
     "previewAt": 6,
     "version": "cornered-v2"
+  },
+  {
+    "slug": "driftfire",
+    "title": "Driftfire",
+    "genre": "Survival space shooter",
+    "players": "1",
+    "screen": "portrait",
+    "pitch": "Fly anywhere on the screen through endless rocks and enemy ships, grab shields, rapid fire and multi-shot, and see how long you can last as every level gets harder.",
+    "controls": {
+      "keys": "Arrows or WASD fly, Space fires (hold)",
+      "pad": "D-pad or stick flies, A fires",
+      "touch": "Arrow buttons fly, FIRE fires"
+    },
+    "hiKey": "driftfire-hi",
+    "hiDefault": 20000,
+    "colors": {
+      "marquee": "#ff6a3d",
+      "cabinet": "#101a3a",
+      "title": "#fff06a"
+    },
+    "added": "2026-12-15",
+    "previewAt": 55,
+    "version": "driftfire-v1"
   }
 ];

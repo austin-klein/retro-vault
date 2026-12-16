@@ -173,7 +173,7 @@ These let the user install the game on a phone, tablet or computer with its own 
    ```
    python3 <vault-folder>/.claude/skills/arcade-game-builder/scripts/make_icons.py spec.json
    ```
-   `spec.json` holds `rows` (the sprite strings from index.html), `palette` (only the letters it uses), `bg`, optional `stars` and `out` (`games/<slug>/icons`). The script writes all four PNGs and needs only the Python standard library. Look at `icons/icon-512.png` afterwards to check it reads well.
+   `spec.json` holds `rows` (the sprite strings from index.html), `palette` (only the letters it uses), `bg`, optional `stars` (a list of star colours, such as `["#ffffff","#3fd8ff"]`) and `out` (`games/<slug>/icons`). The script writes all four PNGs and needs only the Python standard library. Look at `icons/icon-512.png` afterwards to check it reads well.
 3. If you add or rename files, list them in `FILES` in `sw.js`. Whenever any file changes later, bump `VERSION` in `sw.js` so installed copies update. The README says so too.
 4. Keep `VERSION` starting with `<slug>-` and keep the template's cache filter (`k.startsWith('<slug>-')`). Every game and the Retro Vault share one website, so a helper that deleted all other caches would wipe their offline copies. `vault_sync.py` reports this as an error.
 

@@ -30,5 +30,9 @@
  "cornered": {
   "hash": "f4b8e3da8aadc090fd6d3c0d961b87f0ad4060b6",
   "version": "cornered-v2"
+ },
+ "driftfire": {
+  "hash": "5dc42536336f78adf03d6abc6686b7aa812a577b",
+  "version": "driftfire-v1"
  }
 }

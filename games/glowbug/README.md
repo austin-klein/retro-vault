@@ -5,8 +5,7 @@ An original arcade maze chase in the style of 1980s maze-chase games. The whole 
 The name, sprites, sounds, music, maze layout, interlude and on-screen wording are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
-- **In the Retro Vault:** https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M (the lobby with every game; the same files are in `../`).
-- **Hosted copy:** https://claude.ai/artifact/PBGfc5xWa1Akcv6MPatnGM (private to you until you share it). After editing the files, republish them to update this copy.
+- **Play online:** https://austin-klein.github.io/retro-vault/games/glowbug/ , or pick it in the Retro Vault lobby: https://austin-klein.github.io/retro-vault/ (the same files are in `../`).
 - **Run tests:** `node tests/sim.js` from this folder. It takes about 2 seconds and needs Node only.
 - **Install on a device:** see [Install on a device](#install-on-a-device) below.
 
@@ -49,7 +48,6 @@ Glowbug is a web app that can be installed: it gets its own icon, opens full scr
 
 Other ways:
 - **Just copy `index.html`** to a computer and open it: everything works, including offline, but there's no app icon and no offline cache (not needed for a local file).
-- **The claude.ai hosted copy** plays in the browser, but its viewer doesn't allow the offline helper or full screen, so it can't be installed as an offline app from there. Controllers haven't been checked inside that viewer.
 
 ---
 
