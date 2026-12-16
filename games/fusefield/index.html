@@ -1,0 +1,3236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Fusefield</title>
+    <meta
+      name="claude:search"
+      content="Fusefield is an original bomb-maze battle for 1 to 4 players. Fuse critters drop fuse orbs in a fireworks yard; each one bursts into a firework cross that breaks crates, sets off other orbs and knocks out anyone it touches. Crates hide extra orbs, longer blasts and more speed. The last one standing wins the round, and long rounds end in a finale of firework strikes. Play a solo ladder against computer players or plug in up to four controllers. Pixel art, synthesized sound, landscape screen."
+    />
+    <!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#2a1f10" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Fusefield" />
+    <style>
+      /* ==== VAULT STYLE v1 ==== the shared cabinet look of every Retro Vault game. Do not edit this copy inside a
+         game: edit tools/vault-style.css and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+         to copy it into every game (then npm run format).
+         It is only the frame around a game: the built-in font, the marquee strip with its buttons, the bezel and screen,
+         the touch buttons and the layout for phones, tablets and desktops. Each game keeps its own look in the section
+         after this block: its palette (every design token below, its own colours, never another game's), its sizes and
+         anything only it has. Everything drawn on the game screen (logo, sprites, colours, sounds) belongs to the game.
+         Design tokens each game sets in its own :root:
+           --bg       page behind everything (also the manifest background_color)
+           --ink      text on the page
+           --cab      cabinet colour: page background (also the theme-color meta and manifest theme_color)
+           --edge     the ring around the screen
+           --marq     marquee strip
+           --title    title in the marquee and its bottom line
+           --shadow   title shadow
+           --btn      touch direction buttons, --btnS their shadow
+           --fire     main touch button, --fireS its shadow
+           --focus    keyboard focus outline */
+      /*! Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
+      @font-face {
+        font-family: 'Vault Pixel';
+        src: url(data:font/woff2;base64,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)
+          format('woff2');
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--cab);
+        color: var(--ink);
+        font:
+          13px/1.4 'Vault Pixel',
+          ui-monospace,
+          monospace;
+        overflow: hidden;
+      }
+      /* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
+      On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
+      .cab {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+      .marq {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 4px 10px;
+        background: var(--marq);
+        border-bottom: 3px solid var(--title);
+      }
+      h1 {
+        flex: 1;
+        margin: 0;
+        text-align: center;
+        font-size: clamp(14px, 2.6vw, 24px);
+        line-height: 1.05;
+        font-weight: 400;
+        color: var(--title);
+        text-shadow: 2px 2px 0 var(--shadow);
+        letter-spacing: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .mb {
+        flex: none;
+        min-height: 40px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #0000003a;
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+      }
+      .mb[hidden] {
+        display: none;
+      }
+      .stage {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-areas: 'pad scr fire';
+        align-items: center;
+        gap: 12px;
+        padding: 10px;
+      }
+      .screen {
+        grid-area: scr;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .bezel {
+        position: relative;
+        padding: 6px;
+        background: #05030f;
+        border-radius: 12px;
+        box-shadow:
+          0 0 0 3px var(--edge),
+          0 20px 60px #000c;
+      }
+      canvas {
+        display: block;
+        width: 224px;
+        height: 288px;
+        background: #000;
+        border-radius: 6px;
+        touch-action: none;
+        cursor: pointer;
+        image-rendering: pixelated;
+      }
+      .scan {
+        position: absolute;
+        inset: 6px;
+        border-radius: 6px;
+        pointer-events: none;
+        background: repeating-linear-gradient(transparent 0 2px, #0000002e 2px 3px);
+        box-shadow: inset 0 0 50px #000a;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .pad {
+        grid-area: pad;
+        display: none;
+        grid-template-columns: repeat(3, 58px);
+        grid-template-rows: repeat(2, 58px);
+        gap: 6px;
+      }
+      .pad.h {
+        grid-template-columns: repeat(2, 66px);
+        grid-template-rows: 66px;
+      }
+      .dir {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 50%;
+        background: var(--btn);
+        box-shadow: 0 5px 0 var(--btnS);
+        display: grid;
+        place-items: center;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dir::before {
+        content: '';
+        width: 18px;
+        height: 20px;
+        background: var(--cab);
+        clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      }
+      #br::before {
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      #bu::before {
+        width: 20px;
+        height: 18px;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      #bd::before {
+        width: 20px;
+        height: 18px;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+      #bu {
+        grid-area: 1/2;
+      }
+      #bl {
+        grid-area: 2/1;
+      }
+      #bd {
+        grid-area: 2/2;
+      }
+      #br {
+        grid-area: 2/3;
+      }
+      .pad.h #bl {
+        grid-area: 1/1;
+      }
+      .pad.h #br {
+        grid-area: 1/2;
+      }
+      .fire {
+        grid-area: fire;
+        display: none;
+        width: 84px;
+        height: 84px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--fire);
+        box-shadow: 0 6px 0 var(--fireS);
+        color: #fff;
+        font-size: 13px;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dir:active,
+      .fire:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #0006;
+      }
+      @media (pointer: coarse) {
+        .pad {
+          display: grid;
+        }
+        .fire {
+          display: block;
+        }
+      }
+      @media (pointer: coarse) and (orientation: portrait) {
+        .stage {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: minmax(0, 1fr) auto;
+          grid-template-areas: 'scr scr' 'pad fire';
+          padding-bottom: 18px;
+        }
+        .pad {
+          justify-self: start;
+        }
+        .fire {
+          justify-self: end;
+        }
+      }
+      @media (max-width: 430px) {
+        h1 {
+          display: none;
+        }
+        .marq {
+          justify-content: space-between;
+        }
+      }
+      @media (max-height: 500px) {
+        .marq {
+          min-height: 36px;
+          padding: 2px 8px;
+        }
+        .mb {
+          min-height: 32px;
+          padding: 4px 8px;
+          font-size: 11px;
+        }
+        .stage {
+          padding: 6px;
+        }
+      }
+      /* ==== END VAULT STYLE ==== */
+      /* ---- Fusefield's own look: its palette (the design tokens above) and anything only it has ---- */
+      :root {
+        --bg: #120c06;
+        --ink: #fff2dc;
+        --cab: #2a1f10;
+        --edge: #e0a030;
+        --marq: #c2401c;
+        --title: #ffe9a0;
+        --shadow: #5a1a08;
+        --btn: #ffe6c8;
+        --btnS: #b08a60;
+        --fire: #ff5a3c;
+        --fireS: #9a2a14;
+        --focus: #ffd23f;
+      }
+      /* landscape screen (the core resizes it to fit the window) */
+      canvas {
+        width: 320px;
+        height: 240px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cab">
+      <header class="marq">
+        <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
+        <h1>FUSEFIELD</h1>
+        <button class="mb" id="snd">SOUND ON</button>
+        <button class="mb" id="fs" aria-label="Full screen">FULL</button>
+      </header>
+      <div class="stage">
+        <div class="pad">
+          <button class="dir" id="bu" aria-label="Move up"></button>
+          <button class="dir" id="bl" aria-label="Move left"></button>
+          <button class="dir" id="bd" aria-label="Move down"></button>
+          <button class="dir" id="br" aria-label="Move right"></button>
+        </div>
+        <div class="screen" id="screen">
+          <div class="bezel">
+            <canvas id="scr" aria-label="Fusefield game screen"></canvas>
+            <div class="scan"></div>
+          </div>
+        </div>
+        <button class="fire" id="bf" aria-label="Drop a fuse orb">DROP</button>
+      </div>
+    </main>
+
+    <script>
+      {
+        /* Fusefield: a bomb-maze battle for 1-4 players in a fireworks yard. Fuse critters walk a grid of stone posts
+   and crates and drop fuse orbs; after a short fuse each one bursts into a firework cross that breaks the first
+   crate in each direction, sets off other orbs and knocks out anyone it touches. Crates hide power-ups (another
+   orb, a longer blast, more speed). The last one standing wins the round; long rounds end in a finale of
+   firework strikes. 1 player climbs a ladder of matches against computer players; 2-4 players play a match,
+   with computer players filling empty corners if wanted. Logical screen 320x240, landscape. */
+        let S = 3;
+        const W = 320,
+          H = 240;
+        const cv = document.getElementById('scr'),
+          ctx = cv.getContext('2d');
+        cv.width = W * S;
+        cv.height = H * S;
+        const F8 = '8px "Vault Pixel", monospace',
+          F16 = '16px "Vault Pixel", monospace';
+        const rnd = (a, b) => a + Math.random() * (b - a),
+          clamp = (v, a, b) => (v < a ? a : v > b ? b : v),
+          TAU = Math.PI * 2;
+        let hi = 0; // this game's best score: the top of its top-5 table (VC.scores), read once the vault core is set up
+
+        /* ---------- pixel sprites (original designs) ---------- */
+        /* Each sprite is a list of equal-length strings; each letter is a colour from PAL, '.' is transparent.
+   The Fuseling is a round critter with a lit fuse on its head, drawn facing down, up or right (left is the right
+   view flipped); B/L/D are recoloured per player slot. The fuse orb takes its owner's colours. */
+        const PAL = {
+          w: '#ffffff',
+          k: '#1a1008',
+          y: '#fff3a0',
+          o: '#ffa030',
+          r: '#ff5a3c',
+          G: '#3a2a5a',
+          W: '#c8b8ff'
+        };
+        function mk(rows, map = {}) {
+          const c = document.createElement('canvas');
+          c.width = rows[0].length;
+          c.height = rows.length;
+          const x = c.getContext('2d');
+          rows.forEach((r, j) => {
+            for (let i = 0; i < r.length; i++) {
+              const ch = r[i];
+              if (ch !== '.') {
+                x.fillStyle = map[ch] || PAL[ch];
+                x.fillRect(i, j, 1, 1);
+              }
+            }
+          });
+          return c;
+        }
+        const TOP = ['.....yo.....', '.....o......', '...DDDDDD...', '..DBBBBBBD..'];
+        const FEET = [['..kk....kk..'], ['...kk..kk...']];
+        const FACE = {
+          down: [
+            '.DBLLBBBBBD.',
+            '.DBLwkBwkBD.',
+            '.DBBwwBwwBD.',
+            '.DBBBBBBBBD.',
+            '.DBBBBBBBBD.',
+            '..DBBBBBBD..',
+            '...DDDDDD...'
+          ],
+          up: [
+            '.DBLLBBBBBD.',
+            '.DBLBBBBBBD.',
+            '.DBBBBBBBBD.',
+            '.DBBBBBBBBD.',
+            '.DBBBBBBBBD.',
+            '..DBBBBBBD..',
+            '...DDDDDD...'
+          ],
+          side: [
+            '.DBLLBBBBBD.',
+            '.DBLBBBBwkD.',
+            '.DBBBBBBwwD.',
+            '.DBBBBBBBBD.',
+            '.DBBBBBBBBD.',
+            '..DBBBBBBD..',
+            '...DDDDDD...'
+          ]
+        };
+        const ORB_ROWS = [
+          '........y...',
+          '.......yoy..',
+          '......kk....',
+          '...kkkkkkk..',
+          '..kGGGGGGGk.',
+          '.kGWGGGGGGGk',
+          '.kGWGGGGGGGk',
+          '.kGGGGGGGGGk',
+          '.kGGGGGGGGGk',
+          '..kGGGGGGGk.',
+          '...kkkkkkk..',
+          '............'
+        ];
+        // Power-up icons: another orb, a longer blast, more speed.
+        const ICONS = [
+          [
+            '.....y..',
+            '....o...',
+            '..kkkk..',
+            '.kGGGGk.',
+            '.kGWGGk.',
+            '.kGGGGk.',
+            '..kkkk..',
+            '........'
+          ],
+          [
+            '...o....',
+            '..oo....',
+            '..oyo...',
+            '.oyyo.o.',
+            '.oywyoo.',
+            'oyywwyo.',
+            'oyywwyo.',
+            '.oyyyo..'
+          ],
+          [
+            '....yy..',
+            '...yy...',
+            '..yy....',
+            '.yyyyy..',
+            '...yy...',
+            '..yy....',
+            '.yy.....',
+            '.y......'
+          ]
+        ];
+        const SLOTS = [
+          { n: 'P1', B: '#ff8a3c', L: '#ffd8a8', D: '#9a3a0c' },
+          { n: 'P2', B: '#4fc8ff', L: '#c8f0ff', D: '#1a5a8c' },
+          { n: 'P3', B: '#ff5ab4', L: '#ffc8e8', D: '#8c1a5a' },
+          { n: 'P4', B: '#9cf04f', L: '#e0ffc0', D: '#3e7a12' }
+        ];
+        const critter = (face, f) => TOP.concat(FACE[face], FEET[f]);
+        const SPR = {
+          // SPR.ling[slot][face][frame], face: 0 down, 1 up, 2 side (right)
+          ling: SLOTS.map(c =>
+            ['down', 'up', 'side'].map(fc => [0, 1].map(f => mk(critter(fc, f), c)))
+          ),
+          ghost: mk(critter('down', 0), { B: '#fff', L: '#fff', D: '#e8d8c8' }),
+          orb: SLOTS.map(c => mk(ORB_ROWS, { G: c.D, W: c.L })),
+          icon: ICONS.map(r => mk(r, { G: '#7a5ab8' })) // a lighter orb than the ones on the floor, to read on the panels
+        };
+        function spr(img, x, y, flip = false, sc = 1) {
+          ctx.save();
+          ctx.translate(Math.round(x * S) / S, Math.round(y * S) / S);
+          if (flip || sc !== 1) ctx.scale(flip ? -sc : sc, sc);
+          ctx.drawImage(img, -img.width / 2, -img.height / 2);
+          ctx.restore();
+        }
+        function txt(s, x, y, c = '#fff', al = 'left', f = F8) {
+          ctx.font = f;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = al;
+          ctx.fillStyle = c;
+          ctx.fillText(s, x, y);
+        }
+        function txtS(s, x, y, c, al = 'center', f = F16, sh = '#000') {
+          txt(s, x + 1, y + 1, sh, al, f);
+          txt(s, x, y, c, al, f);
+        }
+        function circ(x, y, r, c) {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, TAU);
+          ctx.fill();
+        }
+
+        /* ---------- sound (synthesized) ---------- */
+        /* The shared vault core (identical in every game; vault_sync.py checks it): shared settings, sound, controllers,
+   screen fitting, full screen, the vault link, preview mode and the frame clock. Configure it here, use VC.* below. */
+        /* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
+           tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+           to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
+        function vaultCore(cfg) {
+          const has = n =>
+            typeof globalThis[n] !== 'undefined' ||
+            (typeof window !== 'undefined' && window && typeof window[n] !== 'undefined');
+          const doc = typeof document !== 'undefined' ? document : null,
+            loc = typeof location !== 'undefined' ? location : { hash: '', protocol: 'file:' };
+          let AC = null,
+            master = null,
+            NB = null; // audio (see sound below)
+          const $ = id => (doc && doc.getElementById ? doc.getElementById(id) : null),
+            clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+          const VC = {
+            slug: cfg.slug,
+            version: cfg.version || '',
+            W: cfg.W,
+            H: cfg.H,
+            S: 3,
+            fromVault: loc.hash === '#vault',
+            preview: loc.hash === '#preview',
+            touch: typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches,
+            muted: false,
+            volume: 1,
+            pad: null,
+            pads: {},
+            padMsg: 0,
+            padMsgTxt: ''
+          };
+
+          /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
+          const SKEY = 'retro-vault-settings';
+          VC.settings = () => {
+            let o = null;
+            try {
+              o = JSON.parse(localStorage.getItem(SKEY) || 'null');
+            } catch (e) {}
+            return o && typeof o === 'object' ? o : {};
+          };
+          VC.saveSettings = p => {
+            const o = Object.assign(VC.settings(), p);
+            if (!VC.preview)
+              try {
+                localStorage.setItem(SKEY, JSON.stringify(o));
+              } catch (e) {}
+            apply(o);
+            return o;
+          };
+          const sndBtn = $('snd');
+          function apply(o) {
+            VC.muted = !!o.muted;
+            VC.volume = o.volume == null ? 1 : clamp(+o.volume || 0, 0, 1);
+            if (master) master.gain.value = 0.5 * VC.volume;
+            if (sndBtn) sndBtn.textContent = VC.muted ? 'SOUND OFF' : 'SOUND ON';
+          }
+          apply(VC.settings());
+          if (typeof addEventListener === 'function')
+            addEventListener('storage', e => {
+              if (!e || e.key === SKEY) apply(VC.settings());
+            }); // another tab or the lobby changed it
+
+          /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
+          VC.initAudio = () => {
+            if (VC.preview) return;
+            if (!AC) {
+              try {
+                AC = new (window.AudioContext || window.webkitAudioContext)();
+                master = AC.createGain();
+                master.gain.value = 0.5 * VC.volume;
+                master.connect(AC.destination);
+              } catch (e) {
+                AC = null;
+              }
+            }
+            if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+          };
+          VC.tone = (f1, f2, d, type = 'square', v = 0.1, dl = 0) => {
+            if (!AC || VC.muted || VC.preview) return;
+            const t = AC.currentTime + dl,
+              o = AC.createOscillator(),
+              g = AC.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(f1, t);
+            o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            o.connect(g);
+            g.connect(master);
+            o.start(t);
+            o.stop(t + d + 0.05);
+          };
+          VC.noise = (d, v = 0.2, f = 1500) => {
+            if (!AC || VC.muted || VC.preview) return;
+            if (!NB) {
+              NB = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+              const a = NB.getChannelData(0);
+              for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
+            }
+            const t = AC.currentTime,
+              s = AC.createBufferSource(),
+              fl = AC.createBiquadFilter(),
+              g = AC.createGain();
+            s.buffer = NB;
+            fl.type = 'lowpass';
+            fl.frequency.setValueAtTime(f, t);
+            fl.frequency.exponentialRampToValueAtTime(80, t + d);
+            g.gain.setValueAtTime(v, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            s.connect(fl);
+            fl.connect(g);
+            g.connect(master);
+            s.start(t);
+            s.stop(t + d + 0.05);
+          };
+          VC.melody = (ns, step, type = 'square', v = 0.06) => {
+            ns.forEach((n, i) => {
+              if (n) VC.tone(n, n * 0.995, step * 0.9, type, v, i * step);
+            });
+          };
+          VC.toggleMute = () => {
+            VC.saveSettings({ muted: !VC.muted });
+          };
+          if (sndBtn && sndBtn.addEventListener)
+            sndBtn.addEventListener('click', () => {
+              VC.initAudio();
+              VC.toggleMute();
+            });
+
+          /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
+          const scrBox = $('screen');
+          VC.fit = () => {
+            if (!scrBox || !scrBox.clientWidth || !cfg.canvas) return;
+            const m = VC.preview ? 0 : 12;
+            const k = Math.max(
+              0.5,
+              Math.min((scrBox.clientWidth - m) / cfg.W, (scrBox.clientHeight - m) / cfg.H)
+            );
+            cfg.canvas.style.width = Math.floor(cfg.W * k) + 'px';
+            cfg.canvas.style.height = Math.floor(cfg.H * k) + 'px';
+            if (VC.fitCard) VC.fitCard(cfg.W * k, cfg.H * k);
+            const s = Math.max(
+              2,
+              Math.min(
+                6,
+                Math.ceil(k * ((typeof window !== 'undefined' && window.devicePixelRatio) || 1))
+              )
+            );
+            if (s !== VC.S) {
+              VC.S = s;
+              if (cfg.setScale) cfg.setScale(s);
+            }
+          };
+          if (has('ResizeObserver') && scrBox) {
+            const ro = new ResizeObserver(VC.fit);
+            ro.observe(scrBox);
+          }
+
+          /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
+          const VAULT = '../../index.html',
+            homeBtn = $('home'); // games live in <vault>/games/<slug>/
+          if (homeBtn && VC.fromVault) {
+            homeBtn.hidden = false;
+            homeBtn.href = VAULT + '#' + cfg.slug;
+          }
+          VC.goVault = () => {
+            if (!VC.fromVault) return false;
+            try {
+              location.href = VAULT + '#' + cfg.slug;
+            } catch (e) {}
+            return true;
+          };
+
+          /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
+          const fsBtn = $('fs');
+          VC.canFS = !!(
+            doc &&
+            doc.fullscreenEnabled &&
+            doc.documentElement &&
+            doc.documentElement.requestFullscreen
+          );
+          VC.toggleFS = () => {
+            if (!VC.canFS) return;
+            try {
+              if (doc.fullscreenElement) doc.exitFullscreen();
+              else
+                doc.documentElement.requestFullscreen().catch(() => {
+                  if (fsBtn) fsBtn.hidden = true;
+                });
+            } catch (e) {
+              if (fsBtn) fsBtn.hidden = true;
+            }
+          };
+          if (fsBtn) {
+            if (VC.canFS && fsBtn.addEventListener) fsBtn.addEventListener('click', VC.toggleFS);
+            else fsBtn.hidden = true;
+          }
+
+          /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
+          if (VC.preview && doc && doc.documentElement && doc.createElement) {
+            doc.documentElement.classList.add('vc-preview');
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
+            (doc.head || doc.documentElement).appendChild(st);
+          }
+
+          /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
+          /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
+            0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
+          const BTN = Object.assign(
+              { start: [9] },
+              cfg.buttons || { fire: [0, 2, 3, 5, 7], back: [1] }
+            ),
+            prev = {},
+            DZ = 0.35;
+          if (typeof addEventListener === 'function') {
+            addEventListener('gamepadconnected', e => {
+              if (VC.preview) return;
+              VC.input = 'pad';
+              VC.padMsg = 2.5;
+              VC.padMsgTxt =
+                'CONTROLLER ' + (e && e.gamepad ? e.gamepad.index + 1 + ' ' : '') + 'READY';
+            });
+            addEventListener('gamepaddisconnected', e => {
+              if (VC.preview) return;
+              if (VC.input === 'pad') VC.input = VC.touch ? 'touch' : 'keys';
+              VC.padMsg = 2.5;
+              VC.padMsgTxt =
+                'CONTROLLER ' + (e && e.gamepad ? e.gamepad.index + 1 + ' ' : '') + 'OFF';
+            });
+          }
+          // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
+          VC.poll = () => {
+            let list = [];
+            if (!VC.preview)
+              try {
+                list =
+                  typeof navigator !== 'undefined' && navigator.getGamepads
+                    ? Array.from(navigator.getGamepads())
+                    : [];
+              } catch (e) {}
+            const seen = {};
+            VC.pad = null;
+            list.forEach((g, i) => {
+              if (!g || !g.connected) return;
+              const id = g.index != null ? g.index : i;
+              seen[id] = 1;
+              if (!VC.pad || (g.mapping === 'standard' && VC.pad.mapping !== 'standard'))
+                VC.pad = g;
+              const b = n => {
+                const x = g.buttons[n];
+                return !!x && (x.pressed || x.value > 0.5);
+              };
+              const ax = g.axes[0] || 0,
+                ay = g.axes[1] || 0,
+                mg = Math.hypot(ax, ay);
+              let x = 0,
+                y = 0;
+              if (mg >= DZ) {
+                const k = Math.min(1, (mg - DZ) / 0.55) / mg;
+                x = ax * k;
+                y = ay * k;
+              }
+              const dx = (b(15) ? 1 : 0) - (b(14) ? 1 : 0),
+                dy = (b(13) ? 1 : 0) - (b(12) ? 1 : 0);
+              if (dx || dy) {
+                x = dx;
+                y = dy;
+              }
+              const pv = prev[id] || {},
+                held = {},
+                hit = {};
+              for (const a in BTN) {
+                held[a] = BTN[a].some(b);
+                hit[a] = held[a] && !pv[a];
+              }
+              const sel = b(8);
+              if (sel && !pv.__sel) VC.toggleMute();
+              held.__sel = sel;
+              if (Object.keys(hit).some(a => hit[a]) || (sel && !pv.__sel)) {
+                VC.initAudio();
+                VC.input = 'pad';
+                VC.card.intro = false;
+              } // any press closes the first-time card
+              else if (mg >= DZ || dx || dy) VC.input = 'pad';
+              prev[id] = held;
+              VC.pads[id] = {
+                id,
+                src: 'p' + id,
+                gp: g,
+                x,
+                y,
+                l: b(14) || ax < -0.4,
+                r: b(15) || ax > 0.4,
+                u: b(12) || ay < -0.4,
+                d: b(13) || ay > 0.4,
+                held,
+                hit
+              };
+            });
+            for (const id in VC.pads)
+              if (!seen[id]) {
+                delete VC.pads[id];
+                delete prev[id];
+              }
+            if (VC.scores.open) hsPads();
+          };
+          // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
+          VC.anyPad = () => {
+            const r = { x: 0, y: 0, l: false, r: false, u: false, d: false, held: {}, hit: {} };
+            for (const id in VC.pads) {
+              const p = VC.pads[id];
+              r.x += p.x;
+              r.y += p.y;
+              for (const k of 'lrud') r[k] = r[k] || p[k];
+              for (const a in p.held) {
+                r.held[a] = r.held[a] || p.held[a];
+                r.hit[a] = r.hit[a] || p.hit[a];
+              }
+            }
+            r.x = clamp(r.x, -1, 1);
+            r.y = clamp(r.y, -1, 1);
+            return r;
+          };
+          // Rumble one controller ('p0'..'p3') or, with no source, every controller.
+          VC.rumble = (src, ms, s) => {
+            for (const id in VC.pads) {
+              if (src && src !== 'p' + id) continue;
+              try {
+                const v = VC.pads[id].gp.vibrationActuator;
+                if (v && v.playEffect)
+                  v.playEffect('dual-rumble', {
+                    duration: ms,
+                    strongMagnitude: s,
+                    weakMagnitude: s * 0.6
+                  }).catch(() => {});
+              } catch (e) {}
+            }
+          };
+
+          /* ---- how to play: one controls card for every game, over the game screen ---- */
+          /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
+            plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
+            and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
+            does its usual job. The game gives:
+              controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
+                        '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
+              paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
+          VC.input = VC.touch ? 'touch' : 'keys';
+          VC.controls = cfg.controls || [];
+          VC.card = { intro: false, shown: false, html: '' };
+          let card = null,
+            cardKey = '',
+            helpBtn = null;
+          const COL = { keys: 1, pad: 2, touch: 3 },
+            ARW = { '◀': 'l', '▶': 'r', '▲': 'u', '▼': 'd' };
+          const SHARED = {
+            keys: [
+              ['P', 'PAUSE'],
+              ['M', 'SOUND'],
+              ['F', 'FULL SCREEN'],
+              ['H', 'THIS CARD']
+            ],
+            pad: [
+              ['START', 'PAUSE + THIS CARD'],
+              ['SELECT', 'SOUND']
+            ],
+            touch: [['?', 'PAUSE + THIS CARD']]
+          };
+          const caps = s =>
+            s
+              .split('|')
+              .map(t =>
+                ARW[t]
+                  ? '<i class="vc-k vc-a vc-' + ARW[t] + '"></i>'
+                  : '<i class="vc-k">' + t + '</i>'
+              )
+              .join('');
+          function cardHTML(paused) {
+            const c = COL[VC.input] || 1,
+              rows = (cfg.controls || [])
+                .filter(r => r[c])
+                .map(r => '<span>' + caps(r[c]) + '</span><b>' + r[0] + '</b>')
+                .join('');
+            const sh = SHARED[VC.input]
+              .map(([k, w]) => '<em>' + caps(k) + ' ' + w + '</em>')
+              .join('');
+            const foot = paused
+              ? { keys: 'P TO PLAY ON', pad: 'START TO PLAY ON', touch: 'TAP TO PLAY ON' }
+              : { keys: 'PRESS ANY KEY', pad: 'PRESS ANY BUTTON', touch: 'TAP TO GO' };
+            return (
+              '<h2>' +
+              (paused ? 'PAUSED' : 'HOW TO PLAY') +
+              '</h2><div class="vc-g">' +
+              rows +
+              '</div><div class="vc-s">' +
+              sh +
+              '</div><div class="vc-f">' +
+              foot[VC.input] +
+              '</div>'
+            );
+          }
+          VC.help = () => {
+            // H or ?: open or close the card (during play it pauses and resumes the game)
+            if (VC.preview) return;
+            if (VC.card.intro) {
+              VC.card.intro = false;
+              return;
+            }
+            if (cfg.paused && cfg.paused()) {
+              if (cfg.pause) cfg.pause(false);
+              return;
+            }
+            if (!(cfg.pause && cfg.pause(true))) VC.card.intro = true;
+          };
+          function cardTick() {
+            // every frame: show, hide or redraw the card
+            const p = !!(cfg.paused && cfg.paused());
+            VC.card.shown = !VC.preview && (VC.card.intro || p);
+            if (VC.card.shown) {
+              const key = (p ? 'p' : 'i') + VC.input;
+              if (key !== cardKey) {
+                cardKey = key;
+                VC.card.html = cardHTML(p);
+                if (card) card.innerHTML = VC.card.html;
+              }
+            } else cardKey = '';
+            if (card && card.hidden === VC.card.shown) card.hidden = !VC.card.shown;
+          }
+          if (!VC.preview && doc && doc.createElement) {
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}' +
+              '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}' +
+              '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}' +
+              '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}' +
+              '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}' +
+              '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
+            (doc.head || doc.documentElement).appendChild(st);
+            card = doc.createElement('div');
+            card.className = 'vc-card';
+            card.hidden = true;
+            const host = cfg.canvas && cfg.canvas.parentNode;
+            if (host && host.appendChild) host.appendChild(card);
+            helpBtn = doc.createElement('button');
+            helpBtn.className = 'mb';
+            helpBtn.id = 'help';
+            helpBtn.textContent = '?';
+            helpBtn.title = 'How to play (H)';
+            if (helpBtn.setAttribute) helpBtn.setAttribute('aria-label', 'How to play');
+            if (sndBtn && sndBtn.parentNode && sndBtn.parentNode.insertBefore)
+              sndBtn.parentNode.insertBefore(helpBtn, sndBtn);
+            if (helpBtn.addEventListener)
+              helpBtn.addEventListener('click', () => {
+                VC.initAudio();
+                VC.help();
+                if (helpBtn.blur) helpBtn.blur();
+              });
+            if (doc.addEventListener)
+              doc.addEventListener(
+                'pointerdown',
+                e => {
+                  VC.input = e.pointerType === 'mouse' ? 'keys' : 'touch';
+                  if (e.target !== helpBtn) VC.card.intro = false;
+                },
+                true
+              );
+            const seen = VC.settings().seen || {};
+            if (!seen[cfg.slug]) {
+              VC.card.intro = true;
+              VC.saveSettings({ seen: Object.assign({}, seen, { [cfg.slug]: 1 }) });
+            }
+          }
+          if (typeof addEventListener === 'function')
+            addEventListener(
+              'keydown',
+              e => {
+                if (VC.preview || !e) return;
+                VC.input = 'keys';
+                if (VC.scores.open) {
+                  hsKey(e);
+                  if (e.preventDefault) e.preventDefault();
+                  if (e.stopImmediatePropagation) e.stopImmediatePropagation(); // the game never sees it
+                  return;
+                }
+                if (e.code === 'KeyH') {
+                  VC.help();
+                  return;
+                }
+                VC.card.intro = false;
+              },
+              true
+            );
+          VC.fitCard = (w, h) => {
+            const fs = clamp(Math.floor(Math.min(w / 25, h / 24)), 7, 16) + 'px';
+            if (card) card.style.fontSize = fs;
+            if (hsBox) hsBox.style.fontSize = fs;
+          };
+
+          /* ---- high scores: a top-5 table per game with 3-letter initials, kept on this device ('retro-vault-scores') ---- */
+          /* At game over the game calls VC.scores.submit(score) (one-player scores only). If the score makes its top 5, a box
+            opens over the game screen a moment later: the player enters initials (type them or use up/down, a controller,
+            or tap the arrows), then sees the table. While it is open the game is held still (VC.dt returns 0) and its keys
+            and controller presses go to the box. The game shows VC.scores.best() as its high score: 0 until someone plays.
+            The lobby reads the same record. The last initials entered are remembered ('initials' in the shared settings). */
+          const HKEY = 'retro-vault-scores',
+            TOP = 5,
+            ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+          const allScores = () => {
+            let o = null;
+            try {
+              o = JSON.parse(localStorage.getItem(HKEY) || 'null');
+            } catch (e) {}
+            return o && typeof o === 'object' ? o : {};
+          };
+          let hs = null, // the entry in progress: {s, wait, step: 'name'|'table', i, L, t, rank}
+            hsBox = null,
+            hsDrawn = '';
+          const hsPrev = {};
+          VC.scores = {
+            open: false,
+            submitted: 0, // game overs handed in (tests)
+            list: () => {
+              const a = allScores()[cfg.slug];
+              return Array.isArray(a) ? a.filter(e => e && +e.s > 0).slice(0, TOP) : [];
+            },
+            best: () => {
+              const l = VC.scores.list();
+              return l.length ? +l[0].s : 0;
+            },
+            qualifies: score => {
+              const s = Math.floor(+score || 0),
+                l = VC.scores.list();
+              return !VC.preview && s > 0 && (l.length < TOP || s > +l[TOP - 1].s);
+            },
+            // puts a score in the table (a tie goes below the older score); returns its place 0-4, or -1
+            add(name, score) {
+              const s = Math.floor(+score || 0);
+              if (!VC.scores.qualifies(s)) return -1;
+              const l = VC.scores.list();
+              let i = l.findIndex(e => +e.s < s);
+              if (i < 0) i = l.length;
+              l.splice(i, 0, { n: String(name).toUpperCase().slice(0, 3), s });
+              const o = allScores();
+              o[cfg.slug] = l.slice(0, TOP);
+              try {
+                localStorage.setItem(HKEY, JSON.stringify(o));
+              } catch (e) {}
+              return i;
+            },
+            // game over: ask for initials if the score makes the top 5; returns true if it will
+            submit(score) {
+              if (!VC.preview) VC.scores.submitted++;
+              if (hs || !VC.scores.qualifies(score)) return false;
+              const last = String(VC.settings().initials || 'AAA');
+              hs = {
+                s: Math.floor(+score),
+                wait: 1.4, // let GAME OVER show first
+                step: 'name',
+                i: 0,
+                L: [0, 1, 2].map(k => Math.max(0, ABC.indexOf(last[k]))),
+                t: 0,
+                rank: -1
+              };
+              return true;
+            },
+            // what the box shows, for tests: {step, name, slot, score, rank}
+            get entry() {
+              if (!hs) return null;
+              return { step: hs.step, name: hsName(), slot: hs.i, score: hs.s, rank: hs.rank };
+            },
+            // one action: 'up', 'down', 'left', 'right', 'next', 'save', 'close', or a letter A-Z
+            press: a => hsAct(a),
+            // save with the letters shown and close (tests, and the 30-second timeout)
+            finish() {
+              if (!hs) return;
+              if (hs.step === 'name') hsSave();
+              hsClose();
+            }
+          };
+          const hsName = () => hs.L.map(k => ABC[k]).join('');
+          function hsSave() {
+            const n = hsName();
+            hs.rank = VC.scores.add(n, hs.s);
+            VC.saveSettings({ initials: n });
+            hs.step = 'table';
+            hs.t = 0;
+            VC.melody([523, 659, 784, 1047], 0.09);
+          }
+          function hsClose() {
+            for (const id in hsPrev) delete hsPrev[id];
+            hs = null;
+            VC.scores.open = false;
+            hsDrawn = '';
+            if (hsBox) hsBox.hidden = true;
+          }
+          function hsAct(a) {
+            if (!hs || !VC.scores.open || hs.t < 0.35) return; // a short pause, so a fire button still held from play doesn't skip it
+            if (hs.step === 'table') {
+              if (hs.t > 0.8) hsClose();
+              return;
+            }
+            const L = hs.L;
+            if (a === 'up' || a === 'down') {
+              L[hs.i] = (L[hs.i] + (a === 'up' ? 1 : 25)) % 26;
+              VC.tone(880, 880, 0.04, 'square', 0.05);
+            } else if (a === 'left') hs.i = Math.max(0, hs.i - 1);
+            else if (a === 'right') hs.i = Math.min(2, hs.i + 1);
+            else if (a === 'next') {
+              if (hs.i < 2) hs.i++;
+              else hsSave();
+            } else if (a === 'save') hsSave();
+            else if (/^[A-Z]$/.test(a)) {
+              L[hs.i] = ABC.indexOf(a);
+              VC.tone(988, 988, 0.05, 'square', 0.05);
+              if (hs.i < 2) hs.i++;
+            } else if (/^[ud][0-2]$/.test(a)) {
+              hs.i = +a[1];
+              hsAct(a[0] === 'u' ? 'up' : 'down');
+              return;
+            } else if (/^s[0-2]$/.test(a)) hs.i = +a[1];
+            hs.idle = 0; // someone is there: no timeout
+          }
+          function hsKey(e) {
+            const c = e.code || '';
+            if (hs && hs.step === 'table') return hsAct('close');
+            if (c === 'ArrowUp') hsAct('up');
+            else if (c === 'ArrowDown') hsAct('down');
+            else if (c === 'ArrowLeft' || c === 'Backspace') hsAct('left');
+            else if (c === 'ArrowRight') hsAct('right');
+            else if (c === 'Space') hsAct('next');
+            else if (c === 'Enter' || c === 'NumpadEnter' || c === 'Escape') hsAct('save');
+            else if (/^Key[A-Z]$/.test(c)) hsAct(c[3]);
+          }
+          function hsPads() {
+            // controller: up/down change the letter, left/right move, A or Start next (saves on the last letter), B back.
+            // Read from the buttons themselves, since each game names its actions its own way.
+            for (const id in VC.pads) {
+              const p = VC.pads[id],
+                bt = n => {
+                  const x = p.gp && p.gp.buttons && p.gp.buttons[n];
+                  return !!x && (x.pressed || x.value > 0.5);
+                },
+                pv = hsPrev[id] || {},
+                now = { u: p.u, d: p.d, l: p.l, r: p.r, a: bt(0) || bt(9), b: bt(1) };
+              if (hsPrev[id]) {
+                if (now.u && !pv.u) hsAct('up');
+                if (now.d && !pv.d) hsAct('down');
+                if (now.l && !pv.l) hsAct('left');
+                if (now.r && !pv.r) hsAct('right');
+                if (now.a && !pv.a) hsAct('next');
+                else if (now.b && !pv.b) hsAct(hs && hs.step === 'table' ? 'close' : 'left');
+              }
+              hsPrev[id] = now;
+              VC.pads[id] = Object.assign({}, p, {
+                x: 0,
+                y: 0,
+                l: false,
+                r: false,
+                u: false,
+                d: false,
+                held: {},
+                hit: {}
+              }); // the game sees an idle controller
+            }
+          }
+          function hsHTML() {
+            const tip = {
+              keys: 'TYPE OR <i class="vc-k vc-a vc-u"></i><i class="vc-k vc-a vc-d"></i> &nbsp;ENTER TO SAVE',
+              pad: '<i class="vc-k vc-a vc-u"></i><i class="vc-k vc-a vc-d"></i> LETTER &nbsp;A NEXT',
+              touch: 'TAP THE ARROWS, THEN OK'
+            };
+            if (hs.step === 'name')
+              return (
+                '<h2>' +
+                (VC.scores.best() < hs.s ? 'NEW HIGH SCORE!' : 'TOP 5 SCORE!') +
+                '</h2><div class="vc-sc">' +
+                hs.s +
+                '</div><div class="vc-in">ENTER YOUR INITIALS</div><div class="vc-ini">' +
+                hs.L.map(
+                  (k, i) =>
+                    '<span class="vc-sl' +
+                    (i === hs.i ? ' on' : '') +
+                    '" data-a="s' +
+                    i +
+                    '"><i class="vc-ar" data-a="u' +
+                    i +
+                    '"></i><b data-a="s' +
+                    i +
+                    '">' +
+                    ABC[k] +
+                    '</b><i class="vc-ar vc-dn" data-a="d' +
+                    i +
+                    '"></i></span>'
+                ).join('') +
+                '</div><button class="vc-ok" data-a="save" type="button">OK</button><div class="vc-f">' +
+                (tip[VC.input] || tip.keys) +
+                '</div>'
+              );
+            const l = VC.scores.list(),
+              rows = [];
+            for (let i = 0; i < TOP; i++)
+              rows.push(
+                '<li' +
+                  (i === hs.rank ? ' class="vc-me"' : '') +
+                  '><span>' +
+                  (i + 1) +
+                  '</span><b>' +
+                  (l[i] ? l[i].n : '---') +
+                  '</b><em>' +
+                  (l[i] ? l[i].s : '') +
+                  '</em></li>'
+              );
+            const go = { keys: 'PRESS ANY KEY', pad: 'PRESS A', touch: 'TAP TO GO ON' };
+            return (
+              '<h2>TOP 5</h2><ol class="vc-top">' +
+              rows.join('') +
+              '</ol><div class="vc-f">' +
+              (go[VC.input] || go.keys) +
+              '</div>'
+            );
+          }
+          function hsTick(d) {
+            if (!hs) return;
+            if (!VC.scores.open) {
+              hs.wait -= d;
+              if (hs.wait > 0) return;
+              VC.scores.open = true;
+              hs.t = 0;
+              hs.idle = 0;
+              VC.melody([392, 523, 659, 784, 659, 784], 0.08);
+            }
+            hs.t += d;
+            hs.idle = (hs.idle || 0) + d;
+            if (hs.step === 'name' && hs.idle > 30)
+              hsSave(); // nobody there: save the letters shown
+            else if (hs.step === 'table' && hs.t > 7) return hsClose();
+            if (!hsBox) return;
+            const key = hs.step + hsName() + hs.i + VC.input + hs.rank;
+            if (key !== hsDrawn) {
+              hsDrawn = key;
+              hsBox.innerHTML = hsHTML();
+            }
+            if (hsBox.hidden) hsBox.hidden = false;
+          }
+          if (!VC.preview && doc && doc.createElement) {
+            const st = doc.createElement('style');
+            st.textContent =
+              '.vc-hs{z-index:4;pointer-events:auto;text-align:center;cursor:default}.vc-hs h2{margin-bottom:.5em}.vc-sc{font-size:1.6em;color:#fff;margin-bottom:.7em}.vc-in{font-size:.8em;opacity:.85;margin-bottom:.6em}' +
+              '.vc-ini{display:flex;justify-content:center;gap:.6em}.vc-sl{display:flex;flex-direction:column;align-items:center;cursor:pointer}.vc-sl b{font-weight:400;font-size:2.2em;line-height:1;width:1.25em;padding:.12em 0;border-bottom:.12em solid #ffffff44}.vc-sl.on b{color:var(--title,#ffd23f);border-color:var(--title,#ffd23f);animation:vc-blink 1s steps(2,jump-none) infinite}' +
+              '.vc-ar{display:grid;place-items:center;width:3em;height:2.2em;cursor:pointer}.vc-ar::before{content:"";width:1.1em;height:.75em;background:currentColor;opacity:.75;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-dn::before{clip-path:polygon(0 0,100% 0,50% 100%)}.vc-sl.on .vc-ar{color:var(--title,#ffd23f)}' +
+              '.vc-ok{display:block;margin:.5em auto 0;padding:.55em 1.4em;border:.15em solid var(--title,#ffd23f);border-radius:.4em;font:inherit;color:var(--title,#ffd23f);background:#ffffff10;cursor:pointer}.vc-ok:active{background:#ffffff30}.vc-hs .vc-f{margin-top:1em;font-size:.75em}' +
+              '.vc-top{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto auto;justify-content:center;gap:.8em 1.3em}.vc-top li{display:contents}.vc-top span{color:var(--title,#ffd23f)}.vc-top em{font-style:normal;text-align:right;min-width:5em}.vc-top b{font-weight:400}.vc-top .vc-me>*{color:var(--focus,#3fd8ff);animation:vc-blink 1s steps(2,jump-none) infinite}';
+            (doc.head || doc.documentElement).appendChild(st);
+            hsBox = doc.createElement('div');
+            hsBox.className = 'vc-card vc-hs';
+            hsBox.hidden = true;
+            if (hsBox.setAttribute) hsBox.setAttribute('role', 'dialog');
+            const host = cfg.canvas && cfg.canvas.parentNode;
+            if (host && host.appendChild) host.appendChild(hsBox);
+            if (hsBox.addEventListener)
+              hsBox.addEventListener('pointerdown', e => {
+                if (e.preventDefault) e.preventDefault();
+                if (e.stopPropagation) e.stopPropagation();
+                VC.initAudio();
+                let t = e.target;
+                while (t && t !== hsBox && !(t.dataset && t.dataset.a)) t = t.parentNode;
+                if (hs && hs.step === 'table') hsAct('close');
+                else if (t && t.dataset && t.dataset.a) hsAct(t.dataset.a);
+              });
+          }
+
+          /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
+          let last = typeof performance !== 'undefined' ? performance.now() : 0;
+          VC.dt = now => {
+            const d = clamp((now - last) / 1000, 0, 0.033);
+            last = now;
+            VC.padMsg = Math.max(0, VC.padMsg - d);
+            cardTick();
+            hsTick(d);
+            return VC.scores.open ? 0 : d; // held still while the initials box is open
+          };
+
+          /* ---- offline install: register sw.js over http(s), never in preview ---- */
+          VC.registerSW = () => {
+            if (
+              !VC.preview &&
+              typeof navigator !== 'undefined' &&
+              'serviceWorker' in navigator &&
+              /^https?:$/.test(loc.protocol)
+            )
+              navigator.serviceWorker.register('sw.js').catch(() => {});
+          };
+
+          VC.fit();
+          return VC;
+        }
+        /* ==== END VAULT CORE ==== */
+        const SLUG = 'fusefield';
+        // version must equal VERSION in sw.js (vault_sync.py keeps it in step).
+        const VC = vaultCore({
+          slug: SLUG,
+          version: 'fusefield-v1',
+          W,
+          H,
+          canvas: cv,
+          setScale: s => {
+            S = s;
+            cv.width = W * S;
+            cv.height = H * S;
+          },
+          controls: [
+            ['MOVE', 'WASD|ARROWS', 'D-PAD|STICK', '◀|▶|▲|▼'],
+            ['DROP A FUSE ORB', 'SPACE|/', 'A', 'DROP'],
+            ['QUIT WHEN PAUSED', 'ESC', 'B', '']
+          ], // the how-to-play card: [what it does, keyboard, controller, touch]
+          paused: () => paused,
+          pause: on => {
+            if (mode !== 'play') return false;
+            paused = on;
+            return true;
+          },
+          buttons: { fire: [0, 2, 3, 4, 5, 6, 7], back: [1] }
+        }); // A, X, Y and every shoulder/trigger drop an orb; B does too during play and goes back on menus
+        const { initAudio, tone, noise, melody, toggleMute, goVault, toggleFS, fromVault, touch } =
+          VC;
+        hi = VC.scores.best(); // 0 until someone has played
+        const SFX = {
+          drop() {
+            tone(220, 330, 0.06, 'square', 0.04);
+          },
+          boom() {
+            noise(0.55, 0.28, 1800);
+            tone(160, 50, 0.4, 'triangle', 0.12);
+          },
+          crack() {
+            noise(0.12, 0.1, 3200);
+          },
+          pick() {
+            melody([1047, 1319, 1568], 0.05, 'square', 0.045);
+          },
+          ko() {
+            tone(880, 110, 0.5, 'sawtooth', 0.07);
+            noise(0.3, 0.12, 2400);
+          },
+          oops() {
+            melody([392, 330, 262], 0.09, 'triangle', 0.08);
+          },
+          strike() {
+            tone(1800, 300, 0.35, 'sine', 0.05);
+          },
+          finale() {
+            melody([523, 659, 784, 1047, 784, 1047, 1319], 0.07, 'square', 0.045);
+          },
+          beep() {
+            tone(523, 523, 0.12, 'square', 0.05);
+          },
+          go() {
+            tone(1047, 1047, 0.3, 'square', 0.06);
+            tone(523, 523, 0.3, 'triangle', 0.08);
+          },
+          roundWin() {
+            melody([523, 659, 784, 1047], 0.09, 'square', 0.05);
+          },
+          roundLose() {
+            melody([440, 370, 294], 0.13, 'triangle', 0.08);
+          },
+          matchWin() {
+            melody([784, 0, 784, 880, 988, 0, 880, 988, 1175], 0.1, 'square', 0.05);
+            melody([196, 0, 0, 220, 0, 0, 247, 0, 294], 0.1, 'triangle', 0.09);
+          },
+          start() {
+            melody([392, 0, 523, 0, 659, 587, 523, 0, 587, 659, 784], 0.11, 'square', 0.05);
+            melody([98, 0, 0, 131, 0, 0, 165, 0, 0, 0, 196], 0.11, 'triangle', 0.1);
+          },
+          join(s) {
+            melody([392 + s * 98, 0, 587 + s * 147], 0.05, 'square', 0.05);
+          },
+          hey(s) {
+            tone(500 + s * 110, 800 + s * 110, 0.08, 'square', 0.04);
+          },
+          leave() {
+            melody([523, 349], 0.07, 'triangle', 0.06);
+          },
+          tick() {
+            tone(990, 990, 0.03, 'square', 0.03);
+          }
+        };
+
+        /* ---------- the yard ---------- */
+        // A grid of 16-pixel tiles, 15 x 13, between the side panels. grid[] holds what fills each tile: 0 floor,
+        // 1 stone (never breaks), 2 crate (one blast breaks it). hidden[] is the power-up under a crate,
+        // item[] a power-up lying on the floor (1 another orb, 2 a longer blast, 3 more speed). flameT[] is how long
+        // a tile keeps burning, flameBits[] which way the flame runs (1 across, 2 up and down), flameBy[] whose it is.
+        const T = 16,
+          AX = 40,
+          AY = 24,
+          GW = 15,
+          GH = 13,
+          STONE = 1,
+          CRATE = 2;
+        const DX = [1, 0, -1, 0],
+          DY = [0, 1, 0, -1],
+          NB = [1, GW, -1, -GW];
+        const grid = new Uint8Array(GW * GH),
+          hidden = new Uint8Array(GW * GH),
+          item = new Uint8Array(GW * GH),
+          itemSafe = new Float32Array(GW * GH),
+          orbAt = new Uint8Array(GW * GH),
+          flameT = new Float32Array(GW * GH),
+          flameBits = new Uint8Array(GW * GH),
+          flameBy = new Array(GW * GH).fill(null);
+        // Yard layouts: '#' stone, '.' floor that may get a crate, 'o' floor kept clear (the corners where players start).
+        const MAPS = [
+          {
+            name: 'COURTYARD',
+            rows: [
+              '###############',
+              '#oo.........oo#',
+              '#o#.#.#.#.#.#o#',
+              '#.............#',
+              '#.#.#.#.#.#.#.#',
+              '#.............#',
+              '#.#.#.#.#.#.#.#',
+              '#.............#',
+              '#.#.#.#.#.#.#.#',
+              '#.............#',
+              '#o#.#.#.#.#.#o#',
+              '#oo.........oo#',
+              '###############'
+            ]
+          },
+          {
+            name: 'LANTERN ROW',
+            rows: [
+              '###############',
+              '#oo.........oo#',
+              '#o.##..#..##.o#',
+              '#.............#',
+              '#.##.#...#.##.#',
+              '#.....#.#.....#',
+              '#.#.........#.#',
+              '#.....#.#.....#',
+              '#.##.#...#.##.#',
+              '#.............#',
+              '#o.##..#..##.o#',
+              '#oo.........oo#',
+              '###############'
+            ]
+          },
+          {
+            name: 'THE PLAZA',
+            rows: [
+              '###############',
+              '#oo.........oo#',
+              '#o#.#.#.#.#.#o#',
+              '#....#...#....#',
+              '#.#.#.....#.#.#',
+              '#....#.#.#....#',
+              '#.#....#....#.#',
+              '#....#.#.#....#',
+              '#.#.#.....#.#.#',
+              '#....#...#....#',
+              '#o#.#.#.#.#.#o#',
+              '#oo.........oo#',
+              '###############'
+            ]
+          }
+        ];
+        // Start tile per slot: P1 top left, P2 bottom right, P3 top right, P4 bottom left.
+        const SPAWN = [
+          [1, 1],
+          [13, 11],
+          [13, 1],
+          [1, 11]
+        ];
+        const ITEM_N = ['', 'ORB', 'FLAME', 'SPEED'];
+        let map = MAPS[0];
+        // Tile pictures, drawn once from code: two floors, a stone post and a crate.
+        const tile = draw => {
+          const c = document.createElement('canvas');
+          c.width = c.height = T;
+          draw(c.getContext('2d'));
+          return c;
+        };
+        const IMG = {
+          floor: ['#3a5a2a', '#36542a'].map(base =>
+            tile(g => {
+              g.fillStyle = base;
+              g.fillRect(0, 0, T, T);
+              g.fillStyle = '#466a32';
+              g.fillRect(3, 4, 1, 1);
+              g.fillRect(11, 9, 1, 1);
+              g.fillRect(7, 13, 1, 1);
+              g.fillStyle = '#2e4a22';
+              g.fillRect(0, 15, 16, 1);
+            })
+          ),
+          stone: tile(g => {
+            g.fillStyle = '#5a5a6a';
+            g.fillRect(0, 0, T, T);
+            g.fillStyle = '#8a8a9c';
+            g.fillRect(0, 0, T, 2);
+            g.fillRect(0, 0, 2, T);
+            g.fillStyle = '#34343e';
+            g.fillRect(0, 14, T, 2);
+            g.fillRect(14, 0, 2, T);
+            g.fillStyle = '#6a8a4a';
+            g.fillRect(3, 11, 3, 2);
+            g.fillRect(9, 4, 2, 1);
+          }),
+          crate: tile(g => {
+            g.fillStyle = '#b07838';
+            g.fillRect(1, 1, 14, 14);
+            g.fillStyle = '#7a4a1c';
+            g.fillRect(1, 5, 14, 1);
+            g.fillRect(1, 10, 14, 1);
+            g.fillRect(1, 1, 1, 14);
+            g.fillRect(14, 1, 1, 14);
+            g.fillStyle = '#e0a860';
+            g.fillRect(2, 2, 12, 1);
+            g.fillStyle = '#ff5a3c';
+            g.fillRect(7, 6, 2, 4); // a painted spark on the side
+            g.fillStyle = '#4a2a0c';
+            g.fillRect(1, 15, 15, 1);
+            g.fillRect(15, 1, 1, 15);
+          })
+        };
+        function buildMap(mi, fill = 0.7) {
+          map = MAPS[mi];
+          for (let y = 0; y < GH; y++)
+            for (let x = 0; x < GW; x++) {
+              const ch = map.rows[y][x];
+              grid[y * GW + x] =
+                ch === '#' ? STONE : ch === '.' && Math.random() < fill ? CRATE : 0;
+            }
+          hidden.fill(0);
+          item.fill(0);
+          itemSafe.fill(0);
+          orbAt.fill(0);
+          flameT.fill(0);
+          flameBits.fill(0);
+          flameBy.fill(null);
+          // power-ups hidden under crates: 5 orbs, 5 flames, 3 speed
+          const cr = [];
+          for (let i = 0; i < GW * GH; i++) if (grid[i] === CRATE) cr.push(i);
+          for (let k = cr.length - 1; k > 0; k--) {
+            const j = (Math.random() * (k + 1)) | 0;
+            [cr[k], cr[j]] = [cr[j], cr[k]];
+          }
+          [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3].forEach((v, k) => {
+            if (k < cr.length) hidden[cr[k]] = v;
+          });
+        }
+        const tx = x => AX + x * T + T / 2,
+          ty = y => AY + y * T + T / 2;
+
+        /* ---------- game state ---------- */
+        // Tuning (tiles a second, seconds): WALK speed (+STEP a speed power-up, up to 5), FUSE before an orb bursts,
+        // FLAME how long a blast burns, CHAIN the delay when a blast sets off another orb, FINALE_AT when firework
+        // strikes begin (STRIKE_WARN of warning each), END_WAIT before a round is called (two can go out together).
+        const WALK = 3.6,
+          STEP = 0.6,
+          FUSE = 2.4,
+          FLAME = 0.55,
+          CHAIN = 0.08,
+          FINALE_AT = 70,
+          STRIKE_WARN = 1,
+          END_WAIT = 0.7,
+          COUNT = 2.4,
+          FAST = 3,
+          MAX_ORBS = 8,
+          MAX_RANGE = 8,
+          MAX_SPEED = 5;
+        // Points (1 player): a crate, a power-up, knocking out a rival, winning a round, a match bonus per match number.
+        const CRATE_PTS = 10,
+          ITEM_PTS = 50,
+          KO_PTS = 500,
+          ROUND_PTS = 1000,
+          MATCH_PTS = 3000;
+        const CPUN = ['OFF', 'EASY', 'NORMAL', 'HARD'],
+          CPUSK = [0, 0.25, 0.55, 0.85],
+          WINN = [3, 5, 7];
+        const NONE = { dirs: [], drop: false };
+        let mode = 'title',
+          modeT = 0,
+          paused = false,
+          clock = 0;
+        let solo = true,
+          stage = 0,
+          round = 0,
+          score = 0;
+        let players = [],
+          roster = [],
+          riders = [],
+          orbs = [],
+          strikes = [],
+          parts = [],
+          pops = [];
+        let phase = 'count',
+          phaseT = 0,
+          rideT = 0,
+          lastCount = 4,
+          endWin = null,
+          endT = 0,
+          champ = null,
+          fast = false;
+        let cpuSet = 2,
+          mapSet = 0,
+          winSet = 1,
+          joinRow = 0,
+          joinT = 0;
+        let banner = 0,
+          bannerTxt = '',
+          bannerSub = '',
+          shake = 0,
+          finale = false,
+          strikeT = 0,
+          strikesDone = 0,
+          demoRound = false,
+          attractT = 0;
+        let cpuFrozen = false,
+          finaleOff = false, // test knobs
+          chains = 0; // chain reactions so far (for the tests)
+        buildMap(0);
+
+        const joined = src => players.some(p => p.src === src);
+        const host = () => players[0];
+        const plName = pl => (pl.cpu ? 'CPU' : 'P') + (pl.slot + 1);
+        const alive = r => r.state === 'alive';
+        const mine = r => !!r && solo && !r.cpu && mode === 'play';
+        // Sounds of the yard only play in a real game, never behind the title.
+        const sfx = (f, ...a) => {
+          if (mode === 'play') SFX[f](...a);
+        };
+        function freeSlot() {
+          for (let i = 0; i < 4; i++) if (!players.some(p => p.slot === i)) return i;
+          return -1;
+        }
+        function openJoin(src, keep) {
+          mode = 'join';
+          modeT = 0;
+          joinT = 0;
+          joinRow = 0;
+          paused = false;
+          if (!keep) players = [];
+          if (src) joinSrc(src);
+        }
+        function joinSrc(src) {
+          if (joined(src)) return;
+          const slot = freeSlot();
+          if (slot < 0) return;
+          players.push({ slot, src, hop: 0.35 });
+          players.sort((a, b) => a.slot - b.slot);
+          SFX.join(slot);
+          rumble(src, 150, 0.5);
+        }
+        function leaveSrc(src) {
+          if (!joined(src)) return;
+          players = players.filter(p => p.src !== src);
+          SFX.leave();
+          if (!players.length) {
+            mode = 'title';
+            modeT = 0;
+          }
+        }
+        const stats = o =>
+          Object.assign(o, {
+            wins: 0,
+            rw: 0,
+            kos: 0,
+            outs: 0,
+            self: 0,
+            crates: 0,
+            items: 0,
+            drops: 0
+          });
+        // Computer players fill the empty corners, up to n players in all.
+        function fillCpu(sk, n = 4) {
+          for (let i = 0; i < 4 && roster.length < n; i++)
+            if (!roster.some(r => r.slot === i))
+              roster.push(stats({ slot: i, src: null, cpu: true, skill: sk }));
+          roster.sort((a, b) => a.slot - b.slot);
+        }
+        const winsNeed = () => (solo ? 3 : WINN[winSet]);
+        function beginMatch() {
+          if (!players.length) return;
+          roster = players.map(p => stats({ slot: p.slot, src: p.src, cpu: false }));
+          solo = roster.length === 1;
+          paused = false;
+          mode = 'play';
+          modeT = 0;
+          champ = null;
+          SFX.start();
+          if (solo) {
+            score = 0;
+            stage = 0;
+            nextMatch();
+          } else {
+            if (cpuSet > 0) fillCpu(CPUSK[cpuSet]);
+            round = 0;
+            nextRound();
+          }
+        }
+        function newGame(src = 'kA') {
+          players = [{ slot: 0, src, hop: 0 }];
+          beginMatch();
+        }
+        // 1-player ladder: match 1 is against two computer players, every match after against three. Each match
+        // you win makes them sharper and moves to the next yard; lose a match and the game is over.
+        function nextMatch() {
+          stage++;
+          const me = roster[0];
+          roster = [me];
+          me.wins = 0;
+          fillCpu(Math.min(0.95, 0.35 + 0.1 * (stage - 1)), stage === 1 ? 3 : 4);
+          round = 0;
+          nextRound();
+          bannerTxt = 'MATCH ' + stage;
+          bannerSub = roster.length - 1 + ' RIVALS - ' + map.name;
+        }
+        function makeRider(pl) {
+          const [x, y] = SPAWN[pl.slot];
+          return {
+            pl,
+            slot: pl.slot,
+            src: pl.src,
+            cpu: pl.cpu,
+            auto: pl.cpu || VC.preview, // moved by the computer-player brain (in the lobby preview, P1 too)
+            skill: pl.skill || 0.7,
+            x,
+            y,
+            tx: x,
+            ty: y,
+            prog: 0,
+            moving: false,
+            dir: 1,
+            face: 1,
+            state: 'alive',
+            t: 0,
+            maxOrbs: 1,
+            range: 2,
+            speed: 0,
+            placed: 0,
+            want: [],
+            drop: false,
+            think: 0,
+            walk: 0
+          };
+        }
+        function nextRound() {
+          round++;
+          buildMap(
+            solo ? (stage - 1) % MAPS.length : mapSet ? mapSet - 1 : (round - 1) % MAPS.length
+          );
+          riders = roster.map(makeRider);
+          demoRound = false;
+          orbs = [];
+          strikes = [];
+          parts = [];
+          pops = [];
+          phase = 'count';
+          phaseT = 0;
+          rideT = 0;
+          lastCount = 4;
+          endWin = null;
+          endT = 0;
+          fast = false;
+          finale = false;
+          strikeT = 0;
+          strikesDone = 0;
+          banner = COUNT;
+          bannerTxt = 'ROUND ' + round;
+          bannerSub = map.name;
+        }
+        function gameOver() {
+          mode = 'over';
+          modeT = 0;
+          VC.scores.submit(score); // a top-5 score: the vault core asks for initials
+        }
+        function matchOver(pl) {
+          champ = pl;
+          mode = 'over';
+          modeT = 0;
+        }
+        function quit() {
+          mode = 'title';
+          modeT = 0;
+          paused = false;
+          hi = VC.scores.best(); // a game left from the pause menu doesn't go in the table
+        }
+        function addScore(n) {
+          score += n;
+          if (score > hi) hi = score;
+        }
+        function pop(s, x, y, c = '#fff3a0') {
+          if (mode === 'play') pops.push({ s: String(s), x, y, t: 0, c });
+        }
+        function boom(x, y, cols, n = 24) {
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * TAU,
+              sp = rnd(25, 100);
+            parts.push({
+              x,
+              y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              l: rnd(0.3, 0.8),
+              c: cols[i % cols.length],
+              s: Math.random() < 0.3 ? 2 : 1
+            });
+          }
+          parts.push({ ring: 1, x, y, r: 2, l: 0.35, c: cols[0] });
+        }
+        function bits(x, y, c, n = 6, sp = 50) {
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * TAU;
+            parts.push({
+              x,
+              y,
+              vx: Math.cos(a) * sp * rnd(0.4, 1),
+              vy: Math.sin(a) * sp * rnd(0.4, 1),
+              l: rnd(0.2, 0.5),
+              c,
+              s: 2
+            });
+          }
+        }
+
+        /* ---------- screen size and cabinet buttons ---------- */
+        // The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
+        const ctlLine = () =>
+          fromVault && ((clock * 0.5) | 0) % 2
+            ? pad
+              ? 'B: BACK TO VAULT'
+              : touch
+                ? 'TAP VAULT TO GO BACK'
+                : 'ESC: BACK TO VAULT'
+            : pad
+              ? 'D-PAD MOVES  A DROPS AN ORB'
+              : touch
+                ? 'ARROWS MOVE  DROP DROPS AN ORB'
+                : 'ARROWS MOVE  SPACE DROPS AN ORB';
+
+        /* ---------- input ---------- */
+        // Every player owns one input source: 'kA' (WASD + Space/Left Shift), 'kB' (arrows + slash/Right Shift),
+        // or 'p0'..'p3' (a controller). Touch feeds 'kA'. Each source gives the directions held, the newest first
+        // (so holding two keys turns at the next corner), and whether the drop button was just pressed.
+        // When only one keyboard player has joined, both halves of the keyboard drive that player.
+        const down = new Set(),
+          pressed = new Set();
+        const A_DROP = ['Space', 'ShiftLeft', 'KeyZ', 'KeyX', 'KeyC'],
+          B_DROP = ['ShiftRight', 'Slash', 'Period', 'Numpad0', 'ControlRight'];
+        const A_DIR = { KeyD: 0, KeyS: 1, KeyA: 2, KeyW: 3 },
+          B_DIR = { ArrowRight: 0, ArrowDown: 1, ArrowLeft: 2, ArrowUp: 3 };
+        const hA = [],
+          hB = [],
+          hT = []; // directions held, oldest first: WASD, arrows, touch
+        const hold = (list, d, on) => {
+          const k = list.indexOf(d);
+          if (k >= 0) list.splice(k, 1);
+          if (on) list.push(d);
+        };
+        let tDrop = false,
+          tapEdge = false;
+        const KIN = { kA: NONE, kB: NONE, kM: NONE };
+        const anyP = a => a.some(k => pressed.has(k));
+        const GAME_KEYS = new Set([
+          ...A_DROP,
+          ...B_DROP,
+          ...Object.keys(A_DIR),
+          ...Object.keys(B_DIR),
+          'Enter',
+          'NumpadEnter'
+        ]);
+        addEventListener('keydown', ev => {
+          if (GAME_KEYS.has(ev.code)) {
+            ev.preventDefault();
+            initAudio();
+            if (!ev.repeat) pressed.add(ev.code);
+            if (ev.code in A_DIR && !down.has(ev.code)) hold(hA, A_DIR[ev.code], true);
+            if (ev.code in B_DIR && !down.has(ev.code)) hold(hB, B_DIR[ev.code], true);
+            down.add(ev.code);
+          }
+          if (ev.code === 'KeyP' && mode === 'play') paused = !paused;
+          if (ev.code === 'KeyM') toggleMute();
+          if (ev.code === 'KeyF') toggleFS();
+          if (ev.code === 'Escape') {
+            if (mode === 'play') {
+              if (paused) quit();
+              else paused = true;
+            } else if (mode === 'join') {
+              mode = 'title';
+              modeT = 0;
+            } else if (mode === 'title') goVault();
+            else if (mode === 'results') {
+              if (!goVault()) {
+                mode = 'title';
+                modeT = 0;
+              }
+            }
+          }
+        });
+        addEventListener('keyup', ev => {
+          down.delete(ev.code);
+          if (ev.code in A_DIR) hold(hA, A_DIR[ev.code], false);
+          if (ev.code in B_DIR) hold(hB, B_DIR[ev.code], false);
+        });
+        addEventListener('blur', () => {
+          if (VC.preview) return;
+          down.clear();
+          hA.length = hB.length = hT.length = 0;
+          if (mode === 'play') paused = true;
+        });
+        const newest = l => l.slice().reverse();
+        function readKeys() {
+          const enter = mode === 'play' && (pressed.has('Enter') || pressed.has('NumpadEnter'));
+          const A = { dirs: newest(hT.concat(hA)), drop: anyP(A_DROP) || tDrop },
+            B = { dirs: newest(hB), drop: anyP(B_DROP) || enter };
+          KIN.kA = A;
+          KIN.kB = B;
+          KIN.kM = { dirs: newest(hT.concat(hA, hB)), drop: A.drop || B.drop };
+        }
+        function srcIn(src) {
+          if (!src) return NONE;
+          if (src[0] === 'p') return PADIN[src.slice(1)] || NONE;
+          return joined('kA') && joined('kB') ? KIN[src] : KIN.kM;
+        }
+        // A lone player can use every keyboard key, the touch controls and any controller at once.
+        function soloIn() {
+          const r = { dirs: KIN.kM.dirs.slice(), drop: KIN.kM.drop };
+          for (const id in PADIN) {
+            r.dirs.unshift(...PADIN[id].dirs);
+            r.drop = r.drop || PADIN[id].drop;
+          }
+          return r;
+        }
+        // Menu actions this frame, as [source, 'fire' | 'start' | 'back'].
+        function menuActs() {
+          const a = [];
+          if (anyP(A_DROP) || tapEdge) a.push(['kA', 'fire']);
+          if (anyP(B_DROP)) a.push(['kB', 'fire']);
+          if (mode !== 'play' && (pressed.has('Enter') || pressed.has('NumpadEnter')))
+            a.push([joined('kA') || !joined('kB') ? 'kA' : 'kB', 'start']);
+          for (const id in PADIN) {
+            const p = PADIN[id],
+              s = 'p' + id;
+            if (p.fire) a.push([s, 'fire']);
+            if (p.back) a.push([s, 'back']);
+            if (p.start) a.push([s, 'start']);
+          }
+          return a;
+        }
+        // Menu moves this frame for one source (a direction newly pressed), for the join screen.
+        const menuMoves = { kA: [], kB: [] };
+        // Touch: hold an arrow to walk; DROP drops an orb (and starts, resumes and picks on menus).
+        (() => {
+          const btn = (id, d) => {
+            const b = document.getElementById(id);
+            if (!b) return;
+            const off = () => hold(hT, d, false);
+            b.addEventListener('pointerdown', ev => {
+              ev.preventDefault();
+              initAudio();
+              hold(hT, d, true);
+              menuMoves.kA.push(d);
+              try {
+                b.setPointerCapture(ev.pointerId);
+              } catch (e) {}
+            });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n =>
+              b.addEventListener(n, off)
+            );
+            b.addEventListener('contextmenu', ev => ev.preventDefault());
+          };
+          btn('br', 0);
+          btn('bd', 1);
+          btn('bl', 2);
+          btn('bu', 3);
+          const bf = document.getElementById('bf');
+          if (bf) {
+            bf.addEventListener('pointerdown', ev => {
+              ev.preventDefault();
+              initAudio();
+              if (paused) paused = false;
+              else if (mode === 'play') tDrop = true;
+              else tapEdge = true;
+            });
+            bf.addEventListener('contextmenu', ev => ev.preventDefault());
+          }
+        })();
+        addEventListener('keydown', ev => {
+          if (ev.repeat) return;
+          if (ev.code in A_DIR) menuMoves.kA.push(A_DIR[ev.code]);
+          if (ev.code in B_DIR) menuMoves.kB.push(B_DIR[ev.code]);
+        });
+        cv.addEventListener('pointerdown', () => {
+          initAudio();
+          if (paused) paused = false;
+          else if (mode !== 'play') tapEdge = true;
+        });
+
+        /* ---------- controllers (Gamepad API, through the vault core, up to 4) ---------- */
+        /* VC.poll() reads every controller separately (standard layout) into VC.pads[index]; PADIN[index] is this game's
+   view: the d-pad or stick walks (the stronger direction first, so a diagonal turns at the next corner), A, X, Y and
+   every shoulder/trigger drop an orb, B does too during play and means "back/leave" on menus; Start pauses. */
+        let pad = null;
+        const PADIN = {},
+          padDir = {};
+        function pollPads() {
+          VC.poll();
+          pad = VC.pad;
+          for (const id in PADIN)
+            if (!VC.pads[id]) {
+              delete PADIN[id];
+              delete padDir[id];
+            }
+          for (const id in VC.pads) {
+            const q = VC.pads[id],
+              h = q.hit,
+              ax = Math.abs(q.x),
+              ay = Math.abs(q.y),
+              hx = ax > 0.5 ? (q.x > 0 ? 0 : 2) : -1,
+              hy = ay > 0.5 ? (q.y > 0 ? 1 : 3) : -1,
+              dirs = (ax >= ay ? [hx, hy] : [hy, hx]).filter(d => d >= 0);
+            const moved = dirs.length && dirs[0] !== padDir[id] ? [dirs[0]] : [];
+            padDir[id] = dirs.length ? dirs[0] : -1;
+            PADIN[id] = {
+              dirs,
+              moved,
+              drop: !!(h.fire || (mode === 'play' && h.back)),
+              fire: !!h.fire,
+              back: !!h.back,
+              start: !!h.start
+            };
+          }
+        }
+        const rumble = (src, ms, s) => {
+          if (src && src[0] === 'p') VC.rumble(src, ms, s);
+        };
+
+        /* ---------- orbs, blasts and power-ups ---------- */
+        const walkable = i => grid[i] === 0 && !orbAt[i];
+        // The tile a player counts as standing on: the one they're more than halfway into.
+        const tileOf = r => (r.moving && r.prog >= 0.5 ? r.ty * GW + r.tx : r.y * GW + r.x);
+        const speedOf = r => WALK + STEP * r.speed;
+        function drop(r) {
+          const i = tileOf(r);
+          if (r.placed >= r.maxOrbs || grid[i] || orbAt[i] || flameT[i] > 0) return false;
+          orbs.push({ i, x: i % GW, y: (i / GW) | 0, fuse: FUSE, range: r.range, owner: r, t: 0 });
+          orbAt[i] = 1;
+          r.placed++;
+          r.pl.drops++;
+          sfx('drop');
+          return true;
+        }
+        function fire(i, b, by) {
+          flameT[i] = FLAME;
+          flameBits[i] |= b;
+          flameBy[i] = by;
+        }
+        // The tiles a blast of range r from (x, y) reaches: it stops at stone, and at the first crate, orb or
+        // power-up in each direction (including it).
+        function blastTiles(x, y, r, skip = -1) {
+          const out = [y * GW + x];
+          for (let d = 0; d < 4; d++)
+            for (let k = 1; k <= r; k++) {
+              const i = (y + DY[d] * k) * GW + x + DX[d] * k;
+              if (grid[i] === STONE) break;
+              out.push(i);
+              if (grid[i] === CRATE || (orbAt[i] && i !== skip) || (item[i] && itemSafe[i] <= 0))
+                break;
+            }
+          return out;
+        }
+        function blast(x, y, r, by) {
+          const c = y * GW + x;
+          fire(c, 3, by);
+          for (let d = 0; d < 4; d++)
+            for (let k = 1; k <= r; k++) {
+              const i = (y + DY[d] * k) * GW + x + DX[d] * k;
+              if (grid[i] === STONE) break;
+              fire(i, d % 2 ? 2 : 1, by);
+              if (grid[i] === CRATE) {
+                breakCrate(i, by);
+                break;
+              }
+              if (orbAt[i]) {
+                const o = orbs.find(q => q.i === i);
+                if (o && o.fuse > CHAIN) {
+                  o.fuse = CHAIN; // a chain: that orb goes off right after
+                  chains++;
+                }
+                break;
+              }
+              if (item[i] && itemSafe[i] <= 0) {
+                item[i] = 0;
+                bits(tx(i % GW), ty((i / GW) | 0), '#ffffff', 5, 30);
+                break;
+              }
+            }
+          bits(tx(x), ty(y), '#fff3a0', 10, 70);
+          if (mode === 'play') shake = Math.max(shake, 0.18);
+          sfx('boom');
+        }
+        function breakCrate(i, by) {
+          grid[i] = 0;
+          bits(tx(i % GW), ty((i / GW) | 0), '#b07838', 8, 60);
+          if (hidden[i]) {
+            item[i] = hidden[i];
+            itemSafe[i] = FLAME + 0.05; // the blast that uncovers a power-up doesn't burn it
+            hidden[i] = 0;
+          }
+          if (by) {
+            by.pl.crates++;
+            if (mine(by)) addScore(CRATE_PTS);
+          }
+          sfx('crack');
+        }
+        function explode(o) {
+          orbs = orbs.filter(q => q !== o);
+          orbAt[o.i] = 0;
+          if (o.owner) o.owner.placed--;
+          blast(o.x, o.y, o.range, o.owner);
+        }
+        function takeItem(r, i) {
+          const k = item[i];
+          item[i] = 0;
+          if (k === 1) r.maxOrbs = Math.min(MAX_ORBS, r.maxOrbs + 1);
+          else if (k === 2) r.range = Math.min(MAX_RANGE, r.range + 1);
+          else r.speed = Math.min(MAX_SPEED, r.speed + 1);
+          r.pl.items++;
+          const x = tx(i % GW),
+            y = ty((i / GW) | 0);
+          bits(x, y, '#fff3a0', 6, 40);
+          if (mine(r)) {
+            addScore(ITEM_PTS);
+            pop(ITEM_N[k] + '+', x, y - 10);
+          }
+          if (!r.auto) sfx('pick');
+        }
+        function knockOut(r, by) {
+          r.state = 'out';
+          r.t = 0;
+          r.pl.outs++;
+          const [x, y] = posOf(r),
+            c = SLOTS[r.slot];
+          boom(x, y, [c.B, c.L, '#ffffff', '#fff3a0']);
+          sfx('ko');
+          rumble(r.src, 400, 0.9);
+          if (by && by !== r) {
+            by.pl.kos++;
+            if (mine(by)) {
+              addScore(KO_PTS);
+              pop('KO! +' + KO_PTS, x, y - 12, '#ffffff');
+            } else if (!solo) pop('KO BY ' + plName(by.pl), x, y - 12, SLOTS[by.slot].B);
+          } else if (by === r) {
+            r.pl.self++;
+            pop('OOPS!', x, y - 12, c.L);
+            if (!r.auto) sfx('oops');
+          }
+        }
+        const posOf = r => [
+          tx(r.x) + (r.tx - r.x) * r.prog * T,
+          ty(r.y) + (r.ty - r.y) * r.prog * T
+        ];
+
+        /* ---------- computer players ---------- */
+        // The brain builds a danger map (when a flame will reach each tile: every orb's blast, chains included, the
+        // finale's strikes, and flames burning now), then: if it stands in danger, it runs to the nearest safe tile;
+        // if an orb here would hit a crate or a rival and it could still get clear in time, it drops one; otherwise
+        // it walks (on safe tiles only) to the most useful spot nearby: a power-up, a tile beside crates, or a tile
+        // in line with a rival, drawn toward the nearest rival. Weaker players think more slowly, sometimes notice danger late and wander.
+        const danger = new Float32Array(GW * GH),
+          dist = new Int16Array(GW * GH),
+          prev = new Int16Array(GW * GH),
+          bq = new Int16Array(GW * GH);
+        function buildDanger(extra) {
+          danger.fill(Infinity);
+          for (let i = 0; i < GW * GH; i++) if (flameT[i] > 0) danger[i] = 0;
+          const list = orbs.map(o => ({ x: o.x, y: o.y, r: o.range, t: o.fuse, i: o.i }));
+          if (extra) list.push(extra);
+          for (const s of strikes) list.push({ x: s.x, y: s.y, r: 1, t: s.t, i: -1 });
+          const reach = list.map(a => blastTiles(a.x, a.y, a.r, a.i));
+          // an orb caught in another's blast goes off with it
+          for (let pass = 0; pass < 3; pass++)
+            list.forEach((a, k) => {
+              for (const b of list)
+                if (b !== a && b.i >= 0 && b.t > a.t && reach[k].includes(b.i)) b.t = a.t;
+            });
+          list.forEach((a, k) => {
+            for (const i of reach[k]) if (a.t < danger[i]) danger[i] = a.t;
+          });
+        }
+        // Breadth-first search over walkable tiles from start. strict: only tiles no blast will reach; otherwise
+        // any tile that won't be burning at the moment the walker gets there.
+        function search(start, spd, strict) {
+          dist.fill(-1);
+          dist[start] = 0;
+          prev[start] = -1;
+          let h = 0,
+            t = 0;
+          bq[t++] = start;
+          while (h < t) {
+            const c = bq[h++];
+            for (const o of NB) {
+              const j = c + o;
+              if (dist[j] >= 0 || !walkable(j) || flameT[j] > 0) continue;
+              const at = (dist[c] + 1) / spd;
+              if (
+                strict
+                  ? danger[j] < Infinity
+                  : at > danger[j] - 0.35 && at < danger[j] + FLAME + 0.2
+              )
+                continue;
+              dist[j] = dist[c] + 1;
+              prev[j] = c;
+              bq[t++] = j;
+            }
+          }
+          return t; // tiles reached, in order of distance: bq[0..t)
+        }
+        function firstStep(start, goal) {
+          let c = goal;
+          while (prev[c] !== start && prev[c] >= 0) c = prev[c];
+          return NB.indexOf(c - start);
+        }
+        // What a blast from tile i would hit: crates, and rivals standing in it.
+        function hitsFrom(i, r, range) {
+          const ts = blastTiles(i % GW, (i / GW) | 0, range);
+          let crates = 0,
+            foes = 0;
+          for (const j of ts) if (grid[j] === CRATE) crates++;
+          for (const q of riders) if (q !== r && alive(q) && ts.includes(tileOf(q))) foes++;
+          return { crates, foes };
+        }
+        // The plan for a player standing at tile cur: { dir: -1 (stay) or 0-3, drop: true/false }.
+        // calm: no dice rolls (the tests' bot plays this way).
+        function cpuPlan(r, cur, calm = false) {
+          const sk = r.skill,
+            spd = speedOf(r),
+            roll = p => (calm ? p >= 0.5 : Math.random() < p);
+          buildDanger(null);
+          // 1. standing where a blast will reach: run to the nearest safe tile
+          if (danger[cur] < Infinity && !(danger[cur] > 1.5 && roll((1 - sk) * 0.25))) {
+            const n = search(cur, spd, false);
+            for (let k = 1; k < n; k++)
+              if (danger[bq[k]] === Infinity) return { dir: firstStep(cur, bq[k]), drop: false };
+            // nowhere safe: step to the tile that blows up last
+            let best = -1,
+              bt = danger[cur];
+            for (let k = 1; k < n; k++)
+              if (danger[bq[k]] > bt) {
+                bt = danger[bq[k]];
+                best = bq[k];
+              }
+            return { dir: best >= 0 ? firstStep(cur, best) : -1, drop: false };
+          }
+          // 2. drop an orb when it would hit something and there's a way out in time
+          if (r.placed < r.maxOrbs && !orbAt[cur] && grid[cur] === 0) {
+            const hit = hitsFrom(cur, r, r.range),
+              want = hit.foes ? 0.5 + 0.5 * sk : hit.crates ? 0.35 + 0.5 * sk : 0;
+            if (want && roll(want)) {
+              buildDanger({ x: cur % GW, y: (cur / GW) | 0, r: r.range, t: FUSE, i: cur });
+              orbAt[cur] = 1; // as if dropped: the escape route can't run back over it
+              const n = search(cur, spd, false);
+              orbAt[cur] = 0;
+              for (let k = 1; k < n; k++)
+                if (danger[bq[k]] === Infinity && dist[bq[k]] / spd < FUSE - 0.6)
+                  return { dir: firstStep(cur, bq[k]), drop: true };
+              buildDanger(null);
+            }
+          }
+          // 3. walk to the most useful safe spot: a power-up, a tile beside crates, a tile in line with a rival,
+          //    and closer to the nearest rival (sharper players are pulled harder)
+          const n = search(cur, spd, true),
+            foes = riders.filter(q => q !== r && alive(q));
+          let best = cur,
+            bv = -Infinity;
+          for (let k = 0; k < n; k++) {
+            const j = bq[k],
+              jx = j % GW,
+              jy = (j / GW) | 0;
+            let v = -0.5 * dist[j],
+              near = 99;
+            for (const q of foes) {
+              const qi = tileOf(q);
+              near = Math.min(near, Math.abs((qi % GW) - jx) + Math.abs(((qi / GW) | 0) - jy));
+            }
+            if (near < 99) v -= near * (0.3 + 0.5 * sk); // the pull toward the nearest rival
+            if (item[j]) v += 14;
+            if (r.placed < r.maxOrbs) {
+              let c = 0;
+              for (const o of NB) if (grid[j + o] === CRATE) c++;
+              v += c * 4;
+              if (sk > 0.4)
+                for (const q of foes) {
+                  const qi = tileOf(q),
+                    qx = qi % GW,
+                    qy = (qi / GW) | 0;
+                  if ((qx === jx || qy === jy) && Math.abs(qx - jx) + Math.abs(qy - jy) <= r.range)
+                    v += 5 + 6 * sk;
+                }
+            }
+            if (!calm) v += Math.random() * (3 - 2 * sk);
+            if (v > bv) {
+              bv = v;
+              best = j;
+            }
+          }
+          return { dir: best === cur ? -1 : firstStep(cur, best), drop: false };
+        }
+        function cpuThink(r) {
+          const p = cpuPlan(r, r.y * GW + r.x);
+          r.want = p.dir >= 0 ? [p.dir] : [];
+          r.drop = p.drop;
+          r.think = 0.05 + (1 - r.skill) * 0.3; // time before it thinks again while standing still
+        }
+
+        /* ---------- walking ---------- */
+        function inputFor(r) {
+          if (r.auto) {
+            const d = { dirs: r.want, drop: r.drop };
+            r.drop = false;
+            return d;
+          }
+          return solo ? soloIn() : srcIn(r.src);
+        }
+        // Players walk tile to tile; holding a direction keeps walking. Reversing works halfway between tiles.
+        // Orbs block the way, except the one you're standing on as you walk off it.
+        function walk(r, inp, dt) {
+          let left = dt * speedOf(r);
+          const d0 = inp.dirs.length ? inp.dirs[0] : -1;
+          if (r.moving && d0 === (r.dir + 2) % 4 && !(orbAt[r.y * GW + r.x] && r.prog >= 0.5)) {
+            [r.x, r.tx] = [r.tx, r.x];
+            [r.y, r.ty] = [r.ty, r.y];
+            r.prog = 1 - r.prog;
+            r.dir = r.face = d0;
+          }
+          for (let k = 0; k < 4 && left > 0; k++) {
+            if (r.moving) {
+              const need = 1 - r.prog;
+              if (left < need) {
+                r.prog += left;
+                r.walk += left;
+                return;
+              }
+              left -= need;
+              r.walk += need;
+              r.x = r.tx;
+              r.y = r.ty;
+              r.prog = 0;
+              r.moving = false;
+              const i = r.y * GW + r.x;
+              if (item[i]) takeItem(r, i);
+              if (r.auto) {
+                if (r.skill >= 0.5 || r.think <= 0) cpuThink(r);
+                inp = { dirs: r.want, drop: false };
+                if (r.drop) {
+                  r.drop = false;
+                  drop(r);
+                }
+              }
+            }
+            let go = -1;
+            for (const d of inp.dirs) {
+              if (d < 0) continue;
+              if (walkable((r.y + DY[d]) * GW + r.x + DX[d])) {
+                go = d;
+                break;
+              }
+            }
+            if (inp.dirs.length && inp.dirs[0] >= 0) r.face = inp.dirs[0];
+            if (go < 0) return;
+            r.moving = true;
+            r.dir = r.face = go;
+            r.tx = r.x + DX[go];
+            r.ty = r.y + DY[go];
+            r.prog = 0;
+          }
+        }
+        function ride(dt) {
+          rideT += dt;
+          for (const r of riders) {
+            if (!alive(r) || (cpuFrozen && r.cpu)) continue;
+            if (r.auto && (r.think -= dt) <= 0 && !r.moving) cpuThink(r);
+            const inp = inputFor(r);
+            if (inp.drop) drop(r);
+            walk(r, inp, dt);
+          }
+          for (const o of orbs.slice()) {
+            o.t += dt;
+            if ((o.fuse -= dt) <= 0 && orbs.includes(o)) explode(o);
+          }
+          for (let i = 0; i < GW * GH; i++) {
+            if (itemSafe[i] > 0) itemSafe[i] -= dt;
+            if (flameT[i] > 0 && (flameT[i] -= dt) <= 0) {
+              flameT[i] = 0;
+              flameBits[i] = 0;
+              flameBy[i] = null;
+            }
+          }
+          for (const r of riders)
+            if (alive(r) && flameT[tileOf(r)] > 0) knockOut(r, flameBy[tileOf(r)]);
+        }
+        // After FINALE_AT seconds, firework strikes land near the players, faster and faster, until the round ends.
+        function hazards(dt) {
+          for (const s of strikes.slice())
+            if ((s.t -= dt) <= 0) {
+              strikes = strikes.filter(q => q !== s);
+              blast(s.x, s.y, 1, null);
+            }
+          if (finaleOff || rideT < FINALE_AT) return;
+          if (!finale) {
+            finale = true;
+            banner = 1.6;
+            bannerTxt = 'FINALE!';
+            bannerSub = 'FIREWORKS INCOMING';
+            sfx('finale');
+          }
+          if ((strikeT -= dt) > 0) return;
+          strikeT = Math.max(0.3, 1.1 - 0.08 * strikesDone);
+          const live = riders.filter(alive);
+          if (!live.length) return;
+          const r = live[(Math.random() * live.length) | 0],
+            i = tileOf(r),
+            x = clamp((i % GW) + ((Math.random() * 3) | 0) - 1, 1, GW - 2),
+            y = clamp(((i / GW) | 0) + ((Math.random() * 3) | 0) - 1, 1, GH - 2);
+          if (grid[y * GW + x] === STONE) return;
+          strikes.push({ x, y, t: STRIKE_WARN });
+          strikesDone++;
+          sfx('strike');
+        }
+
+        /* ---------- update ---------- */
+        // Particles, score pop-ups and knocked-out players.
+        function settle(dt) {
+          for (const p of parts) {
+            p.l -= dt;
+            if (p.ring) p.r += dt * 70;
+            else {
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.vx *= 0.95;
+              p.vy *= 0.95;
+            }
+          }
+          parts = parts.filter(p => p.l > 0);
+          for (const p of pops) p.t += dt;
+          pops = pops.filter(p => p.t < 1.2);
+          for (const r of riders) if (r.state === 'out') r.t += dt;
+        }
+        // Behind the title and join screens, four computer players play a round in the courtyard.
+        function attract(dt) {
+          if (!demoRound) {
+            demoRound = true;
+            attractT = 0;
+            buildMap(0);
+            roster = [0, 1, 2, 3].map(i => stats({ slot: i, src: null, cpu: true, skill: 0.7 }));
+            riders = roster.map(makeRider);
+            orbs = [];
+            strikes = [];
+            parts = [];
+            pops = [];
+            rideT = 0;
+          }
+          settle(dt);
+          ride(dt);
+          hazards(dt);
+          if ((riders.filter(alive).length <= 1 && (attractT += dt) > 2) || rideT > 100)
+            demoRound = false;
+        }
+        function world(dt) {
+          banner = Math.max(0, banner - dt);
+          shake = Math.max(0, shake - dt);
+          settle(dt);
+          if (mode !== 'play') return;
+          phaseT += dt;
+          if (phase === 'count') {
+            const n = 3 - Math.floor(phaseT / (COUNT / 3));
+            if (n !== lastCount && n > 0) {
+              lastCount = n;
+              SFX.beep();
+            }
+            if (phaseT >= COUNT) {
+              phase = 'ride';
+              phaseT = 0;
+              SFX.go();
+            }
+          } else if (phase === 'ride') {
+            for (let k = 0; k < (fast ? FAST : 1); k++) {
+              ride(dt);
+              hazards(dt);
+              if (checkEnd(dt)) break;
+            }
+            // When every human is out, the computer players finish the round at triple speed.
+            if (
+              phase === 'ride' &&
+              !fast &&
+              !riders.some(r => !r.cpu && alive(r)) &&
+              riders.filter(alive).length > 1
+            )
+              fast = true;
+          } else if (phase === 'end' && phaseT > 2.6) resolve();
+        }
+        // A round is called a moment after one player (or none) is left, so two going out together both count.
+        function checkEnd(dt) {
+          const live = riders.filter(alive);
+          if (live.length > 1) {
+            endT = 0;
+            return false;
+          }
+          if ((endT += dt) < END_WAIT) return false;
+          endRound(live[0] || null);
+          return true;
+        }
+        function endRound(w) {
+          phase = 'end';
+          phaseT = 0;
+          endWin = w;
+          banner = 2.6;
+          if (!w) {
+            bannerTxt = 'EVERYONE IS OUT';
+            bannerSub = 'A DRAW: NOBODY SCORES';
+            SFX.roundLose();
+            return;
+          }
+          w.pl.wins++;
+          w.pl.rw++;
+          const me = solo && !w.cpu;
+          bannerTxt = me ? 'YOU WIN THE ROUND' : plName(w.pl) + ' WINS THE ROUND';
+          if (me) addScore(ROUND_PTS);
+          if (w.pl.wins >= winsNeed()) {
+            if (solo) {
+              if (me) {
+                const b = MATCH_PTS * stage;
+                addScore(b);
+                bannerSub = 'MATCH WON! +' + b;
+                SFX.matchWin();
+              } else {
+                bannerSub = 'AND TAKES THE MATCH';
+                SFX.roundLose();
+              }
+            } else {
+              bannerSub = 'AND TAKES THE MATCH!';
+              SFX.matchWin();
+            }
+          } else {
+            bannerSub = (me ? '+' + ROUND_PTS + '   ' : '') + w.pl.wins + ' OF ' + winsNeed();
+            if (solo && !me) SFX.roundLose();
+            else SFX.roundWin();
+          }
+          rumble(w.src, 300, 0.6);
+        }
+        function resolve() {
+          const w = endWin;
+          if (w && w.pl.wins >= winsNeed()) {
+            if (solo) {
+              if (!w.cpu) nextMatch();
+              else gameOver();
+            } else matchOver(w.pl);
+          } else nextRound();
+        }
+        function joinUpdate(dt, acts) {
+          joinT += dt;
+          for (const p of players) p.hop = Math.max(0, p.hop - dt);
+          for (const [src, a] of acts) {
+            if (!joined(src)) {
+              if (a !== 'back') joinSrc(src);
+              continue;
+            }
+            if (a === 'back') {
+              leaveSrc(src);
+              if (mode !== 'join') return;
+              continue;
+            }
+            if (a === 'start' || (a === 'fire' && src === host().src && joinT > 0.4)) {
+              beginMatch();
+              return;
+            }
+            if (a === 'fire') {
+              const p = players.find(p => p.src === src);
+              p.hop = 0.35;
+              SFX.hey(p.slot);
+            }
+          }
+          if (players.length < 2) return;
+          // The host picks the match settings: up/down picks a row, left/right changes it.
+          const h = host().src,
+            moves =
+              h[0] === 'p'
+                ? (PADIN[h.slice(1)] || { moved: [] }).moved
+                : joined('kA') && joined('kB')
+                  ? menuMoves[h]
+                  : menuMoves.kA.concat(menuMoves.kB);
+          for (const d of moves) {
+            if (d === 1 || d === 3) joinRow = clamp(joinRow + (d === 1 ? 1 : -1), 0, 2);
+            else {
+              const e = d === 0 ? 1 : -1;
+              if (joinRow === 0) cpuSet = (cpuSet + e + 4) % 4;
+              else if (joinRow === 1) mapSet = (mapSet + e + 4) % 4;
+              else winSet = (winSet + e + 3) % 3;
+            }
+            SFX.tick();
+          }
+        }
+        function update(dt) {
+          clock += dt;
+          modeT += dt;
+          const acts = menuActs();
+          if (mode === 'title' || mode === 'join') attract(dt);
+          if (mode === 'title') {
+            for (const [src, a] of acts) {
+              if (a === 'back' && goVault()) return;
+              openJoin(src);
+              break;
+            }
+            return;
+          }
+          if (mode === 'join') {
+            joinUpdate(dt, acts);
+            return;
+          }
+          if (mode === 'results') {
+            settle(dt);
+            if (modeT > 1)
+              for (const [, a] of acts) {
+                if (a === 'back') {
+                  if (!goVault()) {
+                    mode = 'title';
+                    modeT = 0;
+                  }
+                } else if (solo) {
+                  mode = 'title';
+                  modeT = 0;
+                } else openJoin(null, true);
+                return;
+              }
+            if (modeT > (solo ? 12 : 45)) {
+              mode = 'title';
+              modeT = 0;
+            }
+            return;
+          }
+          if (mode === 'play')
+            for (const [, a] of acts) {
+              if (a === 'start') {
+                paused = !paused;
+                break;
+              }
+              if (paused && a === 'back') {
+                quit();
+                return;
+              }
+              if (paused && a === 'fire') {
+                paused = false;
+                break;
+              }
+            }
+          if (paused) return;
+          world(dt);
+          if (mode === 'over' && modeT > 4) {
+            mode = 'results';
+            modeT = 0;
+          }
+        }
+
+        /* ---------- drawing ---------- */
+        function drawYard(dim) {
+          ctx.fillStyle = '#1a1208';
+          ctx.fillRect(0, 0, W, H);
+          for (let y = 0; y < GH; y++)
+            for (let x = 0; x < GW; x++) {
+              const i = y * GW + x,
+                px = AX + x * T,
+                py = AY + y * T;
+              if (grid[i] === STONE) ctx.drawImage(IMG.stone, px, py);
+              else {
+                ctx.drawImage(IMG.floor[(x + y) & 1], px, py);
+                if (grid[i] === CRATE) ctx.drawImage(IMG.crate, px, py);
+              }
+            }
+          // power-ups on the floor
+          for (let i = 0; i < GW * GH; i++)
+            if (item[i]) {
+              const px = AX + (i % GW) * T,
+                py = AY + ((i / GW) | 0) * T;
+              ctx.fillStyle = ((clock * 4) | 0) % 2 ? '#fff3a0' : '#ffd060';
+              ctx.fillRect(px + 2, py + 2, 12, 12);
+              ctx.fillStyle = '#5a2a08';
+              ctx.fillRect(px + 3, py + 3, 10, 10);
+              ctx.drawImage(SPR.icon[item[i] - 1], px + 4, py + 4);
+            }
+          // finale strike markers: a shrinking ring where a firework will land
+          for (const s of strikes) {
+            const k = s.t / STRIKE_WARN;
+            ctx.strokeStyle = ((clock * 12) | 0) % 2 ? '#ff5a3c' : '#fff3a0';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(tx(s.x), ty(s.y), 2 + 9 * k, 0, TAU);
+            ctx.stroke();
+          }
+          for (const o of orbs) {
+            const sc = 1 + Math.sin(o.t * (o.fuse < 0.8 ? 30 : 12)) * 0.08;
+            spr(SPR.orb[o.owner ? o.owner.slot : 0], tx(o.x), ty(o.y), false, sc);
+            if (((clock * 20) | 0) % 2) {
+              ctx.fillStyle = '#fff3a0';
+              ctx.fillRect(tx(o.x) + 2, ty(o.y) - 7, 1, 1);
+            }
+          }
+          drawFlames();
+          for (const r of riders) drawLing(r);
+          for (const p of parts) {
+            ctx.globalAlpha = Math.min(1, p.l * 3);
+            if (p.ring) {
+              ctx.strokeStyle = p.c;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, TAU);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = p.c;
+              ctx.fillRect(p.x, p.y, p.s, p.s);
+            }
+          }
+          ctx.globalAlpha = 1;
+          if (dim) {
+            ctx.fillStyle = '#120c06b0';
+            ctx.fillRect(AX, AY, GW * T, GH * T);
+          }
+        }
+        // Flames: an outer orange band, a yellow band and a white core, across and/or up and down each tile,
+        // thinning as they burn out.
+        function drawFlames() {
+          const bands = [
+            ['#ff5a3c', 12],
+            ['#ffa030', 8],
+            ['#fff3a0', 4]
+          ];
+          for (let i = 0; i < GW * GH; i++) {
+            if (!(flameT[i] > 0)) continue;
+            const px = AX + (i % GW) * T,
+              py = AY + ((i / GW) | 0) * T,
+              f = Math.min(1, flameT[i] / FLAME + 0.35),
+              b = flameBits[i];
+            for (const [c, w0] of bands) {
+              const w = Math.max(2, Math.round(w0 * f));
+              ctx.fillStyle = c;
+              if (b & 1) ctx.fillRect(px, py + (T - w) / 2, T, w);
+              if (b & 2) ctx.fillRect(px + (T - w) / 2, py, w, T);
+            }
+          }
+        }
+        function drawLing(r) {
+          const [x, y] = posOf(r);
+          if (r.state === 'out') {
+            if (r.t < 0.3) spr(SPR.ghost, x, y - 2);
+            return;
+          }
+          const f = r.moving ? ((r.walk * 2) | 0) & 1 : 0,
+            face = r.face === 1 ? 0 : r.face === 3 ? 1 : 2;
+          ctx.fillStyle = '#0000004a';
+          ctx.fillRect(x - 5, y + 4, 10, 2);
+          spr(SPR.ling[r.slot][face][f], x, y - 2 - (r.moving ? f : 0), r.face === 2);
+        }
+        function pips(pl, x, y, max = 36) {
+          const c = SLOTS[pl.slot],
+            n = winsNeed(),
+            gap = Math.min(6, Math.floor(max / n));
+          for (let k = 0; k < n; k++) {
+            if (k < pl.wins) circ(x + 2 + k * gap, y + 2, 2, c.B);
+            else {
+              ctx.fillStyle = c.D;
+              ctx.fillRect(x + 1 + k * gap, y + 1, 3, 3);
+            }
+          }
+        }
+        // A side panel per player: P1 and P4 on the left, P3 and P2 on the right (the corners they start in).
+        function panel(pl) {
+          const left = pl.slot === 0 || pl.slot === 3,
+            top = pl.slot === 0 || pl.slot === 2,
+            x = left ? 2 : W - 38,
+            y = top ? AY + 2 : AY + 106,
+            c = SLOTS[pl.slot],
+            r = riders.find(q => q.pl === pl);
+          ctx.fillStyle = '#201608';
+          ctx.fillRect(x, y, 36, 100);
+          ctx.strokeStyle = r && alive(r) ? c.B : c.D;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, 35, 99);
+          txt(plName(pl), x + 18, y + 4, c.B, 'center');
+          if (r && alive(r)) spr(SPR.ling[pl.slot][0][((clock * 3) | 0) & 1], x + 18, y + 24);
+          else txt('OUT', x + 18, y + 20, '#ff5a3c', 'center');
+          pips(pl, x + 3, y + 38, 30);
+          if (!r) return;
+          [r.maxOrbs, r.range, r.speed + 1].forEach((v, k) => {
+            ctx.drawImage(SPR.icon[k], x + 4, y + 52 + k * 14);
+            txt(String(v), x + 30, y + 52 + k * 14, '#fff2dc', 'right');
+          });
+        }
+        const clockTxt = () => {
+          const s = Math.max(0, Math.floor(rideT));
+          return (s / 60) | 0
+            ? ((s / 60) | 0) + ':' + String(s % 60).padStart(2, '0')
+            : '0:' + String(s).padStart(2, '0');
+        };
+        function hud() {
+          ctx.fillStyle = '#120c06';
+          ctx.fillRect(0, 0, W, AY - 2);
+          if (solo || mode === 'title') {
+            if (((clock * 2) | 0) % 2 === 0 || mode !== 'play') txt('1UP', 8, 2, '#ff8a3c');
+            txt(String(score).padStart(2, '0'), 64, 11, '#fff', 'right'); // right-aligned: it grows to the left, never into the high score
+            txt('HIGH SCORE', W / 2, 2, '#ff5a3c', 'center');
+            txt(String(hi), W / 2, 11, '#fff', 'center');
+            if (mode === 'title' || mode === 'results') return;
+            txt('MATCH ' + stage, W - 8, 2, '#ffe9a0', 'right');
+          } else {
+            txt('ROUND ' + round, 8, 2, '#ffe9a0');
+            txt('FIRST TO ' + winsNeed(), W - 8, 2, '#ffe9a0', 'right');
+          }
+          if (mode === 'play' && phase !== 'count')
+            txt(
+              (finale ? 'FINALE ' : 'TIME ') + clockTxt(),
+              W - 8,
+              11,
+              finale ? '#ff5a3c' : '#c8b898',
+              'right'
+            );
+          for (const pl of roster) panel(pl);
+        }
+        function drawTitle() {
+          ctx.fillStyle = '#120c06d8';
+          ctx.fillRect(14, 24, W - 28, H - 30);
+          ctx.strokeStyle = '#e0a03066';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(14.5, 24.5, W - 29, H - 31);
+          txtS('FUSEFIELD', W / 2, 32, '#ffe9a0', 'center', F16, '#c2401c');
+          txt('DROP FUSE ORBS. LAST ONE STANDING WINS.', W / 2, 54, '#fff2dc', 'center');
+          spr(SPR.ling[0][0][((clock * 3) | 0) & 1], 46, 80);
+          spr(SPR.orb[0], 64, 80, false, 1 + Math.sin(clock * 12) * 0.08);
+          txt('ORBS BURST IN A CROSS', 80, 76, '#fff2dc');
+          const rows = [
+            [0, 'ANOTHER ORB', ITEM_PTS],
+            [1, 'A LONGER BLAST', ITEM_PTS],
+            [2, 'MORE SPEED', ITEM_PTS]
+          ];
+          rows.forEach(([k, a, b], i) => {
+            const y = 96 + i * 13;
+            ctx.drawImage(SPR.icon[k], 42, y);
+            txt(a, 60, y, '#ffe9a0');
+            txt(String(b), W - 30, y, '#ffd23f', 'right');
+          });
+          ctx.drawImage(IMG.crate, 38, 136);
+          txt('CRATE', 60, 140, '#fff2dc');
+          txt(String(CRATE_PTS), W - 30, 140, '#ffd23f', 'right');
+          txt('KNOCK OUT A RIVAL', 60, 156, '#fff2dc');
+          txt(String(KO_PTS), W - 30, 156, '#ffd23f', 'right');
+          if (((clock * 1.6) | 0) % 2 === 0)
+            txt(
+              pad ? 'PRESS START OR A' : touch ? 'TAP TO START' : 'PRESS SPACE OR ENTER',
+              W / 2,
+              176,
+              '#ffd23f',
+              'center'
+            );
+          txt('1-4 PLAYERS: EVERY CONTROLLER JOINS', W / 2, 194, '#9cf04f', 'center');
+          txt(ctlLine(), W / 2, 210, '#e0c8a0', 'center');
+          txt('1 PLAYER: A LADDER OF MATCHES', W / 2, 224, '#a08868', 'center');
+        }
+        const srcLabel = s =>
+          s[0] === 'p'
+            ? 'PAD ' + (+s.slice(1) + 1)
+            : touch && s === 'kA'
+              ? 'TOUCH'
+              : joined('kA') && joined('kB')
+                ? s === 'kA'
+                  ? 'WASD'
+                  : 'ARROWS'
+                : 'KEYBOARD';
+        const srcPrompt = s =>
+          s[0] === 'p'
+            ? 'HOST: PRESS START'
+            : touch && s === 'kA'
+              ? 'HOST: TAP'
+              : s === 'kB'
+                ? 'HOST: R-SHIFT OR ENTER'
+                : 'HOST: SPACE OR ENTER';
+        function drawJoin() {
+          ctx.fillStyle = '#120c06e0';
+          ctx.fillRect(0, 0, W, H);
+          txtS("WHO'S PLAYING?", W / 2, 6, '#ffe9a0', 'center', F16, '#c2401c');
+          for (let i = 0; i < 4; i++) {
+            const x = 8 + i * 78,
+              y = 30,
+              p = players.find(p => p.slot === i),
+              c = SLOTS[i];
+            ctx.fillStyle = p ? '#2a1c0c' : '#1a1208';
+            ctx.fillRect(x, y, 70, 92);
+            ctx.strokeStyle = p ? c.B : '#4a3a24';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x + 0.5, y + 0.5, 69, 91);
+            txt(c.n, x + 35, y + 6, p ? c.B : '#6a5a40', 'center');
+            if (p) {
+              const hop = Math.sin(Math.min(1, p.hop / 0.35) * Math.PI) * 8;
+              spr(SPR.ling[i][0][((clock * 3) | 0) & 1], x + 35, y + 40 - hop, false, 2);
+              txt(srcLabel(p.src), x + 35, y + 62, '#fff2dc', 'center');
+              txt(
+                p === host() ? 'HOST' : 'READY',
+                x + 35,
+                y + 76,
+                p === host() ? '#ffd23f' : '#9cf04f',
+                'center'
+              );
+            } else if (((clock * 1.6 + i * 0.3) | 0) % 2 === 0) {
+              txt('PRESS', x + 35, y + 30, '#8a7858', 'center');
+              txt(pad ? 'A' : 'DROP', x + 35, y + 44, '#8a7858', 'center');
+              txt('TO JOIN', x + 35, y + 58, '#8a7858', 'center');
+            }
+          }
+          if (players.length < 2) {
+            txt('1 PLAYER: THE LADDER', W / 2, 132, '#ffe9a0', 'center');
+            txt('2 RIVALS, THEN 3, SHARPER EACH MATCH', W / 2, 146, '#8a7858', 'center');
+            txt('MORE PLAYERS? PRESS A ON A CONTROLLER', W / 2, 164, '#9cf04f', 'center');
+            txt(
+              pad ? 'OR ARROWS + R-SHIFT ON THE KEYBOARD' : '2ND KEYBOARD PLAYER: R-SHIFT',
+              W / 2,
+              178,
+              '#8a7858',
+              'center'
+            );
+          } else {
+            txt('MATCH SETTINGS', W / 2, 130, '#ffe9a0', 'center');
+            const rows = [
+              ['CPU PLAYERS', players.length > 3 ? 'NO ROOM' : CPUN[cpuSet]],
+              ['YARD', mapSet ? MAPS[mapSet - 1].name : 'TAKE TURNS'],
+              ['WINS NEEDED', String(WINN[winSet])]
+            ];
+            rows.forEach(([a, b], i) => {
+              const y = 144 + i * 12,
+                on = joinRow === i;
+              txt((on ? '> ' : '  ') + a, 36, y, on ? '#ffd23f' : '#8a7858');
+              txt('< ' + b + ' >', W - 36, y, on ? '#fff' : '#8a7858', 'right');
+            });
+            txt('HOST: UP/DOWN PICK, LEFT/RIGHT CHANGE', W / 2, 186, '#8a7858', 'center');
+          }
+          if (((clock * 1.6) | 0) % 2 === 0)
+            txt(
+              players.length ? srcPrompt(host().src) + ' TO START' : '',
+              W / 2,
+              204,
+              '#ffd23f',
+              'center'
+            );
+          txt(pad ? 'B: LEAVE   ESC: BACK' : 'ESC: BACK TO TITLE', W / 2, 222, '#8a7858', 'center');
+        }
+        function drawResults() {
+          ctx.fillStyle = '#120c06e0';
+          ctx.fillRect(0, AY - 2, W, H - AY + 2);
+          if (solo) {
+            txtS('RESULTS', W / 2, 36, '#ff5a3c', 'center', F16);
+            const me = roster[0] || stats({});
+            [
+              ['CRATES BROKEN', me.crates],
+              ['POWER-UPS', me.items],
+              ['KNOCKOUTS', me.kos],
+              ['ROUNDS WON', me.rw],
+              ['MATCH REACHED', stage],
+              ['FINAL SCORE', score]
+            ].forEach(([a, b], i) => {
+              txt(a, 60, 66 + i * 18, '#fff2dc');
+              txt(String(b), W - 60, 66 + i * 18, '#ffd23f', 'right');
+            });
+          } else {
+            txtS('FINAL STANDINGS', W / 2, 26, '#ffe9a0', 'center', F16, '#c2401c');
+            const rs = roster
+              .slice()
+              .sort((a, b) => b.wins - a.wins || b.kos - a.kos || a.outs - b.outs);
+            ['WINS', 'KOS', 'CRATES', 'OUTS'].forEach((h, i) =>
+              txt(h, 130 + i * 50, 54, '#8a7858', 'center')
+            );
+            rs.forEach((pl, i) => {
+              const y = 72 + i * 20,
+                c = SLOTS[pl.slot];
+              spr(SPR.ling[pl.slot][0][0], 30, y + 3);
+              txt(plName(pl), 44, y, c.B);
+              [pl.wins, pl.kos, pl.crates, pl.outs].forEach((v, k) =>
+                txt(String(v), 130 + k * 50, y, k === 0 ? '#fff' : '#fff2dc', 'center')
+              );
+              if (pl === champ) txt('CHAMP', W - 8, y, '#ffd23f', 'right');
+            });
+          }
+          if (modeT > 1 && ((clock * 1.6) | 0) % 2 === 0)
+            txt(
+              solo
+                ? pad
+                  ? 'PRESS A'
+                  : 'PRESS SPACE OR TAP'
+                : pad
+                  ? 'A: REMATCH   B: QUIT'
+                  : 'SPACE: REMATCH   ESC: QUIT',
+              W / 2,
+              H - 30,
+              '#ffd23f',
+              'center'
+            );
+        }
+        function draw() {
+          ctx.setTransform(S, 0, 0, S, 0, 0);
+          ctx.imageSmoothingEnabled = false;
+          if (shake > 0 && !paused) {
+            const k = shake * 8;
+            ctx.translate(rnd(-k, k), rnd(-k, k));
+          }
+          if (mode === 'title') {
+            drawYard(true);
+            drawTitle();
+            hud();
+          } else if (mode === 'join') {
+            drawYard(true);
+            drawJoin();
+          } else if (mode === 'results') {
+            drawYard(false);
+            drawResults();
+            hud();
+          } else scene();
+          if (VC.padMsg > 0) txt(VC.padMsgTxt, W / 2, H - 10, '#9cf04f', 'center');
+        }
+        function scene() {
+          drawYard(false);
+          for (const p of pops)
+            txt(
+              p.s,
+              p.x,
+              p.y - p.t * 12,
+              p.c,
+              p.x < 90 ? 'left' : p.x > W - 90 ? 'right' : 'center'
+            );
+          if (phase === 'count' && mode === 'play') {
+            const n = 3 - Math.floor(phaseT / (COUNT / 3));
+            if (banner > 0) {
+              txtS(bannerTxt, W / 2, 84, '#ffe9a0', 'center', F16, '#c2401c');
+              txt(bannerSub, W / 2, 106, '#fff2dc', 'center');
+            }
+            txtS(String(Math.max(1, n)), W / 2, 128, '#ffd23f', 'center', F16);
+          } else if (phase === 'ride' && phaseT < 0.6 && mode === 'play')
+            txtS('GO!', W / 2, 128, '#9cf04f', 'center', F16);
+          else if (banner > 0 && (phase === 'end' || finale)) {
+            const c = phase === 'end' && endWin ? SLOTS[endWin.slot].B : '#ffe9a0';
+            txtS(bannerTxt, W / 2, 96, c, 'center', F16, '#000');
+            txt(bannerSub, W / 2, 118, '#fff2dc', 'center');
+          }
+          if (fast && phase === 'ride') txt('FAST FORWARD >>', W / 2, H - 9, '#c8b898', 'center');
+          if (mode === 'over') {
+            if (solo) txtS('GAME OVER', W / 2, 100, '#ff5a3c', 'center', F16);
+            else if (champ) {
+              txtS(plName(champ) + ' IS CHAMPION', W / 2, 96, SLOTS[champ.slot].B, 'center', F16);
+              txt('FIRST TO ' + winsNeed() + ' ROUNDS', W / 2, 118, '#fff2dc', 'center');
+            }
+          }
+          if (paused) {
+            ctx.fillStyle = '#000a';
+            ctx.fillRect(0, 0, W, H);
+            txt('PAUSED', W / 2, H / 2 - 10, '#ffd23f', 'center');
+            txt('P OR TAP TO RESUME', W / 2, H / 2 + 10, '#fff2dc', 'center');
+          }
+          hud();
+        }
+
+        /* ---------- test hook ---------- */
+        /* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser. */
+        if (globalThis.__TEST__)
+          globalThis.__TEST__.api = {
+            vc: VC, // vc: the shared core checks in tools/harness.js read it
+            get s() {
+              return {
+                fromVault,
+                mode,
+                modeT,
+                phase,
+                phaseT,
+                rideT,
+                stage,
+                round,
+                score,
+                hi,
+                paused,
+                muted: VC.muted,
+                padMsg: VC.padMsg,
+                solo,
+                players,
+                roster,
+                riders,
+                orbs,
+                strikes,
+                champ,
+                cpuSet,
+                mapSet,
+                winSet,
+                map: map.name,
+                finale,
+                chains,
+                fast,
+                endWin,
+                P: riders.find(r => !r.cpu) || riders[0] || null
+              };
+            },
+            set(k, v) {
+              if (k === 'score') score = v;
+              else if (k === 'cpuFrozen') cpuFrozen = v;
+              else if (k === 'finaleOff') finaleOff = v;
+              else if (k === 'cpuSet') cpuSet = v;
+              else if (k === 'mapSet') mapSet = v;
+              else if (k === 'winSet') winSet = v;
+              else if (k === 'rideT') rideT = v;
+            },
+            cell: (x, y) => grid[y * GW + x],
+            setCell(x, y, v) {
+              grid[y * GW + x] = v;
+            },
+            item: (x, y) => item[y * GW + x],
+            hide(x, y, k) {
+              hidden[y * GW + x] = k;
+            },
+            putItem(x, y, k) {
+              item[y * GW + x] = k;
+            },
+            flame: (x, y) => flameT[y * GW + x],
+            orbAt: (x, y) => !!orbAt[y * GW + x],
+            // Clear every crate (and hidden power-up) from the yard.
+            clearYard() {
+              for (let i = 0; i < GW * GH; i++) if (grid[i] === CRATE) grid[i] = hidden[i] = 0;
+            },
+            // Put a player on a tile, standing still.
+            put(r, x, y) {
+              Object.assign(r, {
+                x,
+                y,
+                tx: x,
+                ty: y,
+                prog: 0,
+                moving: false,
+                want: [],
+                drop: false
+              });
+            },
+            riderOf: slot => riders.find(r => r.slot === slot),
+            drop,
+            orb(x, y, owner, fuse = FUSE, range = 2) {
+              const i = y * GW + x;
+              orbs.push({ i, x, y, fuse, range, owner, t: 0 });
+              orbAt[i] = 1;
+              if (owner) owner.placed++;
+            },
+            knockOut,
+            plan: (r, calm = true) =>
+              cpuPlan(r, r.moving ? r.ty * GW + r.tx : r.y * GW + r.x, calm),
+            search: (x, y) => search(y * GW + x, 4, false),
+            buildMap,
+            openJoin,
+            joinSrc,
+            beginMatch,
+            newGame,
+            endRound,
+            K: {
+              T,
+              GW,
+              GH,
+              STONE,
+              CRATE,
+              WALK,
+              STEP,
+              FUSE,
+              FLAME,
+              FINALE_AT,
+              STRIKE_WARN,
+              END_WAIT,
+              COUNT,
+              CRATE_PTS,
+              ITEM_PTS,
+              KO_PTS,
+              ROUND_PTS,
+              MATCH_PTS,
+              MAPS,
+              SPAWN
+            }
+          };
+
+        /* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
+        // A 1-player ladder game where the computer-player brain moves P1 too (makeRider sets auto). Menus are skipped.
+        function demo() {
+          if ((mode === 'title' && modeT > 1.2) || (mode === 'results' && modeT > 3)) newGame('kA');
+        }
+
+        function frame(now) {
+          const dt = VC.dt(now);
+          pollPads();
+          if (VC.preview) demo();
+          readKeys();
+          update(dt);
+          pressed.clear();
+          menuMoves.kA.length = menuMoves.kB.length = 0;
+          tDrop = false;
+          tapEdge = false;
+          draw();
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+        if (document.fonts && document.fonts.load) document.fonts.load(F8).catch(() => {});
+
+        /* ---------- offline install ---------- */
+        VC.registerSW();
+      }
+    </script>
+  </body>
+</html>

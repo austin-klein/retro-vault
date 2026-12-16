@@ -209,5 +209,26 @@ window.VAULT_GAMES = [
     "added": "2026-12-16",
     "previewAt": 14,
     "version": "wakeline-v1"
+  },
+  {
+    "slug": "fusefield",
+    "title": "Fusefield",
+    "genre": "Bomb-maze battle",
+    "players": "1-4",
+    "screen": "landscape",
+    "pitch": "Drop fuse orbs that burst in a firework cross, blast crates for power-ups and trap your rivals: the last one standing wins the round.",
+    "controls": {
+      "keys": "WASD or arrows walk, Space or / drops an orb",
+      "pad": "D-pad or stick walks, A drops an orb",
+      "touch": "Arrow buttons walk, DROP drops an orb"
+    },
+    "colors": {
+      "marquee": "#c2401c",
+      "cabinet": "#2a1f10",
+      "title": "#ffe9a0"
+    },
+    "added": "2026-12-16",
+    "previewAt": 20,
+    "version": "fusefield-v1"
   }
 ];

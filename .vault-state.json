@@ -48,5 +48,10 @@
   "hash": "95a366e1a689b06d1c3ab9785602a79b622aa1f6",
   "version": "wakeline-v1",
   "tested": "a0c1c30e2847e5a5e0a3fd5409f1dcd7756ace69"
+ },
+ "fusefield": {
+  "hash": "3d9eccdfa3653f142a22c2daf2812eb615abbc51",
+  "version": "fusefield-v1",
+  "tested": "d0df0dfb5eb82a4e3ce1dea2257152fded0436a8"
  }
 }

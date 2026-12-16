@@ -19,6 +19,7 @@ What to capture and what to test for common arcade genres. Find the genre that m
 - Couch arena shooter, 1-4 players (Combat-style bank-shot duels; the vault's Cornered)
 - Arcade sports, 1-2 players (Tecmo Bowl, Double Dribble, Ice Hockey; the vault's Endzone Rush)
 - Light-trail duel, 1-4 players (Tron light cycles, Blockade, Surround; the vault's Wakeline)
+- Bomb-maze battle, 1-4 players (Bomberman's battle mode, Dyna Blaster; the vault's Fusefield)
 - General tuning notes
 
 ---
@@ -283,6 +284,20 @@ Riders that leave a solid wall behind them. In the vault: Wakeline.
 - **Drawing:** keep a canvas layer per rider and paint each new cell onto it as it's laid, rather than redrawing thousands of cells a frame; a `link` bit per cell lets the wake draw as one unbroken line.
 - **Computer players:** a flood fill of the open floor reachable from each of the three choices (capped, and the cap is the skill), then small preferences (straight on, long clear runs, a pickup, heading off a rival) to break ties between equally safe moves. Keep the random part small: too much and they zigzag. Weaker ones occasionally miss a needed turn.
 - **Signature tests:** a rival's wake, your own wake and the wall each crash you; straight back is ignored; two quick presses make a U-turn into the next lane; boost speed and meter; head-on in the same cell; the last rider wins and a head-on between the last two is a draw; any extras (dissolving wakes, grinding, closing walls); every arena's start lines clear and its floor connected; the computer turns away from a dead end at every skill.
+
+---
+
+## Bomb-maze battle, 1-4 players
+Timed bombs in a grid of indestructible posts and breakable blocks. In the vault: Fusefield.
+
+- **Capture:**
+  - Tile-based walking (finish the step you've started; the newest held direction is taken at the next corner; reverse at once). Drop a bomb on the tile you're mostly on, even mid-step.
+  - After a fuse, a cross-shaped blast of the bomb's range: it stops at posts and at the first breakable block (which breaks), and sets off any bomb it reaches (chains). Bombs block walking, except the one you're walking off.
+  - Blocks hide power-ups (more bombs, longer blast, speed). The blast that uncovers one must not burn it, including a second blast right behind it.
+  - The last one standing wins the round; call the round a moment after the last knockout so a double knockout is a draw. Something to end long rounds (Fusefield: firework strikes near the players, faster and faster).
+- **Template changes:** the 4-way arrow pad and one drop button; held directions newest first per input source. The same join screen, input sources and computer fill-ins as the party arena. A side panel per player for their power-ups.
+- **Computer players:** a danger map (when a flame will reach each tile, chains included), then: escape if in danger; drop only if a safe tile is reachable before the fuse runs out (search with the new bomb counted as blocking); otherwise walk on safe tiles toward power-ups, blocks and rivals. Two traps found in Fusefield: a thinking delay that only counts down while standing still makes slow players walk straight into blasts, and with no pull toward a far-off rival they stand idle once the blocks are gone.
+- **Signature tests:** the cross reaches exactly its range; posts stop it and the first block breaks and stops it; chains; your own bomb knocks you out; double knockout is a draw; walking off your own bomb but not through others; bomb limits; power-ups (uncovered, survive, taken, burned later); the end-of-round hazard; every layout mirrored, walled, connected, with clear corners; the computer players rarely blow themselves up and hunt down an idle player. A test bot that drops only while standing still barely drops at all: drop mid-step like a player.
 
 ---
 

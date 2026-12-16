@@ -2,7 +2,7 @@
 // lobby and every game in it, so the whole arcade starts with no connection.
 // Do not edit VERSION or FILES by hand: vault_sync.py rewrites them from the files on disk
 // (VERSION is a fingerprint of every file, so any change makes installed copies update).
-const VERSION = 'retro-vault-fd5659dd0b';
+const VERSION = 'retro-vault-5dfebbd5ba';
 const FILES = [
   // FILES:START
   './',
@@ -84,6 +84,13 @@ const FILES = [
   './games/wakeline/icons/maskable-512.png',
   './games/wakeline/icons/apple-touch-icon.png',
   './games/wakeline/preview.png',
+  './games/fusefield/index.html',
+  './games/fusefield/manifest.webmanifest',
+  './games/fusefield/icons/icon-192.png',
+  './games/fusefield/icons/icon-512.png',
+  './games/fusefield/icons/maskable-512.png',
+  './games/fusefield/icons/apple-touch-icon.png',
+  './games/fusefield/preview.png',
   // FILES:END
 ];
 
