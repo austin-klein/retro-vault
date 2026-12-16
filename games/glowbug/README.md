@@ -1,8 +1,8 @@
 # Glowbug
 
-An original arcade maze chase in the style of 1980s maze games like Pac-Man. The whole game lives in one file, `index.html`, which contains the HTML, CSS, JavaScript and the Vault Pixel font (a renamed Latin subset of Press Start 2P, SIL Open Font License; see the vault's `FONT-LICENSE.txt`), so it needs no network once loaded. It has no build step and no dependencies. A few small extra files (`manifest.webmanifest`, `sw.js`, `icons/`) let it be installed as an app that works offline.
+An original arcade maze chase in the style of 1980s maze-chase games. The whole game lives in one file, `index.html`, which contains the HTML, CSS, JavaScript and the Vault Pixel font (a renamed Latin subset of Press Start 2P, SIL Open Font License; see the vault's `FONT-LICENSE.txt`), so it needs no network once loaded. It has no build step and no dependencies. A few small extra files (`manifest.webmanifest`, `sw.js`, `icons/`) let it be installed as an app that works offline.
 
-The name, sprites, sounds, music, maze layout, interlude and on-screen wording are all original designs, not copies of Pac-Man's. Keep it that way when you extend it.
+The name, sprites, sounds, music, maze layout, interlude and on-screen wording are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
 - **In the Retro Vault:** https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M (the lobby with every game; the same files are in `../`).

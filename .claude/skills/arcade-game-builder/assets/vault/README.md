@@ -1,6 +1,6 @@
 # Retro Vault
 
-Retro Vault is a home arcade of original browser games. Each game plays like a classic arcade game but has its own name, art, sound and style. Open `index.html` in this folder to get the lobby, a row of arcade cabinets. Pick one to play it, and come back to the lobby from inside any game.
+Retro Vault is a home arcade of original browser games. Each game plays in a classic arcade genre but has its own name, art, sound and style. Open `index.html` in this folder to get the lobby, a row of arcade cabinets. Pick one to play it, and come back to the lobby from inside any game.
 
 - **Play locally:** open `index.html` (the lobby) in any modern browser. Every game also works on its own; open its folder's `index.html`.
 - **Hosted copy:** <hosted link, or remove this bullet> (private to you until you share it). After you change any game or the lobby, republish the whole folder to update this copy.
@@ -61,7 +61,7 @@ The vault can be installed as an app with its own icon. It opens full screen and
 |---|---|
 | `index.html` | The Retro Vault lobby: neon sign, a dark wall of identical boxes (each with the game's picture; the selected one plays a live demo), a details strip, keyboard/controller/touch selection, a looping original tune (MUSIC button), install button. Built from `vault-games.js`, so adding a game needs no change here. |
 | `controllers.html` | The controller test page (CONTROLLERS in the lobby): one card per connected controller with its buttons, sticks, triggers, rumble and what the games read from it. |
-| `vault-games.js` | **The game list.** One entry per game: folder name (`slug`), title, the classic it plays like and its year, genre, a one-line pitch, its high-score storage key, cabinet colours and the date it was added. |
+| `vault-games.js` | **The game list.** One entry per game: folder name (`slug`), title, genre, a one-line pitch, its high-score storage key, cabinet colours and the date it was added. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Installing the vault as an app and playing offline. `sw.js` keeps a copy of the lobby and every game. Its file list and version are written by the sync script; don't edit them by hand. |
 | `.vault-state.json` | Notes for the sync script (a fingerprint of each game), used to warn when a game changed but its own version wasn't bumped. |
 | `games/<game>/` | One folder per game: `index.html` (the whole game), `manifest.webmanifest`, `sw.js`, `icons/`, `tests/sim.js`, `README.md`. |

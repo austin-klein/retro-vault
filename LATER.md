@@ -1,6 +1,6 @@
 # Later: deferred work for the Retro Vault
 
-Things we decided to leave for later, so nothing gets lost. Roughly in the order we said we'd take them. When one is done, move it to the main README (or the game's README) and delete it here.
+Things we decided to leave for later, so nothing gets lost. Roughly in the order we said we'd take them. When one is done, move it to the README, CONTRIBUTING.md or the game's README, log its checks in TESTING.md, and delete it here.
 
 Ground rule for everything below: every game stays **one light HTML file that plays anywhere**. Each file has no downloads and no build step, and runs from a double-click, any web host or an install. New shared features go into the vault core (`tools/vault-core.js`), which is copied into each game.
 
@@ -23,10 +23,7 @@ Easy / normal / hard in the shared settings record, with one meaning across game
 
 Shown in the lobby's details strip and on each title screen. Tests should run each level.
 
-### 3. Automatic checks on GitHub
-Run the sync, every test suite and the browser checks on every push to the private repository (GitHub Actions), so a broken game can't slip in. Private repositories get a limited number of free minutes a month, which is plenty here.
-
-### 4. High-score table with initials
+### 3. High-score table with initials
 - A top-10 table per game with 3-letter initials, entered arcade style with the joystick.
 - Shown in the lobby's details strip and on each game's title (attract) screen.
 - Stored per game in the shared settings, or in a `retro-vault-scores` record.
@@ -70,7 +67,7 @@ Run the sync, every test suite and the browser checks on every push to the priva
 **Real phones and tablets**
 - [ ] iPhone (Safari) and Android (Chrome): touch buttons in portrait and landscape, a tap starts each game, the SOUND button works, sound starts after the first tap.
 - [ ] The lobby on a phone: tapping a box launches it; the live demo plays; the phone doesn't get warm or slow with it running.
-- [ ] Add to Home Screen from the real https site (https://austin-klein.github.io/retro-vault-arcade/); play offline in airplane mode.
+- [ ] Add to Home Screen from the real https site (https://austin-klein.github.io/retro-vault/); play offline in airplane mode.
 - [ ] The sound setting carries between the lobby and games on the phone.
 - [ ] The controls card on a phone: the **?** button fits the top bar and pauses; the card is readable; a tap closes it (and resumes).
 - [ ] Shatterwall: dragging on the screen moves the skimmer smoothly; a quick tap launches without jerking the skimmer.

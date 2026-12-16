@@ -9,9 +9,9 @@ The worked example is `games/starswarm/README.md` in the Retro Vault folder, if 
 ~~~~markdown
 # <Title>
 
-An original arcade <genre> in the style of <decade> <genre description> like <original game>. The whole game lives in one file, `index.html`, which contains the HTML, CSS, JavaScript and the Vault Pixel font (a renamed Latin subset of Press Start 2P, SIL Open Font License; see the vault's `FONT-LICENSE.txt`), so it needs no network once loaded. It has no build step and no dependencies. A few small extra files (`manifest.webmanifest`, `sw.js`, `icons/`) let it be installed as an app that works offline.
+An original arcade <genre> in the style of <decade> <genre description>. (Never name the classic game or its maker.) The whole game lives in one file, `index.html`, which contains the HTML, CSS, JavaScript and the Vault Pixel font (a renamed Latin subset of Press Start 2P, SIL Open Font License; see the vault's `FONT-LICENSE.txt`), so it needs no network once loaded. It has no build step and no dependencies. A few small extra files (`manifest.webmanifest`, `sw.js`, `icons/`) let it be installed as an app that works offline.
 
-The name, sprites, sounds, music and <levels/mazes/paths> are all original designs, not copies of <original game>'s. Keep it that way when you extend it.
+The name, sprites, sounds, music and <levels/mazes/paths> are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
 - **In the Retro Vault:** <vault link> (the lobby with every game; the same files are in `../`).   <omit the link if the vault isn't published>

@@ -60,7 +60,7 @@ const CHROME = CANDIDATES.find(p => fs.existsSync(p));
 if (!CHROME) { console.log('SKIP no Chrome found (set CHROME=/path/to/chrome)'); await stopServer(); process.exit(0); }
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-chrome-'));
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check',
-  '--autoplay-policy=no-user-gesture-required', '--hide-scrollbars', '--mute-audio', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  '--autoplay-policy=no-user-gesture-required', '--hide-scrollbars', '--mute-audio', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] }); // CI: Linux runners block Chrome's sandbox
 const wsUrl = await new Promise((res, rej) => {
   let buf = ''; const t = setTimeout(() => rej(new Error('Chrome did not start')), 20000);
   chrome.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });

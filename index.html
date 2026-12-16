@@ -56,7 +56,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:12px/1.6 
 /* details of the selected game */
 .info{width:100%;max-width:1240px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 18px;align-items:center;padding:12px 16px;border-radius:10px;background:#ffffff0a;box-shadow:inset 0 0 0 2px #ffffff12}
 .info h2{margin:0;font-weight:400;font-size:clamp(12px,1.5vw,18px);color:var(--t,#ffd23f);text-shadow:0 0 10px var(--m,#ff3d7f)}
-.info .like{color:var(--dim);font-size:9px}
+.info .genre{color:var(--dim);font-size:9px}
 .info .pitch{grid-column:1/3;margin:0;font-size:9px;line-height:1.8;color:#fffd}
 .info .hi{grid-row:1/3;grid-column:3;text-align:center;font-size:9px;color:var(--dim)}
 .info .hi em{display:block;margin-top:6px;font-style:normal;font-size:clamp(11px,1.3vw,15px);color:#fff}
@@ -131,10 +131,10 @@ function showInfo(g){
  if(!g){info.innerHTML='';return}
  const c=g.colors||{},ct=g.controls||{},how=hadPad?ct.pad:touch?ct.touch:ct.keys;
  info.style.setProperty('--m',c.marquee||'');info.style.setProperty('--t',c.title||'');
- info.innerHTML=`<h2>${esc(g.title.toUpperCase())}</h2><span class="like">PLAYS LIKE ${esc((g.like||'').toUpperCase())} (${esc((g.likeYear||'').toUpperCase())})</span>
+ info.innerHTML=`<h2>${esc(g.title.toUpperCase())}</h2><span class="genre">${esc((g.genre||'').toUpperCase())}</span>
   <p class="pitch">${esc((g.pitch||'').toUpperCase())}</p>
   <span class="hi">HIGH SCORE<em>${best(g)}</em></span>
-  <span class="tags"><span><b>GENRE</b> ${esc((g.genre||'').toUpperCase())}</span><span><b>PLAYERS</b> ${esc(g.players||'1')}</span>${how?`<span><b>${hadPad?'CONTROLLER':touch?'TOUCH':'KEYS'}</b> ${esc(how.toUpperCase())}</span>`:''}${g.version?`<span><b>VERSION</b> ${esc(String(g.version).replace(/^.*-v/,'V'))}</span>`:''}</span>`;
+  <span class="tags"><span><b>PLAYERS</b> ${esc(g.players||'1')}</span>${how?`<span><b>${hadPad?'CONTROLLER':touch?'TOUCH':'KEYS'}</b> ${esc(how.toUpperCase())}</span>`:''}${g.version?`<span><b>VERSION</b> ${esc(String(g.version).replace(/^.*-v/,'V'))}</span>`:''}</span>`;
 }
 
 /* ---------- live preview: only the selected box runs its game (#preview: silent, plays itself) ---------- */

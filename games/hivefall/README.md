@@ -1,8 +1,8 @@
 # Hivefall
 
-An original arcade fixed shooter in the style of late-1970s march-and-descend shooters like Space Invaders. The whole game lives in one file, `index.html`, which contains the HTML, CSS, JavaScript and the Vault Pixel font (a renamed Latin subset of Press Start 2P, SIL Open Font License; see the vault's `FONT-LICENSE.txt`), so it needs no network once loaded. It has no build step and no dependencies. A few small extra files (`manifest.webmanifest`, `sw.js`, `icons/`) let it be installed as an app that works offline.
+An original arcade fixed shooter in the style of late-1970s march-and-descend shooters. The whole game lives in one file, `index.html`, which contains the HTML, CSS, JavaScript and the Vault Pixel font (a renamed Latin subset of Press Start 2P, SIL Open Font License; see the vault's `FONT-LICENSE.txt`), so it needs no network once loaded. It has no build step and no dependencies. A few small extra files (`manifest.webmanifest`, `sw.js`, `icons/`) let it be installed as an app that works offline.
 
-The name, sprites, sounds, music, shield shapes and courier scoring table are all original designs, not copies of Space Invaders'. Keep it that way when you extend it.
+The name, sprites, sounds, music, shield shapes and courier scoring table are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
 - **In the Retro Vault:** https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M (the lobby with every game; the same files are in `../`).

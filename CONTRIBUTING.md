@@ -1,0 +1,85 @@
+# Contributing to Retro Vault
+
+Retro Vault is open source (MIT), and new games, fixes and ideas are welcome. This guide covers the rules every game follows, how the folder fits together, and the checks a change must pass. The roadmap and open ideas are in [LATER.md](LATER.md).
+
+## Ground rules
+- **One light, self-contained HTML file per game.** No build step, no libraries and nothing loaded from the internet: the font is built in, sprites are drawn from text strings and sounds are synthesized with Web Audio. It must work from a double-click (`file://`), any web host, or an install. Today's games are about 50–85 KB.
+- **Everything original.** A game can play in a classic genre, but its name, art, sound, music and wording must be new, with no real brands, teams or players, and the game, its README and the game list never name the classic it plays like.
+- **Keyboard, controller and touch all work everywhere.** Touch buttons appear only on touch screens, and every game lists its controls for the shared controls card.
+- **Every change keeps the checks green** and updates the docs it affects (see "Keeping the docs alive").
+
+## Adding a game
+1. Copy the starter template, `.claude/skills/arcade-game-builder/assets/template.html`, into `games/<slug>/index.html`. It already carries the shared vault core, the font, the cabinet page and the test hook. `.claude/skills/arcade-game-builder/SKILL.md` is the full step-by-step guide (it's written for Claude Code, which can follow it to build a game, but it reads fine for people too).
+2. Give it `manifest.webmanifest`, `sw.js`, `icons/` (`scripts/make_icons.py` in the skill draws them), a `tests/sim.js` on the shared harness, and a `README.md` in the layout of `references/readme-template.md`.
+3. Add its entry to `vault-games.js`, take its lobby picture with `node tools/browser-check.mjs previews --only <slug>`, and run the checks below.
+
+With [Claude Code](https://claude.com/claude-code), ask for "a new Retro Vault game in the style of <a genre>": the `arcade-game-builder` skill does all of the above, and the docs hook keeps the docs current.
+
+## How the folder is organized
+
+| Path | What it is |
+|---|---|
+| `index.html` | The Retro Vault lobby: neon sign, a wall of identical boxes (portrait games show as a narrower screen in the middle of the box), a live demo in the selected box, a details strip, keyboard/controller/touch selection, the looping lobby music, install button. Built from `vault-games.js`, so adding a game needs no change here. |
+| `controllers.html` | The controller test page: one card per connected controller (buttons, sticks, triggers, rumble, what games see). One self-contained file, works offline. |
+| `CLAUDE.md` | Rules for Claude when working on the vault: ground rules, where to edit what, commands, and which docs to update after each kind of change. |
+| `.claude/settings.json`, `.claude/hooks/docs_check.py` | The docs hook: after any turn that changed code or content but no documentation, Claude is stopped once and asked to update the docs. |
+| `vault-games.js` | **The game list.** One entry per game: folder name (`slug`), title, genre, players, screen shape, a one-line pitch, controls for keys/controller/touch, its high-score storage key, colours, the date it was added and its version (filled in by the sync script). |
+| `tools/vault-core.js` | **The shared vault core**: one block of code copied into every game (sound, the shared settings record, every controller read separately, the how-to-play controls card and its **?** button, screen fitting, full screen, the vault link, preview mode, the frame clock). Edit it here, then copy it into the games with the sync script's `--core`. |
+| `tools/harness.js` | The shared test harness every game's `tests/sim.js` uses, plus the vault-core checks that run in every suite. |
+| `tools/browser-check.mjs` | Real-Chrome checks (headless, nothing to install): takes the preview pictures, tests the lobby, and runs every game on emulated phones, a tablet and a desktop. The pages it opens can't see controllers plugged into the computer (only the fake ones a check plugs in), so a real controller left connected can't press anything mid-check. |
+| `README.md`, `CONTRIBUTING.md`, `TESTING.md` | The front page; this guide; the test log. |
+| `LATER.md` | The roadmap: everything deferred, plus the hands-on checklist for real controllers and phones. |
+| `LICENSE`, `FONT-LICENSE.txt` | MIT for everything except the font; the SIL Open Font License for the built-in font (see "Licenses" below). |
+| `.github/workflows/checks.yml` | The GitHub check that runs on every push and pull request (see "Checks"). |
+| `docs/` | Pictures for the README: the lobby GIF, all eight games, a phone, the controller page. |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Installing the vault as an app and playing offline. `sw.js` keeps a copy of the lobby and every game. Its file list and version are written by the sync script; don't edit them by hand. |
+| `.vault-state.json` | Notes for the sync script (a fingerprint of each game), used to warn when a game changed but its own version wasn't bumped. Keep it in git, so the warning works on any copy. |
+| `.gitignore` | Files git should never save: the Mac's `.DS_Store` folder files, Claude Code's personal `settings.local.json`, Python caches. |
+| `games/<game>/` | One folder per game: `index.html` (the whole game), `manifest.webmanifest`, `sw.js`, `icons/`, `preview.png` (its picture in the lobby), `tests/sim.js`, `README.md`. |
+| `.claude/skills/arcade-game-builder/` | The skill that builds new games. This is its only copy. |
+
+### How a game links to the lobby
+- The lobby opens a game as `games/<game>/index.html#vault`. Seeing `#vault`, the game shows its **VAULT** button and accepts Esc/B as "back". Opened any other way (on its own, or installed alone), the game hides the button.
+- Going back opens `index.html#<game>`, so the lobby highlights the game you just played.
+- High scores are saved by each game in the browser (`localStorage`, key `<game>-hi`). The lobby reads the same key to show the selected game's **HIGH SCORE** (the game's starting high score until you beat it).
+- Settings are shared: one record, `retro-vault-settings`, holds the sound setting (`muted`, `volume`) for the lobby and every game, the lobby music switch (`music`), and which games have already shown their first-time controls card (`seen`, one entry per game). Mute anywhere and everything is muted, including the music, even in another open tab.
+- The lobby's live demo opens the selected game as `games/<game>/index.html#preview`: the game plays itself, silent, ignoring controllers, saving nothing and showing only its screen. Only one demo runs at a time; the other boxes show `preview.png`. Systems set to reduce motion get the pictures only.
+
+## Checks <a id="checks"></a>
+After adding a game or changing any file, run these from the vault folder (Python 3 and Node 22 or newer; the browser checks also need Chrome or Chromium):
+
+```
+python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test
+node tools/browser-check.mjs lobby
+```
+
+(`node tools/browser-check.mjs all` runs the lobby, the controller page and the device pass together. If any check fails, the last lines list every failed check by name, so a failure early in a long run can't scroll out of sight.) Every game's test run prints its **seed** first; `SEED=<n> node tests/sim.js` in that game's folder replays that exact run, so a rare failure can be watched again. The sync checks:
+- every `vault-games.js` entry has its folder, page, manifest, offline helper and icons
+- each game page supports the VAULT back button and uses its listed high-score key
+- no game folder is missing from the list
+- no game's files changed without its own `sw.js` version being bumped
+- every game carries the same vault core as `tools/vault-core.js`, has a preview demo, lists its controls for the how-to-play card, and uses the shared test harness
+
+Then it rewrites the vault's offline file list (the lobby, the controller page and every game, including every preview picture) and version in `sw.js` and updates the games table in the README. Changed the core? Run it with `--core` to copy `tools/vault-core.js` into every game. After a game changes how it looks, retake its picture with `node tools/browser-check.mjs previews --only <game>`. With `--test` it also runs every game's test suite and records the results in the table. After changing the lobby, the controller page or `tools/`, run it with `--seed` so the skill's starter copies match.
+
+**The GitHub check** (`.github/workflows/checks.yml`) runs on every push and pull request: the sync with `--test --strict` (every suite, and any WARNING fails), a check that the generated `sw.js` and `vault-games.js` were committed, and `node tools/browser-check.mjs all`. A pull request needs it green.
+
+## Keeping the docs alive
+Every change updates its documentation in the same turn: the README, `CONTRIBUTING.md`, `TESTING.md`, `LATER.md`, the game's own README, `CLAUDE.md` or the skill's `SKILL.md`, whichever the change affects. `CLAUDE.md` has the table of which doc covers what. A Claude Code hook enforces it. When you send Claude a message, the hook fingerprints every file. When Claude tries to finish, if code or content changed but no `.md` file did, Claude is stopped once, shown the changed files, and asked to update the docs or say why none need it. Generated files (`sw.js`, `.vault-state.json`, pictures) and the README's games table don't count. To see or turn off the hook, type `/hooks` in Claude Code.
+
+## Shared conventions
+
+Every game is built from the same template (the skill's `assets/template.html`), so they all share:
+- One self-contained `index.html`: pixel-art sprites drawn from text, sounds synthesized with Web Audio, the Vault Pixel font built in (a renamed subset of Press Start 2P, SIL Open Font License: see [FONT-LICENSE.txt](FONT-LICENSE.txt)). No downloads, no build step.
+- The shared vault core, copied into each game (never loaded from outside it, so each game still works on its own) and checked by the sync script so all eight copies stay identical.
+- A preview demo: under `#preview` the game plays itself for the lobby.
+- A cabinet page: a thin marquee strip with VAULT / ? / SOUND / FULL buttons, then the game screen at the largest size that keeps its shape.
+- The same controls, controller layout and pause, mute and full-screen keys, and the same how-to-play controls card.
+- Title → play → game over → results → title screens, and a high score saved in the browser.
+- A headless test suite (`node tests/sim.js`) on the shared harness that runs the real game in Node: a bot plays it for 30 simulated minutes, and the suite checks the screen flow, the controller and the game's signature mechanics. Every suite ends with the same vault-core checks: the shared sound setting, two controllers read separately, the preview demo (plays, keeps playing, scores, saves nothing) and the vault link.
+- Original names, art, sound and wording, and no names of real games, makers, brands, leagues, teams or players anywhere: describe a game by its genre. (Bumper Brawl and Cornered are original designs. Bumper Brawl and Endzone Rush add a join screen between the title and play. Endzone Rush uses only made-up teams, never real leagues, teams or players.)
+
+## Licenses
+- Everything in this repository is under the [MIT License](LICENSE), except the built-in font.
+- The font, **Vault Pixel**, is a renamed Latin subset of Press Start 2P under the SIL Open Font License 1.1 ([FONT-LICENSE.txt](FONT-LICENSE.txt)). Keep that file with any copy of the games. If you change fonts, embed only fonts whose license allows it, and rename a subset if its license reserves the original name.

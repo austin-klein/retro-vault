@@ -243,23 +243,24 @@ node tools/browser-check.mjs devices --only <slug> --shots <scratch-folder>   # 
 
    Look at the screenshots in `--shots`.
 4. If Claude in Chrome is available, playing a little by hand is still worth it, for feel. Serve the whole Retro Vault folder on an unusual port (for example `python3 -m http.server 8791 --bind 127.0.0.1` in the background) and stop only that server afterwards.
-5. These checks can't press real controller buttons or use a real phone. Those checks stay on the manual list in `LATER.md` and in the README's "Not yet tested".
+5. These checks can't press real controller buttons or use a real phone. Those checks stay on the manual list in `LATER.md`.
 
-Record what you checked in the README's tested section.
+Record what you checked in the vault's test log (`TESTING.md` where it exists, otherwise the README's tested section) and in the game's README.
 
 ### 6. Publish (if possible)
-If this session has a tool that publishes HTML pages (for example the claude-artifacts `publish_files` tool), follow its guide and publish the game with its title. Publish all the files: `index.html`, `manifest.webmanifest`, `sw.js` and `icons/*`. Put the resulting link in the README. Hosted viewers like claude.ai don't allow the offline helper, so the README's install section points the user to their own https hosting (GitHub Pages or Netlify) for installing. If no publishing tool is available, skip this step; opening the file locally is enough.
+If the game joins a Retro Vault that has its own playable site (its `CLAUDE.md` says so, as the open-source vault on GitHub Pages does), skip this step: the game goes live with the vault. Otherwise, if this session has a tool that publishes HTML pages (for example the claude-artifacts `publish_files` tool), follow its guide and publish the game with its title. Publish all the files: `index.html`, `manifest.webmanifest`, `sw.js` and `icons/*`. Put the resulting link in the README. Hosted viewers like claude.ai don't allow the offline helper, so the README's install section points the user to their own https hosting (GitHub Pages or Netlify) for installing. If no publishing tool is available, skip this step; opening the file locally is enough.
 
 ### 6b. Add it to the Retro Vault
 The Retro Vault folder has an arcade lobby, the Retro Vault (`<vault-folder>/index.html`). Every new game joins it.
 1. If the Retro Vault folder has no `vault-games.js` yet, copy everything in `assets/vault/` into the Retro Vault folder first. That gives you the lobby, the controller test page, its install files and icons, `tools/`, the main `README.md` and `FONT-LICENSE.txt` (the built-in font's license, which must travel with the vault).
 2. Add an entry for the game to `vault-games.js`. It must stay strict JSON between the brackets. Fields:
    - `slug`, `title`
-   - `like`, the classic it plays like, and `likeYear` as "Maker, year"
    - `genre`, a short genre, without the player count
    - `players`, as "1", "1-2" or "1-4"
    - `screen`, "portrait" or "landscape"
    - `pitch`, one sentence in your own words
+
+   Never name the classic the game plays like, or its maker, in the game list, the lobby, the game or its README: the vault is open source and stands on its own designs. Describe the genre instead ("an early-1980s formation shooter").
    - `controls`, with `keys`, `pad` and `touch`: one short line each, shown in the lobby's details strip
    - `hiKey`, the game's `HI_KEY`, and `hiDefault`, its starting high score
    - `colors`, with `marquee`, `cabinet` and `title` from the game's `--marq`, `--cab` and `--title`
@@ -284,13 +285,8 @@ The Retro Vault folder has an arcade lobby, the Retro Vault (`<vault-folder>/ind
    - `--core`: copy a changed `tools/vault-core.js` into every game
    - `--seed`: refresh this skill's starter copies, `assets/vault/` and the core inside `assets/template.html`, after changing the lobby or `tools/`
 4. Run `node tools/browser-check.mjs lobby`.
-5. Update the main `README.md` by hand only where the table doesn't cover it, such as the "Not yet tested" list. Put anything deferred in `LATER.md`.
-6. If you published in step 6, also republish the **Retro Vault** artifact with every file in the Retro Vault folder except these:
-   - `.claude/`, `tools/`, `tests/` and `showcase/`
-   - the READMEs, `CLAUDE.md`, `LATER.md`, `.gitignore` and `.vault-state.json`
-
-   That leaves the lobby files and `FONT-LICENSE.txt`, plus each game's `index.html`, `manifest.webmanifest`, `sw.js`, `preview.png` and `icons/*`, each under its folder path (for example `games/hivefall/index.html`). Find the vault artifact by title with the list tool, and take its current version as the base. If there isn't one yet, create it with the title "Retro Vault" and put its link in the main README.
-7. If the vault has `tools/export-showcase.py` (a public showcase repository), refresh it once everything above passes: `python3 tools/export-showcase.py --push "Add <Game>"`. Its games table fills itself in; update the numbers in `showcase/README.md` (total checks, file sizes) first.
+5. The sync fills in the README's games table. By hand, update the README's numbers (total checks, file sizes) and add a dated entry to `TESTING.md` (or the README's tested section, in a vault without one). Put anything deferred in `LATER.md`.
+6. If the vault is a git repository with a playable site (GitHub Pages), the site updates when the change is committed and pushed. Commit and push only when the user asks; the vault's `CLAUDE.md` says how it is published.
 
 ### 7. Write `README.md`
 Follow `references/readme-template.md` exactly: same sections, same order, same table styles. Fill every section with real details from the build: actual numbers, function names, the date and result of the last test run. The "What has been tested" section must be honest:

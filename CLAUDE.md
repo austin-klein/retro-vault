@@ -1,10 +1,10 @@
 # Retro Vault: instructions for Claude
 
-A home arcade of original browser games: a lobby (`index.html`), a controller test page (`controllers.html`) and one folder per game under `games/<slug>/`. [README.md](README.md) is the full guide; [LATER.md](LATER.md) holds deferred work and the hands-on checklist.
+An open-source (MIT) arcade of original browser games: a lobby (`index.html`), a controller test page (`controllers.html`) and one folder per game under `games/<slug>/`. [README.md](README.md) is the front page for players; [CONTRIBUTING.md](CONTRIBUTING.md) is the developer guide; [TESTING.md](TESTING.md) is the test log; [LATER.md](LATER.md) is the roadmap and the hands-on checklist.
 
 ## Ground rules
 - **Every page is one light, self-contained HTML file.** It has no build step and loads nothing from the internet: the font is built in, sounds are synthesized with Web Audio and sprites are drawn from text. It must work from a double-click (`file://`), any web host, or an install. The built-in font is **Vault Pixel**, a renamed subset of Press Start 2P; its license, `FONT-LICENSE.txt`, goes wherever the vault goes. Never embed a font under its reserved original name.
-- **Everything is original.** Games may play like a classic, but names, art, sound, music and wording are new, with no real brands, teams or players.
+- **Everything is original.** Games may play in a classic genre, but names, art, sound, music and wording are new, with no real brands, teams or players. **Never name the classic a game plays like, or its maker**, in the game, its README, `vault-games.js` or any doc meant for players: describe the genre instead (the sync warns if `like`/`likeYear` fields come back).
 - **Keyboard, controller and touch all work everywhere.** Touch buttons appear only on touch screens. Every game teaches its controls with the shared controls card (drawn by the vault core from the `controls` rows in its `vaultCore({...})` call: first visit, pause, H or the ? button). A new or changed control means updating those rows too.
 - **Shared settings live in one record**, `localStorage['retro-vault-settings']` (`muted`, `volume`, `music`, and `seen`: which games have shown their first-time controls card). Mute anywhere silences everything.
 - **Build new games with the `arcade-game-builder` skill** (`.claude/skills/arcade-game-builder/`, the only copy). Follow its steps, including adding the game to the lobby (step 6b).
@@ -25,11 +25,11 @@ A home arcade of original browser games: a lobby (`index.html`), a controller te
 python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py .           # check + rewrite sw.js and the README games table
 python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test    # same, and run every game's test suite
     --core  copy tools/vault-core.js into every game     --seed  refresh the skill's starter copies after lobby/tools changes
+    --strict  warnings fail too (what the GitHub check runs: --test --strict)
 node tools/browser-check.mjs lobby|controllers|devices|previews|all          # headless Chrome checks (--shots <dir>, --only <slug>)
 cd games/<slug> && node tests/sim.js                                           # one game's suite (prints its seed)
 cd games/<slug> && SEED=<n> node tests/sim.js                                  # replay that exact run
 python3 -m http.server 8790                                                    # play it served locally
-python3 tools/export-showcase.py --push "what changed"                         # refresh the PUBLIC showcase repo (../retro-vault-arcade)
 ```
 Fix every `ERROR` and `WARNING` the sync prints. A change is done when the sync is clean, the affected tests and browser checks pass, and you've looked at the screenshots when something visual changed.
 
@@ -38,17 +38,20 @@ This is a living repository: **every change updates its documentation in the sam
 
 | If you changed… | Update |
 |---|---|
-| A feature, control, page or file anyone would use | `README.md`: intro, Controls table, folder table, "What has been tested" (with the date and the numbers) |
-| Something from LATER.md | Remove it from `LATER.md` (it now lives in the README); add new deferred ideas and hands-on checks there |
+| A feature, control or page players would notice | `README.md`: intro, features, Controls, install; keep its numbers (checks, sizes) current |
+| A file, folder, command, convention or check | `CONTRIBUTING.md`: folder table, how things link, Checks, shared conventions |
+| Anything tested | `TESTING.md`: a new dated entry at the top of the log, with the numbers, and what wasn't checked |
+| Something from LATER.md | Remove it from `LATER.md` (it now lives in the README or CONTRIBUTING); add new deferred ideas and hands-on checks there |
 | One game | That game's `README.md` (controls, code map, test results, future ideas) |
 | How games are built or synced | `.claude/skills/arcade-game-builder/SKILL.md` (and its `references/` if the README template changes) |
 | These rules, commands or the layout | This file |
 
-Write in plain words for the user, who plays and directs but doesn't read code. Say what was checked by hand and what wasn't; never claim a real-device, real-controller or listening check that didn't happen.
+Write in plain words: the maintainer plays and directs but doesn't read code, and the README is for players. Keep the public docs neutral (no personal details). Say what was checked by hand and what wasn't; never claim a real-device, real-controller or listening check that didn't happen.
 
 **The docs hook:** `.claude/settings.json` runs `.claude/hooks/docs_check.py`. When a prompt arrives it fingerprints every file. When Claude tries to finish, if code or content changed but no `.md` file did, it stops Claude once with the list of changed files and asks for the docs to be updated (or for one line saying why none need it). Generated files (`sw.js`, `.vault-state.json`, pictures) and the README games table don't count. It also reminds you to run the sync when served files changed without `sw.js`, and to use `--seed` when the lobby or `tools/` changed.
 
-## After changing what players see
-- **Hosted copy:** republish the "Retro Vault" claude.ai artifact (see the README's top section and the skill's step 6b for which files go up), and the game's own artifact if one game changed.
-- **GitHub:** this folder is the private repo `austin-klein/retro-vault` (commit and push when the user asks). The public showcase `austin-klein/retro-vault-arcade` (also the GitHub Pages site) gets only playable files plus `showcase/`: refresh it with `tools/export-showcase.py --push` once a change is finished and checked. It's public: nothing from `.claude/`, `tools/`, tests or docs goes there, and its README never names the classic games. New game → `showcase/README.md` needs no edit (the games table is generated), but update its numbers (checks, sizes) if they changed, and retake `showcase/docs/` pictures when the lobby changes a lot.
+## Publishing
+- **GitHub:** this folder is the public, open-source repository `austin-klein/retro-vault` (MIT; the font keeps its own license). Commit and push when the user asks. Every push and pull request runs the GitHub check (`.github/workflows/checks.yml`: the sync with `--test --strict`, generated files committed, browser checks); keep it green.
+- **The playable site** is GitHub Pages from `main`: https://austin-klein.github.io/retro-vault/. It updates by itself a minute or so after a push; after a change players will see, open it and check it.
+- **Never commit** personal details, secrets or `.claude/settings.local.json`. Commits use GitHub's noreply address (set in this repository's git config).
 - **Memory:** user preferences and decisions go in Claude's memory, not in this file. Facts about the code belong in the docs above.

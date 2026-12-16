@@ -2,7 +2,7 @@
 """Keep the Retro Vault (the arcade lobby in the vault folder) in step with its games.
 
 Usage:
-    python3 vault_sync.py <vault-folder> [--test] [--core] [--seed]
+    python3 vault_sync.py <vault-folder> [--test] [--core] [--seed] [--strict]
 
 What it does:
   1. Reads <vault-folder>/vault-games.js and checks every entry: required fields, and that the
@@ -21,6 +21,7 @@ What it does:
   6. Warns when the skill's starter copies (assets/vault/: lobby, tools) differ from the live ones.
   With --test it also runs each game's `node tests/sim.js` and records the result in the table
   (without --test the previous results are kept).
+  With --strict any WARNING also fails the run (exit 1), as the GitHub check does.
   With --core it first copies tools/vault-core.js into every game (then bump each game's sw.js VERSION).
   With --seed it copies the live lobby files (index.html, controllers.html, manifest) and tools/ back into the skill's
   assets/vault/ starter set.
@@ -29,7 +30,7 @@ Exit code 1 if any error was found. Standard library only.
 """
 import hashlib, json, os, re, subprocess, sys, datetime
 
-REQUIRED = ['slug', 'title', 'like', 'likeYear', 'genre', 'players', 'screen', 'pitch', 'controls', 'hiKey', 'hiDefault', 'colors', 'added', 'version']
+REQUIRED = ['slug', 'title', 'genre', 'players', 'screen', 'pitch', 'controls', 'hiKey', 'hiDefault', 'colors', 'added', 'version']
 CORE_START, CORE_END = '/* ==== VAULT CORE', '/* ==== END VAULT CORE ==== */'
 SEED = ['index.html', 'controllers.html', 'manifest.webmanifest', 'FONT-LICENSE.txt', 'tools/vault-core.js', 'tools/harness.js', 'tools/browser-check.mjs']
 SKILL_VAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'vault')
@@ -74,6 +75,9 @@ def main():
         for k in REQUIRED:
             if k not in g:
                 errors.append(f'{slug}: missing "{k}" in vault-games.js')
+        for k in ('like', 'likeYear'):
+            if k in g:
+                warnings.append(f'{slug}: remove "{k}" from vault-games.js (the vault never names the classic a game plays like)')
         if slug in seen:
             errors.append(f'{slug}: listed twice')
         seen.add(slug)
@@ -204,7 +208,7 @@ def main():
             mm = re.match(r'\[[^\]]+\]\((?:games/)?([^/)]+)/\)', cells[0]) if len(cells) in (6, 7) else None
             if mm:
                 old_tests[mm.group(1)] = cells[-2]
-        rows = ['| Game | Plays like | Genre | Players | Folder | Tests | Added |', '|---|---|---|---|---|---|---|']
+        rows = ['| Game | Genre | Players | About | Tests | Added |', '|---|---|---|---|---|---|']
         for g in games:
             status = old_tests.get(g['slug'], 'not run').strip()
             if run_tests:
@@ -213,7 +217,7 @@ def main():
                     errors.append(f'{g["slug"]}: tests {status}')
             link = g.get('url')
             title = f'[{g["title"]}](games/{g["slug"]}/)' + (f' ([play]({link}))' if link else '')
-            rows.append(f'| {title} | {g["like"]} ({g["likeYear"]}) | {g["genre"]} | {g.get("players", "1")} | `games/{g["slug"]}/` | {status} | {g["added"]} |')
+            rows.append(f'| {title} | {g["genre"]} | {g.get("players", "1")} | {g.get("pitch", "")} | {status} | {g["added"]} |')
         table = '\n'.join(rows)
         readme, n = re.subn(r'<!-- GAMES:START -->.*?<!-- GAMES:END -->',
                             lambda _: f'<!-- GAMES:START -->\n{table}\n<!-- GAMES:END -->', readme, flags=re.S)
@@ -257,7 +261,7 @@ def main():
         print('ERROR', e)
     print(f'{len(games)} games, {len(files)} offline files, vault VERSION retro-vault-{h.hexdigest()[:10]}'
           + (' -- OK' if not errors else f' -- {len(errors)} error(s)'))
-    sys.exit(1 if errors else 0)
+    sys.exit(1 if errors or ('--strict' in sys.argv and warnings) else 0)  # --strict: warnings fail too (used by the GitHub check)
 
 
 def run_suite(root, slug):

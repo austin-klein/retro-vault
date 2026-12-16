@@ -1,8 +1,8 @@
 # Shatterwall
 
-An original arcade brick breaker in the style of the 1970s and 80s bat-and-ball games like Breakout (Atari, 1976) and Arkanoid (Taito, 1986). The whole game lives in one file, `index.html`, which contains the HTML, CSS, JavaScript and the Vault Pixel font (a renamed Latin subset of Press Start 2P, SIL Open Font License; see the vault's `FONT-LICENSE.txt`), so it needs no network once loaded. It has no build step and no dependencies. A few small extra files (`manifest.webmanifest`, `sw.js`, `icons/`) let it be installed as an app that works offline.
+An original arcade brick breaker in the style of the 1970s and 80s bat-and-ball games. The whole game lives in one file, `index.html`, which contains the HTML, CSS, JavaScript and the Vault Pixel font (a renamed Latin subset of Press Start 2P, SIL Open Font License; see the vault's `FONT-LICENSE.txt`), so it needs no network once loaded. It has no build step and no dependencies. A few small extra files (`manifest.webmanifest`, `sw.js`, `icons/`) let it be installed as an app that works offline.
 
-The name, sprites, sounds, music and the ten brick walls are all original designs, not copies of Breakout's or Arkanoid's. Keep it that way when you extend it.
+The name, sprites, sounds, music and the ten brick walls are all original designs. Keep it that way when you extend it.
 
 - **Play locally:** open `index.html` in any modern browser.
 - **In the Retro Vault:** https://claude.ai/artifact/MfF8WvQDYPyfKbyis6YB5M (the lobby with every game; the same files are in `../`).

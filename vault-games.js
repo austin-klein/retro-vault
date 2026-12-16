@@ -7,8 +7,6 @@ window.VAULT_GAMES = [
   {
     "slug": "starswarm",
     "title": "Starswarm",
-    "like": "Galaga",
-    "likeYear": "Namco, 1981",
     "genre": "Formation shooter",
     "players": "1",
     "screen": "portrait",
@@ -31,8 +29,6 @@ window.VAULT_GAMES = [
   {
     "slug": "hivefall",
     "title": "Hivefall",
-    "like": "Space Invaders",
-    "likeYear": "Taito, 1978",
     "genre": "Fixed shooter",
     "players": "1",
     "screen": "portrait",
@@ -55,8 +51,6 @@ window.VAULT_GAMES = [
   {
     "slug": "glowbug",
     "title": "Glowbug",
-    "like": "Pac-Man",
-    "likeYear": "Namco, 1980",
     "genre": "Maze chase",
     "players": "1",
     "screen": "portrait",
@@ -79,8 +73,6 @@ window.VAULT_GAMES = [
   {
     "slug": "lavaleap",
     "title": "Lavaleap",
-    "like": "Frogger",
-    "likeYear": "Konami, 1981",
     "genre": "Lane crossing",
     "players": "1",
     "screen": "portrait",
@@ -103,8 +95,6 @@ window.VAULT_GAMES = [
   {
     "slug": "bumperbrawl",
     "title": "Bumper Brawl",
-    "like": "Bumper-car sumo",
-    "likeYear": "Original, 2026",
     "genre": "Party arena",
     "players": "1-4",
     "screen": "landscape",
@@ -128,8 +118,6 @@ window.VAULT_GAMES = [
   {
     "slug": "endzonerush",
     "title": "Endzone Rush",
-    "like": "Tecmo Bowl",
-    "likeYear": "Tecmo, 1987",
     "genre": "Arcade football",
     "players": "1-2",
     "screen": "landscape",
@@ -153,8 +141,6 @@ window.VAULT_GAMES = [
   {
     "slug": "shatterwall",
     "title": "Shatterwall",
-    "like": "Breakout and Arkanoid",
-    "likeYear": "Atari, 1976 / Taito, 1986",
     "genre": "Brick breaker",
     "players": "1",
     "screen": "portrait",
@@ -178,8 +164,6 @@ window.VAULT_GAMES = [
   {
     "slug": "cornered",
     "title": "Cornered",
-    "like": "Top-down arena shootout",
-    "likeYear": "Original, 2026",
     "genre": "Arena shooter",
     "players": "1-4",
     "screen": "landscape",
