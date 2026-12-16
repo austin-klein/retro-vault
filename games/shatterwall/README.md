@@ -199,7 +199,7 @@ Tested with `tests/sim.js` on the shared harness (`tools/harness.js`), which run
 |---|---|
 | Soak: 30 simulated minutes with a bot that looks away for 4 s every 90 s; no runtime errors (4 games, best level 7, 14 capsules in one game, up to 3 sparks) | PASS |
 | Soak: every spark stays inside the walls and below the ceiling, every frame | PASS |
-| Soak: games end and restart; the bot clears at least two walls; capsules get caught and triple spark happens in normal play | PASS |
+| Soak: games end and restart; the bot clears at least two walls; capsules get caught and triple spark happens in normal play. If the bot hasn't yet lost a game or caught a triple spark by 30 minutes, it plays on, 5 minutes at a time up to 60, looking away every 30 s instead of 90 (added 2026-12-15: in 300 seeded runs, 2 failed by bad luck, one with a bot that never lost and one with no triple spark; both seeds now pass) | PASS |
 | Modes: title → play → over → results → title → play | PASS |
 | Controller: connecting shows CONTROLLER READY; Start begins a game; A launches the spark | PASS |
 | Controller: d-pad and left stick move the skimmer; stick drift of 0.2 is ignored; the stick is analog (halfway is slower than full) | PASS |

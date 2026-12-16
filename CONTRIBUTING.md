@@ -54,7 +54,7 @@ python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test
 node tools/browser-check.mjs lobby
 ```
 
-(`node tools/browser-check.mjs all` runs the lobby, the controller page and the device pass together. If any check fails, the last lines list every failed check by name, so a failure early in a long run can't scroll out of sight.) Every game's test run prints its **seed** first; `SEED=<n> node tests/sim.js` in that game's folder replays that exact run, so a rare failure can be watched again. The sync checks:
+(`node tools/browser-check.mjs all` runs the lobby, the controller page and the device pass together. If any check fails, the last lines list every failed check by name, so a failure early in a long run can't scroll out of sight.) Every game's test run prints its **seed** first; `SEED=<n> node tests/sim.js` in that game's folder replays that exact run, so a rare failure can be watched again. When a suite fails under the sync (or the GitHub check), the sync prints that run's seed and its failing checks. A check must not depend on luck: if a soak waits for something to happen by chance, let the soak play on until it does (Shatterwall's soak shows how). The sync checks:
 - every `vault-games.js` entry has its folder, page, manifest, offline helper and icons
 - each game page supports the VAULT back button and uses its listed high-score key
 - no game folder is missing from the list

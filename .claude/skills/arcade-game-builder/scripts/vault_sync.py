@@ -277,6 +277,11 @@ def run_suite(root, slug):
     day = datetime.date.today().isoformat()
     if r.returncode == 0 and not failed:
         return f'{passed} checks pass ({day})'
+    # show what failed and the seed, so the run can be replayed (SEED=<n> node tests/sim.js)
+    seed = re.search(r'^seed \d+.*$', r.stdout, re.M)
+    print(f'--- {slug}: {seed.group(0) if seed else "no seed printed"}')
+    for line in [l for l in r.stdout.splitlines() if l.startswith('FAIL')][:10] or (r.stderr or r.stdout).strip().splitlines()[-10:]:
+        print(f'--- {slug}: {line}')
     return f'FAILED {failed} of {passed + failed} ({day})'
 
 

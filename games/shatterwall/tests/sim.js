@@ -34,11 +34,15 @@ function bot(G, i) {
   G.key('Space', i % 10 < 5);
 }
 
-// 1. Soak: the bot plays for 30 simulated minutes, starting new games as needed.
+// 1. Soak: the bot plays for 30 simulated minutes, starting new games as needed. A rare run where the bot never loses,
+// or never catches a triple-spark capsule, plays on (5 minutes at a time, up to 60 in all, looking away more often)
+// until both have happened, so these checks test the game rather than the luck of one seed.
 run('soak', () => {
   const G = boot();
   let games = 0, maxStage = 0, last = '', caught = 0, maxBalls = 0, lost = 0, lives0 = 0, bad = 0;
-  for (let i = 0; i < 60 * 60 * 30; i++) {
+  const MIN = 60 * 60; let limit = 30 * MIN;
+  for (let i = 0; i < limit; i++) {
+    if (i === limit - 1 && (games < 2 || maxBalls < 3) && limit < 60 * MIN) limit += 5 * MIN;
     G.step();
     const s = G.s;
     if (s.mode !== last) { if (s.mode === 'play') games++; last = s.mode; }
@@ -46,10 +50,10 @@ run('soak', () => {
     maxStage = Math.max(maxStage, s.stage); caught = Math.max(caught, s.caught); maxBalls = Math.max(maxBalls, s.balls.length);
     for (const b of s.balls) if (!(b.x >= G.api.FL && b.x <= G.api.FR && b.y >= G.api.FT && isFinite(b.vx) && isFinite(b.vy))) bad++;
     if (s.lives < lives0) lost++; lives0 = s.lives;
-    if (i % (60 * 90) < 60 * 4) { G.key('ArrowLeft', false); G.key('ArrowRight', false); continue; } // looks away for 4 s every 90 s, so games end
+    if (i % (i < 30 * MIN ? 60 * 90 : 60 * 30) < 60 * 4) { G.key('ArrowLeft', false); G.key('ArrowRight', false); continue; } // looks away for 4 s every 90 s (every 30 s in extra time), so games end
     bot(G, i);
   }
-  check(true, `soak: no runtime errors in 30 simulated minutes (${games} games, best level ${maxStage}, ${caught} capsules in one game, up to ${maxBalls} sparks)`);
+  check(true, `soak: no runtime errors in ${limit / MIN} simulated minutes (${games} games, best level ${maxStage}, ${caught} capsules in one game, up to ${maxBalls} sparks)`);
   check(bad === 0, `soak: every spark stays inside the walls and below the ceiling (${bad} frames out)`);
   check(games >= 2, 'soak: games end and restart');
   check(maxStage >= 3, `soak: the bot clears at least two walls (best level ${maxStage})`);
