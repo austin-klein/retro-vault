@@ -20,6 +20,7 @@ What to capture and what to test for common arcade genres. Find the genre that m
 - Arcade sports, 1-2 players (Tecmo Bowl, Double Dribble, Ice Hockey; the vault's Endzone Rush)
 - Light-trail duel, 1-4 players (Tron light cycles, Blockade, Surround; the vault's Wakeline)
 - Bomb-maze battle, 1-4 players (Bomberman's battle mode, Dyna Blaster; the vault's Fusefield)
+- Top-down racer, 1-4 players (Super Sprint, Micro Machines, Ivan 'Ironman' Stewart's Super Off Road; the vault's Skidway)
 - General tuning notes
 
 ---
@@ -298,6 +299,21 @@ Timed bombs in a grid of indestructible posts and breakable blocks. In the vault
 - **Template changes:** the 4-way arrow pad and one drop button; held directions newest first per input source. The same join screen, input sources and computer fill-ins as the party arena. A side panel per player for their power-ups.
 - **Computer players:** a danger map (when a flame will reach each tile, chains included), then: escape if in danger; drop only if a safe tile is reachable before the fuse runs out (search with the new bomb counted as blocking); otherwise walk on safe tiles toward power-ups, blocks and rivals. Two traps found in Fusefield: a thinking delay that only counts down while standing still makes slow players walk straight into blasts, and with no pull toward a far-off rival they stand idle once the blocks are gone.
 - **Signature tests:** the cross reaches exactly its range; posts stop it and the first block breaks and stops it; chains; your own bomb knocks you out; double knockout is a draw; walking off your own bomb but not through others; bomb limits; power-ups (uncovered, survive, taken, burned later); the end-of-round hazard; every layout mirrored, walled, connected, with clear corners; the computer players rarely blow themselves up and hunt down an idle player. A test bot that drops only while standing still barely drops at all: drop mid-step like a player.
+
+---
+
+## Top-down racer, 1-4 players
+Tiny cars on a whole circuit seen from above, one screen. In the vault: Skidway.
+
+- **Capture:**
+  - The car has a heading and a separate velocity: gas pushes along the heading, and the sideways part of the velocity decays by a grip rate each frame. That one rule gives slides through bends (and skid marks when the sideways speed is high). Steering scales with speed, so a stopped car barely turns; holding brake when stopped reverses.
+  - Surfaces from a per-pixel map: road, a grass shoulder that caps top speed, a solid barrier that bounces you off its normal and costs speed, plus hazards on the road (oil: low grip for a moment) and boost pads.
+  - Lap counting by progress along a sampled centre line: track the nearest sample in a small window ahead and behind each frame, add up the steps, and count a lap at every multiple of the sample count. Backing over the line takes the lap back, and jumping across the infield gets nowhere, because only small steps count.
+  - Cars bump with impulses and never overlap. A race ends when everyone finishes, with fast forward once the humans are home and a cut-off after the winner (placing the rest by distance).
+- **Template changes:** landscape screen; steer left/right, a held gas button and a brake/reverse button (two new `buttons` actions); the stick steers by how far it's pushed. Touch: ◀ ▶ and ▼ on the left, GAS on the right. The same join screen, input sources and computer fill-ins as the party arena.
+- **Tracks:** draw each as a closed list of points, round it with a spline and resample it evenly; road, shoulder and barrier come from each pixel's distance to that line. Separate parts of the track must stay far enough apart (Skidway: 48 px between samples at least 80 px apart along the path) or cars cut across; check it in the tests, plus that every road and grass pixel is connected. Paint the track once into a canvas layer, not every frame.
+- **Computer drivers:** aim at a point ahead on the centre line (further ahead at speed) in a chosen lane, steer round hazards and slower cars, set a target speed from how sharply the road bends ahead, and reverse out when stuck. The trap found in Skidway: if sharper drivers also brake harder for bends, skill barely changes lap times. Make skill raise top speed and lower bend braking together, and measure lap time against skill on every track.
+- **Signature tests:** a hard turn at speed slides and the grip pulls it back; grass caps speed, oil spins, pads boost; the barrier is solid at several angles; bumps never overlap; laps count only going all the way round (reversing over the line, jumping the infield); the finish, fast forward and cut-off; every track's clearance, bounds and connected surface; sharper drivers lap faster.
 
 ---
 

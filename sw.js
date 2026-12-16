@@ -2,7 +2,7 @@
 // lobby and every game in it, so the whole arcade starts with no connection.
 // Do not edit VERSION or FILES by hand: vault_sync.py rewrites them from the files on disk
 // (VERSION is a fingerprint of every file, so any change makes installed copies update).
-const VERSION = 'retro-vault-5dfebbd5ba';
+const VERSION = 'retro-vault-a202dec65b';
 const FILES = [
   // FILES:START
   './',
@@ -91,6 +91,13 @@ const FILES = [
   './games/fusefield/icons/maskable-512.png',
   './games/fusefield/icons/apple-touch-icon.png',
   './games/fusefield/preview.png',
+  './games/skidway/index.html',
+  './games/skidway/manifest.webmanifest',
+  './games/skidway/icons/icon-192.png',
+  './games/skidway/icons/icon-512.png',
+  './games/skidway/icons/maskable-512.png',
+  './games/skidway/icons/apple-touch-icon.png',
+  './games/skidway/preview.png',
   // FILES:END
 ];
 

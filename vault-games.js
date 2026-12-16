@@ -230,5 +230,26 @@ window.VAULT_GAMES = [
     "added": "2026-12-16",
     "previewAt": 20,
     "version": "fusefield-v1"
+  },
+  {
+    "slug": "skidway",
+    "title": "Skidway",
+    "genre": "Top-down micro racer",
+    "players": "1-4",
+    "screen": "landscape",
+    "pitch": "Slide tiny cars round single-screen circuits, dodge the oil, hit the boost pads and bump rivals aside; grab bolts to upgrade your car between races.",
+    "controls": {
+      "keys": "A/D or arrows steer, W, up or Space is gas, S or down brakes",
+      "pad": "Stick or d-pad steers, A is gas, B brakes",
+      "touch": "Arrows steer, GAS or up is gas, down brakes"
+    },
+    "colors": {
+      "marquee": "#16181c",
+      "cabinet": "#26282e",
+      "title": "#ffd400"
+    },
+    "added": "2026-12-16",
+    "previewAt": 14,
+    "version": "skidway-v1"
   }
 ];

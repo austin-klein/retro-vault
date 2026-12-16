@@ -53,5 +53,10 @@
   "hash": "3d9eccdfa3653f142a22c2daf2812eb615abbc51",
   "version": "fusefield-v1",
   "tested": "d0df0dfb5eb82a4e3ce1dea2257152fded0436a8"
+ },
+ "skidway": {
+  "hash": "642ed88526557b51cfa0e256a0b53beebb30475b",
+  "version": "skidway-v1",
+  "tested": "0639865bab5f3047effa6402fbe397d77b45f9cd"
  }
 }
