@@ -295,6 +295,7 @@ function vaultCore(cfg) {
         delete VC.pads[id];
         delete prev[id];
       }
+    if (VC.scores.open) hsPads();
   };
   // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
   VC.anyPad = () => {
@@ -464,6 +465,12 @@ function vaultCore(cfg) {
       e => {
         if (VC.preview || !e) return;
         VC.input = 'keys';
+        if (VC.scores.open) {
+          hsKey(e);
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation(); // the game never sees it
+          return;
+        }
         if (e.code === 'KeyH') {
           VC.help();
           return;
@@ -473,8 +480,283 @@ function vaultCore(cfg) {
       true
     );
   VC.fitCard = (w, h) => {
-    if (card) card.style.fontSize = clamp(Math.floor(Math.min(w / 25, h / 24)), 7, 16) + 'px';
+    const fs = clamp(Math.floor(Math.min(w / 25, h / 24)), 7, 16) + 'px';
+    if (card) card.style.fontSize = fs;
+    if (hsBox) hsBox.style.fontSize = fs;
   };
+
+  /* ---- high scores: a top-5 table per game with 3-letter initials, kept on this device ('retro-vault-scores') ---- */
+  /* At game over the game calls VC.scores.submit(score) (one-player scores only). If the score makes its top 5, a box
+    opens over the game screen a moment later: the player enters initials (type them or use up/down, a controller,
+    or tap the arrows), then sees the table. While it is open the game is held still (VC.dt returns 0) and its keys
+    and controller presses go to the box. The game shows VC.scores.best() as its high score: 0 until someone plays.
+    The lobby reads the same record. The last initials entered are remembered ('initials' in the shared settings). */
+  const HKEY = 'retro-vault-scores',
+    TOP = 5,
+    ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const allScores = () => {
+    let o = null;
+    try {
+      o = JSON.parse(localStorage.getItem(HKEY) || 'null');
+    } catch (e) {}
+    return o && typeof o === 'object' ? o : {};
+  };
+  let hs = null, // the entry in progress: {s, wait, step: 'name'|'table', i, L, t, rank}
+    hsBox = null,
+    hsDrawn = '';
+  const hsPrev = {};
+  VC.scores = {
+    open: false,
+    submitted: 0, // game overs handed in (tests)
+    list: () => {
+      const a = allScores()[cfg.slug];
+      return Array.isArray(a) ? a.filter(e => e && +e.s > 0).slice(0, TOP) : [];
+    },
+    best: () => {
+      const l = VC.scores.list();
+      return l.length ? +l[0].s : 0;
+    },
+    qualifies: score => {
+      const s = Math.floor(+score || 0),
+        l = VC.scores.list();
+      return !VC.preview && s > 0 && (l.length < TOP || s > +l[TOP - 1].s);
+    },
+    // puts a score in the table (a tie goes below the older score); returns its place 0-4, or -1
+    add(name, score) {
+      const s = Math.floor(+score || 0);
+      if (!VC.scores.qualifies(s)) return -1;
+      const l = VC.scores.list();
+      let i = l.findIndex(e => +e.s < s);
+      if (i < 0) i = l.length;
+      l.splice(i, 0, { n: String(name).toUpperCase().slice(0, 3), s });
+      const o = allScores();
+      o[cfg.slug] = l.slice(0, TOP);
+      try {
+        localStorage.setItem(HKEY, JSON.stringify(o));
+      } catch (e) {}
+      return i;
+    },
+    // game over: ask for initials if the score makes the top 5; returns true if it will
+    submit(score) {
+      if (!VC.preview) VC.scores.submitted++;
+      if (hs || !VC.scores.qualifies(score)) return false;
+      const last = String(VC.settings().initials || 'AAA');
+      hs = {
+        s: Math.floor(+score),
+        wait: 1.4, // let GAME OVER show first
+        step: 'name',
+        i: 0,
+        L: [0, 1, 2].map(k => Math.max(0, ABC.indexOf(last[k]))),
+        t: 0,
+        rank: -1
+      };
+      return true;
+    },
+    // what the box shows, for tests: {step, name, slot, score, rank}
+    get entry() {
+      if (!hs) return null;
+      return { step: hs.step, name: hsName(), slot: hs.i, score: hs.s, rank: hs.rank };
+    },
+    // one action: 'up', 'down', 'left', 'right', 'next', 'save', 'close', or a letter A-Z
+    press: a => hsAct(a),
+    // save with the letters shown and close (tests, and the 30-second timeout)
+    finish() {
+      if (!hs) return;
+      if (hs.step === 'name') hsSave();
+      hsClose();
+    }
+  };
+  const hsName = () => hs.L.map(k => ABC[k]).join('');
+  function hsSave() {
+    const n = hsName();
+    hs.rank = VC.scores.add(n, hs.s);
+    VC.saveSettings({ initials: n });
+    hs.step = 'table';
+    hs.t = 0;
+    VC.melody([523, 659, 784, 1047], 0.09);
+  }
+  function hsClose() {
+    for (const id in hsPrev) delete hsPrev[id];
+    hs = null;
+    VC.scores.open = false;
+    hsDrawn = '';
+    if (hsBox) hsBox.hidden = true;
+  }
+  function hsAct(a) {
+    if (!hs || !VC.scores.open || hs.t < 0.35) return; // a short pause, so a fire button still held from play doesn't skip it
+    if (hs.step === 'table') {
+      if (hs.t > 0.8) hsClose();
+      return;
+    }
+    const L = hs.L;
+    if (a === 'up' || a === 'down') {
+      L[hs.i] = (L[hs.i] + (a === 'up' ? 1 : 25)) % 26;
+      VC.tone(880, 880, 0.04, 'square', 0.05);
+    } else if (a === 'left') hs.i = Math.max(0, hs.i - 1);
+    else if (a === 'right') hs.i = Math.min(2, hs.i + 1);
+    else if (a === 'next') {
+      if (hs.i < 2) hs.i++;
+      else hsSave();
+    } else if (a === 'save') hsSave();
+    else if (/^[A-Z]$/.test(a)) {
+      L[hs.i] = ABC.indexOf(a);
+      VC.tone(988, 988, 0.05, 'square', 0.05);
+      if (hs.i < 2) hs.i++;
+    } else if (/^[ud][0-2]$/.test(a)) {
+      hs.i = +a[1];
+      hsAct(a[0] === 'u' ? 'up' : 'down');
+      return;
+    } else if (/^s[0-2]$/.test(a)) hs.i = +a[1];
+    hs.idle = 0; // someone is there: no timeout
+  }
+  function hsKey(e) {
+    const c = e.code || '';
+    if (hs && hs.step === 'table') return hsAct('close');
+    if (c === 'ArrowUp') hsAct('up');
+    else if (c === 'ArrowDown') hsAct('down');
+    else if (c === 'ArrowLeft' || c === 'Backspace') hsAct('left');
+    else if (c === 'ArrowRight') hsAct('right');
+    else if (c === 'Space') hsAct('next');
+    else if (c === 'Enter' || c === 'NumpadEnter' || c === 'Escape') hsAct('save');
+    else if (/^Key[A-Z]$/.test(c)) hsAct(c[3]);
+  }
+  function hsPads() {
+    // controller: up/down change the letter, left/right move, A or Start next (saves on the last letter), B back.
+    // Read from the buttons themselves, since each game names its actions its own way.
+    for (const id in VC.pads) {
+      const p = VC.pads[id],
+        bt = n => {
+          const x = p.gp && p.gp.buttons && p.gp.buttons[n];
+          return !!x && (x.pressed || x.value > 0.5);
+        },
+        pv = hsPrev[id] || {},
+        now = { u: p.u, d: p.d, l: p.l, r: p.r, a: bt(0) || bt(9), b: bt(1) };
+      if (hsPrev[id]) {
+        if (now.u && !pv.u) hsAct('up');
+        if (now.d && !pv.d) hsAct('down');
+        if (now.l && !pv.l) hsAct('left');
+        if (now.r && !pv.r) hsAct('right');
+        if (now.a && !pv.a) hsAct('next');
+        else if (now.b && !pv.b) hsAct(hs && hs.step === 'table' ? 'close' : 'left');
+      }
+      hsPrev[id] = now;
+      VC.pads[id] = Object.assign({}, p, {
+        x: 0,
+        y: 0,
+        l: false,
+        r: false,
+        u: false,
+        d: false,
+        held: {},
+        hit: {}
+      }); // the game sees an idle controller
+    }
+  }
+  function hsHTML() {
+    const tip = {
+      keys: 'TYPE OR <i class="vc-k vc-a vc-u"></i><i class="vc-k vc-a vc-d"></i> &nbsp;ENTER TO SAVE',
+      pad: '<i class="vc-k vc-a vc-u"></i><i class="vc-k vc-a vc-d"></i> LETTER &nbsp;A NEXT',
+      touch: 'TAP THE ARROWS, THEN OK'
+    };
+    if (hs.step === 'name')
+      return (
+        '<h2>' +
+        (VC.scores.best() < hs.s ? 'NEW HIGH SCORE!' : 'TOP 5 SCORE!') +
+        '</h2><div class="vc-sc">' +
+        hs.s +
+        '</div><div class="vc-in">ENTER YOUR INITIALS</div><div class="vc-ini">' +
+        hs.L.map(
+          (k, i) =>
+            '<span class="vc-sl' +
+            (i === hs.i ? ' on' : '') +
+            '" data-a="s' +
+            i +
+            '"><i class="vc-ar" data-a="u' +
+            i +
+            '"></i><b data-a="s' +
+            i +
+            '">' +
+            ABC[k] +
+            '</b><i class="vc-ar vc-dn" data-a="d' +
+            i +
+            '"></i></span>'
+        ).join('') +
+        '</div><button class="vc-ok" data-a="save" type="button">OK</button><div class="vc-f">' +
+        (tip[VC.input] || tip.keys) +
+        '</div>'
+      );
+    const l = VC.scores.list(),
+      rows = [];
+    for (let i = 0; i < TOP; i++)
+      rows.push(
+        '<li' +
+          (i === hs.rank ? ' class="vc-me"' : '') +
+          '><span>' +
+          (i + 1) +
+          '</span><b>' +
+          (l[i] ? l[i].n : '---') +
+          '</b><em>' +
+          (l[i] ? l[i].s : '') +
+          '</em></li>'
+      );
+    const go = { keys: 'PRESS ANY KEY', pad: 'PRESS A', touch: 'TAP TO GO ON' };
+    return (
+      '<h2>TOP 5</h2><ol class="vc-top">' +
+      rows.join('') +
+      '</ol><div class="vc-f">' +
+      (go[VC.input] || go.keys) +
+      '</div>'
+    );
+  }
+  function hsTick(d) {
+    if (!hs) return;
+    if (!VC.scores.open) {
+      hs.wait -= d;
+      if (hs.wait > 0) return;
+      VC.scores.open = true;
+      hs.t = 0;
+      hs.idle = 0;
+      VC.melody([392, 523, 659, 784, 659, 784], 0.08);
+    }
+    hs.t += d;
+    hs.idle = (hs.idle || 0) + d;
+    if (hs.step === 'name' && hs.idle > 30)
+      hsSave(); // nobody there: save the letters shown
+    else if (hs.step === 'table' && hs.t > 7) return hsClose();
+    if (!hsBox) return;
+    const key = hs.step + hsName() + hs.i + VC.input + hs.rank;
+    if (key !== hsDrawn) {
+      hsDrawn = key;
+      hsBox.innerHTML = hsHTML();
+    }
+    if (hsBox.hidden) hsBox.hidden = false;
+  }
+  if (!VC.preview && doc && doc.createElement) {
+    const st = doc.createElement('style');
+    st.textContent =
+      '.vc-hs{z-index:4;pointer-events:auto;text-align:center;cursor:default}.vc-hs h2{margin-bottom:.5em}.vc-sc{font-size:1.6em;color:#fff;margin-bottom:.7em}.vc-in{font-size:.8em;opacity:.85;margin-bottom:.6em}' +
+      '.vc-ini{display:flex;justify-content:center;gap:.6em}.vc-sl{display:flex;flex-direction:column;align-items:center;cursor:pointer}.vc-sl b{font-weight:400;font-size:2.2em;line-height:1;width:1.25em;padding:.12em 0;border-bottom:.12em solid #ffffff44}.vc-sl.on b{color:var(--title,#ffd23f);border-color:var(--title,#ffd23f);animation:vc-blink 1s steps(2,jump-none) infinite}' +
+      '.vc-ar{display:grid;place-items:center;width:3em;height:2.2em;cursor:pointer}.vc-ar::before{content:"";width:1.1em;height:.75em;background:currentColor;opacity:.75;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-dn::before{clip-path:polygon(0 0,100% 0,50% 100%)}.vc-sl.on .vc-ar{color:var(--title,#ffd23f)}' +
+      '.vc-ok{display:block;margin:.5em auto 0;padding:.55em 1.4em;border:.15em solid var(--title,#ffd23f);border-radius:.4em;font:inherit;color:var(--title,#ffd23f);background:#ffffff10;cursor:pointer}.vc-ok:active{background:#ffffff30}.vc-hs .vc-f{margin-top:1em;font-size:.75em}' +
+      '.vc-top{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto auto;justify-content:center;gap:.8em 1.3em}.vc-top li{display:contents}.vc-top span{color:var(--title,#ffd23f)}.vc-top em{font-style:normal;text-align:right;min-width:5em}.vc-top b{font-weight:400}.vc-top .vc-me>*{color:var(--focus,#3fd8ff);animation:vc-blink 1s steps(2,jump-none) infinite}';
+    (doc.head || doc.documentElement).appendChild(st);
+    hsBox = doc.createElement('div');
+    hsBox.className = 'vc-card vc-hs';
+    hsBox.hidden = true;
+    if (hsBox.setAttribute) hsBox.setAttribute('role', 'dialog');
+    const host = cfg.canvas && cfg.canvas.parentNode;
+    if (host && host.appendChild) host.appendChild(hsBox);
+    if (hsBox.addEventListener)
+      hsBox.addEventListener('pointerdown', e => {
+        if (e.preventDefault) e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+        VC.initAudio();
+        let t = e.target;
+        while (t && t !== hsBox && !(t.dataset && t.dataset.a)) t = t.parentNode;
+        if (hs && hs.step === 'table') hsAct('close');
+        else if (t && t.dataset && t.dataset.a) hsAct(t.dataset.a);
+      });
+  }
 
   /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
   let last = typeof performance !== 'undefined' ? performance.now() : 0;
@@ -483,7 +765,8 @@ function vaultCore(cfg) {
     last = now;
     VC.padMsg = Math.max(0, VC.padMsg - d);
     cardTick();
-    return d;
+    hsTick(d);
+    return VC.scores.open ? 0 : d; // held still while the initials box is open
   };
 
   /* ---- offline install: register sw.js over http(s), never in preview ---- */

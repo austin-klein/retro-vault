@@ -78,6 +78,10 @@ function memoryStorage() {
   };
 }
 
+// Game overs that reached the initials box in this run (the harness enters them for the player; see boot's initials)
+let entries = 0,
+  submits = 0; // and game overs handed to the table at all (VC.scores.submit), top 5 or not
+
 function forGame(dir) {
   function boot(opts = {}) {
     const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
@@ -130,6 +134,7 @@ function forGame(dir) {
     const g = { __TEST__: {} };
     const pads = [];
     const storage = opts.storage || memoryStorage();
+    let seen = 0; // this boot's VC.scores.submitted already counted
     const sandbox = {
       navigator: { getGamepads: () => pads },
       document: {
@@ -161,12 +166,35 @@ function forGame(dir) {
       get s() {
         return api.s;
       },
-      fire: (name, ev = {}) => (handlers[name] || []).forEach(f => f(ev)),
-      key: (code, down) => G.fire(down ? 'keydown' : 'keyup', { code, preventDefault() {} }),
+      fire: (name, ev = {}) => {
+        for (const f of handlers[name] || []) {
+          f(ev);
+          if (ev.stopped) break; // stopImmediatePropagation(), as the vault core's initials box does
+        }
+      },
+      key: (code, down) =>
+        G.fire(down ? 'keydown' : 'keyup', {
+          code,
+          preventDefault() {},
+          stopImmediatePropagation() {
+            this.stopped = true;
+          }
+        }),
       step(n = 1) {
         for (let i = 0; i < n; i++) {
           now += 16.7;
           frames.shift()(first ? ((first = false), now - 60) : now);
+          // A top-5 score opens the initials box and holds the game still. Unless a test drives it itself
+          // (boot({initials: 'manual'})), enter the letters shown at once, as a player pressing Enter would.
+          const sc = api.vc && api.vc.scores;
+          if (sc && sc.submitted > seen) {
+            submits += sc.submitted - seen;
+            seen = sc.submitted;
+          }
+          if (sc && sc.open && opts.initials !== 'manual') {
+            entries++;
+            sc.finish();
+          }
         }
       },
       secs: n => G.step(Math.round(n * 60)),
@@ -238,6 +266,8 @@ function forGame(dir) {
 // Call from a game's sim.js:  require('../../tools/harness').coreChecks(boot, check, { start })
 // where start(G) begins a game from the title screen.
 function coreChecks(boot, check, opts = {}) {
+  const gameOvers = submits,
+    boxes = entries; // from the game's own tests, before these checks add their own
   const start =
     opts.start ||
     (G => {
@@ -389,7 +419,7 @@ function coreChecks(boot, check, opts = {}) {
     HI = 9876540,
     slug = G1.api.vc.slug,
     hs = memoryStorage();
-  hs.setItem(slug + '-hi', String(HI));
+  hs.setItem('retro-vault-scores', JSON.stringify({ [slug]: [{ n: 'ABC', s: HI }] }));
   hs.setItem('retro-vault-settings', JSON.stringify({ seen: { [slug]: 1 } }));
   const D = boot({ storage: hs }),
     clash = [],
@@ -428,6 +458,89 @@ function coreChecks(boot, check, opts = {}) {
   check(
     clash.length === 0,
     `score display: a 7-digit score and high score stay on screen and clear of other text${clash.length ? ': ' + [...new Set(clash)].slice(0, 4).join('; ') : ''}`
+  );
+  // High scores: a top-5 table with 3-letter initials, shared with the lobby through retro-vault-scores.
+  const tb = memoryStorage();
+  tb.setItem('retro-vault-settings', JSON.stringify({ seen: { [slug]: 1 } }));
+  const T = boot({ storage: tb, initials: 'manual' }),
+    sc = T.api.vc.scores,
+    table = () => JSON.parse(tb.getItem('retro-vault-scores') || '{}')[slug] || [];
+  T.step();
+  check(
+    sc.best() === 0 && sc.list().length === 0 && sc.qualifies(1) && !sc.qualifies(0),
+    'high scores: a new table is empty, the high score starts at 0, and any score above 0 makes it'
+  );
+  const modeBefore = T.s.mode;
+  sc.submit(4200);
+  T.secs(0.5);
+  const early = sc.open;
+  T.secs(1.5);
+  const t0 = T.s.mode;
+  check(
+    !early && sc.open && sc.entry.step === 'name' && sc.entry.name === 'AAA',
+    `high scores: a top-5 score opens the initials box after a moment, starting at AAA (${JSON.stringify(sc.entry)})`
+  );
+  T.tap('Space');
+  T.tap('KeyK');
+  T.tap('ArrowUp');
+  T.tap('ArrowDown');
+  T.tap('ArrowDown');
+  check(
+    sc.open &&
+      sc.entry.name === 'AKZ' &&
+      sc.entry.slot === 2 &&
+      T.s.mode === t0 &&
+      T.s.mode === modeBefore,
+    `high scores: keys enter the initials (Space next, a letter key types, up/down change it) and the game never sees them (${JSON.stringify(sc.entry)}, mode ${T.s.mode})`
+  );
+  T.tap('Enter');
+  const saved = table();
+  check(
+    sc.entry &&
+      sc.entry.step === 'table' &&
+      sc.entry.rank === 0 &&
+      saved.length === 1 &&
+      saved[0].n === 'AKZ' &&
+      saved[0].s === 4200 &&
+      JSON.parse(tb.getItem('retro-vault-settings')).initials === 'AKZ',
+    `high scores: Enter saves the initials in retro-vault-scores, remembers them, and shows the table (${JSON.stringify(saved)})`
+  );
+  T.secs(1);
+  T.tap('Space');
+  check(
+    !sc.open && !sc.entry && sc.best() === 4200 && T.s.mode === modeBefore,
+    'high scores: a key press closes the table, the game carries on where it was, and its high score is the new best'
+  );
+  const tp = T.plug(0);
+  T.step();
+  sc.submit(3000);
+  T.secs(2);
+  T.press(tp, 12); // up: A -> B on the first letter (the last initials, AKZ, are filled in)
+  T.press(tp, 0);
+  T.press(tp, 0);
+  T.press(tp, 0);
+  const s2 = table();
+  check(
+    s2.length === 2 && s2[1].n === 'BKZ' && s2[1].s === 3000 && sc.entry && sc.entry.rank === 1,
+    `high scores: a controller enters them too (up changes the letter, A moves on and saves) (${JSON.stringify(s2)})`
+  );
+  T.secs(1);
+  T.press(tp, 0);
+  for (const v of [5000, 2000, 1000, 3000]) sc.add('ZZZ', v);
+  const s3 = table();
+  check(
+    s3.length === 5 &&
+      s3.map(e => e.s).join() === '5000,4200,3000,3000,2000' &&
+      s3[3].n === 'ZZZ' &&
+      !sc.qualifies(2000) &&
+      sc.qualifies(2001) &&
+      !sc.submit(1500) &&
+      !sc.open,
+    `high scores: only the top 5 are kept, a tie goes below the older score, and a score that misses opens nothing (${s3.map(e => e.n + ' ' + e.s).join(', ')})`
+  );
+  check(
+    gameOvers > 0,
+    `high scores: game overs in this game's own tests hand the score to the table (${gameOvers} game overs, ${boxes} made the top 5 and opened the initials box)`
   );
   // Repeatable runs: the same seed gives the same game, frame for frame.
   const replay = n => {

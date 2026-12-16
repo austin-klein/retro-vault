@@ -23,12 +23,6 @@ Easy / normal / hard in the shared settings record, with one meaning across game
 
 Shown in the lobby's details strip and on each title screen. Tests should run each level.
 
-### 3. High-score table with initials
-- A top-10 table per game with 3-letter initials, entered arcade style with the joystick.
-- Shown in the lobby's details strip and on each game's title (attract) screen.
-- Stored per game in the shared settings, or in a `retro-vault-scores` record.
-- Keep the old `<game>-hi` key working, or migrate it the way the lobby migrated `retro-vault-muted`.
-
 ---
 
 ## Ideas from the arcade review
@@ -75,6 +69,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - [ ] Cornered on a phone: does the stick feel right? Is a small push (turn without walking) easy to hit on purpose? Are FIRE and ROLL easy to reach with the thumb?
 
 **Other**
+- [ ] High-score tables (2026-12-16): get a top-5 score in a few games and enter initials with the keyboard, a controller and a phone; check the box looks right in each game's colours, that the table then shows, and that the lobby panel lists the top three. Later idea: show the table on each title screen between demos.
 - [ ] The live demo inside the claude.ai viewer (if the viewer blocks it, the box keeps showing its picture).
 - [ ] Full screen on the real https site (the claude.ai viewer blocks it).
 - [ ] King of the Hill with 2–4 people: is 10 seconds a good target? Is the middle too easy to camp in?

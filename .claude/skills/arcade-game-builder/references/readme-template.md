@@ -66,7 +66,7 @@ Other ways:
 ## Features
 
 ### Game flow
-- <title screen contents, start fanfare, stage banner, stage structure, bonus rounds, game over → results → title, high score key in localStorage>
+- <title screen contents, start fanfare, stage banner, stage structure, bonus rounds, game over → results → title, the top-5 high-score table (vault core, `VC.scores.submit` at game over)>
 
 ### <Enemies / Characters / Hazards>
 | <Name> (`<code type>`) | Look | <Hits / Behaviour> | Points |
@@ -179,7 +179,7 @@ Also confirmed during development (by hand-written checks, not in the harness):
 - Actually installing it as an app on a phone, tablet or computer from an https host.
 - Touch controls on a real phone or tablet, and the page layout at different screen sizes.
 - Sound output (the harness has no audio; the `SFX` calls do nothing there).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser.
 - <stages beyond what the bot reached, other gaps>
 
 Run `node tests/sim.js` after any change. If you rename state variables, update the test hook at the bottom of `index.html` to match.

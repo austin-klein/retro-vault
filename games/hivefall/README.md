@@ -59,7 +59,7 @@ Other ways:
 - An original start fanfare with a bass line, then "WAVE n". The hive appears one alien at a time (about 1.4 s), and the march starts after 3 s on wave 1 and 1.4 s on later waves.
 - Endless waves. Each wave starts one notch lower than the last (0, 8, 16, 20, 24, 24, 28, 28 px further down, then the cycle repeats) with fresh shields and an unbroken ground line.
 - After the last tank is lost, or the hive lands: "GAME OVER" (plus "THE HIVE HAS LANDED" if it landed), then a results screen (shots fired, hits, accuracy, final score, wave reached), then back to the title.
-- High score saved in the browser's `localStorage` under the key `hivefall-hi`. If storage is unavailable, the game still runs. The starting high score is 5000.
+- High scores: a top-5 table with 3-letter initials, shared with the lobby (the vault core's `VC.scores`, saved in `retro-vault-scores`): a top-5 score at game over opens the initials box (one-player scores only). New tables start empty, so the high score starts at 0.
 
 ### The hive
 | Alien (`type`) | Look | Rows | Points |
@@ -146,7 +146,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 | **update** | `world(dt)`: tank, firing, the march, bombs, courier, shot collisions (shields, aliens, courier, bombs, top of screen), bomb collisions (shields, tank, ground), respawn, wave clear. `update(dt)` switches between modes and runs `world` in fixed 1/60 s ticks. |
 | **drawing** | `backdrop()` (stars and planet), `hud()`, `title()`, `results()`, `draw()` (clears the screen, calls `scene()`, then draws the controller message) |
 | **test hook** | `globalThis.__TEST__.api` (starting with `vc:VC` for the shared core checks), used only by `tests/sim.js`; does nothing in a browser. |
-| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: dodges bombs falling close above the tank, otherwise lines up under the nearest bottom-row alien (or the courier) and fires whenever no shot is in the air. It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; `saveHi()` saves nothing in preview mode. |
+| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: dodges bombs falling close above the tank, otherwise lines up under the nearest bottom-row alien (or the courier) and fires whenever no shot is in the air. It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; the core saves no scores in preview mode. |
 | loop | `frame()` uses `requestAnimationFrame` with `VC.dt(now)` (0–33 ms): it polls the controllers, runs `demo()` in preview mode, combines the inputs, updates and draws. |
 | **offline install** | `VC.registerSW()` registers `sw.js` when the page is served over http(s); skipped for a local file and in preview mode, refused quietly in viewers that forbid it. |
 
@@ -279,7 +279,7 @@ Tuning done after testing:
 - Touch controls on a real phone or tablet, and the page layout on phone screens.
 - Actually installing it as an app on a phone, tablet or computer from an https host.
 - Sound output (the harness has no audio; the `SFX` calls do nothing there).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser (only the shared checks in Node and the lobby's browser check have run).
 - Waves past 8, where the start-height cycle repeats and difficulty stops increasing at wave 10.
 
 Run `node tests/sim.js` after any change. Each run prints its seed first; `SEED=<n> node tests/sim.js` replays that exact run (same bot moves, same enemies), so a failure that shows up once in 20 runs can be watched again. If you rename state variables, update the test hook at the bottom of `index.html` to match.

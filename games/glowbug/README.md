@@ -59,7 +59,7 @@ Other ways:
 - Endless levels. Each one refills the same maze; speeds, dazzle time, spider release and Snapper's hunger change with the level (see the difficulty table).
 - After levels 2, 5, 9 and 13: an 8-second **interlude**, an original skit in which Snapper chases the glowbug, the glowbug flares, and Snapper flees and ends up hanging in its own web ("ALL TANGLED UP!").
 - Losing the last glowbug: "GAME OVER", then a results screen (glow seeds, spiders eaten, treats, final score, level reached), then back to the title.
-- High score saved in the browser's `localStorage` under the key `glowbug-hi` (starting high score 10000). If storage is unavailable, the game still runs.
+- High scores: a top-5 table with 3-letter initials, shared with the lobby (the vault core's `VC.scores`, saved in `retro-vault-scores`): a top-5 score at game over opens the initials box (one-player scores only). New tables start empty, so the high score starts at 0.
 
 ### The spiders
 | Spider (index in `G`) | Look | How it hunts (chase phase) | Scatter corner |
@@ -140,7 +140,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 | **update** | `play(dt)`: dazzle and phase timers, burrow release, glowbug, collisions, spiders, treat, background sound. `world(dt)` runs the `act` sequence (ready → go → dead/clear → interlude). `update(dt)` switches between modes and runs `world` in fixed 1/60 s ticks. |
 | **drawing** | `bugAt()`, `spiderAt()`, `hud()`, `title()`, `results()`, `interlude(t)`, `draw()` and `scene()` |
 | **test hook** | `globalThis.__TEST__.api` (starting with `vc:VC` for the shared core checks), used only by `tests/sim.js`; does nothing in a browser. |
-| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: searches the maze (breadth first) for the nearest seed or dazzled spider, treating tiles near a dangerous spider as blocked. It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; `saveHi()` saves nothing in preview mode. |
+| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: searches the maze (breadth first) for the nearest seed or dazzled spider, treating tiles near a dangerous spider as blocked. It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; the core saves no scores in preview mode. |
 | loop | `frame()` uses `requestAnimationFrame` with `VC.dt(now)` (0–33 ms): it polls the controllers, runs `demo()` in preview mode, combines the inputs, updates and draws. |
 | **offline install** | `VC.registerSW()` registers `sw.js` when the page is served over http(s); skipped for a local file and in preview mode, refused quietly in viewers that forbid it. |
 
@@ -256,7 +256,7 @@ Fixed during the real-browser check:
 - Actually installing it as an app on a phone, tablet or computer from an https host.
 - Touch controls and swipes on a real phone or tablet.
 - Sound output (the harness has no audio; the `SFX` calls do nothing there).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser (only the shared checks in Node and the lobby's browser check have run).
 - Levels past 5 (the bot's best), the later interludes, and the levels where the dazzle time drops to 0.
 - The interlude has only been checked by the tests (it runs and ends), not watched in a browser.
 

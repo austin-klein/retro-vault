@@ -59,7 +59,7 @@ Other ways:
 - **Start:** an original jingle, then "LEVEL 1" with the wall's name ("OPENER") under it. The spark sits on the skimmer until you launch it (or for 4 seconds).
 - **A level** is one wall of bricks. Break every brick except gold and "LEVEL CLEAR" plays a short fanfare; 1.8 s later the next wall appears.
 - **Ten hand-made walls** (`LEVELS`): OPENER, GEM, COLUMNS, SHELVES, CHECKER, ARROW, FORT, VALLEY, STAIRS, PRISM. Level 11 starts the list again, with a faster spark; silver gets tougher from level 9. Levels go on forever.
-- **Game over → results** (bricks broken, capsules caught, longest rally, final score, level reached) **→ title** after a press or 12 s. The high score is saved in `localStorage` under `shatterwall-hi`.
+- **Game over → results** (bricks broken, capsules caught, longest rally, final score, level reached) **→ title** after a press or 12 s. High scores: a top-5 table with 3-letter initials, shared with the lobby (the vault core's `VC.scores`, saved in `retro-vault-scores`): a top-5 score at game over opens the initials box (one-player scores only). New tables start empty, so the high score starts at 0.
 
 ### Bricks
 | Brick (letter in `LEVELS`) | Look | Hits | Points |
@@ -117,7 +117,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 
 | Section | What's there |
 |---|---|
-| top constants | `W`, `H` (224×288), render scale `S`, fonts, `HI_KEY`, `hi`, `saveHi()` |
+| top constants | `W`, `H` (224×288), render scale `S`, fonts, `hi` (set from `VC.scores.best()`) |
 | **pixel sprites** | `PAL`, `mk()`, `SPR.spark` (two 5×5 frames), `SPR.mini` (the spare-skimmer icon), `spr()`, `txt()` |
 | **the field, bricks and wall layouts** | Field edges `FL`, `FR`, `FT`; brick grid `COLS` 13 × `BW` 16 × `BH` 8 from `BY` 40; skimmer line `PY`; spark half-size `R`; brick colours and points `BR`; the ten walls `LEVELS` (13-letter rows); capsules `CAPS` |
 | **vault core** | The shared Retro Vault core (identical in every game; edit `tools/vault-core.js`, never this copy), configured as `const VC=vaultCore({...})`. Shared settings (`retro-vault-settings`: sound on/off), Web Audio `tone()`/`noise()`/`melody()`, every controller read separately (`VC.poll()`, `VC.pads`, `VC.anyPad()`, `VC.rumble()`), the controls card and its **?** button (`controls`, `paused`, `pause` in the call; `VC.help()`), screen fitting (`VC.fit()`, render scale `S` 2–6), full screen, the vault link (`fromVault`, `goVault()`), preview mode (`#preview`) and the frame clock (`VC.dt()`). |
@@ -233,7 +233,7 @@ Tuning done during testing:
 - Dragging on a real touch screen (the harness can't drag; the code path is simple but untried).
 - Actually installing it as an app on a phone, tablet or computer from an https host.
 - Sound output (the harness has no audio; the `SFX` calls do nothing there).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser (only the shared checks in Node and the lobby's browser check have run).
 - Levels past 10 in real play (the bot reached level 7 in normal play; every wall was cleared with the floor closed).
 
 Run `node tests/sim.js` after any change. Each run prints its seed first; `SEED=<n> node tests/sim.js` replays that exact run (same bot moves, same enemies), so a failure that shows up once in 20 runs can be watched again. If you rename state variables, update the test hook at the bottom of `index.html` to match.

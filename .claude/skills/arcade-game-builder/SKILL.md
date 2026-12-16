@@ -61,6 +61,7 @@ What the core gives every game:
 | Vault link | `VC.fromVault` (opened as `#vault`), the VAULT button, and `VC.goVault()`. |
 | Preview mode | `#preview` is the lobby's live monitor. The core hides the page chrome, ignores controllers, stays silent and saves nothing. The game's `demo()` plays. |
 | Frame clock | `VC.dt(now)` is clamped to 0–33 ms. The first frame can arrive "early", and the old `Math.min` form went negative. |
+| High scores | A top-5 table per game with 3-letter initials, in one browser record (`retro-vault-scores`) that the lobby also reads. `VC.scores.submit(score)` at game over: a score that makes the table opens the initials box over the game screen (type or up/down, a controller, or taps), holding the game still (`VC.dt` returns 0, and key and controller presses go to the box), then shows the table. `VC.scores.best()` is the game's high score (0 for a new table); `list()`, `qualifies()`, `add()` and `entry` are there for tests. The harness enters initials by itself unless a test boots with `initials: 'manual'`. |
 | Offline | `VC.registerSW()` registers the offline helper over http(s) and skips it in preview mode. |
 | How to play | The controls card over the game screen, drawn from `controls` (rows of `[what it does, keyboard, controller, touch]`; `'|'` separates keycaps, `◀ ▶ ▲ ▼` draw arrows, `''` leaves a row out for that input). It lists only the controls for what's in use (`VC.input`: `keys`, `pad` or `touch`, switching by itself). It shows by itself on the title the first time a game is opened (`seen` in the shared settings), whenever `paused()` is true, and on H or the **?** button the core adds to the top bar (`pause(true)` during play). It never swallows a press: any input closes it and still reaches the game. `VC.card` has its state for tests. |
 
@@ -138,7 +139,7 @@ Copy `assets/template.html` to `<vault-folder>/games/<slug>/index.html` and fill
 - Web Audio `tone`/`noise`/`melody` helpers
 - keyboard and touch input
 - title → play → over → results screens
-- a high score saved in localStorage
+- the high score: `hi` starts at 0 and is set from `VC.scores.best()` once the core is set up; at game over, `VC.scores.submit(score)` hands the score to the core's top-5 table (one-player scores only)
 - the Vault Pixel font built in (a renamed subset of Press Start 2P, so its license allows it; the vault's `FONT-LICENSE.txt` credits it), so nothing loads from the network
 - **the shared vault core** (see above), configured once. It covers controllers (`pollPad()` maps `VC.anyPad()` into `PAD`), sound, settings, screen fitting, full screen, the vault link, preview mode and the frame clock. Keyboard and touch write `KB`, the controller writes `PAD`, and game code reads only the combined `K`.
 - a starter **preview demo**, `demo()`
@@ -163,7 +164,7 @@ What "fully working" means here (Starswarm is the bar):
   - restart after game over
   - play well enough to look good
 
-  `saveHi()` starts with `if(VC.preview)return;` so the demo never saves a score.
+  The core never opens the initials box or saves a score in preview mode.
 - No external assets: sprites come from pixel strings and sounds are synthesized. The font is built in too (Vault Pixel, already in the template); never load a web font or swap in another font without renaming it under its license.
 
 Write the code to be read, in the vault's Prettier style (`.prettierrc.json`: two-space indents, one statement per line, single quotes, lines up to 100 characters), and run `npm run format` from the vault folder when the game is written (`npm install` once first). Keep sprite rows one per line so the pixel art shows in the code; the published site is minified, so readable code costs players nothing. Keep the structure simple: data in arrays, one function per entity behaviour, and entity states as strings (`'enter'`, `'idle'`, `'attack'`…). That keeps the README's state diagram honest and the test hook simple.
@@ -205,6 +206,7 @@ Then write these checks:
    - preview mode: plays by itself, keeps playing for 5 minutes, scores, ignores controllers, saves nothing, shows no controls card
    - the controls card: rows for keyboard, controller and touch; shown the first time on the title with every keyboard control; the first key closes it and starts the game; not shown on the next visit; shown on pause and hidden on resume; H pauses and shows it; a controller switches it to controller buttons
    - the score display: a 7-digit score and high score stay on screen and never overlap other text (keep the score right-aligned under 1UP, as the template does)
+   - high scores: a new table is empty (high score 0); a top-5 score opens the initials box after a moment; keys and a controller enter initials and the game never sees those presses; they're saved in `retro-vault-scores` and remembered; only the top 5 are kept, a tie goes below the older score; and the game's own tests hand at least one game over to the table (so call `VC.scores.submit(score)` at game over, and have a test reach game over in a 1-player game)
    - repeatable runs: the same seed plays the same demo twice
    - the vault link
 7. Anything else that would be embarrassing if broken, such as an extra life at the threshold or a level layout with no unreachable areas.
@@ -264,7 +266,6 @@ The Retro Vault folder has an arcade lobby, the Retro Vault (`<vault-folder>/ind
 
    Never name the classic the game plays like, or its maker, in the game list, the lobby, the game or its README: the vault is open source and stands on its own designs. Describe the genre instead ("an early-1980s formation shooter").
    - `controls`, with `keys`, `pad` and `touch`: one short line each, shown in the lobby's now-playing panel (split at commas into one line each, so keep them short)
-   - `hiKey`, the game's `HI_KEY`, and `hiDefault`, its starting high score
    - `colors`, with `marquee`, `cabinet` and `title` from the game's `--marq`, `--cab` and `--title`
    - `added`, today's date
    - `version`, which `vault_sync.py` fills in from the game's `sw.js`

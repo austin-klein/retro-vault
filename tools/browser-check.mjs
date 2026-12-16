@@ -479,8 +479,23 @@ async function lobby() {
     ),
     'lobby: the now-playing panel stays docked at the bottom of the window, with a PLAY button'
   );
+  check(
+    (await P.eval(`document.getElementById('info').textContent`)).includes('NO SCORES YET'),
+    'lobby: a game nobody has played shows NO SCORES YET in the panel'
+  );
+  const lastSlug = GAMES[GAMES.length - 1].slug;
+  await P.eval(
+    `localStorage.setItem('retro-vault-scores',JSON.stringify({${JSON.stringify(lastSlug)}:[{n:'AKZ',s:48200},{n:'BOB',s:31000},{n:'CAT',s:9000},{n:'DAN',s:500}]}))`
+  );
   for (let i = 0; i < GAMES.length; i++) await P.key('ArrowRight');
   await sleep(900);
+  check(
+    await P.eval(
+      `(()=>{const li=[...document.querySelectorAll('#info .top li')].map(l=>l.textContent);return li.length===3&&li[0]==='1AKZ48200'&&li[2]==='3CAT9000'})()`
+    ),
+    'lobby: the panel lists the top three scores with initials from the shared table (retro-vault-scores)'
+  );
+  await P.eval(`localStorage.removeItem('retro-vault-scores')`);
   check(
     await P.eval(
       `(()=>{const b=document.querySelector('a.box.on').getBoundingClientRect(),p=document.getElementById('info').getBoundingClientRect();return window.__vault.sel===${GAMES.length - 1}&&b.bottom<=p.top+1&&document.getElementById('info').textContent.includes(${JSON.stringify(GAMES[GAMES.length - 1].title.toUpperCase())})})()`

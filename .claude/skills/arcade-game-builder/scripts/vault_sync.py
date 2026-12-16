@@ -35,7 +35,7 @@ Exit code 1 if any error was found. Standard library only.
 """
 import hashlib, json, os, re, subprocess, sys, datetime
 
-REQUIRED = ['slug', 'title', 'genre', 'players', 'screen', 'pitch', 'controls', 'hiKey', 'hiDefault', 'colors', 'added', 'version']
+REQUIRED = ['slug', 'title', 'genre', 'players', 'screen', 'pitch', 'controls', 'colors', 'added', 'version']
 CORE_START, CORE_END = '/* ==== VAULT CORE', '/* ==== END VAULT CORE ==== */'
 STYLE_START, STYLE_END = '/* ==== VAULT STYLE', '/* ==== END VAULT STYLE ==== */'
 # Design tokens every game sets in its own :root, after the shared style (see tools/vault-style.css)
@@ -127,6 +127,9 @@ def main():
         for k in REQUIRED:
             if k not in g:
                 errors.append(f'{slug}: missing "{k}" in vault-games.js')
+        for k in ('hiKey', 'hiDefault'):
+            if k in g:
+                warnings.append(f'{slug}: remove "{k}" from vault-games.js (high scores now live in the shared top-5 table, retro-vault-scores)')
         for k in ('like', 'likeYear'):
             if k in g:
                 warnings.append(f'{slug}: remove "{k}" from vault-games.js (the vault never names the classic a game plays like)')
@@ -192,8 +195,10 @@ def main():
                 errors.append(f'{slug}: configure the core as  const VC=vaultCore({{slug:SLUG,version:\'...\',...}})')
             if 'functiondemo(' not in fl or 'if(VC.preview)demo()' not in fl:
                 warnings.append(f'{slug}: no preview demo (function demo() called as if(VC.preview)demo() in the frame loop); its lobby box will only show a still picture')
-            if 'if(VC.preview)return;' not in fl.split('constsaveHi')[1][:80] if 'constsaveHi' in fl else True:
-                warnings.append(f'{slug}: saveHi() should start with if(VC.preview)return; so the demo never saves a high score')
+            if 'VC.scores.submit(' not in fl or 'VC.scores.best()' not in fl:
+                warnings.append(f'{slug}: high scores go through the vault core: hi=VC.scores.best() once the core is set up, and VC.scores.submit(score) at game over (one-player scores only)')
+            if 'HI_KEY' in fl or 'saveHi' in fl:
+                warnings.append(f'{slug}: an old high-score key (HI_KEY/saveHi) is still in index.html; the shared top-5 table replaces it')
             if 'controls:[[' not in fl or 'paused:()=>' not in fl or 'pause:on=>' not in fl:
                 warnings.append(f'{slug}: the vaultCore({{...}}) call needs controls:[[...]] rows and paused:/pause: so the how-to-play card can list its controls and show on pause')
             if 'globalThis.__TEST__.api={vc:VC' not in fl:
@@ -205,8 +210,6 @@ def main():
             warnings.append(f'{slug}: no preview.png for its lobby box; run  node tools/browser-check.mjs previews --only {slug}')
             if 'fromVault' not in html:
                 warnings.append(f'{slug}: index.html has no Retro Vault back button (fromVault); copy it from the arcade template')
-            if g.get('hiKey') and g['hiKey'] not in html:
-                warnings.append(f'{slug}: hiKey "{g["hiKey"]}" does not appear in index.html, so the lobby cannot show its high score')
     gdir = os.path.join(root, 'games')
     for d in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
         if os.path.isfile(os.path.join(gdir, d, 'index.html')) and os.path.isfile(os.path.join(gdir, d, 'sw.js')) and d not in seen:

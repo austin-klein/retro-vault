@@ -16,15 +16,13 @@ window.VAULT_GAMES = [
       "pad": "D-pad or stick moves, A fires",
       "touch": "Buttons move and fire"
     },
-    "hiKey": "starswarm-hi",
-    "hiDefault": 20000,
     "colors": {
       "marquee": "#ff3d7f",
       "cabinet": "#211a52",
       "title": "#ffd23f"
     },
     "added": "2026-12-13",
-    "version": "starswarm-v18"
+    "version": "starswarm-v22"
   },
   {
     "slug": "hivefall",
@@ -38,15 +36,13 @@ window.VAULT_GAMES = [
       "pad": "D-pad or stick moves, A fires",
       "touch": "Buttons move and fire"
     },
-    "hiKey": "hivefall-hi",
-    "hiDefault": 5000,
     "colors": {
       "marquee": "#ff7a1a",
       "cabinet": "#0f3640",
       "title": "#fff3b0"
     },
     "added": "2026-12-13",
-    "version": "hivefall-v14"
+    "version": "hivefall-v18"
   },
   {
     "slug": "glowbug",
@@ -60,15 +56,13 @@ window.VAULT_GAMES = [
       "pad": "D-pad or stick steers",
       "touch": "Swipe or buttons steer"
     },
-    "hiKey": "glowbug-hi",
-    "hiDefault": 10000,
     "colors": {
       "marquee": "#3a1f6e",
       "cabinet": "#12301f",
       "title": "#e6ff6a"
     },
     "added": "2026-12-13",
-    "version": "glowbug-v11"
+    "version": "glowbug-v15"
   },
   {
     "slug": "lavaleap",
@@ -82,15 +76,13 @@ window.VAULT_GAMES = [
       "pad": "D-pad or stick hops",
       "touch": "Tap or swipe to hop"
     },
-    "hiKey": "lavaleap-hi",
-    "hiDefault": 10000,
     "colors": {
       "marquee": "#5a1408",
       "cabinet": "#2a1212",
       "title": "#ffd23a"
     },
     "added": "2026-12-13",
-    "version": "lavaleap-v9"
+    "version": "lavaleap-v13"
   },
   {
     "slug": "bumperbrawl",
@@ -104,8 +96,6 @@ window.VAULT_GAMES = [
       "pad": "Stick drives, A dashes",
       "touch": "Buttons drive and dash"
     },
-    "hiKey": "bumperbrawl-hi",
-    "hiDefault": 10000,
     "colors": {
       "marquee": "#0fa3c8",
       "cabinet": "#0d1838",
@@ -113,7 +103,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-13",
     "previewAt": 4.5,
-    "version": "bumperbrawl-v10"
+    "version": "bumperbrawl-v14"
   },
   {
     "slug": "endzonerush",
@@ -127,8 +117,6 @@ window.VAULT_GAMES = [
       "pad": "Stick runs, A acts, B switches",
       "touch": "Buttons run, act and switch"
     },
-    "hiKey": "endzonerush-hi",
-    "hiDefault": 20000,
     "colors": {
       "marquee": "#b02020",
       "cabinet": "#13321c",
@@ -136,7 +124,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-13",
     "previewAt": 6,
-    "version": "endzonerush-v17"
+    "version": "endzonerush-v21"
   },
   {
     "slug": "shatterwall",
@@ -150,8 +138,6 @@ window.VAULT_GAMES = [
       "pad": "Stick or d-pad moves, A launches",
       "touch": "Drag to move, tap to launch"
     },
-    "hiKey": "shatterwall-hi",
-    "hiDefault": 10000,
     "colors": {
       "marquee": "#13b8a6",
       "cabinet": "#1b1240",
@@ -159,7 +145,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-14",
     "previewAt": 8,
-    "version": "shatterwall-v8"
+    "version": "shatterwall-v12"
   },
   {
     "slug": "cornered",
@@ -173,8 +159,6 @@ window.VAULT_GAMES = [
       "pad": "Left stick moves, right stick aims, A fires, B rolls",
       "touch": "Stick moves and aims, FIRE and ROLL buttons"
     },
-    "hiKey": "cornered-hi",
-    "hiDefault": 10000,
     "colors": {
       "marquee": "#b0127a",
       "cabinet": "#140a2e",
@@ -182,7 +166,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-14",
     "previewAt": 6,
-    "version": "cornered-v5"
+    "version": "cornered-v9"
   },
   {
     "slug": "driftfire",
@@ -196,8 +180,6 @@ window.VAULT_GAMES = [
       "pad": "D-pad or stick flies, A fires",
       "touch": "Arrow buttons fly, FIRE fires"
     },
-    "hiKey": "driftfire-hi",
-    "hiDefault": 20000,
     "colors": {
       "marquee": "#ff6a3d",
       "cabinet": "#101a3a",
@@ -205,6 +187,6 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-15",
     "previewAt": 55,
-    "version": "driftfire-v4"
+    "version": "driftfire-v8"
   }
 ];

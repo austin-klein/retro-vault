@@ -58,7 +58,7 @@ Other ways:
 - Title screen: the DRIFTFIRE logo, "SURVIVE THE DRIFT", a points table with every enemy animating, the four power-up capsules, the bonus-hull rule and the controls line. The first visit also shows the controls card.
 - A start fanfare, then the **LEVEL 1 / OUTER BELT** banner. The first rock arrives about a second after the banner fades, so the opening is gentle.
 - There's no end and no waves to clear: rocks and enemies keep coming down at you, and you survive as long as you can. Every **40 seconds survived** is a new level, with a banner, a level name and a bonus of 250 × the level you finished. There are ten level names (OUTER BELT, EMBER SHOAL, GLASS DRIFT, IRON CLOUD, STORM REEF, ASH WAKE, VIOLET DEEP, THE NARROWS, CINDER RUN, LAST LIGHT), then they repeat with "II".
-- Losing your last hull point ends the game (there are no spare ships): GAME OVER → results (time survived, level reached, enemies downed, rocks broken, accuracy, final score) → title. The high score is saved in `localStorage` under `driftfire-hi`.
+- Losing your last hull point ends the game (there are no spare ships): GAME OVER → results (time survived, level reached, enemies downed, rocks broken, accuracy, final score) → title. High scores: a top-5 table with 3-letter initials, shared with the lobby (the vault core's `VC.scores`, saved in `retro-vault-scores`): a top-5 score at game over opens the initials box (one-player scores only). New tables start empty, so the high score starts at 0.
 
 ### Rocks and enemies
 | Name (`e.k`) | Look | Hits / behaviour | Hull it costs if it hits you | Points |
@@ -116,7 +116,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 
 | Section | What's there |
 |---|---|
-| top constants | `W`, `H` (224 × 288), render scale `S`, fonts, `rnd`, `clamp`, `HI_KEY`, `saveHi()` |
+| top constants | `W`, `H` (224 × 288), render scale `S`, fonts, `rnd`, `clamp`, `hi` (set from `VC.scores.best()`) |
 | **pixel sprites** | `PAL`, `mk()`, `ROWS` (hero, rock, rocklet, dart, weaver, brute, seeker), the capsule maker `capRows()` with `GLYPH` letters and `POW` colours and names, brown rock and red "hurt" recolours, `spr()`, `txt()` |
 | **vault core** | The shared Retro Vault core (identical in every game; edit `tools/vault-core.js`, never this copy), configured as `const VC=vaultCore({...})`. Shared settings (`retro-vault-settings`: sound on/off), Web Audio `tone()`/`noise()`/`melody()`, every controller read separately (`VC.poll()`, `VC.pads`, `VC.anyPad()`, `VC.rumble()`), the controls card and its **?** button (`controls`, `paused`, `pause` in the call; `VC.help()`), screen fitting (`VC.fit()`, render scale `S` 2–6), full screen, the vault link (`fromVault`, `goVault()`), preview mode (`#preview`) and the frame clock (`VC.dt()`). |
 | **sound** | The `SFX` object, one function per sound, built from the core's `tone`/`noise`/`melody`. |
@@ -226,7 +226,7 @@ Tuning done during the build (from the bot's results):
 - Actually installing it as an app on a phone, tablet or computer from an https host.
 - Touch controls on a real phone or tablet.
 - Sound output (the harness has no audio; the `SFX` calls do nothing there).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser (only the shared checks in Node and the lobby's browser check have run).
 
 Run `node tests/sim.js` after any change. If you rename state variables, update the test hook at the bottom of `index.html` to match.
 

@@ -59,7 +59,7 @@ Other ways:
 - A start fanfare, then a "STAGE n" banner; enemies begin flying in while it shows.
 - Endless stages. Every 4th stage (4, 8, 12, …) is a **bonus stage**.
 - After the last ship is lost: "GAME OVER", then a results screen (shots, hits, accuracy, final score, stage reached), then back to the title.
-- High score saved in the browser's `localStorage` under the key `starswarm-hi`. If storage is unavailable, the game still runs.
+- High scores: a top-5 table with 3-letter initials, shared with the lobby (the vault core's `VC.scores`, saved in `retro-vault-scores`): a top-5 score at game over opens the initials box (one-player scores only). New tables start empty, so the high score starts at 0.
 
 ### Enemies
 | Enemy | Look | Hits to kill | Points in formation / diving |
@@ -153,7 +153,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 | **controllers** | `pollPad()` calls `VC.poll()` every frame and combines every connected controller (`VC.anyPad()`, standard layout, radial dead zone 0.35, d-pad overrides the stick) into `PAD`: d-pad or left stick moves; A, X, Y, R1 or R2 fire (B too during play); B on the title goes back to the vault; Start starts or pauses; Select mutes (in the core). `rumble(ms, strength)` vibrates every connected controller. |
 | **drawing** | `drawBeam()`, `hud()`, `title()`, `draw()` (clears the screen, calls `scene()`, then draws the controller message). |
 | **test hook** | `globalThis.__TEST__.api` (starting with `vc:VC` for the shared core checks), used only by `tests/sim.js`; does nothing in a browser. |
-| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: lines up under the nearest flying enemy and fires in bursts. It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; `saveHi()` saves nothing in preview mode. |
+| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: lines up under the nearest flying enemy and fires in bursts. It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; the core saves no scores in preview mode. |
 | loop | `frame()` uses `requestAnimationFrame` with `VC.dt(now)` (0–33 ms): it polls the controllers, runs `demo()` in preview mode, combines the inputs, updates and draws. |
 | **offline install** | `VC.registerSW()` registers `sw.js` when the page is served over http(s); skipped for a local file and in preview mode, refused quietly in viewers that forbid it. |
 
@@ -296,7 +296,7 @@ Also confirmed during development (by hand-written checks, not in the harness):
 - Actually installing it as an app on a phone, tablet or computer from an https host.
 - Touch controls on a real phone or tablet, and the page layout at different screen sizes.
 - Sound output (the harness has no audio; the `SFX` calls do nothing there).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser (only the shared checks in Node and the lobby's browser check have run).
 - A person playing past stage 10, including overdrive (stages 25–36): whether it feels a bit harder without being unfair. Only the test bot with an invincible ship has played those stages.
 - A person playing the new wave layouts: whether some feel harder (PLUNGE brings the wardens first; ZIGZAG crosses the whole screen).
 

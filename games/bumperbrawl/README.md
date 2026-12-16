@@ -68,7 +68,7 @@ Other ways:
   - **Two or more:** a match. The host sets **CPU RIVALS** (OFF / EASY / NORMAL / HARD; computer cars fill every empty slot), **WINS NEEDED** (3, 5 or 7) and the **GAME**: BRAWL (last car on the floor) or HILL (king of the hill, below).
 - **Every round:** a banner with the round or stage and the arena name, name tags over each car, a 3-2-1-GO countdown (cars are frozen until GO), then the fight. The last car still on the floor wins. The floor keeps crumbling, so every round ends.
 - **Brawl:** the round winner gets a pip in the top bar. If the last cars fall together, it's a DRAW and nobody scores. First to the target is crowned CHAMPION, then the FINAL STANDINGS (wins, KOs, falls, dashes). A on the standings is a **rematch** with the same players and settings; B quits.
-- **Gauntlet:** stages against computer cars. Falling off costs a car and replays the stage. Game over leads to the results (dashes, big rams, knockouts, stage reached, final score) and back to the title. The high score is saved in `localStorage` under `bumperbrawl-hi` (starts at 10000).
+- **Gauntlet:** stages against computer cars. Falling off costs a car and replays the stage. Game over leads to the results (dashes, big rams, knockouts, stage reached, final score) and back to the title. High scores: a top-5 table with 3-letter initials, shared with the lobby (the vault core's `VC.scores`, saved in `retro-vault-scores`): a top-5 score at game over opens the initials box (one-player scores only). New tables start empty, so the high score starts at 0.
 
 ### Gauntlet stages
 | Stage | Rivals | Skill | Arena extras |
@@ -153,7 +153,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 
 | Section | What's there |
 |---|---|
-| top constants | `W`, `H` (320 × 240), render scale `S`, fonts, `rnd`, `clamp`, `HI_KEY` |
+| top constants | `W`, `H` (320 × 240), render scale `S`, fonts, `rnd`, `clamp`, `hi` (set from `VC.scores.best()`) |
 | **pixel sprites** | `PAL`, `mk()`, `CAR`/`CAR2` (recoloured per slot from `SLOTS`), `PIN`, `ICON` (power-ups), `spr(img,x,y,rot,scale)`, `txt()`, `txtS()`, `circ()` |
 | **arenas** | Grid constants (`COLS` 21, `ROWS` 17, `T` 12 px tiles, origin `OX`/`OY`, centre `CX`/`CY`), `ARENAS` (shape test, spawns `sp`, bumpers `bp`, colours), `buildArena()`, `tileAt()`, `standable()`, `safeAt()`, `calcDepth()` (distance to the nearest unsafe tile, giving the `core` list), `nearestCore()` |
 | **vault core** | The shared Retro Vault core, identical in every game (edit `tools/vault-core.js` at the top of the Retro Vault folder, never this copy), configured once as `const VC=vaultCore({...})`. It provides: the shared settings record (`retro-vault-settings`: the sound setting, shared with the lobby and every game), Web Audio `tone()`/`noise()`/`melody()`, every controller read separately (`VC.poll()`, `VC.pads`, `VC.anyPad()`, `VC.rumble()`), screen fitting (`VC.fit()`, render scale `S` 2–6), full screen, the vault link (`fromVault`, `goVault()`), preview mode (`#preview`) and the frame clock (`VC.dt()`, 0–33 ms). |
@@ -167,7 +167,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 | **update** | `crumble()`, `world(dt)` (countdown, tiles, cars, collisions, falls, particles), `checkEnd()`, `endRound()`, `resolve()`, `joinUpdate()`, `update(dt)` (mode switch) |
 | **drawing** | `drawBG()`, `drawArena()`, `drawCar()`, `hud()`, `drawTitle()`, `drawJoin()`, `drawResults()`, `scene()`, `draw()` |
 | **test hook** | `globalThis.__TEST__.api` (starting with `vc:VC` for the shared core checks), used only by `tests/sim.js`; does nothing in a browser. |
-| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: a 1-player game in which the computer-driver logic (`cpuThink`) also steers the player's car (see `inputFor`). It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; `saveHi()` saves nothing in preview mode. |
+| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: a 1-player game in which the computer-driver logic (`cpuThink`) also steers the player's car (see `inputFor`). It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; the core saves no scores in preview mode. |
 | loop | `frame()` uses `requestAnimationFrame` with `VC.dt(now)` (0–33 ms): it polls the controllers, runs `demo()` in preview mode, combines the inputs, updates and draws. |
 | **offline install** | `VC.registerSW()` registers `sw.js` when the page is served over http(s); skipped for a local file and in preview mode, refused quietly in viewers that forbid it. |
 
@@ -275,7 +275,7 @@ Also confirmed during development (by hand-written checks, not in the harness):
 - Actually installing it as an app on a phone, tablet or computer from an https host.
 - Touch controls on a real phone or tablet, and the touch layouts (only the desktop layout was looked at).
 - Sound output (the harness has no audio).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser (only the shared checks in Node and the lobby's browser check have run).
 - Gauntlet stages beyond about 9.
 
 Run `node tests/sim.js` after any change. Each run prints its seed first; `SEED=<n> node tests/sim.js` replays that exact run (same bot moves, same enemies), so a failure that shows up once in 20 runs can be watched again. If you rename state variables, update the test hook at the bottom of `index.html` to match.

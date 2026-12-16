@@ -63,7 +63,7 @@ Other ways:
 ### Game flow
 - **Title:** the CORNERED logo over a dimmed map with a gunner in each corner, the four rules (3 shots then a reload, shots bounce once, roll through fire, slow rounds close the walls in), the solo points, "1-4 PLAYERS: EVERY CONTROLLER JOINS" and a controls line for keyboard, controller or touch.
 - **Join screen ("WHO'S PLAYING?"):** four cards. Space (WASD side), / (arrows side), A on any controller or a tap joins; B leaves. The host (P1's card) picks **CPU RIVALS** (OFF, EASY, NORMAL, HARD; a solo player can't pick OFF) and **MAP** (TAKE TURNS, NEON YARD, PRISM HALLS) with up/down and left/right, then starts.
-- **1 player, the ladder:** you against three computer rivals in a match, first to 5 round wins. Win the match and the next one starts with sharper rivals (+0.06 skill each match, up to 0.97). Lose a match and it's game over → results → title. The score and high score (`localStorage['cornered-hi']`, starting at 10000) are for this mode.
+- **1 player, the ladder:** you against three computer rivals in a match, first to 5 round wins. Win the match and the next one starts with sharper rivals (+0.06 skill each match, up to 0.97). Lose a match and it's game over → results → title. The score and the top-5 high-score table (3-letter initials, the vault core's `VC.scores`, saved in `retro-vault-scores`; new tables start empty) are for this mode.
 - **2-4 players, a match:** everyone who joined, plus computer rivals in the empty corners if CPU RIVALS isn't OFF. First to 5 round wins is the champion → final standings (wins, KOs, accuracy, bank-shot KOs) → A for a rematch with everyone still joined, B to quit.
 - **Each round:** everyone starts in a corner (P1 top-left, P2 bottom-right, P3 top-right, P4 bottom-left, so two players start in opposite corners), a ROUND banner with the map's name, a 3-2-1 countdown and GO!. One hit knocks a gunner out. The last one standing wins the round; if the last two go down together, or nobody wins in 100 seconds, it's a DRAW. With TAKE TURNS the maps alternate every round.
 - **Fast forward:** when every human is out, the computer players finish the round at double speed ("FAST FORWARD" blinks at the bottom).
@@ -136,7 +136,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 
 | Section | What's there |
 |---|---|
-| top constants | `W=320, H=240`, render scale `S`, fonts, `rnd`, `clamp`, `angDiff`, `HI_KEY`, `saveHi()` |
+| top constants | `W=320, H=240`, render scale `S`, fonts, `rnd`, `clamp`, `angDiff`, `hi` (set from `VC.scores.best()`) |
 | **pixel sprites** | `PAL`, `mk()`, `GUNNER` (one sprite, recoloured per slot in `SLOTS`), `SPR`, `sprO()` (draw with an origin and rotation), `txt()`, `txtS()`, `circ()` |
 | **maps** | Arena size (`C, R, T, OX, OY`), `MAPS` (name, colours, top-left quarter `q`), `SPAWN`, `RING` (distance from the outer wall, for closing), `buildMap()`, `cellAt()`, `wallAt()`, `tileC()`, `boxHit()` (a 7 x 7 body against walls), `los()` |
 | **vault core** | The shared Retro Vault core (identical in every game; edit `tools/vault-core.js`, never this copy), configured as `const VC=vaultCore({...})`. Shared settings (`retro-vault-settings`: sound on/off), Web Audio `tone()`/`noise()`/`melody()`, every controller read separately (`VC.poll()`, `VC.pads`, `VC.rumble()`), the controls card and its **?** button (`controls`, `paused`, `pause` in the call; `VC.help()`), screen fitting (`VC.fit()`, render scale `S` 2–6), full screen, the vault link (`fromVault`, `goVault()`), preview mode (`#preview`) and the frame clock (`VC.dt()`). |
@@ -213,7 +213,7 @@ Tested with `tests/sim.js` on the shared harness (`tools/harness.js`), which run
 | Check | Result |
 |---|---|
 | Soak: a bot plays the 1-player ladder for 30 simulated minutes on a fake controller (left stick, right stick, A, B, driven by the computer-player brain): no errors, games end and restart (5 games, 154 rounds) | PASS |
-| Soak: the bot scores knockouts and wins rounds (13 KOs and 8 rounds in its last game; best match 5), both maps come up, rounds last a median of 7 s (longest 16 s) | PASS |
+| Soak: the bot scores knockouts and wins rounds (counted over its best game since 2026-12-16; it used to read only the game in progress when the soak ended, which failed once when that game had just started), both maps come up, rounds last a median of 7 s (longest 16 s) | PASS |
 | Modes: title → join → play → over → results → title → join | PASS |
 | Controller: connecting shows CONTROLLER READY; Start opens the join screen and starts a solo game; left stick walks and aims; d-pad walks; drift ignored; right stick aims without moving; walking one way while aiming another; A and the right trigger fire; B rolls 45 px; the roll cooldown; a shoulder rolls; Start pauses, A resumes; unplugging mid-move stops the gunner; the keyboard still works | PASS |
 | Keyboard: S walks and aims down; Left Shift + D turns without moving; two keys aim diagonally; Space fires; E rolls; WASD and arrows join as two players, each moves only their own gunner, / fires only for the arrows player | PASS |
@@ -242,7 +242,7 @@ Also confirmed during development (by hand-written checks, not in the harness):
 - Touch controls on a real phone or tablet.
 - Actually installing it as an app from an https host.
 - Sound output (the harness has no audio; the `SFX` calls do nothing there).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser (only the shared checks in Node and the lobby's browser check have run).
 
 Run `node tests/sim.js` after any change. If you rename state variables, update the test hook at the bottom of `index.html` to match.
 

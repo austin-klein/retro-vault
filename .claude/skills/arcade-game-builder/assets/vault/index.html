@@ -364,6 +364,35 @@
         font-size: clamp(13px, 1.4vw, 16px);
         color: #fff;
       }
+      .np .top {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: auto auto auto;
+        gap: 5px 10px;
+        font-size: 11px;
+        line-height: 1.3;
+      }
+      .np .top li {
+        display: contents;
+      }
+      .np .top span {
+        color: var(--t);
+      }
+      .np .top b {
+        font-weight: 400;
+        color: #fff;
+      }
+      .np .top em {
+        font-style: normal;
+        text-align: right;
+        color: #fff;
+      }
+      .np .none {
+        font-size: 10px;
+        color: #ffffffaa;
+      }
       .np .how {
         text-align: left;
         white-space: normal;
@@ -444,6 +473,12 @@
       }
       /* short windows (a phone on its side): one slim line (name, players, high score, PLAY) */
       @media (max-height: 560px) and (min-width: 561px) {
+        .np .top {
+          font-size: 10px;
+        }
+        .np .top li + li {
+          display: none;
+        }
         .info {
           padding-top: 10px;
           padding-bottom: calc(10px + env(safe-area-inset-bottom));
@@ -483,6 +518,25 @@
       }
       /* phones held upright: the name on top, players and high score under it, PLAY on the right */
       @media (max-width: 560px) {
+        .np .top {
+          display: inline-flex;
+          align-items: baseline;
+          font-size: 10px;
+          gap: 6px;
+        }
+        .np .top li + li,
+        .np .top span,
+        .np .hs .lbl {
+          display: none;
+        }
+        .np .top::before {
+          content: 'BEST';
+          font-size: 8px;
+          color: var(--dim);
+        }
+        .np .none {
+          font-size: 9px;
+        }
         .info {
           padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
         }
@@ -697,12 +751,14 @@
             /[&<>"]/g,
             c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
           );
-        const best = g => {
-          let v = 0;
+        // each game's top-5 table with initials, saved by the games' vault core ({slug: [{n, s}, ...]})
+        const topScores = g => {
+          let o = null;
           try {
-            v = +localStorage.getItem(g.hiKey) || 0;
+            o = JSON.parse(localStorage.getItem('retro-vault-scores') || 'null');
           } catch (e) {}
-          return Math.max(v, +g.hiDefault || 0);
+          const a = o && Array.isArray(o[g.slug]) ? o[g.slug] : [];
+          return a.filter(e => e && +e.s > 0).slice(0, 5);
         };
         const touch = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
         const calm =
@@ -739,7 +795,8 @@
           const c = g.colors || {},
             ct = g.controls || {},
             how = hadPad ? ct.pad : touch ? ct.touch : ct.keys,
-            up = t => esc(String(t || '').toUpperCase());
+            up = t => esc(String(t || '').toUpperCase()),
+            top = topScores(g);
           info.style.setProperty('--m', c.marquee || '');
           info.style.setProperty('--t', c.title || '');
           info.innerHTML = `<div class="np">
@@ -749,7 +806,17 @@
   <div class="stat pl"><span class="lbl">PLAYERS</span><span class="val">${up(
     g.players || '1'
   )}</span></div>
-  <div class="stat hs"><span class="lbl">HIGH SCORE</span><span class="val">${best(g)}</span></div>
+  <div class="stat hs"><span class="lbl">TOP SCORES</span>${
+    top.length
+      ? `<ol class="top">${top
+          .slice(0, 3)
+          .map(
+            (e, i) =>
+              `<li><span>${i + 1}</span><b>${esc(String(e.n || '???').slice(0, 3))}</b><em>${Math.floor(+e.s)}</em></li>`
+          )
+          .join('')}</ol>`
+      : '<span class="val none">NO SCORES YET</span>'
+  }</div>
   ${
     how
       ? `<div class="stat how"><span class="lbl">${

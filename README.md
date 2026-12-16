@@ -13,15 +13,15 @@ The lobby is a wall of arcade boxes. The selected box plays a live, silent demo 
 <!-- GAMES:START -->
 | Game | Genre | Players | About | Tests | Added |
 |---|---|---|---|---|---|
-| [Starswarm](games/starswarm/) | Formation shooter | 1 | Blast a swooping alien swarm. Let a Warden beam up your ship, then win it back for double fire. | 52 checks pass (2026-12-15) | 2026-12-13 |
-| [Hivefall](games/hivefall/) | Fixed shooter | 1 | Hold the line behind crystal shields as the hive marches down. Count your shots: couriers pay more on some. | 51 checks pass (2026-12-15) | 2026-12-13 |
-| [Glowbug](games/glowbug/) | Maze chase | 1 | Eat every glow seed in a night-garden maze while four spiders hunt you. Sunberries dazzle them so you can turn the tables. | 84 checks pass (2026-12-15) | 2026-12-13 |
-| [Lavaleap](games/lavaleap/) | Lane crossing | 1 | Hop a frost newt through a busy volcano mine, then ride basalt slabs over a lava river to fill five cool caves before time runs out. | 73 checks pass (2026-12-15) | 2026-12-13 |
-| [Bumper Brawl](games/bumperbrawl/) | Party arena | 1-4 | Ram glowing bumper cars off a crumbling neon platform. Solo against the CPU, or plug in up to four controllers and brawl. | 92 checks pass (2026-12-15) | 2026-12-13 |
-| [Endzone Rush](games/endzonerush/) | Arcade football | 1-2 | Seven-on-seven gridiron: secretly call a play, guess the other side's, then throw, juke and mash free of tacklers. Climb the CPU ladder or go head to head. | 84 checks pass (2026-12-15) | 2026-12-13 |
-| [Shatterwall](games/shatterwall/) | Brick breaker | 1 | Steer a skimmer, bounce a glowing spark into walls of crystal bricks and catch falling capsules for a wide skimmer, triple sparks, lasers and more. Ten hand-made walls, then round again faster. | 55 checks pass (2026-12-15) | 2026-12-14 |
-| [Cornered](games/cornered/) | Arena shooter | 1-4 | One hit and you're out. Duck behind pillars, bank shots off the walls and roll through fire while the walls close in. Solo against the CPU, or up to four players. | 89 checks pass (2026-12-15) | 2026-12-14 |
-| [Driftfire](games/driftfire/) | Survival space shooter | 1 | Fly anywhere on the screen through endless rocks and enemy ships, grab shields, rapid fire and multi-shot, and see how long you can last as every level gets harder. | 63 checks pass (2026-12-16) | 2026-12-15 |
+| [Starswarm](games/starswarm/) | Formation shooter | 1 | Blast a swooping alien swarm. Let a Warden beam up your ship, then win it back for double fire. | 60 checks pass (2026-12-16) | 2026-12-13 |
+| [Hivefall](games/hivefall/) | Fixed shooter | 1 | Hold the line behind crystal shields as the hive marches down. Count your shots: couriers pay more on some. | 59 checks pass (2026-12-16) | 2026-12-13 |
+| [Glowbug](games/glowbug/) | Maze chase | 1 | Eat every glow seed in a night-garden maze while four spiders hunt you. Sunberries dazzle them so you can turn the tables. | 92 checks pass (2026-12-16) | 2026-12-13 |
+| [Lavaleap](games/lavaleap/) | Lane crossing | 1 | Hop a frost newt through a busy volcano mine, then ride basalt slabs over a lava river to fill five cool caves before time runs out. | 81 checks pass (2026-12-16) | 2026-12-13 |
+| [Bumper Brawl](games/bumperbrawl/) | Party arena | 1-4 | Ram glowing bumper cars off a crumbling neon platform. Solo against the CPU, or plug in up to four controllers and brawl. | 100 checks pass (2026-12-16) | 2026-12-13 |
+| [Endzone Rush](games/endzonerush/) | Arcade football | 1-2 | Seven-on-seven gridiron: secretly call a play, guess the other side's, then throw, juke and mash free of tacklers. Climb the CPU ladder or go head to head. | 92 checks pass (2026-12-16) | 2026-12-13 |
+| [Shatterwall](games/shatterwall/) | Brick breaker | 1 | Steer a skimmer, bounce a glowing spark into walls of crystal bricks and catch falling capsules for a wide skimmer, triple sparks, lasers and more. Ten hand-made walls, then round again faster. | 63 checks pass (2026-12-16) | 2026-12-14 |
+| [Cornered](games/cornered/) | Arena shooter | 1-4 | One hit and you're out. Duck behind pillars, bank shots off the walls and roll through fire while the walls close in. Solo against the CPU, or up to four players. | 97 checks pass (2026-12-16) | 2026-12-14 |
+| [Driftfire](games/driftfire/) | Survival space shooter | 1 | Fly anywhere on the screen through endless rocks and enemy ships, grab shields, rapid fire and multi-shot, and see how long you can last as every level gets harder. | 71 checks pass (2026-12-16) | 2026-12-15 |
 <!-- GAMES:END -->
 
 Each game folder has its own README: controls, features, how the code is laid out, test results and ideas for the future.
@@ -112,10 +112,10 @@ The games themselves are light. A check in headless Chrome on 2026-12-14 found e
 
 Nothing counts as done until the automated checks pass, and GitHub runs them on every push and pull request.
 
-- **A test suite for every game** (643 checks across the nine games; the table above has each game's count). Each suite runs the game's real code in Node against a fake canvas, DOM, storage and clock. A bot plays it for 30 simulated minutes, and the suite checks the screen flow, keyboard and controller input, each game's signature mechanics, and that score text never overlaps other text, even at 7 digits.
+- **A test suite for every game** (715 checks across the nine games; the table above has each game's count). Each suite runs the game's real code in Node against a fake canvas, DOM, storage and clock. A bot plays it for 30 simulated minutes, and the suite checks the screen flow, keyboard and controller input, each game's signature mechanics, and that score text never overlaps other text, even at 7 digits.
 - **Only what changed is retested.** Locally, a game's suite runs again only when its page, its tests or the shared test code changed, so editing one game doesn't mean waiting for all nine. GitHub still runs every suite on every push, and runs the browser checks again on the minified copy before publishing it.
 - **Repeatable runs.** All randomness comes from one seed printed at the start of each run, so any failure can be replayed exactly with `SEED=<n> node tests/sim.js`.
-- **Real-browser checks (127).** Headless Chrome, driven directly over the DevTools Protocol with no test framework, checks the lobby, the controller page (with fake controllers plugged in), offline play, and every game on emulated phones, a tablet and a desktop.
+- **Real-browser checks (129).** Headless Chrome, driven directly over the DevTools Protocol with no test framework, checks the lobby, the controller page (with fake controllers plugged in), offline play, and every game on emulated phones, a tablet and a desktop.
 - **Tests as a tuning tool.** The suites measure the games as well as pass or fail them. They showed the first computer gunners in Cornered ending rounds in 1–3 seconds (now about 6–12), and kick returns in Endzone Rush going all the way 1 time in 6 (kick coverage was sped up after tuning over 64 kickoffs).
 
 The full test log is in [TESTING.md](TESTING.md). What automated checks can't cover (real controllers, real phones, listening) is the hands-on checklist in [LATER.md](LATER.md).

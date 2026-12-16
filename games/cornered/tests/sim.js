@@ -109,7 +109,9 @@ run('soak', () => {
     rounds = 0,
     lastR = '',
     lens = [],
-    maps = new Set();
+    maps = new Set(),
+    kos = 0,
+    rw = 0; // the bot's best game (the one in progress when the soak ends may have only just started)
   for (let i = 0; i < 60 * 60 * 30; i++) {
     G.step();
     const s = G.s;
@@ -124,6 +126,10 @@ run('soak', () => {
     }
     maxStage = Math.max(maxStage, s.stage);
     maps.add(s.map);
+    if (s.roster && s.roster[0]) {
+      kos = Math.max(kos, s.roster[0].kos);
+      rw = Math.max(rw, s.roster[0].rw);
+    }
     const k = s.stage + '/' + s.round + '/' + s.phase;
     if (k !== lastR) {
       if (s.phase === 'end') {
@@ -134,15 +140,14 @@ run('soak', () => {
     }
     padBot(G, pad, st);
   }
-  const me = G.s.roster[0];
   lens.sort((a, b) => a - b);
   check(
     games >= 2,
     `soak: 30 simulated minutes with no runtime errors, games end and restart (${games} games, ${rounds} rounds)`
   );
   check(
-    me.kos > 0 && me.rw > 0 && maxStage >= 1,
-    `soak: the bot scores knockouts and wins rounds on the controller (this game: ${me.kos} KOs, ${me.rw} rounds won, best match ${maxStage})`
+    kos > 0 && rw > 0 && maxStage >= 1,
+    `soak: the bot scores knockouts and wins rounds on the controller (best game: ${kos} KOs, ${rw} rounds won; best match ${maxStage})`
   );
   check(maps.size === 2, `soak: rounds take turns between both maps (${[...maps].join(', ')})`);
   check(

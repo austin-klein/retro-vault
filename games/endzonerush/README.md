@@ -73,7 +73,7 @@ Other ways:
 - **A game:** four quarters of 1:15 on the game clock (it runs only while the ball is live, minus 4 seconds after each tackle in bounds), halftime, and sudden-death **overtime** (next score wins) if it's tied. BLAZE receives the opening kickoff; the other team receives at halftime. Every half, every score and overtime starts with a **kickoff and return** (below).
 - **Every play:** CALL (both sides pick) → line up in the formations for those calls, with both calls revealed in the score bar ("SHORT PASS VS SHORT GUESS - READ IT!"); the defense can switch defenders; the offense hikes with ACTION, or after 8 seconds; a computer offense hikes after 1.6 seconds → LIVE → a result banner (GAIN OF 7, FIRST DOWN!, SACKED!, INCOMPLETE, TOUCHDOWN!, PUNT 42 YARDS…) → next call. The blue line is the line of scrimmage and the yellow line the first-down marker.
 - **The end:** in the ladder, a win gives a YOU WIN! banner and the next team; a loss or tie ends the run. In head to head, the final score shows, then the stats screen. The **stats screen** compares rushing and passing yards, completions, touchdowns, interceptions and sacks. A there is a rematch in head to head; B quits.
-- **High score** (1-player only) is saved in `localStorage` under `endzonerush-hi` (starts at 20000).
+- **High scores** (1-player only): a top-5 table with 3-letter initials, shared with the lobby (the vault core's `VC.scores`, saved in `retro-vault-scores`): a top-5 score at game over opens the initials box (one-player scores only). New tables start empty, so the high score starts at 0.
 
 ### The playbook
 | Direction | Play | What happens |
@@ -164,7 +164,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 
 | Section | What's there |
 |---|---|
-| top constants | `W`, `H` (320 × 240), render scale `S`, fonts, `rnd`, `clamp`, `HI_KEY` |
+| top constants | `W`, `H` (320 × 240), render scale `S`, fonts, `rnd`, `clamp`, `hi` (set from `VC.scores.best()`) |
 | **pixel sprites** | `PAL`, `mk()`, `PLR`/`PLR2` (two running frames, recoloured per team and skin tone by `teamSpr()`), `BALL`, `TEAMS` (colours and ratings), `LADDER`, `spr()`, `txt()`, `txtS()`, `box()` |
 | **field, teams and the playbook** | `PACE` (overall speed), field geometry (`YD` = 6 px a yard, `FX0`/`FX1` goal lines, `TOP`/`BOT` sidelines, `QLEN` quarter length), `dirOf`/`goalX`/`ownGoal`/`ydsToGoal`/`spotTxt`, default formations `OFF`/`DEF`, per-call formations `OFORM`/`DFORM`, role speeds `SPD` and power `POW`, `PLAYS` (routes, handoff time, computer throw window, the description `d` shown in the hint bar) |
 | **vault core** | The shared Retro Vault core, identical in every game (edit `tools/vault-core.js` at the top of the Retro Vault folder, never this copy), configured once as `const VC=vaultCore({...})`. It provides: the shared settings record (`retro-vault-settings`: the sound setting, shared with the lobby and every game), Web Audio `tone()`/`noise()`/`melody()`, every controller read separately (`VC.poll()`, `VC.pads`, `VC.anyPad()`, `VC.rumble()`), screen fitting (`VC.fit()`, render scale `S` 2–6), full screen, the vault link (`fromVault`, `goVault()`), preview mode (`#preview`) and the frame clock (`VC.dt()`, 0–33 ms). |
@@ -181,7 +181,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 | **update** | `update(dt)` (mode and phase switch, camera), `fx()`, `kickPos()`, `joinUpdate()` |
 | **drawing** | `drawField()`, `drawPlayer()`, `drawBall()`, `hud()` (also the pre-snap reveal of both calls), `drawPanel()` (play cards), `drawControls()` (pause card), `drawHowTo()`, `drawTitle()`, `btn()` and `hint()` (what the buttons do now, per side), `drawHints()`, `drawJoin()`, `drawResults()`, `scene()`, `draw()` |
 | **test hook** | `globalThis.__TEST__.api` (starting with `vc:VC` for the shared core checks), used only by `tests/sim.js`; does nothing in a browser. |
-| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: a 1-player game with both teams run by the computer coaches and players. It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; `saveHi()` saves nothing in preview mode. |
+| **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: a 1-player game with both teams run by the computer coaches and players. It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; the core saves no scores in preview mode. |
 | loop | `frame()` uses `requestAnimationFrame` with `VC.dt(now)` (0–33 ms): it polls the controllers, runs `demo()` in preview mode, combines the inputs, updates and draws. |
 | **offline install** | `VC.registerSW()` registers `sw.js` when the page is served over http(s); skipped for a local file and in preview mode, refused quietly in viewers that forbid it. |
 
@@ -314,7 +314,7 @@ Checked in a real Chrome window (desktop, served from localhost, 2026-12-13):
 - Actually installing it as an app on a phone, tablet or computer from an https host.
 - Touch controls on a real phone or tablet (the layouts were only looked at in a desktop browser).
 - Sound output (the harness has no audio).
-- Saving the high score in a real browser.
+- Entering initials and the top-5 table in a real browser (only the shared checks in Node and the lobby's browser check have run).
 - Ladder laps beyond game 6.
 
 Run `node tests/sim.js` after any change. Each run prints its seed first; `SEED=<n> node tests/sim.js` replays that exact run (same bot moves, same enemies), so a failure that shows up once in 20 runs can be watched again. If you rename state variables, update the test hook at the bottom of `index.html` to match.
