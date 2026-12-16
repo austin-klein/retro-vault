@@ -28,7 +28,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 ## Ideas from the arcade review
 
 - **Play counts and "last played":** count plays per game and show "last played" and "most played" in the details strip; maybe a "recently played" sort.
-- **Retake `docs/lobby.gif`** so it shows all nine boxes and the new now-playing panel (it was made with a Chrome screencast and Pillow in a scratch Python environment; the still picture `docs/games.png` is current).
+- **Retake `docs/lobby.gif` and `docs/games.png`** so they show all ten boxes (Wakeline joined on 2026-12-16) and the new now-playing panel (the gif was made with a Chrome screencast and Pillow in a scratch Python environment; `docs/games.png` shows the first nine games).
 - **Genre sorting and filters:** once there are more games. The `genre`, `players` and `screen` fields are already in `vault-games.js`.
 - **Attract mode on the title screens:** after a minute on its title screen, each game runs its own preview demo with a "DEMO" label. The `demo()` functions already exist.
 - **Live hint bars:** Endzone Rush shows what each button does right now in a bar under the field. The controls card now covers the basics everywhere; a hint bar would mostly help games with modes where the buttons change meaning (Shatterwall's lasers, for example).
@@ -38,7 +38,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - **Music in the games:** the lobby music switch (`music` in the shared settings) could also turn off each game's own jingles and tunes.
 - **Controller page extras:** per-controller remapping (see above) could be set up from its cards, and each game's own button map (`buttons` in its `vaultCore` call) could be shown instead of the default one.
 - **Version label on screen:** each game knows its version (`VC.version`) and the lobby shows it. A small label on the game's title screen would help when checking that a device has the latest copy.
-- **Per-game notes in each README** already list each game's own future ideas (more plays and teams for Endzone Rush, more arenas for Bumper Brawl, more maps for Cornered, and so on).
+- **Per-game notes in each README** already list each game's own future ideas (more plays and teams for Endzone Rush, more arenas for Bumper Brawl, more maps for Cornered, teams and a wake-hopping jump for Wakeline, and so on).
 
 ---
 
@@ -57,6 +57,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - [ ] Bumper Brawl with 2, 3 and 4 controllers: each joins its own slot and drives only its own car.
 - [ ] Endzone Rush with 2 controllers: each side controls only its own team; B switches players during play.
 - [ ] Cornered with 2–4 controllers: the right stick aims on real pads, the triggers fire, each controller drives only its own gunner, rumble on a hit.
+- [ ] Wakeline with 2–4 controllers: each joins its own slot and steers only its own rider; a d-pad press is exactly one turn (no double turns from a bouncy d-pad or a stick pushed diagonally); holding A boosts; rumble on a crash.
 - [ ] A cheap/off-brand controller: does the left stick drift past the dead zone? (Let go of it on the controller test page: it should say "inside the dead zone".)
 
 **Real phones and tablets**
@@ -66,6 +67,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - [ ] The sound setting carries between the lobby and games on the phone.
 - [ ] The controls card on a phone: the **?** button fits the top bar and pauses; the card is readable; a tap closes it (and resumes).
 - [ ] Shatterwall: dragging on the screen moves the skimmer smoothly; a quick tap launches without jerking the skimmer.
+- [ ] Wakeline on a phone: do the four arrow buttons keep up with quick U-turns? Does a swipe on the screen turn reliably, and never scroll or zoom the page?
 - [ ] Cornered on a phone: does the stick feel right? Is a small push (turn without walking) easy to hit on purpose? Are FIRE and ROLL easy to reach with the thumb?
 
 **Other**
@@ -75,6 +77,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - [ ] King of the Hill with 2–4 people: is 10 seconds a good target? Is the middle too easy to camp in?
 - [ ] Endzone Rush kick returns by hand: is it fun to run one back, and can a person break long returns too often (computer returns average about 25 yards)?
 - [ ] Cornered played by people: is NORMAL a fair first game (a player who stands still lasts about 2–4 seconds)? Can you dodge 165 px/s bullets by eye? Does aiming by moving feel good on the keyboard, and is Shift-to-aim easy to find? Two players on one keyboard: comfortable, or too cramped? Do the walls close in too soon (30 s)?
+- [ ] Wakeline played by people: is 12 cells a second a good starting speed? Do two quick presses for a U-turn feel natural? Is a NORMAL duel a fair first match, and does the 1-player ladder (a duel, then 2 rivals, then 3) ramp up well? Two players on one keyboard: comfortable? Are rounds a good length (the computer's take about 40 s)?
 - [ ] Glowbug: does cornering feel smoother? Are the blue and violet gardens fair at levels 4–9?
 - [ ] Driftfire played by people: how long does a first game last (aim: a few minutes)? Do weavers at level 2 and brutes at level 3 come too soon? Are comet warnings long enough to react to? Are power-ups too rare or too common (about one every 15–30 seconds)? Does the bottom hull bar read clearly?
 - [ ] Driftfire on a phone: are four arrow buttons plus FIRE comfortable for flying in every direction, or would drag-to-fly be better?

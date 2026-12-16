@@ -43,5 +43,10 @@
   "hash": "17953cf8818d3dd82fea26eaba741a9f21a8e853",
   "version": "driftfire-v8",
   "tested": "f44cf225c0f4a141e15730d19d43d21816f7f99a"
+ },
+ "wakeline": {
+  "hash": "95a366e1a689b06d1c3ab9785602a79b622aa1f6",
+  "version": "wakeline-v1",
+  "tested": "a0c1c30e2847e5a5e0a3fd5409f1dcd7756ace69"
  }
 }

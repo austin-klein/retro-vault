@@ -18,6 +18,7 @@ What to capture and what to test for common arcade genres. Find the genre that m
 - Party arena, 1-4 players (bumper and sumo games; the vault's Bumper Brawl)
 - Couch arena shooter, 1-4 players (Combat-style bank-shot duels; the vault's Cornered)
 - Arcade sports, 1-2 players (Tecmo Bowl, Double Dribble, Ice Hockey; the vault's Endzone Rush)
+- Light-trail duel, 1-4 players (Tron light cycles, Blockade, Surround; the vault's Wakeline)
 - General tuning notes
 
 ---
@@ -267,6 +268,21 @@ Tecmo Bowl, Double Dribble, Ice Hockey. In the vault: Endzone Rush.
   - Exploits stay closed (for example diving through the line), with a check that fails on the old code.
   - Even computer teams score a believable, balanced amount.
   - A full 2-player game finishes.
+
+---
+
+## Light-trail duel, 1-4 players
+Riders that leave a solid wall behind them. In the vault: Wakeline.
+
+- **Capture:**
+  - Movement on a grid of cells, one cell at a time, four directions; a wake cell for every cell ridden. Any wake (your own too), wall or border crashes you; the last rider moving wins the round, first to N rounds wins the match.
+  - Turns are presses, not holds: queue a few (Wakeline: up to 3) and take one per cell, so two quick presses make a tight U-turn. Ignore straight back.
+  - Move everyone in lock-step, a cell at a time, and resolve all moves together: two riders reaching the same cell crash head-on (neither gets in). Without that, the result depends on who moved first.
+  - Something to end stalled rounds (riders sealed in separate areas can last minutes): a slow speed-up, then closing walls.
+- **Template changes:** the 4-way arrow pad and one held button (boost); turns come from new presses (`tA`/`tB` lists on keydown, a new d-pad or stick direction per controller), not from held keys. A swipe on the canvas is a natural phone control. The same join screen, input sources and computer fill-ins as the party arena.
+- **Drawing:** keep a canvas layer per rider and paint each new cell onto it as it's laid, rather than redrawing thousands of cells a frame; a `link` bit per cell lets the wake draw as one unbroken line.
+- **Computer players:** a flood fill of the open floor reachable from each of the three choices (capped, and the cap is the skill), then small preferences (straight on, long clear runs, a pickup, heading off a rival) to break ties between equally safe moves. Keep the random part small: too much and they zigzag. Weaker ones occasionally miss a needed turn.
+- **Signature tests:** a rival's wake, your own wake and the wall each crash you; straight back is ignored; two quick presses make a U-turn into the next lane; boost speed and meter; head-on in the same cell; the last rider wins and a head-on between the last two is a draw; any extras (dissolving wakes, grinding, closing walls); every arena's start lines clear and its floor connected; the computer turns away from a dead end at every skill.
 
 ---
 

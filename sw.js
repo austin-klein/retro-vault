@@ -2,7 +2,7 @@
 // lobby and every game in it, so the whole arcade starts with no connection.
 // Do not edit VERSION or FILES by hand: vault_sync.py rewrites them from the files on disk
 // (VERSION is a fingerprint of every file, so any change makes installed copies update).
-const VERSION = 'retro-vault-b2bdbcdc88';
+const VERSION = 'retro-vault-fd5659dd0b';
 const FILES = [
   // FILES:START
   './',
@@ -77,6 +77,13 @@ const FILES = [
   './games/driftfire/icons/maskable-512.png',
   './games/driftfire/icons/apple-touch-icon.png',
   './games/driftfire/preview.png',
+  './games/wakeline/index.html',
+  './games/wakeline/manifest.webmanifest',
+  './games/wakeline/icons/icon-192.png',
+  './games/wakeline/icons/icon-512.png',
+  './games/wakeline/icons/maskable-512.png',
+  './games/wakeline/icons/apple-touch-icon.png',
+  './games/wakeline/preview.png',
   // FILES:END
 ];
 

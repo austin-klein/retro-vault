@@ -188,5 +188,26 @@ window.VAULT_GAMES = [
     "added": "2026-12-15",
     "previewAt": 55,
     "version": "driftfire-v8"
+  },
+  {
+    "slug": "wakeline",
+    "title": "Wakeline",
+    "genre": "Light-trail duel",
+    "players": "1-4",
+    "screen": "landscape",
+    "pitch": "Your wake is a wall. Box rivals in, boost to cut them off and grind along the glow: the last rider moving wins the round.",
+    "controls": {
+      "keys": "WASD or arrows steer, Space or / boosts (hold)",
+      "pad": "D-pad or stick steers, A boosts (hold)",
+      "touch": "Arrow buttons or swipe steer, BOOST boosts"
+    },
+    "colors": {
+      "marquee": "#07222e",
+      "cabinet": "#0b1622",
+      "title": "#3ff0ff"
+    },
+    "added": "2026-12-16",
+    "previewAt": 14,
+    "version": "wakeline-v1"
   }
 ];
