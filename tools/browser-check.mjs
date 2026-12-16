@@ -472,6 +472,21 @@ async function lobby() {
     'lobby: an old saved mute (retro-vault-muted) moves into the shared settings'
   );
   await P.eval(`localStorage.setItem('retro-vault-settings','{"muted":false}')`);
+  // the now-playing panel is docked to the bottom of the window, and the last row of games scrolls clear of it
+  check(
+    await P.eval(
+      `(()=>{const r=document.getElementById('info').getBoundingClientRect();return r.height>40&&Math.abs(r.bottom-innerHeight)<2&&!!document.getElementById('play')})()`
+    ),
+    'lobby: the now-playing panel stays docked at the bottom of the window, with a PLAY button'
+  );
+  for (let i = 0; i < GAMES.length; i++) await P.key('ArrowRight');
+  await sleep(900);
+  check(
+    await P.eval(
+      `(()=>{const b=document.querySelector('a.box.on').getBoundingClientRect(),p=document.getElementById('info').getBoundingClientRect();return window.__vault.sel===${GAMES.length - 1}&&b.bottom<=p.top+1&&document.getElementById('info').textContent.includes(${JSON.stringify(GAMES[GAMES.length - 1].title.toUpperCase())})})()`
+    ),
+    'lobby: the last game scrolls into view above the panel, and the panel shows it'
+  );
   // narrow screen: two boxes a row
   await P.send('Emulation.setDeviceMetricsOverride', {
     width: 390,

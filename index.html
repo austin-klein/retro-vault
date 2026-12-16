@@ -272,67 +272,271 @@
           opacity: 0;
         }
       }
-      /* details of the selected game */
-      .info {
-        width: 100%;
-        max-width: 1240px;
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        gap: 6px 18px;
-        align-items: center;
-        padding: 12px 16px;
-        border-radius: 10px;
-        background: #ffffff0a;
-        box-shadow: inset 0 0 0 2px #ffffff12;
+      /* now playing: the selected game's details, docked to the bottom of the window so they stay in view
+         however many games the wall holds. It takes the selected game's marquee and title colours. */
+      html {
+        scroll-padding-bottom: calc(var(--dock, 0px) + 16px);
       }
-      .info h2 {
+      .wrap {
+        padding-bottom: calc(var(--dock, 0px) + clamp(12px, 2.6vh, 30px));
+      }
+      .info {
+        --m: #ff3d7f;
+        --t: #ffd23f;
+        position: fixed;
+        z-index: 5;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 14px clamp(10px, 3vw, 36px) calc(14px + env(safe-area-inset-bottom));
+        background: linear-gradient(#120c26f2, #07050ff7);
+        border-top: 3px solid var(--t);
+        box-shadow:
+          0 -1px 0 var(--m),
+          0 -10px 34px #000c,
+          0 -2px 22px -6px var(--m);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      .info:empty {
+        display: none;
+      }
+      .np {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+        align-items: center;
+      }
+      .np > * + * {
+        margin-left: 22px;
+        padding-left: 22px;
+        border-left: 2px solid #ffffff14;
+      }
+      .np .act {
+        border-left: 0;
+      }
+      .np h2 {
         margin: 0;
         font-weight: 400;
-        font-size: clamp(12px, 1.5vw, 18px);
-        color: var(--t, #ffd23f);
-        text-shadow: 0 0 10px var(--m, #ff3d7f);
+        font-size: clamp(16px, 1.9vw, 22px);
+        line-height: 1.2;
+        letter-spacing: 1px;
+        color: var(--t);
+        text-shadow:
+          0 0 10px var(--m),
+          2px 2px 0 #000;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
-      .info .genre {
+      .np .genre {
+        display: block;
+        margin-top: 6px;
+        font-size: 10px;
+        letter-spacing: 1px;
         color: var(--dim);
-        font-size: 9px;
       }
-      .info .pitch {
-        grid-column: 1/3;
-        margin: 0;
-        font-size: 9px;
+      .np .pitch {
+        margin: 8px 0 0;
+        max-width: 62ch;
+        font-size: 10px;
         line-height: 1.8;
-        color: #fffd;
+        color: #ffffffcc;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
       }
-      .info .hi {
-        grid-row: 1/3;
-        grid-column: 3;
+      .np .stat {
+        text-align: center;
+        white-space: nowrap;
+      }
+      .np .lbl {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 9px;
+        letter-spacing: 1px;
+        color: var(--dim);
+      }
+      .np .val {
+        font-size: clamp(13px, 1.4vw, 16px);
+        color: #fff;
+      }
+      .np .how {
+        text-align: left;
+        white-space: normal;
+        min-width: 150px;
+        max-width: 240px;
+      }
+      .np .how ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 10px;
+        line-height: 1.9;
+        color: #ffffffdd;
+      }
+      .np .play {
+        min-height: 48px;
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--m);
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 0 #0007;
+        box-shadow:
+          0 4px 0 #0009,
+          0 0 0 2px var(--t);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .np .play::after {
+        content: '';
+        width: 10px;
+        height: 12px;
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      .np .play:hover {
+        filter: brightness(1.15);
+      }
+      .np .play:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 1px 0 #0009,
+          0 0 0 2px var(--t);
+      }
+      .np .play:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .np .key {
+        display: block;
+        margin-top: 8px;
         text-align: center;
         font-size: 9px;
         color: var(--dim);
       }
-      .info .hi em {
-        display: block;
-        margin-top: 6px;
-        font-style: normal;
-        font-size: clamp(11px, 1.3vw, 15px);
-        color: #fff;
+      /* medium screens: the name and description on top, the stats in a row under them */
+      @media (max-width: 960px) {
+        .np {
+          grid-template-columns: auto auto minmax(0, 1fr) auto;
+          row-gap: 14px;
+        }
+        .np .title {
+          grid-column: 1 / -1;
+        }
+        .np .title + * {
+          margin-left: 0;
+          padding-left: 0;
+          border-left: 0;
+        }
+        .np .how {
+          max-width: none;
+        }
       }
-      .info .tags {
-        grid-column: 1/4;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+      /* short windows (a phone on its side): one slim line (name, players, high score, PLAY) */
+      @media (max-height: 560px) and (min-width: 561px) {
+        .info {
+          padding-top: 10px;
+          padding-bottom: calc(10px + env(safe-area-inset-bottom));
+        }
+        .np {
+          grid-template-columns: minmax(0, 1fr) auto auto auto;
+          row-gap: 0;
+        }
+        .np .title {
+          grid-column: auto;
+        }
+        .np .title + * {
+          margin-left: 18px;
+          padding-left: 18px;
+          border-left: 2px solid #ffffff14;
+        }
+        .np .genre,
+        .np .pitch,
+        .np .how,
+        .np .key {
+          display: none;
+        }
+        .np h2 {
+          font-size: 16px;
+        }
+        .np .lbl {
+          margin-bottom: 5px;
+        }
+        .np .val {
+          font-size: 12px;
+        }
+        .np .play {
+          min-height: 44px;
+          padding: 8px 14px;
+          font-size: 12px;
+        }
       }
-      .info .tags span {
-        padding: 4px 7px;
-        border-radius: 5px;
-        background: #0006;
-        font-size: 8px;
-        color: #d8d2ff;
-      }
-      .info .tags b {
-        font-weight: 400;
-        color: var(--cyan);
+      /* phones held upright: the name on top, players and high score under it, PLAY on the right */
+      @media (max-width: 560px) {
+        .info {
+          padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        }
+        .np {
+          grid-template-columns: auto minmax(0, 1fr) auto;
+          grid-template-areas: 't t p' 'a b p';
+          row-gap: 6px;
+        }
+        .np > * + *,
+        .np .title + * {
+          margin-left: 0;
+          padding-left: 0;
+          border-left: 0;
+        }
+        .np .title {
+          grid-area: t;
+        }
+        .np .pl {
+          grid-area: a;
+          margin-right: 16px;
+        }
+        .np .hs {
+          grid-area: b;
+        }
+        .np .act {
+          grid-area: p;
+          margin-left: 12px;
+        }
+        .np .pl,
+        .np .hs {
+          text-align: left;
+        }
+        .np .genre,
+        .np .pitch,
+        .np .how,
+        .np .key {
+          display: none;
+        }
+        .np h2 {
+          font-size: 15px;
+        }
+        .np .lbl {
+          display: inline;
+          margin: 0 6px 0 0;
+          font-size: 8px;
+        }
+        .np .val {
+          font-size: 10px;
+        }
+        .np .play {
+          min-height: 48px;
+          padding: 8px 14px;
+          font-size: 12px;
+        }
       }
       /* footer */
       .foot {
@@ -389,8 +593,9 @@
       .msg {
         position: fixed;
         left: 50%;
-        bottom: 18px;
+        bottom: calc(var(--dock, 0px) + 18px);
         transform: translateX(-50%);
+        z-index: 6;
         padding: 10px 16px;
         border-radius: 8px;
         background: #000c;
@@ -406,19 +611,6 @@
       @media (max-width: 560px) {
         .wall {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .info {
-          grid-template-columns: 1fr auto;
-        }
-        .info .pitch {
-          grid-column: 1/3;
-        }
-        .info .hi {
-          grid-row: 1;
-          grid-column: 2;
-        }
-        .info .tags {
-          grid-column: 1/3;
         }
         .help .k {
           display: none;
@@ -448,12 +640,12 @@
         <p>CHOOSE YOUR GAME</p>
       </header>
       <ul class="wall" id="wall" aria-label="Games"></ul>
-      <section class="info" id="info" aria-live="polite"></section>
+      <section class="info" id="info" aria-label="Selected game"></section>
       <footer class="foot">
         <p class="help" id="help">
           <span class="k"
-            ><b>ARROWS</b> CHOOSE &nbsp; <b>ENTER</b> PLAY &nbsp; <b>M</b> SOUND &nbsp;
-            <b>N</b> MUSIC &nbsp; <b>C</b> CONTROLLER TEST &nbsp; <b>F</b> FULL SCREEN &nbsp; </span
+            ><b>ARROWS</b> CHOOSE &nbsp; <b>M</b> SOUND &nbsp; <b>N</b> MUSIC &nbsp;
+            <b>C</b> CONTROLLER TEST &nbsp; <b>F</b> FULL SCREEN &nbsp; </span
           >TAP A GAME TO PLAY
         </p>
         <button class="pill" id="snd">SOUND ON</button>
@@ -541,28 +733,45 @@
         function showInfo(g) {
           if (!g) {
             info.innerHTML = '';
+            dock();
             return;
           }
           const c = g.colors || {},
             ct = g.controls || {},
-            how = hadPad ? ct.pad : touch ? ct.touch : ct.keys;
+            how = hadPad ? ct.pad : touch ? ct.touch : ct.keys,
+            up = t => esc(String(t || '').toUpperCase());
           info.style.setProperty('--m', c.marquee || '');
           info.style.setProperty('--t', c.title || '');
-          info.innerHTML = `<h2>${esc(g.title.toUpperCase())}</h2><span class="genre">${esc(
-            (g.genre || '').toUpperCase()
-          )}</span>
-  <p class="pitch">${esc((g.pitch || '').toUpperCase())}</p>
-  <span class="hi">HIGH SCORE<em>${best(g)}</em></span>
-  <span class="tags"><span><b>PLAYERS</b> ${esc(g.players || '1')}</span>${
+          info.innerHTML = `<div class="np">
+  <div class="title"><h2 aria-live="polite">${up(g.title)}</h2><span class="genre">${up(
+    g.genre
+  )}</span><p class="pitch">${up(g.pitch)}</p></div>
+  <div class="stat pl"><span class="lbl">PLAYERS</span><span class="val">${up(
+    g.players || '1'
+  )}</span></div>
+  <div class="stat hs"><span class="lbl">HIGH SCORE</span><span class="val">${best(g)}</span></div>
+  ${
     how
-      ? `<span><b>${hadPad ? 'CONTROLLER' : touch ? 'TOUCH' : 'KEYS'}</b> ${esc(
-          how.toUpperCase()
-        )}</span>`
+      ? `<div class="stat how"><span class="lbl">${
+          hadPad ? 'CONTROLLER' : touch ? 'TOUCH' : 'KEYBOARD'
+        }</span><ul>${String(how)
+          .split(/,\s*/)
+          .map(t => `<li>${up(t)}</li>`)
+          .join('')}</ul></div>`
       : ''
-  }${
-    g.version ? `<span><b>VERSION</b> ${esc(String(g.version).replace(/^.*-v/, 'V'))}</span>` : ''
-  }</span>`;
+  }
+  <div class="stat act"><button class="play" id="play" type="button">PLAY</button>${
+    touch ? '' : `<span class="key">${hadPad ? 'OR PRESS A' : 'OR PRESS ENTER'}</span>`
+  }</div>
+</div>`;
+          document.getElementById('play').addEventListener('click', () => launch(sel));
+          dock();
         }
+        // keep the page's bottom padding equal to the docked panel, so the last row of games can scroll clear of it
+        function dock() {
+          document.documentElement.style.setProperty('--dock', info.offsetHeight + 'px');
+        }
+        addEventListener('resize', dock);
 
         /* ---------- live preview: only the selected box runs its game (#preview: silent, plays itself) ---------- */
         // Every other box shows its still picture (games/<slug>/preview.png), so the lobby stays light.
@@ -1052,7 +1261,7 @@
             say(pad ? 'CONTROLLER READY' : 'CONTROLLER OFF');
             showInfo(GAMES[sel]);
             help.innerHTML = pad
-              ? '<b>D-PAD</b> CHOOSE &nbsp; <b>A</b> PLAY &nbsp; <b>SELECT</b> SOUND &nbsp; <b>Y</b> MUSIC &nbsp; <b>X</b> CONTROLLER TEST'
+              ? '<b>D-PAD</b> CHOOSE &nbsp; <b>SELECT</b> SOUND &nbsp; <b>Y</b> MUSIC &nbsp; <b>X</b> CONTROLLER TEST'
               : helpKB;
           }
           if (!pad) {

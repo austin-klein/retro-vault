@@ -230,7 +230,7 @@ node tools/browser-check.mjs devices --only <slug> --shots <scratch-folder>   # 
 2. **Lobby test.** It checks:
    - one identical box per game, each with its picture
    - the selected box running the live demo
-   - arrow keys and the details strip
+   - arrow keys and the now-playing panel (docked at the bottom, the last game scrolls clear of it)
    - the shared mute setting carrying into a game and back
    - Enter to launch, Esc to return to the same box
    - the old mute key being migrated
@@ -263,7 +263,7 @@ The Retro Vault folder has an arcade lobby, the Retro Vault (`<vault-folder>/ind
    - `pitch`, one sentence in your own words
 
    Never name the classic the game plays like, or its maker, in the game list, the lobby, the game or its README: the vault is open source and stands on its own designs. Describe the genre instead ("an early-1980s formation shooter").
-   - `controls`, with `keys`, `pad` and `touch`: one short line each, shown in the lobby's details strip
+   - `controls`, with `keys`, `pad` and `touch`: one short line each, shown in the lobby's now-playing panel (split at commas into one line each, so keep them short)
    - `hiKey`, the game's `HI_KEY`, and `hiDefault`, its starting high score
    - `colors`, with `marquee`, `cabinet` and `title` from the game's `--marq`, `--cab` and `--title`
    - `added`, today's date

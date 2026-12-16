@@ -19,7 +19,7 @@ With [Claude Code](https://claude.com/claude-code), ask for "a new Retro Vault g
 
 | Path | What it is |
 |---|---|
-| `index.html` | The Retro Vault lobby: neon sign, a wall of identical boxes (portrait games show as a narrower screen in the middle of the box), a live demo in the selected box, a details strip, keyboard/controller/touch selection, the looping lobby music, install button. Built from `vault-games.js`, so adding a game needs no change here. |
+| `index.html` | The Retro Vault lobby: neon sign, a wall of identical boxes (portrait games show as a narrower screen in the middle of the box), a live demo in the selected box, the now-playing panel docked to the bottom of the window (`showInfo()`; the page's bottom padding follows its height through `--dock`), keyboard/controller/touch selection, the looping lobby music, install button. Built from `vault-games.js`, so adding a game needs no change here. |
 | `controllers.html` | The controller test page: one card per connected controller (buttons, sticks, triggers, rumble, what games see). One self-contained file, works offline. |
 | `CLAUDE.md` | Rules for Claude when working on the vault: ground rules, where to edit what, commands, and which docs to update after each kind of change. |
 | `.claude/settings.json`, `.claude/hooks/docs_check.py` | The docs hook: after any turn that changed code or content but no documentation, Claude is stopped once and asked to update the docs. |

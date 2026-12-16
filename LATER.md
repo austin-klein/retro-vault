@@ -34,7 +34,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 ## Ideas from the arcade review
 
 - **Play counts and "last played":** count plays per game and show "last played" and "most played" in the details strip; maybe a "recently played" sort.
-- **Retake `docs/lobby.gif`** so it shows all nine boxes (it was made with a Chrome screencast and Pillow in a scratch Python environment; the still picture `docs/games.png` is current).
+- **Retake `docs/lobby.gif`** so it shows all nine boxes and the new now-playing panel (it was made with a Chrome screencast and Pillow in a scratch Python environment; the still picture `docs/games.png` is current).
 - **Genre sorting and filters:** once there are more games. The `genre`, `players` and `screen` fields are already in `vault-games.js`.
 - **Attract mode on the title screens:** after a minute on its title screen, each game runs its own preview demo with a "DEMO" label. The `demo()` functions already exist.
 - **Live hint bars:** Endzone Rush shows what each button does right now in a bar under the field. The controls card now covers the basics everywhere; a hint bar would mostly help games with modes where the buttons change meaning (Shatterwall's lasers, for example).
