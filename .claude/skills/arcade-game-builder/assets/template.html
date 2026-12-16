@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<!-- GAME: 2-4 plain sentences: what the game is, what the player does, how it looks, its genre. Never name the original game's title. -->
+<meta name="claude:search" content="{{SEARCH_DESCRIPTION}}">
+<!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#211a52">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{TITLE}}">
+<style>
+/* Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
+@font-face{font-family:"Vault Pixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
+:root{color-scheme:dark;/* GAME: an original cabinet palette; theme-color meta and manifest theme_color = --cab */--bg:#0b0820;--ink:#ece8ff;--cab:#211a52;--edge:#3a2f86;--marq:#ff3d7f;--title:#ffd23f;--shadow:#5a0b3a;--btn:#d8d2ff;--btnS:#8a80d6;--fire:#ff3d7f;--fireS:#9c1d4c;--focus:#3fd8ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cab);color:var(--ink);font:13px/1.4 "Vault Pixel",ui-monospace,monospace;overflow:hidden}
+/* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
+   On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
+.cab{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.marq{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;background:var(--marq);border-bottom:3px solid var(--title)}
+h1{flex:1;margin:0;text-align:center;font-size:clamp(14px,2.6vw,24px);line-height:1.05;font-weight:400;color:var(--title);text-shadow:2px 2px 0 var(--shadow);letter-spacing:2px;white-space:nowrap;overflow:hidden}
+.mb{flex:none;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:#0000003a;color:#fff;font:inherit;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.mb[hidden]{display:none}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);grid-template-areas:"pad scr fire";align-items:center;gap:12px;padding:10px}
+.screen{grid-area:scr;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center}
+.bezel{position:relative;padding:6px;background:#05030f;border-radius:12px;box-shadow:0 0 0 3px var(--edge),0 20px 60px #000c}
+canvas{display:block;width:224px;height:288px;background:#000;border-radius:6px;touch-action:none;cursor:pointer;image-rendering:pixelated}
+.scan{position:absolute;inset:6px;border-radius:6px;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0000002e 2px 3px);box-shadow:inset 0 0 50px #000a}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.pad{grid-area:pad;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
+.pad.h{grid-template-columns:repeat(2,66px);grid-template-rows:66px}
+.dir{width:100%;height:100%;border:0;border-radius:50%;background:var(--btn);box-shadow:0 5px 0 var(--btnS);display:grid;place-items:center;touch-action:none;cursor:pointer}
+.dir::before{content:"";width:18px;height:20px;background:var(--cab);clip-path:polygon(100% 0,0 50%,100% 100%)}
+#br::before{clip-path:polygon(0 0,100% 50%,0 100%)}
+#bu::before{width:20px;height:18px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#bd::before{width:20px;height:18px;clip-path:polygon(0 0,100% 0,50% 100%)}
+#bu{grid-area:1/2}#bl{grid-area:2/1}#bd{grid-area:2/2}#br{grid-area:2/3}
+.pad.h #bl{grid-area:1/1}.pad.h #br{grid-area:1/2}
+.fire{grid-area:fire;display:none;width:84px;height:84px;border:0;border-radius:50%;background:var(--fire);box-shadow:0 6px 0 var(--fireS);color:#fff;font-size:13px;touch-action:none;cursor:pointer}
+.dir:active,.fire:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
+@media (pointer:coarse){.pad{display:grid}.fire{display:block}}
+@media (pointer:coarse) and (orientation:portrait){.stage{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"scr scr" "pad fire";padding-bottom:18px}.pad{justify-self:start}.fire{justify-self:end}}
+@media (max-width:430px){h1{display:none}.marq{justify-content:space-between}}
+@media (max-height:500px){.marq{min-height:36px;padding:2px 8px}.mb{min-height:32px;padding:4px 8px;font-size:11px}.stage{padding:6px}}
+</style>
+</head>
+<body>
+<main class="cab">
+  <header class="marq">
+    <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
+    <h1>{{TITLE_UPPERCASE}}</h1>
+    <button class="mb" id="snd">SOUND ON</button>
+    <button class="mb" id="fs" aria-label="Full screen">FULL</button>
+  </header>
+  <div class="stage">
+    <!-- GAME: 4-way games keep all four buttons. Left/right-only games: add class "h" to .pad and delete #bu and #bd. No fire button needed? Delete #bf. -->
+    <div class="pad">
+      <button class="dir" id="bu" aria-label="Move up"></button>
+      <button class="dir" id="bl" aria-label="Move left"></button>
+      <button class="dir" id="bd" aria-label="Move down"></button>
+      <button class="dir" id="br" aria-label="Move right"></button>
+    </div>
+    <div class="screen" id="screen">
+      <div class="bezel"><canvas id="scr" aria-label="{{TITLE}} game screen"></canvas><div class="scan"></div></div>
+    </div>
+    <button class="fire" id="bf" aria-label="Fire">FIRE</button>
+  </div>
+</main>
+
+<script>
+{
+/* GAME: logical screen. Portrait 224x288 for vertical games, 256x224 or 320x240 for horizontal ones. S is the render scale; fit() sets it, so never assume a value. */
+let S=3;const W=224,H=288;
+const cv=document.getElementById('scr'),ctx=cv.getContext('2d');
+cv.width=W*S;cv.height=H*S;
+const F8='8px "Vault Pixel", monospace',F16='16px "Vault Pixel", monospace';
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const HI_KEY='{{SLUG}}-hi';
+let hi=10000;try{hi=+localStorage.getItem(HI_KEY)||10000}catch(e){}
+const saveHi=()=>{if(VC.preview)return;try{localStorage.setItem(HI_KEY,String(hi))}catch(e){}};
+
+/* ---------- pixel sprites (original designs) ---------- */
+/* Each sprite is a list of equal-length strings; each letter is a colour from PAL, '.' is transparent.
+   mk(rows, {letter:'#color'}) recolours a sprite (hurt flashes, captured versions, etc.). Sprites face UP or RIGHT by convention; spr() rotates them. */
+const PAL={w:'#f4f6ff',c:'#3fd8ff',b:'#2a6bff',o:'#ff9a1f',y:'#ffe04a',r:'#ff3d5a',p:'#b45cff',m:'#ff5cc8',g:'#3ee07f',G:'#178a4a',k:'#120c2c'};
+function mk(rows,map={}){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch!=='.'){x.fillStyle=map[ch]||PAL[ch];x.fillRect(i,j,1,1)}}});return c}
+// GAME: replace with the original cast. Two frames per animated sprite.
+const HERO=[["....w....","...wcw...","..wwcww..",".wwcccww.","wwwwwwwww","w..o.o..w"],["....w....","...wcw...","..wwcww..",".wwcccww.","wwwwwwwww","w..y.y..w"]];
+const SPR={hero:HERO.map(r=>mk(r))};
+function spr(img,x,y,rot=0){ctx.save();ctx.translate(Math.round(x*S)/S,Math.round(y*S)/S);if(rot)ctx.rotate(rot);ctx.drawImage(img,-(img.width>>1),-(img.height>>1));ctx.restore()}
+function txt(s,x,y,c='#fff',al='left',f=F8){ctx.font=f;ctx.textBaseline='top';ctx.textAlign=al;ctx.fillStyle=c;ctx.fillText(s,x,y)}
+
+/* ---------- sound (synthesized) ---------- */
+/* The shared vault core (identical in every game; vault_sync.py checks it): shared settings, sound, controllers,
+   screen fitting, full screen, the vault link, preview mode and the frame clock. Configure it here, use VC.* below. */
+/* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
+   tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+   to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
+function vaultCore(cfg){
+ const has=n=>typeof globalThis[n]!=='undefined'||(typeof window!=='undefined'&&window&&typeof window[n]!=='undefined');
+ const doc=typeof document!=='undefined'?document:null,loc=typeof location!=='undefined'?location:{hash:'',protocol:'file:'};
+ let AC=null,master=null,NB=null; // audio (see sound below)
+ const $=id=>doc&&doc.getElementById?doc.getElementById(id):null,clamp=(v,a,b)=>v<a?a:v>b?b:v;
+ const VC={slug:cfg.slug,version:cfg.version||'',W:cfg.W,H:cfg.H,S:3,fromVault:loc.hash==='#vault',preview:loc.hash==='#preview',
+  touch:typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches,muted:false,volume:1,
+  pad:null,pads:{},padMsg:0,padMsgTxt:''};
+
+ /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
+ const SKEY='retro-vault-settings';
+ VC.settings=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}return o&&typeof o==='object'?o:{}};
+ VC.saveSettings=p=>{const o=Object.assign(VC.settings(),p);if(!VC.preview)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}apply(o);return o};
+ const sndBtn=$('snd');
+ function apply(o){VC.muted=!!o.muted;VC.volume=o.volume==null?1:clamp(+o.volume||0,0,1);if(master)master.gain.value=.5*VC.volume;if(sndBtn)sndBtn.textContent=VC.muted?'SOUND OFF':'SOUND ON'}
+ apply(VC.settings());
+ if(typeof addEventListener==='function')addEventListener('storage',e=>{if(!e||e.key===SKEY)apply(VC.settings())}); // another tab or the lobby changed it
+
+ /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
+ VC.initAudio=()=>{if(VC.preview)return;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5*VC.volume;master.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})};
+ VC.tone=(f1,f2,d,type='square',v=.1,dl=0)=>{if(!AC||VC.muted||VC.preview)return;const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)};
+ VC.noise=(d,v=.2,f=1500)=>{if(!AC||VC.muted||VC.preview)return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=AC.currentTime,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;fl.type='lowpass';fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(80,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+d+.05)};
+ VC.melody=(ns,step,type='square',v=.06)=>{ns.forEach((n,i)=>{if(n)VC.tone(n,n*.995,step*.9,type,v,i*step)})};
+ VC.toggleMute=()=>{VC.saveSettings({muted:!VC.muted})};
+ if(sndBtn&&sndBtn.addEventListener)sndBtn.addEventListener('click',()=>{VC.initAudio();VC.toggleMute()});
+
+ /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
+ const scrBox=$('screen');
+ VC.fit=()=>{
+  if(!scrBox||!scrBox.clientWidth||!cfg.canvas)return;const m=VC.preview?0:12;
+  const k=Math.max(.5,Math.min((scrBox.clientWidth-m)/cfg.W,(scrBox.clientHeight-m)/cfg.H));
+  cfg.canvas.style.width=Math.floor(cfg.W*k)+'px';cfg.canvas.style.height=Math.floor(cfg.H*k)+'px';
+  if(VC.fitCard)VC.fitCard(cfg.W*k,cfg.H*k);
+  const s=Math.max(2,Math.min(6,Math.ceil(k*((typeof window!=='undefined'&&window.devicePixelRatio)||1))));
+  if(s!==VC.S){VC.S=s;if(cfg.setScale)cfg.setScale(s)}
+ };
+ if(has('ResizeObserver')&&scrBox){const ro=new ResizeObserver(VC.fit);ro.observe(scrBox)}
+
+ /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
+ const VAULT='../../index.html',homeBtn=$('home'); // games live in <vault>/games/<slug>/
+ if(homeBtn&&VC.fromVault){homeBtn.hidden=false;homeBtn.href=VAULT+'#'+cfg.slug}
+ VC.goVault=()=>{if(!VC.fromVault)return false;try{location.href=VAULT+'#'+cfg.slug}catch(e){}return true};
+
+ /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
+ const fsBtn=$('fs');
+ VC.canFS=!!(doc&&doc.fullscreenEnabled&&doc.documentElement&&doc.documentElement.requestFullscreen);
+ VC.toggleFS=()=>{if(!VC.canFS)return;try{if(doc.fullscreenElement)doc.exitFullscreen();else doc.documentElement.requestFullscreen().catch(()=>{if(fsBtn)fsBtn.hidden=true})}catch(e){if(fsBtn)fsBtn.hidden=true}};
+ if(fsBtn){if(VC.canFS&&fsBtn.addEventListener)fsBtn.addEventListener('click',VC.toggleFS);else fsBtn.hidden=true}
+
+ /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
+ if(VC.preview&&doc&&doc.documentElement&&doc.createElement){
+  doc.documentElement.classList.add('vc-preview');const st=doc.createElement('style');
+  st.textContent='.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
+  (doc.head||doc.documentElement).appendChild(st);
+ }
+
+ /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
+ /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
+    0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
+ const BTN=Object.assign({start:[9]},cfg.buttons||{fire:[0,2,3,5,7],back:[1]}),prev={},DZ=.35;
+ if(typeof addEventListener==='function'){
+  addEventListener('gamepadconnected',e=>{if(VC.preview)return;VC.input='pad';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'READY'});
+  addEventListener('gamepaddisconnected',e=>{if(VC.preview)return;if(VC.input==='pad')VC.input=VC.touch?'touch':'keys';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'OFF'});
+ }
+ // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
+ VC.poll=()=>{
+  let list=[];if(!VC.preview)try{list=typeof navigator!=='undefined'&&navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){}
+  const seen={};VC.pad=null;
+  list.forEach((g,i)=>{
+   if(!g||!g.connected)return;const id=g.index!=null?g.index:i;seen[id]=1;
+   if(!VC.pad||(g.mapping==='standard'&&VC.pad.mapping!=='standard'))VC.pad=g;
+   const b=n=>{const x=g.buttons[n];return!!x&&(x.pressed||x.value>.5)};
+   const ax=g.axes[0]||0,ay=g.axes[1]||0,mg=Math.hypot(ax,ay);let x=0,y=0;
+   if(mg>=DZ){const k=Math.min(1,(mg-DZ)/.55)/mg;x=ax*k;y=ay*k}
+   const dx=(b(15)?1:0)-(b(14)?1:0),dy=(b(13)?1:0)-(b(12)?1:0);if(dx||dy){x=dx;y=dy}
+   const pv=prev[id]||{},held={},hit={};
+   for(const a in BTN){held[a]=BTN[a].some(b);hit[a]=held[a]&&!pv[a]}
+   const sel=b(8);if(sel&&!pv.__sel)VC.toggleMute();held.__sel=sel;
+   if(Object.keys(hit).some(a=>hit[a])||(sel&&!pv.__sel)){VC.initAudio();VC.input='pad';VC.card.intro=false} // any press closes the first-time card
+   else if(mg>=DZ||dx||dy)VC.input='pad';
+   prev[id]=held;
+   VC.pads[id]={id,src:'p'+id,gp:g,x,y,l:b(14)||ax<-.4,r:b(15)||ax>.4,u:b(12)||ay<-.4,d:b(13)||ay>.4,held,hit};
+  });
+  for(const id in VC.pads)if(!seen[id]){delete VC.pads[id];delete prev[id]}
+ };
+ // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
+ VC.anyPad=()=>{const r={x:0,y:0,l:false,r:false,u:false,d:false,held:{},hit:{}};
+  for(const id in VC.pads){const p=VC.pads[id];r.x+=p.x;r.y+=p.y;for(const k of 'lrud')r[k]=r[k]||p[k];for(const a in p.held){r.held[a]=r.held[a]||p.held[a];r.hit[a]=r.hit[a]||p.hit[a]}}
+  r.x=clamp(r.x,-1,1);r.y=clamp(r.y,-1,1);return r};
+ // Rumble one controller ('p0'..'p3') or, with no source, every controller.
+ VC.rumble=(src,ms,s)=>{for(const id in VC.pads){if(src&&src!=='p'+id)continue;try{const v=VC.pads[id].gp.vibrationActuator;if(v&&v.playEffect)v.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:s*.6}).catch(()=>{})}catch(e){}}};
+
+ /* ---- how to play: one controls card for every game, over the game screen ---- */
+ /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
+    plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
+    and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
+    does its usual job. The game gives:
+      controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
+                '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
+      paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
+ VC.input=VC.touch?'touch':'keys';VC.controls=cfg.controls||[];
+ VC.card={intro:false,shown:false,html:''};
+ let card=null,cardKey='',helpBtn=null;
+ const COL={keys:1,pad:2,touch:3},ARW={'◀':'l','▶':'r','▲':'u','▼':'d'};
+ const SHARED={keys:[['P','PAUSE'],['M','SOUND'],['F','FULL SCREEN'],['H','THIS CARD']],pad:[['START','PAUSE + THIS CARD'],['SELECT','SOUND']],touch:[['?','PAUSE + THIS CARD']]};
+ const caps=s=>s.split('|').map(t=>ARW[t]?'<i class="vc-k vc-a vc-'+ARW[t]+'"></i>':'<i class="vc-k">'+t+'</i>').join('');
+ function cardHTML(paused){
+  const c=COL[VC.input]||1,rows=(cfg.controls||[]).filter(r=>r[c]).map(r=>'<span>'+caps(r[c])+'</span><b>'+r[0]+'</b>').join('');
+  const sh=SHARED[VC.input].map(([k,w])=>'<em>'+caps(k)+' '+w+'</em>').join('');
+  const foot=paused?{keys:'P TO PLAY ON',pad:'START TO PLAY ON',touch:'TAP TO PLAY ON'}:{keys:'PRESS ANY KEY',pad:'PRESS ANY BUTTON',touch:'TAP TO GO'};
+  return '<h2>'+(paused?'PAUSED':'HOW TO PLAY')+'</h2><div class="vc-g">'+rows+'</div><div class="vc-s">'+sh+'</div><div class="vc-f">'+foot[VC.input]+'</div>';
+ }
+ VC.help=()=>{ // H or ?: open or close the card (during play it pauses and resumes the game)
+  if(VC.preview)return;if(VC.card.intro){VC.card.intro=false;return}
+  if(cfg.paused&&cfg.paused()){if(cfg.pause)cfg.pause(false);return}
+  if(!(cfg.pause&&cfg.pause(true)))VC.card.intro=true;
+ };
+ function cardTick(){ // every frame: show, hide or redraw the card
+  const p=!!(cfg.paused&&cfg.paused());VC.card.shown=!VC.preview&&(VC.card.intro||p);
+  if(VC.card.shown){const key=(p?'p':'i')+VC.input;if(key!==cardKey){cardKey=key;VC.card.html=cardHTML(p);if(card)card.innerHTML=VC.card.html}}else cardKey='';
+  if(card&&card.hidden===VC.card.shown)card.hidden=!VC.card.shown;
+ }
+ if(!VC.preview&&doc&&doc.createElement){
+  const st=doc.createElement('style');
+  st.textContent='.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}'+
+   '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}'+
+   '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}'+
+   '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}'+
+   '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}'+
+   '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
+  (doc.head||doc.documentElement).appendChild(st);
+  card=doc.createElement('div');card.className='vc-card';card.hidden=true;
+  const host=cfg.canvas&&cfg.canvas.parentNode;if(host&&host.appendChild)host.appendChild(card);
+  helpBtn=doc.createElement('button');helpBtn.className='mb';helpBtn.id='help';helpBtn.textContent='?';helpBtn.title='How to play (H)';
+  if(helpBtn.setAttribute)helpBtn.setAttribute('aria-label','How to play');
+  if(sndBtn&&sndBtn.parentNode&&sndBtn.parentNode.insertBefore)sndBtn.parentNode.insertBefore(helpBtn,sndBtn);
+  if(helpBtn.addEventListener)helpBtn.addEventListener('click',()=>{VC.initAudio();VC.help();if(helpBtn.blur)helpBtn.blur()});
+  if(doc.addEventListener)doc.addEventListener('pointerdown',e=>{VC.input=e.pointerType==='mouse'?'keys':'touch';if(e.target!==helpBtn)VC.card.intro=false},true);
+  const seen=VC.settings().seen||{};if(!seen[cfg.slug]){VC.card.intro=true;VC.saveSettings({seen:Object.assign({},seen,{[cfg.slug]:1})})}
+ }
+ if(typeof addEventListener==='function')addEventListener('keydown',e=>{if(VC.preview||!e)return;VC.input='keys';
+  if(e.code==='KeyH'){VC.help();return}VC.card.intro=false},true);
+ VC.fitCard=(w,h)=>{if(card)card.style.fontSize=clamp(Math.floor(Math.min(w/25,h/24)),7,16)+'px'};
+
+ /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
+ let last=typeof performance!=='undefined'?performance.now():0;
+ VC.dt=now=>{const d=clamp((now-last)/1000,0,.033);last=now;VC.padMsg=Math.max(0,VC.padMsg-d);cardTick();return d};
+
+ /* ---- offline install: register sw.js over http(s), never in preview ---- */
+ VC.registerSW=()=>{if(!VC.preview&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(loc.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})};
+
+ VC.fit();
+ return VC;
+}
+/* ==== END VAULT CORE ==== */
+const SLUG='{{SLUG}}';
+// GAME: buttons maps action names to controller buttons (0-3 A B X Y, 4-7 shoulders/triggers, 9 Start; 8 Select always mutes).
+// version must equal VERSION in sw.js (vault_sync.py keeps it in step).
+// GAME: controls is the how-to-play card the core shows (first visit, pause, H or ?): one row per action,
+// [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows, '' hides a row for that input.
+const VC=vaultCore({slug:SLUG,version:'{{SLUG}}-v1',W,H,canvas:cv,setScale:s=>{S=s;cv.width=W*S;cv.height=H*S},
+ controls:[['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']], // the how-to-play card: [what it does, keyboard, controller, touch]
+ paused:()=>paused,pause:on=>{if(mode!=='play')return false;paused=on;return true},
+ buttons:{fire:[0,2,3,5,7],back:[1]}}); // B (1) fires in play and goes back to the vault on menus
+const {initAudio,tone,noise,melody,toggleMute,goVault,toggleFS,fromVault,touch}=VC;
+// GAME: one entry per game event. Compose ORIGINAL melodies (frequencies in Hz, 0 = rest).
+const SFX={
+ shot(){tone(1500,380,.1,'square',.045)},
+ hit(){noise(.22,.22,2400);tone(520,90,.18,'triangle',.1)},
+ die(){noise(1.3,.35,1400);tone(600,40,1.1,'sawtooth',.1)},
+ life(){melody([1047,1319,1568,2093],.07,'square',.045)},
+ stage(){melody([784,988,1175,1568],.09,'square',.05)},
+ start(){melody([523,0,659,784,0,1047,988,784,880,1047,1319],.13,'square',.05);melody([131,0,0,165,0,0,196,0,0,0,131],.13,'triangle',.1)}
+};
+
+/* ---------- game state ---------- */
+let mode='title',modeT=0,stage=0,score=0,lives=2,nextLife=20000,shots=0,hits=0,paused=false,clock=0,banner=0,bannerTxt='',stageT=0;
+const P={x:W/2,y:H-34,state:'alive',t:0,inv:0,cd:0}; // GAME: player fields
+let ents=[],parts=[],pops=[];                    // GAME: enemies/pickups/etc., particles, score pop-ups
+const stars=[];for(let i=0;i<60;i++)stars.push({x:Math.random()*W,y:Math.random()*H,c:['#fff','#ff5a5a','#ffe04a','#3fd8ff','#3ee07f','#b45cff'][i%6],ph:Math.random()*6,sp:rnd(18,42)});
+
+function newGame(){score=0;lives=2;nextLife=20000;shots=hits=0;stage=0;Object.assign(P,{x:W/2,y:H-34,state:'alive',t:0,inv:0});paused=false;mode='play';modeT=0;SFX.start();nextStage(true)}
+function nextStage(first){
+ stage++;stageT=0;ents=[];banner=first?3:1.8;bannerTxt='STAGE '+stage;if(!first)SFX.stage();
+ // GAME: build the stage (enemy waves, maze, level layout). Difficulty rises with stage, capped (e.g. Math.min(stage,24)).
+}
+function gameOver(){mode='over';modeT=0;if(score>=hi)hi=score;saveHi()}
+function addScore(n){score+=n;if(score>=nextLife){lives++;nextLife=nextLife===20000?70000:nextLife+70000;SFX.life()}if(score>hi)hi=score}
+function pop(s,x,y){pops.push({s:String(s),x,y,t:0})}
+function boom(x,y,cols,big){const n=big?30:16;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=rnd(20,big?90:70);parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:rnd(.25,.6)*(big?1.8:1),c:cols[i%cols.length],s:Math.random()<.3?2:1})}parts.push({ring:1,x,y,r:1,l:.3,c:cols[0]})}
+function killPlayer(){if(P.state!=='alive'||P.inv>0)return;P.state='dead';P.t=0;boom(P.x,P.y,['#fff','#3fd8ff','#ff9a1f','#ffe04a'],true);SFX.die();rumble(500,.9)}
+
+/* ---------- screen size and cabinet buttons ---------- */
+// The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
+const ctlLine=()=>fromVault&&(clock*.5|0)%2?(pad?'B: BACK TO VAULT':touch?'TAP VAULT TO GO BACK':'ESC: BACK TO VAULT'):(pad?'D-PAD MOVE  A FIRE':touch?'BUTTONS: MOVE AND FIRE':'ARROWS MOVE  SPACE FIRE');
+
+/* ---------- input ---------- */
+// Keyboard and touch fill KB, a controller fills PAD; K is their combination, rebuilt every frame. Game code reads only K and edge.
+const K={l:false,r:false,u:false,d:false,f:false},KB={...K},PAD={...K};let edge=false;
+const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'f',KeyZ:'f',KeyX:'f',Enter:'f'};
+addEventListener('keydown',ev=>{const k=KM[ev.code];if(k){ev.preventDefault();initAudio();if(k==='f'&&!KB.f)edge=true;KB[k]=true}
+ if(ev.code==='KeyP'&&mode==='play')paused=!paused;if(ev.code==='KeyM')toggleMute();
+ if(ev.code==='KeyF')toggleFS();if(ev.code==='Escape'){if(mode==='play')paused=true;else goVault()}});
+addEventListener('keyup',ev=>{const k=KM[ev.code];if(k)KB[k]=false});
+addEventListener('blur',()=>{if(VC.preview)return;for(const k in K)K[k]=KB[k]=PAD[k]=false;if(mode==='play')paused=true});
+function hold(id,k){const b=document.getElementById(id);if(!b)return;const off=()=>{KB[k]=false};
+ b.addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();if(k==='f'&&!KB.f)edge=true;KB[k]=true;try{b.setPointerCapture(ev.pointerId)}catch(e){}});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,off));b.addEventListener('contextmenu',ev=>ev.preventDefault())}
+hold('bl','l');hold('br','r');hold('bu','u');hold('bd','d');hold('bf','f');
+cv.addEventListener('pointerdown',()=>{initAudio();if(paused)paused=false;else if(mode!=='play')edge=true});
+
+/* ---------- controllers (Gamepad API, through the vault core) ---------- */
+/* VC.poll() reads every controller (standard layout) into VC.pads[index]; a 1-player game combines them with VC.anyPad().
+   D-pad or left stick moves, A, X, Y, R1 or R2 is the action (B too during play), B goes back to the vault on menus,
+   Start pauses, Select mutes. GAME: for 2+ players read VC.pads[index] per player instead (see Bumper Brawl).
+   For more actions, add names to buttons in the vaultCore({...}) call and read A.held.name / A.hit.name. */
+let pad=null;const padWas={};
+function pollPad(){
+ VC.poll();pad=VC.pad;const A=VC.anyPad(),back=mode!=='play'&&fromVault,was=(n,on)=>{const w=padWas[n];padWas[n]=on;return on&&!w};
+ PAD.l=A.l;PAD.r=A.r;PAD.u=A.u;PAD.d=A.d;PAD.f=!!(A.held.fire||(A.held.back&&!back));
+ if(A.hit.back&&back)goVault();
+ if(was('f',PAD.f)){if(paused)paused=false;else edge=true}
+ if(A.hit.start){if(mode==='play')paused=!paused;else edge=true}
+}
+const rumble=(ms,s)=>VC.rumble(null,ms,s);
+
+/* ---------- update ---------- */
+function world(dt){
+ stageT+=dt;banner=Math.max(0,banner-dt);
+ if(mode==='play'&&P.state==='alive'){
+  P.inv-=dt;P.cd-=dt;
+  // GAME: player movement, firing (count shots), etc.
+  P.x=clamp(P.x+((K.r?1:0)-(K.l?1:0))*90*dt,8,W-8);
+  if(K.f&&P.cd<=0){shots++;P.cd=.2;SFX.shot()}
+ }
+ // GAME: update entities, bullets, collisions (count hits), stage-clear check -> nextStage().
+ for(const p of parts){p.l-=dt;if(p.ring)p.r+=dt*60;else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97}}
+ parts=parts.filter(p=>p.l>0);for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1.2);
+ if(mode!=='play')return;
+ if(P.state==='dead'){P.t+=dt;if(P.t>2.4){if(lives>0){lives--;Object.assign(P,{x:W/2,state:'alive',t:0,inv:1.5});banner=1.2;bannerTxt='READY'}else gameOver()}}
+}
+function update(dt){
+ clock+=dt;modeT+=dt;
+ const sm=mode==='title'||P.state==='alive'?1:.15;for(const s of stars){s.y+=s.sp*dt*sm;if(s.y>H){s.y=0;s.x=Math.random()*W}}
+ if(mode==='title'){if(edge)newGame();return}
+ if(mode==='results'){if((edge&&modeT>1)||modeT>12){mode='title';modeT=0}return}
+ if(paused)return;
+ world(dt);
+ if(mode==='over'&&modeT>3.5){mode='results';modeT=0}
+}
+
+/* ---------- drawing ---------- */
+function hud(){
+ if((clock*2|0)%2===0||mode!=='play')txt('1UP',24,1,'#ff3d5a');txt(String(score).padStart(2,'0'),64,10,'#fff','right'); // right-aligned: it grows to the left, never into the high score
+ txt('HIGH SCORE',W/2,1,'#ff3d5a','center');txt(String(hi),W/2,10,'#fff','center');
+ if(mode==='title'||mode==='results')return;
+ for(let i=0;i<Math.min(lives,6);i++)spr(SPR.hero[0],10+i*12,H-8);
+ txt('STAGE '+stage,W-4,H-10,'#ffe04a','right'); // GAME: or stage badges
+}
+function title(){
+ // GAME: logo text, points table with animated sprites, 2-4 short hint lines (max ~26 chars each at 8px).
+ txt('{{TITLE_UPPERCASE}}',W/2+1,43,'#ff3d7f','center',F16);txt('{{TITLE_UPPERCASE}}',W/2,42,'#ffd23f','center',F16);
+ if((clock*1.6|0)%2===0)txt(pad?'PRESS START':'PRESS SPACE OR TAP',W/2,H-54,'#ffd23f','center');
+ txt('BONUS LIFE AT 20000',W/2,H-32,'#3ee07f','center');
+ txt(ctlLine(),W/2,H-16,'#b9b1ee','center'); // GAME: the real controls
+}
+function results(){
+ txt('RESULTS',W/2,70,'#ff3d5a','center');
+ [['SHOTS FIRED',shots],['HITS',hits],['ACCURACY',(shots?hits/shots*100:0).toFixed(1)+' %'],['FINAL SCORE',score],['STAGE REACHED',stage]].forEach(([a,b],i)=>{txt(a,20,104+i*20,'#ece8ff');txt(String(b),W-20,104+i*20,'#ffe04a','right')});
+ if(modeT>1&&(clock*1.6|0)%2===0)txt(pad?'PRESS START':'PRESS SPACE OR TAP',W/2,H-54,'#ffd23f','center');
+}
+function draw(){
+ ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ scene();
+ if(VC.padMsg>0)txt(VC.padMsgTxt,W/2,H-30,'#3ee07f','center');
+}
+function scene(){
+ for(const s of stars)if(Math.sin(clock*3+s.ph)>-.3){ctx.fillStyle=s.c;ctx.fillRect(s.x|0,s.y|0,1,1)} // GAME: or the level background
+ if(mode==='title'){title();hud();return}
+ if(mode==='results'){results();hud();return}
+ // GAME: draw level, entities, bullets
+ if(P.state==='alive'&&!(P.inv>0&&(clock*12|0)%2))spr(SPR.hero[(clock*10|0)&1],P.x,P.y);
+ for(const p of parts){ctx.globalAlpha=Math.min(1,p.l*3);if(p.ring){ctx.strokeStyle=p.c;ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke()}else{ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)}}ctx.globalAlpha=1;
+ for(const p of pops)txt(p.s,p.x,p.y-8-p.t*10,'#3fd8ff','center');
+ if(banner>0)txt(bannerTxt,W/2,H/2,'#3fd8ff','center');
+ if(mode==='over')txt('GAME OVER',W/2,H/2,'#3fd8ff','center');
+ if(paused){ctx.fillStyle='#000a';ctx.fillRect(0,0,W,H);txt('PAUSED',W/2,H/2-10,'#ffd23f','center');txt('P OR TAP TO RESUME',W/2,H/2+10,'#ece8ff','center')}
+ hud();
+}
+
+/* ---------- test hook ---------- */
+/* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser.
+   GAME: expose every state variable the tests read, and functions for forcing signature-mechanic scenarios. */
+if(globalThis.__TEST__)globalThis.__TEST__.api={vc:VC, // vc: the shared core checks in tools/harness.js read it
+ get s(){return{fromVault,mode,modeT,stage,stageT,score,lives,shots,hits,paused,muted:VC.muted,padMsg:VC.padMsg,P,ents}},
+ set(k,v){if(k==='lives')lives=v;else if(k==='score')score=v},
+ newGame,nextStage,killPlayer,goVault
+};
+
+/* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
+/* GAME: a small bot that plays well enough to look good: usually the tests' soak bot, writing PAD instead of pressing keys
+   (or tapWant, for games that queue moves). It must start games by itself and restart them after game over.
+   Silence, no input, no saving and a bare screen are handled by the core. */
+function demo(){
+ if(mode!=='play'){if(modeT>1.2)edge=true;return}
+ const t=ents.find(e=>e.state!=='dead');
+ if(t){PAD.l=t.x<P.x-2;PAD.r=t.x>P.x+2}
+ PAD.f=(clock*6|0)%2===0;
+}
+
+function frame(now){const dt=VC.dt(now);pollPad();if(VC.preview)demo();for(const k in K)K[k]=KB[k]||PAD[k];update(dt);edge=false;draw();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(document.fonts&&document.fonts.load)document.fonts.load(F8).catch(()=>{});
+
+/* ---------- offline install ---------- */
+/* sw.js caches the game so an installed copy runs offline. Browsers only allow this over https or localhost;
+   when the file is opened directly or shown inside a viewer that forbids it, registration is skipped or refused quietly. */
+VC.registerSW();
+}
+</script>
+</body>
+</html>

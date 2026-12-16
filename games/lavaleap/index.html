@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lavaleap</title>
+<meta name="claude:search" content="Lavaleap is an original retro arcade lane-crossing game. Hop a frost newt across a volcano: dodge mine carts, drill rigs and ore trains, then ride basalt slabs and crust plates over a lava river to reach five cool caves before time runs out. Pixel art, synthesized sound, keyboard, controller and touch.">
+<!-- App install (see assets/pwa in the skill): manifest, theme colour = --cab, icons made by scripts/make_icons.py -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a1212">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lavaleap">
+<style>
+/* Vault Pixel: a renamed Latin subset of Press Start 2P (SIL Open Font License 1.1; see FONT-LICENSE.txt in the Retro Vault), built in so the game works offline */
+@font-face{font-family:"Vault Pixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#0c0606;--ink:#fff0e6;--cab:#2a1212;--edge:#7a2a14;--marq:#5a1408;--title:#ffd23a;--shadow:#2a0400;--btn:#ffd8c0;--btnS:#b8582a;--fire:#ff6a2a;--fireS:#9c3a10;--focus:#ffd23a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cab);color:var(--ink);font:13px/1.4 "Vault Pixel",ui-monospace,monospace;overflow:hidden}
+/* The cabinet fills the window: a thin marquee strip on top, then the screen as large as its shape allows.
+   On-screen buttons only appear on touch screens: below the screen in portrait, either side of it in landscape. */
+.cab{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.marq{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;background:var(--marq);border-bottom:3px solid var(--title)}
+h1{flex:1;margin:0;text-align:center;font-size:clamp(14px,2.6vw,24px);line-height:1.05;font-weight:400;color:var(--title);text-shadow:2px 2px 0 var(--shadow);letter-spacing:2px;white-space:nowrap;overflow:hidden}
+.mb{flex:none;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:#0000003a;color:#fff;font:inherit;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.mb[hidden]{display:none}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);grid-template-areas:"pad scr fire";align-items:center;gap:12px;padding:10px}
+.screen{grid-area:scr;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center}
+.bezel{position:relative;padding:6px;background:#05030f;border-radius:12px;box-shadow:0 0 0 3px var(--edge),0 20px 60px #000c}
+canvas{display:block;width:224px;height:288px;background:#000;border-radius:6px;touch-action:none;cursor:pointer;image-rendering:pixelated}
+.scan{position:absolute;inset:6px;border-radius:6px;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0000002e 2px 3px);box-shadow:inset 0 0 50px #000a}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.pad{grid-area:pad;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
+.pad.h{grid-template-columns:repeat(2,66px);grid-template-rows:66px}
+.dir{width:100%;height:100%;border:0;border-radius:50%;background:var(--btn);box-shadow:0 5px 0 var(--btnS);display:grid;place-items:center;touch-action:none;cursor:pointer}
+.dir::before{content:"";width:18px;height:20px;background:var(--cab);clip-path:polygon(100% 0,0 50%,100% 100%)}
+#br::before{clip-path:polygon(0 0,100% 50%,0 100%)}
+#bu::before{width:20px;height:18px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#bd::before{width:20px;height:18px;clip-path:polygon(0 0,100% 0,50% 100%)}
+#bu{grid-area:1/2}#bl{grid-area:2/1}#bd{grid-area:2/2}#br{grid-area:2/3}
+.pad.h #bl{grid-area:1/1}.pad.h #br{grid-area:1/2}
+.fire{grid-area:fire;display:none;width:84px;height:84px;border:0;border-radius:50%;background:var(--fire);box-shadow:0 6px 0 var(--fireS);color:#fff;font-size:13px;touch-action:none;cursor:pointer}
+.dir:active,.fire:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
+@media (pointer:coarse){.pad{display:grid}.fire{display:block}}
+@media (pointer:coarse) and (orientation:portrait){.stage{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"scr scr" "pad fire";padding-bottom:18px}.pad{justify-self:start}.fire{justify-self:end}}
+@media (max-width:430px){h1{display:none}.marq{justify-content:space-between}}
+@media (pointer:coarse) and (orientation:portrait){.stage{grid-template-areas:"scr scr" "pad pad"}.pad{justify-self:center}}
+@media (max-height:500px){.marq{min-height:36px;padding:2px 8px}.mb{min-height:32px;padding:4px 8px;font-size:11px}.stage{padding:6px}}
+</style>
+</head>
+<body>
+<main class="cab">
+  <header class="marq">
+    <a class="mb" id="home" href="../../index.html" hidden>&lt; VAULT</a>
+    <h1>LAVALEAP</h1>
+    <button class="mb" id="snd">SOUND ON</button>
+    <button class="mb" id="fs" aria-label="Full screen">FULL</button>
+  </header>
+  <div class="stage">
+    <div class="pad">
+      <button class="dir" id="bu" aria-label="Move up"></button>
+      <button class="dir" id="bl" aria-label="Move left"></button>
+      <button class="dir" id="bd" aria-label="Move down"></button>
+      <button class="dir" id="br" aria-label="Move right"></button>
+    </div>
+    <div class="screen" id="screen">
+      <div class="bezel"><canvas id="scr" aria-label="Lavaleap game screen"></canvas><div class="scan"></div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+/* Lavaleap: an original lane-crossing game. 224x288 portrait screen; 13 rows of 16 px from y=40:
+   row 0 the five caves, rows 1-5 the lava river, row 6 the middle ledge, rows 7-11 the mine, row 12 the start ledge. */
+let S=3;const W=224,H=288;
+const cv=document.getElementById('scr'),ctx=cv.getContext('2d');
+cv.width=W*S;cv.height=H*S;
+const F8='8px "Vault Pixel", monospace',F16='16px "Vault Pixel", monospace';
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const HI_KEY='lavaleap-hi';
+let hi=10000;try{hi=+localStorage.getItem(HI_KEY)||10000}catch(e){}
+const saveHi=()=>{if(VC.preview)return;try{localStorage.setItem(HI_KEY,String(hi))}catch(e){}};
+const TICK=1/60,RH=16,OY=40,ROWS=13,START=12,LEDGE=6,HOP=.12,REPEAT=.18,SINK=5;
+const DX=[0,-1,0,1],DY=[-1,0,1,0],ROT=[0,-Math.PI/2,Math.PI,Math.PI/2]; // directions: 0 up, 1 left, 2 down, 3 right
+const rowY=r=>OY+r*RH+8;
+const isLava=r=>r>=1&&r<=5,isMine=r=>r>=7&&r<=11;
+const CAVEX=[22,67,112,157,202];
+
+/* ---------- lanes (original layout) ---------- */
+// One entry per moving row. w = width in px, n = how many, v = base speed in px/s (+ right, - left),
+// sink = which crust groups crack and sink. Speeds rise 10% a level, capped at +75% (speedMult).
+const LANE_DEFS=[
+ {row:1,k:'slab',w:56,n:3,v:-30},
+ {row:2,k:'slab',w:88,n:3,v:44},
+ {row:3,k:'crust',w:32,n:4,v:-34,sink:[0]},
+ {row:4,k:'slab',w:40,n:3,v:22},
+ {row:5,k:'crust',w:48,n:4,v:-24,sink:[1]},
+ {row:7,k:'train',w:48,n:2,v:-32},
+ {row:8,k:'crawler',w:16,n:1,v:78},
+ {row:9,k:'drill',w:24,n:2,v:-40},
+ {row:10,k:'cart',w:16,n:3,v:30},
+ {row:11,k:'boulder',w:16,n:3,v:-22}];
+const speedMult=n=>Math.min(1.75,1+.1*(n-1));
+function laneSpec(d,n){
+ const s={...d,sink:(d.sink||[]).slice()};
+ if(n>=3&&d.row===3)s.sink=[0,2];
+ if(n>=4&&d.row===5)s.sink=[1,3];
+ if(n>=3&&d.row===10)s.n=4;
+ if(n>=4&&d.row===9)s.n=3;
+ if(n>=5&&d.row===2)s.w=72;
+ if(n>=5&&d.row===1)s.w=48;
+ return s;
+}
+// Each object travels round a loop of length L (wider than the screen), so it leaves one side and comes back on the other.
+let lanes=[];
+function buildLanes(n){
+ lanes=[];const m=speedMult(n);
+ for(const d0 of LANE_DEFS){
+  const d=laneSpec(d0,n),L=W+2*d.w+16,objs=[];
+  for(let i=0;i<d.n;i++)objs.push({p:(i*L/d.n+d.row*41)%L,w:d.w,k:d.k,sink:d.sink.includes(i),ph:i*1.3});
+  lanes[d.row]={row:d.row,k:d.k,v:d.v*m,L,objs};
+ }
+}
+const xOf=(ln,o,dt=0)=>{const q=(o.p+ln.v*dt)%ln.L;return(q<0?q+ln.L:q)-(ln.L-W)/2}; // left edge, dt seconds from now
+function sinkState(o,t){if(!o.sink)return'up';const q=((t+o.ph)%SINK+SINK)%SINK;return q<3?'up':q<3.8?'crack':q<4.8?'down':'rise'}
+// The platform under x on a lava row (dt seconds from now), or null. m<0 is forgiving, m>0 strict.
+function platAt(row,x,dt=0,m=-2){const ln=lanes[row];if(!ln||!isLava(row))return null;
+ for(const o of ln.objs){const ox=xOf(ln,o,dt);if(x>=ox+m&&x<=ox+o.w-m&&sinkState(o,LT+dt)!=='down')return o}return null}
+// Is a mine vehicle touching a newt at x on this row (dt seconds from now)?
+function hitAt(row,x,dt=0,m=0){const ln=lanes[row];if(!ln||!isMine(row))return false;
+ for(const o of ln.objs){const ox=xOf(ln,o,dt);if(x+6+m>ox+1&&x-6-m<ox+o.w-1)return true}return false}
+
+/* ---------- pixel sprites (original designs) ---------- */
+const PAL={w:'#ffffff',k:'#1c1820'};
+function mk(rows,map={}){const c=document.createElement('canvas');c.width=Math.max(...rows.map(r=>r.length));c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch!=='.'){x.fillStyle=map[ch]||PAL[ch]||'#f0f';x.fillRect(i,j,1,1)}}});return c}
+// Pip the frost newt, seen from above, facing up (spr() rotates it). Frame 0 sitting, frame 1 mid-hop.
+const NEWT=[
+ [".....bbb.....","....bbbbb....","...ebbbbbe...","....bbbbb....",".l...bBb...l.","..llbbBbbll..",".....bBb.....",".....bBb.....",".....bBb.....","..llbbBbbll..",".l...bbb...l.","......b......","......t......",".....t.......","......t......"],
+ [".....bbb.....","....bbbbb....","...ebbbbbe...",".l..bbbbb..l.","..l..bBb..l..","...lbbBbbl...",".....bBb.....",".....bBb.....",".....bBb.....","...lbbBbbl...","..l..bbb..l..",".l....b....l.","......t......",".......t.....","......t......"]];
+const NEWTC={b:'#7fd6ff',B:'#e0f6ff',e:'#102040',l:'#3f9ad8',t:'#3f9ad8'};
+const CHARC={b:'#4a3a3a',B:'#7a6a6a',e:'#ff6a2a',l:'#2a2020',t:'#2a2020'};
+const PUP=["...ppp...","..epppe..","...ppp...",".l.pPp.l.","..lpPpl..","...pPp...",".l.ppp.l.","....p....","....p...."];
+const CART=["...o.oO.o.Oo....","..oOoOooOoOoo...",".rrrrrrrrrrrrrr.",".rRRRRRRRRRRRRr.",".rRrrrrrrrrrrRr.",".rRrrrrrrrrrrRr.","..rrrrrrrrrrrr..","..kKk......kKk..","...k........k..."];
+const DRILL=["...ccc..................","..cwwc..................",".yyyyyyyyyyyyyyy........",".yYYYYYYYYYYYYYygg......",".yYyyyyyyyyyyyYygggg....",".yYyyyyyyyyyyyYyggggGG..",".yYyyyyyyyyyyyYygggg....",".yYYYYYYYYYYYYYygg......",".yyyyyyyyyyyyyyy........","..ktktktktktktk.........","..kkkkkkkkkkkkk........."];
+const CRAWL=[
+ ["..ss............",".ssss...........","..pp............",".mppmmmmmmmm....","mmMMMMMMMMmme...","mMmmmmmmmmMmE...","mMmmmmmmmmMme...","mmMMMMMMMMmm....",".kKkkKkkKkkKk...","..k..k..k..k...."],
+ [".ss.............","sss.............","..pp............",".mppmmmmmmmm....","mmMMMMMMMMmme...","mMmmmmmmmmMmE...","mMmmmmmmmmMme...","mmMMMMMMMMmm....",".kkKkkKkkKkkK...","...k..k..k..k..."]];
+const ENGINE=["..........cc....",".vvvv.....cc....",".vwwv.....cc....",".vwwvbbbbbbbbbb.",".vvvvbBBBBBBBBbe",".vvvvbbbbbbbbbbe",".vvvvbBbBbBbBbb.","kkkkkkkkkkkkkkkk",".kKk..kKk..kKk..","..k....k....k..."];
+const SCORP=[
+ ["..ttt...................",".t...t..................",".T...t..................",".....t..................",".....tsssssssss.....c.c.","....tsSsSsSsSssss..ccc..","....ssSsSsSsSsssssssc...",".....sssssssssssss......","......l.l.l.l.l.l.......",".....l.l.l.l.l.l........"],
+ ["..ttt...................",".t...t..................",".T...t..................",".....t..................",".....tsssssssss....c.c..","....tsSsSsSsSssss.ccc...","....ssSsSsSsSsssssssc...",".....sssssssssssss......",".....l.l.l.l.l.l........","......l.l.l.l.l.l......."]];
+const EEL=["....rrrrrrrr....","...rRRRRRRRRr...","..rRyyRRRRyyRr..","..rRykRRRRkyRr..","..rRRRRRRRRRRr..","..rRwRwRRwRwRr..","..rRkkkkkkkkRr..","..rRwRwRRwRwRr..","...rRRRRRRRRr...","....rrrrrrrr...."];
+const CRYSTAL=["....cc....","...cCCc...","..cCwCCc..","..cCwCCc..",".cCCwCCCc.",".cCCCCCCc.",".cCCCCCdc.","..cCCCdc..","..cCCdcc..","...cddc...","....cc...."];
+const CRUST=["..cccccccccc..",".cCCCcCCCCCCc.","cCCccCCCcCCCCc","cCcCCCCCCcCCCc","cCCCCcCCCCCcCc","cCCcCCCCcCCCCc","cCCCCCcCCCCcCc","cCcCCCCCCCcCCc",".cCCCcCCCCCCc.","..cccccccccc.."];
+const BOULDER=(()=>{const r=[];for(let j=0;j<14;j++){let s='';for(let i=0;i<14;i++){const dx=i-6.5,dy=j-6.5,d=Math.hypot(dx,dy);s+=d>6.9?'.':d>5.6?(dx+dy>1?'d':'b'):(dx+dy<-4?'B':'b')}r.push(s)}return r})();
+const swapDrill=r=>r.map(s=>s.replace('gggg','hghg').replace('ggggGG','ghghGG'));
+const SPR={
+ newt:NEWT.map(r=>mk(r,NEWTC)),char:mk(NEWT[0],CHARC),
+ pup:mk(PUP,{p:'#ff9ad0',P:'#ffd8ee',e:'#301020',l:'#e070b0'}),
+ cart:mk(CART,{r:'#8a3a1e',R:'#c4602e',o:'#ffc12e',O:'#fff0a0',K:'#6a6070'}),
+ orecar:mk(CART,{r:'#4a4458',R:'#8a84a0',o:'#ff6a2a',O:'#ffd0a0',K:'#6a6070'}),
+ engine:mk(ENGINE,{v:'#6a4a8a',w:'#ffd27a',b:'#4a4458',B:'#8a84a0',c:'#2a2430',e:'#fff3a0',K:'#6a6070'}),
+ drill:[DRILL,swapDrill(DRILL)].map(r=>mk(r,{y:'#e0a020',Y:'#ffd050',c:'#5a5060',w:'#9fd4ff',g:'#a0a0b0',h:'#5a5a6a',G:'#ffffff',t:'#6a6070'})),
+ crawler:CRAWL.map(r=>mk(r,{m:'#b8582a',M:'#ffa060',p:'#3a3440',s:'#d8d8e8',e:'#fff3a0',E:'#ffffff',K:'#6a6070'})),
+ boulder:mk(BOULDER,{b:'#6a5a52',B:'#9a8a80',d:'#3a2e2a'}),
+ scorp:SCORP.map(r=>mk(r,{t:'#8a1a2a',T:'#ffe06a',s:'#b02a3a',S:'#ff6a6a',c:'#d84050',l:'#5a1020'})),
+ eel:mk(EEL,{r:'#8a1a0a',R:'#e84a1a',y:'#ffe06a',k:'#1a0606'}),
+ crystal:mk(CRYSTAL,{c:'#ff6a2a',C:'#ffb02e',d:'#c4361a'}),
+ crust:mk(CRUST,{c:'#3a1c14',C:'#6a3a26'}),crack:mk(CRUST,{c:'#ffb02e',C:'#6a3a26'})};
+function spr(img,x,y,rot=0,flip=false){ctx.save();ctx.translate(Math.round(x*S)/S,Math.round(y*S)/S);if(rot)ctx.rotate(rot);if(flip)ctx.scale(-1,1);ctx.drawImage(img,-(img.width>>1),-(img.height>>1));ctx.restore()}
+function txt(s,x,y,c='#fff',al='left',f=F8){ctx.font=f;ctx.textBaseline='top';ctx.textAlign=al;ctx.fillStyle=c;ctx.fillText(s,x,y)}
+// The still parts of the screen (volcano rim, cave wall, ledges, mine floor) are drawn once into an offscreen canvas.
+function renderBG(){
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const hash=(a,b)=>(((a*73856093)^(b*19349663))>>>0);
+ x.fillStyle='#0a0608';x.fillRect(0,0,W,H);
+ for(let i=0;i<W;i++){ // volcano rim with stalactites
+  const sp=i%16,h=30+((i*13)%3)+(sp>=6&&sp<=9?6-Math.abs(sp-7.5)*2|0:0);
+  x.fillStyle='#3a2428';x.fillRect(i,24,1,h-24);x.fillStyle='#5a3a3a';x.fillRect(i,h,1,1);
+  if(hash(i,7)%23===0){x.fillStyle='#ff6a2a';x.fillRect(i,26+hash(i,3)%4,1,1)}}
+ const rock=(y0,base,hi,lo,speck)=>{x.fillStyle=base;x.fillRect(0,y0,W,RH);
+  for(let j=0;j<RH;j++)for(let i=0;i<W;i++){const h=hash(i,y0+j);if(h%9===0){x.fillStyle=h%2?speck:lo;x.fillRect(i,y0+j,1,1)}}
+  x.fillStyle=hi;x.fillRect(0,y0,W,1);x.fillStyle=lo;x.fillRect(0,y0+RH-1,W,1)};
+ rock(OY,'#3a2428','#6a4038','#24161a','#4a3034'); // cave wall
+ for(const cx of CAVEX)for(let j=0;j<14;j++){const hw=j<3?[5,7,9][j]:10;x.fillStyle=j<2?'#1a0c0e':'#0d0608';x.fillRect(cx-hw,OY+2+j,hw*2,1)}
+ x.fillStyle='#ff6a2a';x.fillRect(0,OY+RH-1,W,1);
+ rock(OY+LEDGE*RH,'#3e3346','#6a5c78','#221c28','#544862');
+ rock(OY+START*RH,'#3e3346','#6a5c78','#221c28','#544862');
+ for(let r=7;r<=11;r++){const y0=OY+r*RH;x.fillStyle='#1e1820';x.fillRect(0,y0,W,RH);
+  x.fillStyle='#3a2e30';for(let i=(r%2)*4;i<W;i+=8)x.fillRect(i,y0+2,2,12);
+  x.fillStyle='#6a5e70';x.fillRect(0,y0+3,W,1);x.fillRect(0,y0+12,W,1)}
+ return c;
+}
+const BG=renderBG();
+
+/* ---------- sound (synthesized) ---------- */
+
+/* ==== VAULT CORE v1 ==== shared by every Retro Vault game. Do not edit this copy inside a game: edit
+   tools/vault-core.js and run  python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --core
+   to copy it into every game. The game configures it once:  const VC=vaultCore({...})  (see the skill's SKILL.md). */
+function vaultCore(cfg){
+ const has=n=>typeof globalThis[n]!=='undefined'||(typeof window!=='undefined'&&window&&typeof window[n]!=='undefined');
+ const doc=typeof document!=='undefined'?document:null,loc=typeof location!=='undefined'?location:{hash:'',protocol:'file:'};
+ let AC=null,master=null,NB=null; // audio (see sound below)
+ const $=id=>doc&&doc.getElementById?doc.getElementById(id):null,clamp=(v,a,b)=>v<a?a:v>b?b:v;
+ const VC={slug:cfg.slug,version:cfg.version||'',W:cfg.W,H:cfg.H,S:3,fromVault:loc.hash==='#vault',preview:loc.hash==='#preview',
+  touch:typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches,muted:false,volume:1,
+  pad:null,pads:{},padMsg:0,padMsgTxt:''};
+
+ /* ---- shared settings: one record for the lobby and every game (localStorage 'retro-vault-settings') ---- */
+ const SKEY='retro-vault-settings';
+ VC.settings=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}return o&&typeof o==='object'?o:{}};
+ VC.saveSettings=p=>{const o=Object.assign(VC.settings(),p);if(!VC.preview)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}apply(o);return o};
+ const sndBtn=$('snd');
+ function apply(o){VC.muted=!!o.muted;VC.volume=o.volume==null?1:clamp(+o.volume||0,0,1);if(master)master.gain.value=.5*VC.volume;if(sndBtn)sndBtn.textContent=VC.muted?'SOUND OFF':'SOUND ON'}
+ apply(VC.settings());
+ if(typeof addEventListener==='function')addEventListener('storage',e=>{if(!e||e.key===SKEY)apply(VC.settings())}); // another tab or the lobby changed it
+
+ /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
+ VC.initAudio=()=>{if(VC.preview)return;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5*VC.volume;master.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})};
+ VC.tone=(f1,f2,d,type='square',v=.1,dl=0)=>{if(!AC||VC.muted||VC.preview)return;const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)};
+ VC.noise=(d,v=.2,f=1500)=>{if(!AC||VC.muted||VC.preview)return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=AC.currentTime,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;fl.type='lowpass';fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(80,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+d+.05)};
+ VC.melody=(ns,step,type='square',v=.06)=>{ns.forEach((n,i)=>{if(n)VC.tone(n,n*.995,step*.9,type,v,i*step)})};
+ VC.toggleMute=()=>{VC.saveSettings({muted:!VC.muted})};
+ if(sndBtn&&sndBtn.addEventListener)sndBtn.addEventListener('click',()=>{VC.initAudio();VC.toggleMute()});
+
+ /* ---- screen: as large as the window allows, sharp pixels (render scale S, 2-6) ---- */
+ const scrBox=$('screen');
+ VC.fit=()=>{
+  if(!scrBox||!scrBox.clientWidth||!cfg.canvas)return;const m=VC.preview?0:12;
+  const k=Math.max(.5,Math.min((scrBox.clientWidth-m)/cfg.W,(scrBox.clientHeight-m)/cfg.H));
+  cfg.canvas.style.width=Math.floor(cfg.W*k)+'px';cfg.canvas.style.height=Math.floor(cfg.H*k)+'px';
+  if(VC.fitCard)VC.fitCard(cfg.W*k,cfg.H*k);
+  const s=Math.max(2,Math.min(6,Math.ceil(k*((typeof window!=='undefined'&&window.devicePixelRatio)||1))));
+  if(s!==VC.S){VC.S=s;if(cfg.setScale)cfg.setScale(s)}
+ };
+ if(has('ResizeObserver')&&scrBox){const ro=new ResizeObserver(VC.fit);ro.observe(scrBox)}
+
+ /* ---- the Retro Vault: VAULT button and Esc/B back to the lobby (only when opened from it, #vault) ---- */
+ const VAULT='../../index.html',homeBtn=$('home'); // games live in <vault>/games/<slug>/
+ if(homeBtn&&VC.fromVault){homeBtn.hidden=false;homeBtn.href=VAULT+'#'+cfg.slug}
+ VC.goVault=()=>{if(!VC.fromVault)return false;try{location.href=VAULT+'#'+cfg.slug}catch(e){}return true};
+
+ /* ---- full screen (hidden where the host refuses it, e.g. the claude.ai viewer) ---- */
+ const fsBtn=$('fs');
+ VC.canFS=!!(doc&&doc.fullscreenEnabled&&doc.documentElement&&doc.documentElement.requestFullscreen);
+ VC.toggleFS=()=>{if(!VC.canFS)return;try{if(doc.fullscreenElement)doc.exitFullscreen();else doc.documentElement.requestFullscreen().catch(()=>{if(fsBtn)fsBtn.hidden=true})}catch(e){if(fsBtn)fsBtn.hidden=true}};
+ if(fsBtn){if(VC.canFS&&fsBtn.addEventListener)fsBtn.addEventListener('click',VC.toggleFS);else fsBtn.hidden=true}
+
+ /* ---- preview mode (#preview): the lobby's live monitor. Plays itself, silent, no input, no page chrome ---- */
+ if(VC.preview&&doc&&doc.documentElement&&doc.createElement){
+  doc.documentElement.classList.add('vc-preview');const st=doc.createElement('style');
+  st.textContent='.vc-preview .marq,.vc-preview .pad,.vc-preview .fire,.vc-preview .btns,.vc-preview .scan{display:none!important}.vc-preview body{background:#000!important}.vc-preview .stage{padding:0!important;gap:0!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"scr"!important}.vc-preview .bezel{padding:0!important;background:#000!important;box-shadow:none!important;border-radius:0!important}.vc-preview canvas{border-radius:0!important;cursor:default!important}';
+  (doc.head||doc.documentElement).appendChild(st);
+ }
+
+ /* ---- controllers: every one read separately (standard layout), mapped to the game's actions ---- */
+ /* cfg.buttons maps action names to button numbers, e.g. {fire:[0,2,3,5,7],back:[1],start:[9]}.
+    0-3 face buttons (A B X Y), 4-7 shoulders and triggers, 8 Select (always mutes), 9 Start, 12-15 d-pad. */
+ const BTN=Object.assign({start:[9]},cfg.buttons||{fire:[0,2,3,5,7],back:[1]}),prev={},DZ=.35;
+ if(typeof addEventListener==='function'){
+  addEventListener('gamepadconnected',e=>{if(VC.preview)return;VC.input='pad';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'READY'});
+  addEventListener('gamepaddisconnected',e=>{if(VC.preview)return;if(VC.input==='pad')VC.input=VC.touch?'touch':'keys';VC.padMsg=2.5;VC.padMsgTxt='CONTROLLER '+(e&&e.gamepad?e.gamepad.index+1+' ':'')+'OFF'});
+ }
+ // Call once per frame. Fills VC.pads[index] = {id, src:'p'+index, x, y (analog, -1..1), l, r, u, d (digital), held{action}, hit{action}}.
+ VC.poll=()=>{
+  let list=[];if(!VC.preview)try{list=typeof navigator!=='undefined'&&navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){}
+  const seen={};VC.pad=null;
+  list.forEach((g,i)=>{
+   if(!g||!g.connected)return;const id=g.index!=null?g.index:i;seen[id]=1;
+   if(!VC.pad||(g.mapping==='standard'&&VC.pad.mapping!=='standard'))VC.pad=g;
+   const b=n=>{const x=g.buttons[n];return!!x&&(x.pressed||x.value>.5)};
+   const ax=g.axes[0]||0,ay=g.axes[1]||0,mg=Math.hypot(ax,ay);let x=0,y=0;
+   if(mg>=DZ){const k=Math.min(1,(mg-DZ)/.55)/mg;x=ax*k;y=ay*k}
+   const dx=(b(15)?1:0)-(b(14)?1:0),dy=(b(13)?1:0)-(b(12)?1:0);if(dx||dy){x=dx;y=dy}
+   const pv=prev[id]||{},held={},hit={};
+   for(const a in BTN){held[a]=BTN[a].some(b);hit[a]=held[a]&&!pv[a]}
+   const sel=b(8);if(sel&&!pv.__sel)VC.toggleMute();held.__sel=sel;
+   if(Object.keys(hit).some(a=>hit[a])||(sel&&!pv.__sel)){VC.initAudio();VC.input='pad';VC.card.intro=false} // any press closes the first-time card
+   else if(mg>=DZ||dx||dy)VC.input='pad';
+   prev[id]=held;
+   VC.pads[id]={id,src:'p'+id,gp:g,x,y,l:b(14)||ax<-.4,r:b(15)||ax>.4,u:b(12)||ay<-.4,d:b(13)||ay>.4,held,hit};
+  });
+  for(const id in VC.pads)if(!seen[id]){delete VC.pads[id];delete prev[id]}
+ };
+ // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
+ VC.anyPad=()=>{const r={x:0,y:0,l:false,r:false,u:false,d:false,held:{},hit:{}};
+  for(const id in VC.pads){const p=VC.pads[id];r.x+=p.x;r.y+=p.y;for(const k of 'lrud')r[k]=r[k]||p[k];for(const a in p.held){r.held[a]=r.held[a]||p.held[a];r.hit[a]=r.hit[a]||p.hit[a]}}
+  r.x=clamp(r.x,-1,1);r.y=clamp(r.y,-1,1);return r};
+ // Rumble one controller ('p0'..'p3') or, with no source, every controller.
+ VC.rumble=(src,ms,s)=>{for(const id in VC.pads){if(src&&src!=='p'+id)continue;try{const v=VC.pads[id].gp.vibrationActuator;if(v&&v.playEffect)v.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:s*.6}).catch(()=>{})}catch(e){}}};
+
+ /* ---- how to play: one controls card for every game, over the game screen ---- */
+ /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
+    plain words. It shows by itself on the title screen the first time a game is opened, whenever the game is paused,
+    and on H or the ? button. It never takes a press away from the game: any key, button or tap closes it and still
+    does its usual job. The game gives:
+      controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
+                '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
+      paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
+ VC.input=VC.touch?'touch':'keys';VC.controls=cfg.controls||[];
+ VC.card={intro:false,shown:false,html:''};
+ let card=null,cardKey='',helpBtn=null;
+ const COL={keys:1,pad:2,touch:3},ARW={'◀':'l','▶':'r','▲':'u','▼':'d'};
+ const SHARED={keys:[['P','PAUSE'],['M','SOUND'],['F','FULL SCREEN'],['H','THIS CARD']],pad:[['START','PAUSE + THIS CARD'],['SELECT','SOUND']],touch:[['?','PAUSE + THIS CARD']]};
+ const caps=s=>s.split('|').map(t=>ARW[t]?'<i class="vc-k vc-a vc-'+ARW[t]+'"></i>':'<i class="vc-k">'+t+'</i>').join('');
+ function cardHTML(paused){
+  const c=COL[VC.input]||1,rows=(cfg.controls||[]).filter(r=>r[c]).map(r=>'<span>'+caps(r[c])+'</span><b>'+r[0]+'</b>').join('');
+  const sh=SHARED[VC.input].map(([k,w])=>'<em>'+caps(k)+' '+w+'</em>').join('');
+  const foot=paused?{keys:'P TO PLAY ON',pad:'START TO PLAY ON',touch:'TAP TO PLAY ON'}:{keys:'PRESS ANY KEY',pad:'PRESS ANY BUTTON',touch:'TAP TO GO'};
+  return '<h2>'+(paused?'PAUSED':'HOW TO PLAY')+'</h2><div class="vc-g">'+rows+'</div><div class="vc-s">'+sh+'</div><div class="vc-f">'+foot[VC.input]+'</div>';
+ }
+ VC.help=()=>{ // H or ?: open or close the card (during play it pauses and resumes the game)
+  if(VC.preview)return;if(VC.card.intro){VC.card.intro=false;return}
+  if(cfg.paused&&cfg.paused()){if(cfg.pause)cfg.pause(false);return}
+  if(!(cfg.pause&&cfg.pause(true)))VC.card.intro=true;
+ };
+ function cardTick(){ // every frame: show, hide or redraw the card
+  const p=!!(cfg.paused&&cfg.paused());VC.card.shown=!VC.preview&&(VC.card.intro||p);
+  if(VC.card.shown){const key=(p?'p':'i')+VC.input;if(key!==cardKey){cardKey=key;VC.card.html=cardHTML(p);if(card)card.innerHTML=VC.card.html}}else cardKey='';
+  if(card&&card.hidden===VC.card.shown)card.hidden=!VC.card.shown;
+ }
+ if(!VC.preview&&doc&&doc.createElement){
+  const st=doc.createElement('style');
+  st.textContent='.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}'+
+   '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}'+
+   '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}'+
+   '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}'+
+   '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}'+
+   '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
+  (doc.head||doc.documentElement).appendChild(st);
+  card=doc.createElement('div');card.className='vc-card';card.hidden=true;
+  const host=cfg.canvas&&cfg.canvas.parentNode;if(host&&host.appendChild)host.appendChild(card);
+  helpBtn=doc.createElement('button');helpBtn.className='mb';helpBtn.id='help';helpBtn.textContent='?';helpBtn.title='How to play (H)';
+  if(helpBtn.setAttribute)helpBtn.setAttribute('aria-label','How to play');
+  if(sndBtn&&sndBtn.parentNode&&sndBtn.parentNode.insertBefore)sndBtn.parentNode.insertBefore(helpBtn,sndBtn);
+  if(helpBtn.addEventListener)helpBtn.addEventListener('click',()=>{VC.initAudio();VC.help();if(helpBtn.blur)helpBtn.blur()});
+  if(doc.addEventListener)doc.addEventListener('pointerdown',e=>{VC.input=e.pointerType==='mouse'?'keys':'touch';if(e.target!==helpBtn)VC.card.intro=false},true);
+  const seen=VC.settings().seen||{};if(!seen[cfg.slug]){VC.card.intro=true;VC.saveSettings({seen:Object.assign({},seen,{[cfg.slug]:1})})}
+ }
+ if(typeof addEventListener==='function')addEventListener('keydown',e=>{if(VC.preview||!e)return;VC.input='keys';
+  if(e.code==='KeyH'){VC.help();return}VC.card.intro=false},true);
+ VC.fitCard=(w,h)=>{if(card)card.style.fontSize=clamp(Math.floor(Math.min(w/25,h/24)),7,16)+'px'};
+
+ /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
+ let last=typeof performance!=='undefined'?performance.now():0;
+ VC.dt=now=>{const d=clamp((now-last)/1000,0,.033);last=now;VC.padMsg=Math.max(0,VC.padMsg-d);cardTick();return d};
+
+ /* ---- offline install: register sw.js over http(s), never in preview ---- */
+ VC.registerSW=()=>{if(!VC.preview&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(loc.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})};
+
+ VC.fit();
+ return VC;
+}
+/* ==== END VAULT CORE ==== */
+const SLUG='lavaleap';
+const VC=vaultCore({slug:SLUG,version:'lavaleap-v6',W,H,canvas:cv,setScale:s=>{S=s;cv.width=W*S;cv.height=H*S},
+ controls:[['HOP FORWARD','','','TAP'],['HOP','▲|▼|◀|▶','D-PAD|STICK','SWIPE']], // the how-to-play card: [what it does, keyboard, controller, touch]
+ paused:()=>paused,pause:on=>{if(mode!=='play')return false;paused=on;return true},
+ buttons:{fire:[0,2,3,5,7],back:[1]}}); // B (1) fires in play and goes back to the vault on menus
+const {initAudio,tone,noise,melody,toggleMute,goVault,toggleFS,fromVault,touch}=VC;
+const SFX={
+ hop(){tone(480,760,.05,'square',.045)},
+ home(){melody([659,880,1047,1319],.06,'triangle',.07)},
+ crystal(){melody([1568,2093,2637,3136],.04,'sine',.06)},
+ ping(){tone(2093,2093,.08,'sine',.03)},
+ chirp(){tone(1200,1700,.06,'triangle',.06);tone(1300,1900,.06,'triangle',.06,.08)},
+ sizzle(){noise(.7,.22,4000);tone(700,90,.6,'sawtooth',.04);melody([523,494,440,392,349,330],.1,'triangle',.06)},
+ squash(){noise(.25,.3,900);tone(260,50,.3,'square',.07);melody([392,370,349,330,311,294],.1,'triangle',.06)},
+ life(){melody([1047,1319,1568,2093,1568,2093],.07,'square',.045)},
+ clear(){melody([523,659,784,1047,0,784,1047,1319,0,1047,1319,1568],.09,'square',.05)},
+ tick(){tone(1760,1700,.04,'square',.03)},
+ bass(f){tone(f,f*.98,.16,'triangle',.07)},
+ blub(){tone(rnd(90,140),rnd(200,320),.08,'sine',.03)},
+ start(){melody([392,0,523,0,659,587,523,0,440,0,523,587,659,0,784,0,698,659,587,523,494,0,523,0],.12,'square',.045);
+  melody([98,0,131,0,110,0,131,0,87,0,131,0,98,0,0,0],.18,'triangle',.1)}
+};
+const BASS=[110,0,165,0,131,0,165,0,98,0,147,0,117,0,147,0];
+
+/* ---------- game state ---------- */
+let mode='title',modeT=0,level=0,score=0,lives=3,bonusGiven=false,paused=false,clock=0,acc=0;
+let act='ready',actT=0,actLen=0;                 // inside play: ready -> go -> (dead -> ready | clear -> next level)
+let LT=0,timeLeft=40,tickT=0,holdT=0,tapWant=-1,musT=0,musI=0;
+const caves=[0,0,0,0,0];
+let crystal={cave:-1,t:0},crystalT=6,eel={cave:-1,state:'none',t:0},eelT=4,scorp={on:false,x:0,dir:1,t:3},pup=null,pupT=8;
+const stats={hops:0,caves:0,crystals:0,pups:0};
+const P={x:112,row:START,y:rowY(START),dir:0,hop:0,fx:0,fy:0,tx:0,tr:0,carry:0,best:START,state:'alive',t:0,cause:'',pup:false,anim:0};
+let parts=[],pops=[];
+const embers=[];for(let i=0;i<40;i++)embers.push({x:Math.random()*W,y:24+Math.random()*(H-24),v:rnd(6,18),ph:Math.random()*6});
+const timeMax=()=>Math.max(30,42-2*level);
+
+function newGame(){score=0;lives=3;bonusGiven=false;level=0;stats.hops=stats.caves=stats.crystals=stats.pups=0;paused=false;mode='play';modeT=0;parts=[];pops=[];SFX.start();nextLevel(true)}
+function nextLevel(first){
+ level++;caves.fill(0);buildLanes(level);
+ crystal={cave:-1,t:0};crystalT=rnd(4,7);eel={cave:-1,state:'none',t:0};eelT=rnd(3,6);
+ scorp={on:false,x:0,dir:1,t:rnd(2,4)};pup=null;pupT=rnd(5,9);
+ newNewt();act='ready';actT=0;actLen=first?3.6:2;
+}
+function newNewt(){Object.assign(P,{x:112,row:START,y:rowY(START),dir:0,hop:0,carry:0,best:START,state:'alive',t:0,cause:'',pup:false,anim:0});timeLeft=timeMax();tapWant=-1;holdT=0;tickT=0}
+function gameOver(){mode='over';modeT=0;if(score>=hi)hi=score;saveHi()}
+function addScore(n){score+=n;if(!bonusGiven&&score>=10000){bonusGiven=true;lives++;SFX.life();pop('EXTRA NEWT',W/2,rowY(LEDGE)-4)}if(score>hi)hi=score}
+function pop(s,x,y){pops.push({s:String(s),x,y,t:0})}
+function burst(x,y,cols,n=14,sp=50){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=rnd(15,sp);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(cols[0]==='#d8d8e8'?20:0),l:rnd(.3,.8),c:cols[i%cols.length],s:Math.random()<.3?2:1})}}
+// Causes: lava, edge (carried off screen), hit (mine traffic), sting (scorpion), wall, taken (cave already full), eel, time.
+function die(cause){
+ if(P.state!=='alive')return;
+ P.state='dead';P.cause=cause;P.t=0;P.hop=0;P.pup=false;act='dead';actT=0;
+ if(cause==='hit'||cause==='sting'){SFX.squash();burst(P.x,P.y,['#7fd6ff','#e0f6ff','#ffffff'],16,50)}
+ else{SFX.sizzle();burst(P.x,P.y,['#d8d8e8','#a0a0b0','#ff8a2a'],22,40)}
+ rumble(400,.7);
+}
+
+/* ---------- the newt ---------- */
+// A hop moves one row (or 16 px sideways) in HOP seconds. A sideways hop on a lava row keeps riding the platform.
+function hop(d){
+ if(P.hop>0||P.state!=='alive')return false;
+ const nr=P.row+DY[d];if(nr>START||nr<0)return false;
+ P.dir=d;P.fx=P.x;P.fy=P.y;P.tx=clamp(P.x+DX[d]*16,8,W-8);P.tr=nr;P.hop=HOP;
+ P.carry=DY[d]===0&&isLava(P.row)?lanes[P.row].v:0;
+ stats.hops++;SFX.hop();return true;
+}
+function land(){
+ P.row=P.tr;P.y=rowY(P.row);P.x=P.tx;P.hop=0;P.carry=0;
+ if(P.row<P.best){P.best=P.row;addScore(10)}
+ if(P.row===0){reachCave();return}
+ if(isLava(P.row)&&!platAt(P.row,P.x))die('lava');
+}
+function playerStep(dt){
+ P.anim+=dt;
+ if(P.hop>0){
+  P.hop-=dt;if(P.carry){P.fx+=P.carry*dt;P.tx+=P.carry*dt}
+  const k=1-Math.max(0,P.hop)/HOP;P.x=P.fx+(P.tx-P.fx)*k;P.y=P.fy+(rowY(P.tr)-P.fy)*k;
+  if(P.hop<=0)land();return;
+ }
+ if(isLava(P.row))P.x+=lanes[P.row].v*dt; // riding
+ let d=-1;
+ if(tapWant>=0){d=tapWant;tapWant=-1}
+ else{const h=[K.u,K.l,K.d,K.r].findIndex(v=>v);if(h>=0){holdT+=dt;if(holdT>=REPEAT)d=h}else holdT=0}
+ if(d>=0){holdT=0;hop(d)}
+}
+const pupX=()=>pup?xOf(lanes[4],pup.o)+pup.off:-99;
+function hazards(){
+ if(P.state!=='alive')return;
+ const r=P.hop>0?Math.round((P.y-OY-8)/RH):P.row;
+ if(isMine(r)&&hitAt(r,P.x)){die('hit');return}
+ if(r===LEDGE&&scorpHit(P.x)){die('sting');return}
+ if(P.hop>0)return;
+ if(isLava(P.row)){
+  if(P.x<4||P.x>W-4){die('edge');return}
+  if(!platAt(P.row,P.x)){die('lava');return}
+  if(pup&&P.row===4&&Math.abs(P.x-pupX())<9){P.pup=true;pup=null;pupT=rnd(10,16);SFX.chirp();pop('PUP!',P.x,P.y-12)}
+ }
+}
+
+/* ---------- caves, crystals, eels ---------- */
+const freeCaves=()=>caves.map((f,i)=>f?-1:i).filter(i=>i>=0);
+function reachCave(){
+ const i=CAVEX.findIndex(cx=>Math.abs(P.x-cx)<=8);
+ if(i<0){die('wall');return}
+ if(caves[i]){die('taken');return}
+ if(eel.cave===i&&eel.state==='out'){die('eel');return}
+ caves[i]=1;stats.caves++;
+ let pts=50+Math.floor(timeLeft*2)*10;
+ if(crystal.cave===i){pts+=200;stats.crystals++;crystal={cave:-1,t:0};crystalT=rnd(5,9);SFX.crystal()}
+ if(P.pup){pts+=200;stats.pups++}
+ if(eel.cave===i){eel={cave:-1,state:'none',t:0};eelT=rnd(3,6)}
+ addScore(pts);pop(pts,CAVEX[i],rowY(1)-4);burst(CAVEX[i],rowY(0),['#7fd6ff','#ffd23a','#ffffff'],12,40);
+ if(caves.every(c=>c)){addScore(1000);pop('ALL CAVES +1000',W/2,rowY(LEDGE)-4);act='clear';actT=0;P.state='home';SFX.clear()}
+ else{SFX.home();newNewt()}
+}
+function cavesStep(dt){
+ if(crystal.cave>=0){crystal.t-=dt;if(crystal.t<=0){crystal={cave:-1,t:0};crystalT=rnd(5,9)}}
+ else if((crystalT-=dt)<=0){const c=freeCaves().filter(i=>i!==eel.cave);if(c.length){crystal={cave:c[Math.random()*c.length|0],t:6};SFX.ping()}else crystalT=2}
+ if(level<2)return; // lava eels from level 2
+ if(eel.state!=='none'){eel.t-=dt;if(eel.t<=0){if(eel.state==='peek'){eel.state='out';eel.t=2.4}else{eel={cave:-1,state:'none',t:0};eelT=rnd(3,6)}}}
+ else if((eelT-=dt)<=0){const c=freeCaves().filter(i=>i!==crystal.cave);if(c.length)eel={cave:c[Math.random()*c.length|0],state:'peek',t:1.2};else eelT=2}
+}
+
+/* ---------- scorpion and lost pup ---------- */
+// From level 2 a scorpion crosses the middle ledge now and then. The lost pup rides the short slabs on row 4.
+const scorpV=()=>16*speedMult(level);
+function scorpStep(dt){
+ if(level<2)return;const s=scorp;
+ if(!s.on){s.t-=dt;if(s.t<=0){s.on=true;s.dir=Math.random()<.5?1:-1;s.x=s.dir>0?-24:W}return}
+ s.x+=s.dir*scorpV()*dt;if(s.x<-30||s.x>W+6){s.on=false;s.t=rnd(3,7)}
+}
+const scorpHit=(x,dt=0,m=0)=>{if(!scorp.on)return false;const sx=scorp.x+scorp.dir*scorpV()*dt;return x+5+m>sx+2&&x-5-m<sx+22};
+function pupStep(dt){
+ if(pup){pup.off+=pup.dir*10*dt;if(pup.off<4||pup.off>pup.o.w-4){pup.dir=-pup.dir;pup.off=clamp(pup.off,4,pup.o.w-4)}
+  const x=pupX();if(x>W+12||x<-12){pup=null;pupT=rnd(8,14)}return}
+ if(P.pup||(pupT-=dt)>0)return;
+ const ln=lanes[4],o=ln.objs.find(o=>{const x=xOf(ln,o);return ln.v>0?x+o.w>=24&&x+o.w<=48:x<=W-24&&x>=W-48});
+ if(o)pup={o,off:o.w/2,dir:1};else pupT=.3;
+}
+
+/* ---------- screen size and cabinet buttons ---------- */
+// The vault core does the rest: VC.fit() sizes the screen, VC.goVault() returns to the lobby, VC.toggleFS() is full screen.
+const ctlLine=()=>fromVault&&(clock*.5|0)%2?(pad?'B: BACK TO VAULT':touch?'TAP VAULT TO GO BACK':'ESC: BACK TO VAULT'):(pad?'D-PAD OR STICK HOPS':touch?'TAP OR SWIPE TO HOP':'ARROWS OR WASD HOP');
+
+/* ---------- input ---------- */
+// Keyboard and touch fill KB, a controller fills PAD; K is their combination, rebuilt every frame. Game code reads only K and edge.
+// Each new press is one hop (tapWant remembers it even if the key came and went between frames); holding repeats.
+const K={l:false,r:false,u:false,d:false,f:false},KB={...K},PAD={...K};let edge=false;
+const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'f',KeyZ:'f',KeyX:'f',Enter:'f'};
+const TAPD={u:0,l:1,d:2,r:3};
+addEventListener('keydown',ev=>{const k=KM[ev.code];if(k){ev.preventDefault();initAudio();if(k==='f'&&!KB.f)edge=true;KB[k]=true;if(k in TAPD&&!ev.repeat&&mode==='play')tapWant=TAPD[k]}
+ if(ev.code==='KeyP'&&mode==='play')paused=!paused;if(ev.code==='KeyM')toggleMute();
+ if(ev.code==='KeyF')toggleFS();if(ev.code==='Escape'){if(mode==='play')paused=true;else goVault()}});
+addEventListener('keyup',ev=>{const k=KM[ev.code];if(k)KB[k]=false});
+addEventListener('blur',()=>{if(VC.preview)return;for(const k in K)K[k]=KB[k]=PAD[k]=false;if(mode==='play')paused=true});
+function hold(id,k){const b=document.getElementById(id);if(!b)return;const off=()=>{KB[k]=false};
+ b.addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();KB[k]=true;if(mode==='play')tapWant=TAPD[k];else edge=true;try{b.setPointerCapture(ev.pointerId)}catch(e){}});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,off));b.addEventListener('contextmenu',ev=>ev.preventDefault())}
+hold('bl','l');hold('br','r');hold('bu','u');hold('bd','d');
+// On the screen: a tap hops forward, a swipe hops that way; a tap also starts the game or resumes.
+let sw=null;
+cv.addEventListener('pointerdown',ev=>{initAudio();sw={x:ev.clientX,y:ev.clientY,skip:false};if(paused){paused=false;sw.skip=true}else if(mode!=='play'){edge=true;sw.skip=true}});
+cv.addEventListener('pointerup',ev=>{if(!sw)return;const dx=ev.clientX-sw.x,dy=ev.clientY-sw.y,skip=sw.skip;sw=null;if(skip||mode!=='play')return;
+ tapWant=Math.max(Math.abs(dx),Math.abs(dy))<14?0:Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?0:2)});
+cv.addEventListener('pointercancel',()=>{sw=null});
+
+/* ---------- controllers (Gamepad API, through the vault core) ---------- */
+/* VC.poll() reads every controller (standard layout); a 1-player game combines them. D-pad or left stick moves,
+   A, X, Y, R1 or R2 is the action (B too during play), B goes back to the vault on menus, Start pauses, Select mutes. */
+let pad=null;const padWas={};
+function pollPad(){
+ VC.poll();pad=VC.pad;const A=VC.anyPad(),back=mode!=='play'&&fromVault,was=(n,on)=>{const w=padWas[n];padWas[n]=on;return on&&!w};
+ PAD.l=A.l;PAD.r=A.r;PAD.u=A.u;PAD.d=A.d;PAD.f=!!(A.held.fire||(A.held.back&&!back));
+ if(A.hit.back&&back)goVault();
+ for(const k of ['u','l','d','r'])if(was(k,PAD[k])&&mode==='play'&&!paused)tapWant=TAPD[k];
+ if(was('f',PAD.f)){if(paused)paused=false;else edge=true}
+ if(A.hit.start){if(mode==='play')paused=!paused;else edge=true}
+}
+const rumble=(ms,s)=>VC.rumble(null,ms,s);
+
+/* ---------- update ---------- */
+function lanesStep(dt){LT+=dt;for(const ln of lanes)if(ln)for(const o of ln.objs)o.p=((o.p+ln.v*dt)%ln.L+ln.L)%ln.L}
+function music(dt){
+ if(timeLeft<8){tickT-=dt;if(tickT<=0){tickT=1;SFX.tick()}}
+ musT-=dt;if(musT>0)return;musT=.2;const n=BASS[musI++%BASS.length];if(n)SFX.bass(n);if(Math.random()<.12)SFX.blub();
+}
+function play(dt){ // one fixed tick while act==='go'
+ timeLeft-=dt;if(timeLeft<=0){timeLeft=0;die('time');return}
+ cavesStep(dt);scorpStep(dt);pupStep(dt);
+ playerStep(dt);if(act!=='go')return;
+ hazards();
+ music(dt);
+}
+function world(dt){
+ for(const p of parts){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.95;p.vy*=.95}
+ parts=parts.filter(p=>p.l>0);for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1.4);
+ for(const e of embers){e.y-=e.v*dt;if(e.y<24){e.y=H;e.x=Math.random()*W}}
+ if(mode==='over'){lanesStep(dt);return}
+ if(mode!=='play')return;
+ actT+=dt;lanesStep(dt);
+ if(act==='ready'){if(actT>=actLen){act='go';actT=0;tapWant=-1;musT=0}}
+ else if(act==='go')play(dt);
+ else if(act==='dead'){P.t+=dt;if(actT>1.6){if(lives>0){lives--;newNewt();act='ready';actT=0;actLen=1}else gameOver()}}
+ else if(act==='clear'){if(actT>3)nextLevel()}
+}
+function update(dt){
+ clock+=dt;modeT+=dt;
+ if(mode==='title'){if(edge)newGame();return}
+ if(mode==='results'){if((edge&&modeT>1)||modeT>12){mode='title';modeT=0}return}
+ if(paused)return;
+ acc+=dt;while(acc>=TICK){acc-=TICK;world(TICK)}
+ if(mode==='over'&&modeT>3.5){mode='results';modeT=0}
+}
+
+/* ---------- drawing ---------- */
+function drawLava(){
+ for(let r=1;r<=5;r++){const y0=OY+r*RH,ln=lanes[r],dv=ln&&ln.v<0?-1:1;
+  ctx.fillStyle='#a8200a';ctx.fillRect(0,y0,W,RH);
+  for(let x=0;x<W;x+=4){const v=Math.sin(x*.07-LT*1.6*dv+r*1.9)+Math.sin(x*.023+LT*.9+r*.7);
+   if(v>.3){ctx.fillStyle=v>1.2?'#ffc23a':'#ff5a14';ctx.fillRect(x,y0+((x*7+r*5)%12)+2,4,1)}}}
+}
+function drawSlab(x,y,w){
+ x=Math.round(x);const t=y-6;
+ ctx.fillStyle='#ff8a2a';ctx.fillRect(x+1,t+12,w-2,1);
+ ctx.fillStyle='#2a2430';ctx.fillRect(x+1,t,w-2,12);ctx.fillRect(x,t+1,w,10);
+ ctx.fillStyle='#4a4254';ctx.fillRect(x+2,t+1,w-4,1);ctx.fillRect(x+1,t+2,1,6);
+ ctx.fillStyle='#16121a';ctx.fillRect(x+2,t+10,w-4,1);
+ ctx.fillStyle='#3e3748';for(let i=5;i<w-4;i+=9){ctx.fillRect(x+i,t+4+(i%3),3,1);ctx.fillRect(x+i+1,t+5+(i%3),1,2)}
+ ctx.fillStyle='#ff6a2a';for(let i=11;i<w-6;i+=17)ctx.fillRect(x+i,t+7,2,1);
+}
+function drawCrust(x,y,o){
+ const st=sinkState(o,LT);
+ for(let i=0;i<o.w/16;i++){const cx=x+i*16+8;
+  if(st==='up')spr(SPR.crust,cx,y);
+  else if(st==='crack')spr((LT*8|0)%2?SPR.crack:SPR.crust,cx+((LT*30|0)%2),y);
+  else if(st==='rise'){ctx.globalAlpha=.5;spr(SPR.crust,cx,y);ctx.globalAlpha=1}
+  else{ctx.fillStyle='#ffc23a';const k=(LT*4+i)%2|0;ctx.fillRect(cx-3+k,y-1,2,1);ctx.fillRect(cx+2-k,y+2,2,1)}}
+}
+function drawObj(ln,o){
+ const x=xOf(ln,o),y=rowY(ln.row),f=ln.v<0;
+ if(x>W+2||x+o.w<-2)return;
+ if(o.k==='slab')drawSlab(x,y,o.w);
+ else if(o.k==='crust')drawCrust(x,y,o);
+ else if(o.k==='boulder'){spr(SPR.boulder,x+8,y);ctx.fillStyle='#2a2020';const a=x/7;for(let k=0;k<3;k++){const b=a+k*2.1;ctx.fillRect(Math.round(x+8+Math.cos(b)*3.5)-1,Math.round(y+Math.sin(b)*3.5)-1,2,2)}}
+ else if(o.k==='cart')spr(SPR.cart,x+8,y,0,f);
+ else if(o.k==='drill')spr(SPR.drill[(LT*10|0)&1],x+12,y,0,f);
+ else if(o.k==='crawler')spr(SPR.crawler[(LT*8|0)&1],x+8,y,0,f);
+ else if(o.k==='train')for(let i=0;i<3;i++)spr((f?i===0:i===2)?SPR.engine:SPR.orecar,x+8+i*16,y,0,f);
+}
+function drawCaves(){
+ for(let i=0;i<5;i++){const cx=CAVEX[i],cy=rowY(0)+1;
+  if(caves[i])spr(SPR.newt[act==='clear'&&(clock*6+i|0)%2?1:0],cx,cy,Math.PI);
+  else if(crystal.cave===i&&(crystal.t>1.5||(clock*8|0)%2))spr(SPR.crystal,cx,cy);
+  if(eel.cave===i&&!caves[i]){if(eel.state==='out')spr(SPR.eel,cx,cy);else if((clock*3|0)%3){ctx.fillStyle='#ffe06a';ctx.fillRect(cx-4,cy-1,2,1);ctx.fillRect(cx+2,cy-1,2,1)}}}
+}
+function drawNewt(){
+ if(P.state==='home')return;
+ if(P.state==='dead'){
+  if(P.cause==='hit'||P.cause==='sting'){ctx.save();ctx.translate(Math.round(P.x),Math.round(P.y));ctx.scale(1.3,.45);ctx.drawImage(SPR.newt[0],-6,-7);ctx.restore();
+   ctx.fillStyle='#ffffff';for(let k=0;k<3;k++){const a=P.t*5+k*2.1;ctx.fillRect(Math.round(P.x+Math.cos(a)*9),Math.round(P.y-6+Math.sin(a)*3),1,1)}}
+  else{ctx.globalAlpha=Math.max(0,1-P.t/1.6);spr(SPR.char,P.x,P.y,ROT[P.dir]);ctx.globalAlpha=1}
+  return;
+ }
+ const lift=P.hop>0?Math.sin((1-P.hop/HOP)*Math.PI)*3:0;
+ if(lift){ctx.fillStyle='#0006';ctx.fillRect(Math.round(P.x)-4,Math.round(P.y)+4,8,2)}
+ spr(SPR.newt[P.hop>0?1:0],P.x,P.y-lift,ROT[P.dir]);
+ if(P.pup)spr(SPR.pup,P.x,P.y-lift+2);
+}
+function hud(){
+ if((clock*2|0)%2===0||mode!=='play')txt('1UP',24,1,'#ffd23a');txt(String(score).padStart(2,'0'),64,10,'#fff','right');
+ txt('HIGH SCORE',W/2,1,'#ffd23a','center');txt(String(hi),W/2,10,'#fff','center');
+ if(mode==='title'||mode==='results')return;
+ txt('LEVEL',W-6,1,'#ffd23a','right');txt(String(level),W-6,10,'#fff','right');
+ for(let i=0;i<Math.min(lives,7);i++)spr(SPR.newt[0],12+i*14,257);
+ const f=timeLeft/timeMax(),bw=Math.round((W-60)*f);
+ ctx.fillStyle='#2a1a1e';ctx.fillRect(8,270,W-60,6);ctx.fillStyle=f>.5?'#57d173':f>.2?'#ffd23a':'#ff4a3a';ctx.fillRect(8+(W-60-bw),270,bw,6);
+ txt('TIME',W-6,269,f>.2?'#ffd23a':'#ff4a3a','right');
+}
+function title(){
+ txt('LAVALEAP',W/2+2,32,'#5a0b0b','center',F16);txt('LAVALEAP',W/2,30,'#ffd23a','center',F16);
+ txt('CROSS THE VOLCANO',W/2,52,'#ff9a5a','center');
+ const k=(clock*1.4)%1,hopY=k<.25?Math.sin(k*4*Math.PI)*5:0;spr(SPR.newt[k<.25?1:0],W/2,78-hopY);
+ txt('- SCORE TABLE -',W/2,96,'#9fd4ff','center');
+ [[null,'HOP FORWARD','10'],[SPR.newt[0],'REACH A CAVE','50'],[SPR.crystal,'EMBER CRYSTAL','200'],[SPR.pup,'BRING A PUP HOME','200'],[null,'ALL FIVE CAVES','1000'],[null,'TIME LEFT','BONUS']].forEach(([s,a,b],i)=>{const y=110+i*14;
+  if(s)spr(s,22,y+3,s===SPR.newt[0]?Math.PI:0);txt(a,36,y,'#fff0e6');txt(b,W-12,y,'#ffd23a','right')});
+ txt('RIDE THE SLABS ACROSS',W/2,200,'#ff9a5a','center');txt('CRACKED CRUSTS SINK!',W/2,210,'#ff9a5a','center');
+ if((clock*1.6|0)%2===0)txt(pad?'PRESS START':'PRESS SPACE OR TAP',W/2,228,'#ffd23a','center');
+ txt('EXTRA NEWT AT 10000',W/2,246,'#57d173','center');
+ txt(ctlLine(),W/2,H-16,'#e8c8b8','center');
+}
+function results(){
+ txt('RESULTS',W/2,64,'#ffd23a','center');
+ [['HOPS',stats.hops],['CAVES FILLED',stats.caves],['CRYSTALS',stats.crystals],['PUPS SAVED',stats.pups],['FINAL SCORE',score],['LEVEL REACHED',level]].forEach(([a,b],i)=>{txt(a,20,96+i*20,'#fff0e6');txt(String(b),W-20,96+i*20,'#ffd23a','right')});
+ if(modeT>1&&(clock*1.6|0)%2===0)txt(pad?'PRESS START':'PRESS SPACE OR TAP',W/2,H-54,'#ffd23a','center');
+}
+function drawEmbers(){for(const e of embers)if(Math.sin(clock*4+e.ph)>-.2){ctx.fillStyle=e.ph>3?'#ff8a2a':'#ffd23a';ctx.fillRect(Math.round(e.x+Math.sin(clock+e.ph)*2),Math.round(e.y),1,1)}}
+function banner(a,b,c){ctx.fillStyle='#000c';ctx.fillRect(0,OY+LEDGE*RH,W,RH);txt(a,W/2,rowY(LEDGE)-4,c,'center');if(b)txt(b,W/2,rowY(LEDGE)+12,'#fff0e6','center')}
+function draw(){
+ ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ scene();
+ if(VC.padMsg>0)txt(VC.padMsgTxt,W/2,mode==='play'?H-48:H-30,'#57d173','center');
+}
+function scene(){
+ if(mode==='title'){drawEmbers();title();hud();return}
+ if(mode==='results'){drawEmbers();results();hud();return}
+ ctx.drawImage(BG,0,0);drawLava();drawCaves();
+ for(const ln of lanes)if(ln)for(const o of ln.objs)drawObj(ln,o);
+ if(pup)spr(SPR.pup,pupX(),rowY(4)-1,pup.dir>0?Math.PI/2:-Math.PI/2);
+ if(scorp.on)spr(SPR.scorp[(clock*6|0)&1],scorp.x+12,rowY(LEDGE),0,scorp.dir<0);
+ drawEmbers();drawNewt();
+ for(const p of parts){ctx.globalAlpha=Math.min(1,p.l*3);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)}ctx.globalAlpha=1;
+ for(const p of pops)txt(p.s,p.x,p.y-6-p.t*8,'#ffe9a0','center');
+ if(act==='ready')banner('LEVEL '+level+(actLen>2?'  GET SET!':''),null,'#ffd23a');
+ if(mode==='over')banner('GAME OVER',null,'#ff4a3a');
+ if(paused){ctx.fillStyle='#000a';ctx.fillRect(0,0,W,H);txt('PAUSED',W/2,H/2-10,'#ffd23a','center');txt('P OR TAP TO RESUME',W/2,H/2+10,'#fff0e6','center')}
+ hud();
+}
+
+/* ---------- test hook ---------- */
+/* Only active under tests/sim.js, which sets globalThis.__TEST__ before running this script. Does nothing in a browser. */
+if(globalThis.__TEST__)globalThis.__TEST__.api={vc:VC,
+ get s(){return{fromVault,mode,modeT,level,stage:level,act,actT,score,lives,paused,muted:VC.muted,padMsg:VC.padMsg,P,caves:caves.slice(),timeLeft,timeMax:timeMax(),lanes,crystal,eel,scorp,pup,pupX:pupX(),stats,bonusGiven,LT,tapWant,input:{...K}}},
+ set(k,v){if(k==='lives')lives=v;else if(k==='score')score=v;else if(k==='timeLeft')timeLeft=v},
+ newGame,nextLevel,die,goVault,addScore,hop,platAt,hitAt,xOf,sinkState,scorpHit,rowY,laneSpec,buildLanes,
+ consts:{W,H,OY,RH,START,LEDGE,HOP,CAVEX,ROWS,LANE_DEFS},
+ placePlayer(x,row){Object.assign(P,{x,row,y:rowY(row),hop:0,carry:0,best:row,state:'alive'})},
+ keepOnly(row,list){const ln=lanes[row];ln.objs=list.map(i=>ln.objs[i]).filter(Boolean)},
+ placeObj(row,i,x){const ln=lanes[row],o=ln.objs[i];o.p=((x+(ln.L-W)/2)%ln.L+ln.L)%ln.L},
+ setSink(row,i,q){const o=lanes[row].objs[i];o.sink=q!=null;o.ph=(q||0)-LT},
+ setCaves(a){for(let i=0;i<5;i++)caves[i]=a[i]?1:0},
+ spawnCrystal(i){crystal={cave:i,t:6}},
+ spawnEel(i,state){eel={cave:i,state,t:5}},
+ spawnPup(i){pup={o:lanes[4].objs[i],off:lanes[4].objs[i].w/2,dir:1}},
+ spawnScorp(x,dir){scorp={on:true,x,dir,t:0}},
+ skipReady(){if(act==='ready'){act='go';actT=0;tapWant=-1}}
+};
+
+/* ---------- preview demo (#preview: the lobby's live monitor plays by itself) ---------- */
+// Looks ahead before every hop: predicts the mine traffic, the platforms, the scorpion and the newt's own
+// drift, and only hops where it will still be safe half a second after landing. Menus are skipped after a moment.
+function demo(){
+ if(mode!=='play'){if(modeT>1.2)edge=true;return}
+ if(act!=='go'||P.hop>0||P.state!=='alive'||tapWant>=0)return;
+ const DX=[0,-1,0,1],DY=[-1,0,1,0],lava=r=>r>=1&&r<=5,mine=r=>r>=7&&r<=11;
+ const safe=(r,x,t0,t1)=>{for(let t=t0;t<=t1+1e-9;t+=1/30){if(mine(r)&&hitAt(r,x,t,3))return false;if(r===LEDGE&&scorpHit(x,t,6))return false;
+  if(lava(r)){const xx=x+lanes[r].v*(t-t0);if(xx<14||xx>W-14||!platAt(r,xx,t,2))return false}}return true};
+ const free=i=>!caves[i]&&!(eel.cave===i&&eel.state!=='none'),caveAt=x=>CAVEX.findIndex(cx=>Math.abs(x-cx)<=6);
+ const caveAhead=x=>{const v=lanes[1].v;return CAVEX.some((cx,i)=>free(i)&&(v<0?cx<=x+6&&cx>=14:cx>=x-6&&cx<=W-14))};
+ const r=P.row,x=P.x,opts=[{d:-1,val:1,ok:safe(r,x,0,.45)}];
+ for(let d=0;d<4;d++){const nr=r+DY[d];if(nr>START)continue;let ok,val;
+  if(nr===0){const i=caveAt(x);ok=i>=0&&free(i)&&(!mine(r)||safe(r,x,0,HOP/2));val=10}
+  else if(DY[d]===0){const nx=Math.min(W-8,Math.max(8,x+DX[d]*16));ok=lava(r)?safe(r,nx+lanes[r].v*HOP,HOP,HOP+.45):safe(r,x,0,HOP/2)&&safe(r,nx,HOP/2,HOP+.45);val=.5;if(r===1&&!caveAhead(x))val=1.5}
+  else{ok=(!mine(r)||safe(r,x,0,HOP/2))&&(lava(nr)?safe(nr,x,HOP,HOP+.6):safe(nr,x,HOP/2,HOP+.45));val=d===0?(nr===1&&!caveAhead(x)?.3:3):(r===1&&!caveAhead(x)?2:.2)}
+  opts.push({d,val,ok})}
+ const good=opts.filter(o=>o.ok).sort((a,b)=>b.val-a.val),pick=good.length?good[0].d:(r>1?0:-1);
+ if(pick>=0)tapWant=pick;
+}
+
+function frame(now){const dt=VC.dt(now);pollPad();if(VC.preview)demo();for(const k in K)K[k]=KB[k]||PAD[k];update(dt);edge=false;draw();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(document.fonts&&document.fonts.load)document.fonts.load(F8).catch(()=>{});
+
+/* ---------- offline install ---------- */
+VC.registerSW();
+}
+</script>
+</body>
+</html>

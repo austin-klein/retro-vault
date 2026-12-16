@@ -1,0 +1,17 @@
+{
+  "name": "Bumper Brawl",
+  "short_name": "Bumper Brawl",
+  "description": "Party arena for 1-4 players: ram glowing bumper cars off a crumbling floating platform, last car standing wins.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#06041a",
+  "theme_color": "#0d1838",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

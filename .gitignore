@@ -1,0 +1,8 @@
+# Mac Finder's folder-view files
+.DS_Store
+# Claude Code's personal (per-machine) settings; the shared ones in .claude/settings.json are kept
+.claude/settings.local.json
+# Python caches from the sync script
+__pycache__/
+*.pyc
+# .vault-state.json is kept on purpose: the sync uses it to warn when a game changed without a version bump

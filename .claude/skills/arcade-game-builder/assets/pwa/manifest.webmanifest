@@ -1,0 +1,17 @@
+{
+  "name": "{{TITLE}}",
+  "short_name": "{{TITLE}}",
+  "description": "{{ONE_SENTENCE_DESCRIPTION}}",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "{{portrait|landscape}}",
+  "background_color": "{{--bg colour}}",
+  "theme_color": "{{--cab colour}}",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

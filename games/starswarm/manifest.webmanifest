@@ -1,0 +1,17 @@
+{
+  "name": "Starswarm",
+  "short_name": "Starswarm",
+  "description": "An original retro arcade shooter: aliens swoop in formation, wardens beam up your ship, and you can rescue it to fly two at once.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0b0820",
+  "theme_color": "#211a52",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

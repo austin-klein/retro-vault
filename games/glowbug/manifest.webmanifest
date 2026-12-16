@@ -1,0 +1,17 @@
+{
+  "name": "Glowbug",
+  "short_name": "Glowbug",
+  "description": "An original retro arcade maze game: steer a firefly through a night garden, eat every glow seed and dodge four spiders that each hunt in their own way.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#06100c",
+  "theme_color": "#12301f",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

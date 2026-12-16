@@ -1,0 +1,87 @@
+# Later: deferred work for the Retro Vault
+
+Things we decided to leave for later, so nothing gets lost. Roughly in the order we said we'd take them. When one is done, move it to the main README (or the game's README) and delete it here.
+
+Ground rule for everything below: every game stays **one light HTML file that plays anywhere**. Each file has no downloads and no build step, and runs from a double-click, any web host or an install. New shared features go into the vault core (`tools/vault-core.js`), which is copied into each game.
+
+---
+
+## Next up
+
+### 1. Reduce flashing
+A setting in the shared settings record (`retro-vault-settings`, for example `calm: true`), with a toggle in the lobby and on each game's controls card (it already shows on pause). Each game would:
+- tone down screen flashes, strobing text and screen shake
+- swap blinking text for steady text
+
+Also follow the system's "reduce motion" preference, which the lobby already uses to turn off live demos.
+
+### 2. Standard difficulty settings
+Easy / normal / hard in the shared settings record, with one meaning across games:
+- how fast things move (`PACE`-style)
+- spare lives
+- how smart the computer players are
+
+Shown in the lobby's details strip and on each title screen. Tests should run each level.
+
+### 3. Automatic checks on GitHub
+Run the sync, every test suite and the browser checks on every push to the private repository (GitHub Actions), so a broken game can't slip in. Private repositories get a limited number of free minutes a month, which is plenty here.
+
+### 4. High-score table with initials
+- A top-10 table per game with 3-letter initials, entered arcade style with the joystick.
+- Shown in the lobby's details strip and on each game's title (attract) screen.
+- Stored per game in the shared settings, or in a `retro-vault-scores` record.
+- Keep the old `<game>-hi` key working, or migrate it the way the lobby migrated `retro-vault-muted`.
+
+---
+
+## Ideas from the arcade review
+
+- **Play counts and "last played":** count plays per game and show "last played" and "most played" in the details strip; maybe a "recently played" sort.
+- **Genre sorting and filters:** once there are more games. The `genre`, `players` and `screen` fields are already in `vault-games.js`.
+- **Attract mode on the title screens:** after a minute on its title screen, each game runs its own preview demo with a "DEMO" label. The `demo()` functions already exist.
+- **Live hint bars:** Endzone Rush shows what each button does right now in a bar under the field. The controls card now covers the basics everywhere; a hint bar would mostly help games with modes where the buttons change meaning (Shatterwall's lasers, for example).
+- **Controls card extras:** a line of game tips under the controls (Endzone Rush keeps its own how-to page on the title for now); a setting to show the card on every game start; the lobby's details strip could reuse each game's `controls` rows instead of its own one-line `controls` text in `vault-games.js`.
+- **Controller remapping:** let players change the button map, stored in the shared settings and applied by the core (`buttons` already maps actions to buttons).
+- **Volume slider:** the shared settings record already has `volume` (the core and the lobby apply it, music included); it only needs a control.
+- **Music in the games:** the lobby music switch (`music` in the shared settings) could also turn off each game's own jingles and tunes.
+- **Controller page extras:** per-controller remapping (see above) could be set up from its cards, and each game's own button map (`buttons` in its `vaultCore` call) could be shown instead of the default one.
+- **Version label on screen:** each game knows its version (`VC.version`) and the lobby shows it. A small label on the game's title screen would help when checking that a device has the latest copy.
+- **Per-game notes in each README** already list each game's own future ideas (more plays and teams for Endzone Rush, more arenas for Bumper Brawl, more maps for Cornered, and so on).
+
+---
+
+## Hands-on checklist (what automated checks can't do)
+
+`node tools/browser-check.mjs all` checks the lobby, the live demos, offline play and every game on emulated phones, a tablet and a desktop. It cannot use real hardware. Next time a controller or phone is handy:
+
+**Real controllers** (start on the controller test page: CONTROLLERS in the lobby)
+- [ ] The controller test page: each controller gets its own card, buttons and sticks light up correctly, the connect buzz and RUMBLE work (Chrome/Edge), holding Start + Select goes back to the lobby.
+- [ ] In the lobby: Y turns the music on and off, X opens the controller test page.
+- [ ] In the lobby: d-pad or stick moves between boxes, A starts the game, Select mutes.
+- [ ] Moving from the lobby into a game: does the game see the controller straight away, or does it need one button press?
+- [ ] In each game: Start starts and pauses, B goes back to the vault from the title, rumble works (Chrome/Edge with Xbox or PlayStation controllers).
+- [ ] The controls card with a controller: picking up the controller switches the card to controller buttons; Start pauses and shows it; the first press on a new game's card both closes it and starts.
+- [ ] Shatterwall with a controller: does the analog stick give fine control of the skimmer?
+- [ ] Bumper Brawl with 2, 3 and 4 controllers: each joins its own slot and drives only its own car.
+- [ ] Endzone Rush with 2 controllers: each side controls only its own team; B switches players during play.
+- [ ] Cornered with 2–4 controllers: the right stick aims on real pads, the triggers fire, each controller drives only its own gunner, rumble on a hit.
+- [ ] A cheap/off-brand controller: does the left stick drift past the dead zone? (Let go of it on the controller test page: it should say "inside the dead zone".)
+
+**Real phones and tablets**
+- [ ] iPhone (Safari) and Android (Chrome): touch buttons in portrait and landscape, a tap starts each game, the SOUND button works, sound starts after the first tap.
+- [ ] The lobby on a phone: tapping a box launches it; the live demo plays; the phone doesn't get warm or slow with it running.
+- [ ] Add to Home Screen from the real https site (https://austin-klein.github.io/retro-vault-arcade/); play offline in airplane mode.
+- [ ] The sound setting carries between the lobby and games on the phone.
+- [ ] The controls card on a phone: the **?** button fits the top bar and pauses; the card is readable; a tap closes it (and resumes).
+- [ ] Shatterwall: dragging on the screen moves the skimmer smoothly; a quick tap launches without jerking the skimmer.
+- [ ] Cornered on a phone: does the stick feel right? Is a small push (turn without walking) easy to hit on purpose? Are FIRE and ROLL easy to reach with the thumb?
+
+**Other**
+- [ ] The live demo inside the claude.ai viewer (if the viewer blocks it, the box keeps showing its picture).
+- [ ] Full screen on the real https site (the claude.ai viewer blocks it).
+- [ ] King of the Hill with 2–4 people: is 10 seconds a good target? Is the middle too easy to camp in?
+- [ ] Endzone Rush kick returns by hand: is it fun to run one back, and can a person break long returns too often (computer returns average about 25 yards)?
+- [ ] Cornered played by people: is NORMAL a fair first game (a player who stands still lasts about 2–4 seconds)? Can you dodge 165 px/s bullets by eye? Does aiming by moving feel good on the keyboard, and is Shift-to-aim easy to find? Two players on one keyboard: comfortable, or too cramped? Do the walls close in too soon (30 s)?
+- [ ] Glowbug: does cornering feel smoother? Are the blue and violet gardens fair at levels 4–9?
+- [ ] Play Shatterwall for a while: do walls take too long (the bot needs 1–5 minutes each)? Do the capsules come often enough?
+- [ ] Listening: every game's sounds (Shatterwall's brick notes climb with the rows), the lobby's move/start sounds, and the lobby music (is it pleasant on a loop, too loud next to the sound effects, does it fade out cleanly when a game opens?).
