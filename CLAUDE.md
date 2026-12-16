@@ -33,7 +33,7 @@ node tools/browser-check.mjs lobby|controllers|devices|previews|all          # h
 cd games/<slug> && node tests/sim.js                                           # one game's suite (prints its seed)
 cd games/<slug> && SEED=<n> node tests/sim.js                                  # replay that exact run
 python3 -m http.server 8790                                                    # play it served locally
-npm install                                                                    # once: the pinned Prettier and esbuild (developer tools only)
+npm install                                                                    # once: the pinned Prettier, esbuild and commitlint, and turns on the commit-message hook
 npm run format                                                                 # format the code (npm run format:check only checks)
 npm run build                                                                  # the minified site in _site/ (what GitHub publishes)
 ```
@@ -60,4 +60,5 @@ Write in plain words: the maintainer plays and directs but doesn't read code, an
 - **GitHub:** this folder is the public, open-source repository `austin-klein/retro-vault` (MIT; the font keeps its own license). Commit and push when the user asks. Every push and pull request runs the GitHub check (`.github/workflows/checks.yml`: the sync with `--test --strict`, generated files committed, browser checks); keep it green.
 - **The playable site** is https://austin-klein.github.io/retro-vault/. On every push to `main`, the GitHub check builds the minified copy (`npm run build`), runs the browser checks on it, and publishes it to GitHub Pages (Pages setting: Source: GitHub Actions). It updates a few minutes after a push, once the check is green; after a change players will see, open it and check it.
 - **Never commit** personal details, secrets or `.claude/settings.local.json`. Commits use GitHub's noreply address (set in this repository's git config).
+- **Commit messages follow Conventional Commits** (`type(scope): summary`, such as `feat(driftfire): add comets`; types and scopes are listed in CONTRIBUTING.md). commitlint checks them in the `commit-msg` hook and in the GitHub check, so a message that doesn't fit is refused.
 - **Memory:** user preferences and decisions go in Claude's memory, not in this file. Facts about the code belong in the docs above.

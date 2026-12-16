@@ -1,0 +1,8 @@
+#!/bin/sh
+# Checks each commit message against the Conventional Commits format (see CONTRIBUTING.md, "Commit messages").
+# Turned on by `npm install` (package.json "prepare" sets git's core.hooksPath to .githooks).
+# If the developer tools aren't installed, it says so and lets the commit through; the GitHub check still lints it.
+if [ -x node_modules/.bin/commitlint ]; then
+  exec node_modules/.bin/commitlint --edit "$1"
+fi
+echo "commit-msg: commitlint isn't installed (run npm install); skipping the message check" >&2

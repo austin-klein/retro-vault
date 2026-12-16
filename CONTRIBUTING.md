@@ -33,7 +33,8 @@ With [Claude Code](https://claude.com/claude-code), ask for "a new Retro Vault g
 | `.github/workflows/checks.yml` | The GitHub check that runs on every push and pull request (see "Checks"). |
 | `docs/` | Pictures for the README: the lobby GIF, every game, a phone, the controller page. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
-| `package.json`, `package-lock.json` | Developer tools only, pinned to exact versions: Prettier (formatting) and esbuild (minifying the site). `npm install` once; the games and tests never need them. |
+| `package.json`, `package-lock.json` | Developer tools only, pinned to exact versions: Prettier (formatting), esbuild (minifying the site) and commitlint (commit messages). `npm install` once; the games and tests never need them. |
+| `.commitlintrc.json`, `.githooks/commit-msg` | Commit-message rules (Conventional Commits) and the git hook that checks each message as you commit. `npm install` switches the hook on. |
 | `.prettierrc.json`, `.prettierignore` | How code is formatted, and what Prettier leaves alone (the docs, the files the sync writes, the strict-JSON game list). |
 | `tools/build-site.mjs` | `npm run build`: copies the vault into `_site/` with every page's code minified, and prints the sizes. The GitHub check publishes `_site/`. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Installing the vault as an app and playing offline. `sw.js` keeps a copy of the lobby and every game. Its file list and version are written by the sync script; don't edit them by hand. |
@@ -68,9 +69,17 @@ node tools/browser-check.mjs lobby
 
 Then it rewrites the vault's offline file list (the lobby, the controller page and every game, including every preview picture) and version in `sw.js` and updates the games table in the README. Changed the core? Run it with `--core` to copy `tools/vault-core.js` into every game. After a game changes how it looks, retake its picture with `node tools/browser-check.mjs previews --only <game>`. With `--test` it also runs the suites of the games that changed and records the results in the table. After changing the lobby, the controller page or `tools/`, run it with `--seed` so the skill's starter copies match.
 
-**The GitHub check** (`.github/workflows/checks.yml`) runs on every push and pull request: the formatting check (`npm run format:check`), the sync with `--test-all --strict` (every suite, every time, and any WARNING fails), a check that the generated `sw.js` and `vault-games.js` were committed, `node tools/browser-check.mjs all` on the pages as they are, then `npm run build` and the same browser checks on the minified copy (`--root _site`). A pull request needs it green. On a push to `main` it then publishes the minified copy to GitHub Pages.
+**The GitHub check** (`.github/workflows/checks.yml`) runs on every push and pull request: the commit-message check (every new commit), the formatting check (`npm run format:check`), the sync with `--test-all --strict` (every suite, every time, and any WARNING fails), a check that the generated `sw.js` and `vault-games.js` were committed, `node tools/browser-check.mjs all` on the pages as they are, then `npm run build` and the same browser checks on the minified copy (`--root _site`). A pull request needs it green. On a push to `main` it then publishes the minified copy to GitHub Pages.
 
 **Readable code, small downloads.** The repository keeps readable, Prettier-formatted code. The site serves a minified copy: each game is about 20–30 KB to download, compared with about 25–40 KB for the formatted pages (and 23–35 KB for the compact code the games were first written in). Minifying keeps comments marked `/*! … */`, such as the font credit at the top of each page's styles.
+
+## Commit messages
+Every commit message follows [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`, for example `feat(driftfire): add comets`, `fix(sync): skip the built site`, `docs: explain the shared styles`.
+- **Types:** `feat` (something new players or contributors can use), `fix` (a bug), `docs`, `style` (formatting only), `refactor` (same behaviour, better code), `perf`, `test`, `build` (tools, packages, the site build), `ci` (the GitHub check), `chore`, `revert`.
+- **Scope** (optional): the game's folder name, or `lobby`, `controllers`, `core`, `sync`, `skill`, `tools`.
+- **Summary:** lower case, no full stop, up to about 70 characters. Explain the why in the body, wrapped at 100 characters.
+
+commitlint checks it (settings in `.commitlintrc.json`): on your computer when you commit (the `.githooks/commit-msg` hook, switched on by `npm install`), and in the GitHub check for every pushed commit and pull request.
 
 ## Keeping the docs alive
 Every change updates its documentation in the same turn: the README, `CONTRIBUTING.md`, `TESTING.md`, `LATER.md`, the game's own README, `CLAUDE.md` or the skill's `SKILL.md`, whichever the change affects. `CLAUDE.md` has the table of which doc covers what. A Claude Code hook enforces it. When you send Claude a message, the hook fingerprints every file. When Claude tries to finish, if code or content changed but no `.md` file did, Claude is stopped once, shown the changed files, and asked to update the docs or say why none need it. Generated files (`sw.js`, `.vault-state.json`, pictures) and the README's games table don't count. To see or turn off the hook, type `/hooks` in Claude Code.

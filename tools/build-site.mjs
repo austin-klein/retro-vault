@@ -9,7 +9,7 @@
 // headless Chrome, then publishes _site/ to GitHub Pages.
 //
 // What it does:
-//   - copies every file git tracks, except the developer-only ones (.claude/, .github/, the npm and Prettier files)
+//   - copies every file git tracks, except the developer-only ones (.claude/, .github/, .githooks/, the npm, Prettier and commitlint files)
 //   - in every .html file, minifies each inline <script> and <style> with esbuild (comments marked /*! … */,
 //     such as the font credit, are kept). Every other file is copied byte for byte, so sw.js versions don't change.
 //   - prints each page's size before and after, and the compressed size a player actually downloads.
@@ -28,6 +28,8 @@ const SKIP = [
   /^package(-lock)?\.json$/,
   /^\.prettier/,
   /^\.gitignore$/,
+  /^\.githooks\//,
+  /^\.commitlintrc\.json$/,
   /^\.vault-state\.json$/
 ];
 

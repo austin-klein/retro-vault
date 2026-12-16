@@ -1,14 +1,18 @@
 {
   "name": "retro-vault",
   "private": true,
-  "description": "Developer tools only. The games need none of this: every page plays as it is.",
+  "description": "Developer tools only (formatting, the minified site, commit-message checks). The games need none of this: every page plays as it is.",
   "license": "MIT",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "node tools/build-site.mjs"
+    "build": "node tools/build-site.mjs",
+    "lint:commits": "commitlint --from origin/main --to HEAD --verbose"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "esbuild": "0.28.2",
     "prettier": "3.10.3"
   }

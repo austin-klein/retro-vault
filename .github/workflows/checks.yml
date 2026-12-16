@@ -1,5 +1,5 @@
 # Runs on every push and pull request:
-#   formatting (Prettier), the sync (strict, so warnings fail too) with every game's test suite, a check that
+#   commit messages (commitlint), formatting (Prettier), the sync (strict, so warnings fail too) with every game's test suite, a check that
 #   the generated files were committed, and the headless Chrome checks, on the pages as they are and on the
 #   minified site that `npm run build` makes.
 # On a push to main, if everything passes, it publishes the minified site to GitHub Pages
@@ -16,11 +16,20 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the commit-message check reads every new commit
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - name: Developer tools (Prettier and esbuild, pinned in package.json)
         run: npm ci
+      - name: Commit messages follow Conventional Commits (see CONTRIBUTING.md)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            npx commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
+          elif [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            npx commitlint --from "${{ github.event.before }}" --to "${{ github.sha }}" --verbose
+          fi
       - name: Code is formatted (run npm run format to fix)
         run: npm run format:check
       - name: Sync check and every game's test suite

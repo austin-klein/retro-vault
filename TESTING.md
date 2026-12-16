@@ -10,6 +10,9 @@ The test log for Retro Vault, newest first. How the checks work and how to run t
 
 ## Log
 
+### Commit messages checked (2026-12-15)
+- **commitlint 21.3.0** with the Conventional Commits rules (`.commitlintrc.json`): the `commit-msg` hook in `.githooks/` (switched on by `npm install`) refused a message with no type ("Bad message": 2 problems) and accepted `feat: test`. `npm run lint:commits` passes on the unpushed commits; the one unpushed commit with an older-style message was reworded first (nothing pushed was changed). The GitHub check now lints every new commit on push and in pull requests (not yet run on GitHub).
+
 ### Changed-only testing and readable code (2026-12-15)
 - **Changed-only testing:** `vault_sync.py --test` now runs a game's suite only when its `index.html`, its `tests/sim.js` or the shared `tools/harness.js` changed since that suite last passed. Tried three ways: after formatting (every page changed) it ran all 9 suites; straight after, it ran none (0.1 seconds); with one line added to Hivefall's test file, it ran only Hivefall. `--test-all` runs every suite and is what the GitHub check now uses; `--test=<slug>,<slug>` runs just those games.
 - **Readable code:** the whole repository's code (every page's markup, scripts and styles, the test suites, `tools/`, the skill's template) is formatted by Prettier 3.10.3 with the settings in `.prettierrc.json`, pinned in `package.json` with esbuild 0.28.2. No behaviour was changed by hand. The sync now compares each game's copy of the core and its other code snippets ignoring spacing, so formatting can't trip them. Every game's `sw.js` VERSION was bumped.
