@@ -166,6 +166,11 @@ Every game is built from the same template (the skill's `assets/template.html`),
 - **The controller test page:** `node tools/browser-check.mjs controllers` (headless Chrome with fake controllers).
 - **Devices:** `node tools/browser-check.mjs devices`: every game, the lobby and the controller page on emulated phones, a tablet and a desktop.
 
+### On GitHub (2026-12-15)
+- **Private repository** `austin-klein/retro-vault` holds this whole folder (first commit: version 1, 129 files). **Public showcase** `austin-klein/retro-vault-arcade` holds the playable files, the case-study README and four pictures, exported by `tools/export-showcase.py`. Before it went public, every showcase file was scanned: no personal names, emails or folder paths (only code comments naming the private tools). Its README names no classic games; the lobby's details strip still says what each game plays like. Commits use GitHub's private noreply address, not a personal email.
+- **The live site** (https://austin-klein.github.io/retro-vault-arcade/) was checked in headless Chrome over https: all 8 boxes and their pictures show, the font loads, the offline helper installs and keeps all 65 files, Enter opens the selected game from the lobby, and no page errors. Eleven files fetched from the site matched the pushed files byte for byte. A screenshot of the live lobby was looked at.
+- **Not checked:** installing from the live site on a real phone, and playing it offline there (now possible: see the hands-on checklist in LATER.md).
+
 ### Version 1 clean-up before git (2026-12-15)
 - **Font renamed and licensed:** every page carried a trimmed copy of the Press Start 2P font under its own name, which its license reserves for the unchanged font. The built-in copy is now called **Vault Pixel** (only the name changed; a font tool confirmed the letters and character map are identical) and `FONT-LICENSE.txt` carries the original copyright and the full license. All 11 pages (lobby, controller page, 8 games, the new-game template) use the same copy. Screenshots of the lobby, the controller page and Endzone Rush were looked at and match the earlier ones.
 - **Endzone Rush:** the ball-possession dot no longer gets cut off at the screen's right edge (see its README).

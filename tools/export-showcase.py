@@ -53,7 +53,7 @@ shutil.copytree(os.path.join(ROOT, 'showcase', 'docs'), os.path.join(target, 'do
 open(os.path.join(target, '.nojekyll'), 'w').close()  # GitHub Pages: serve the files as they are
 
 readme = open(os.path.join(ROOT, 'showcase', 'README.md')).read()
-rows = ['| Game | Genre | Players | |', '|---|---|---|---|'] + [
+rows = ['| Game | Genre | Players | About |', '|---|---|---|---|'] + [
     f'| **[{g["title"]}](games/{g["slug"]}/)** | {g["genre"]} | {g["players"]} | {g["pitch"]} |' for g in games]
 readme, n = re.subn(r'<!-- GAMES:START -->.*?<!-- GAMES:END -->',
                     lambda _: '<!-- GAMES:START -->\n' + '\n'.join(rows) + '\n<!-- GAMES:END -->', readme, flags=re.S)
