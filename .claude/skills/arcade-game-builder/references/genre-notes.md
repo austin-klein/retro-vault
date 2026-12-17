@@ -21,6 +21,7 @@ What to capture and what to test for common arcade genres. Find the genre that m
 - Light-trail duel, 1-4 players (Tron light cycles, Blockade, Surround; the vault's Wakeline)
 - Bomb-maze battle, 1-4 players (Bomberman's battle mode, Dyna Blaster; the vault's Fusefield)
 - Top-down racer, 1-4 players (Super Sprint, Micro Machines, Ivan 'Ironman' Stewart's Super Off Road; the vault's Skidway)
+- Hot-potato tag party, 1-4 players (the playground game; the vault's Fizztag)
 - General tuning notes
 
 ---
@@ -314,6 +315,22 @@ Tiny cars on a whole circuit seen from above, one screen. In the vault: Skidway.
 - **Tracks:** draw each as a closed list of points, round it with a spline and resample it evenly; road, shoulder and barrier come from each pixel's distance to that line. Separate parts of the track must stay far enough apart (Skidway: 48 px between samples at least 80 px apart along the path) or cars cut across; check it in the tests, plus that every road and grass pixel is connected. Paint the track once into a canvas layer, not every frame.
 - **Computer drivers:** aim at a point ahead on the centre line (further ahead at speed) in a chosen lane, steer round hazards and slower cars, set a target speed from how sharply the road bends ahead, and reverse out when stuck. The trap found in Skidway: if sharper drivers also brake harder for bends, skill barely changes lap times. Make skill raise top speed and lower bend braking together, and measure lap time against skill on every track.
 - **Signature tests:** a hard turn at speed slides and the grip pulls it back; grass caps speed, oil spins, pads boost; the barrier is solid at several angles; bumps never overlap; laps count only going all the way round (reversing over the line, jumping the infield); the finish, fast forward and cut-off; every track's clearance, bounds and connected surface; sharper drivers lap faster.
+
+---
+
+## Hot-potato tag party, 1-4 players
+One player carries something that goes off on a hidden timer and passes it by touching someone. In the vault: Fizztag.
+
+- **Capture:**
+  - Free movement (8 ways, analog on a stick), bodies that push apart, and a pass on contact. The holder runs a little faster (Fizztag: 20%) or nobody gets caught.
+  - Rules that stop a pass bouncing straight back: the new holder is briefly slowed and can't pass at all for a moment (Fizztag: 0.5 s), and can't pass back to the giver for longer (1.2 s); the giver gets a knock-back.
+  - A hidden timer with a warning near the end (shaking, flashing, faster ticks); when it goes off the holder is out, and after a short gap a new, shorter one goes to a random player still in, who stands still for a moment first (a head start for everyone else). Only one is ever out, so rounds always end and can't be a draw.
+  - One action button: a short dash on a cooldown, for catching and escaping. A pick-up that blocks one tag gives runners a second chance.
+  - The same join screen, input sources, computer fill-ins and 1-player ladder as the party arena.
+- **Template changes:** a touch stick (Cornered's `.stk`) and one big button; per-source input `{mx, my, dash}`; the arena painted once into its own canvas.
+- **Arenas:** mirrored both ways, every floor tile connected, and **no dead ends** (every floor tile has two or more open neighbours): a runner caught in a pocket has no chance. Test it; Fizztag's first boardwalk failed it. Loops round counters or pillars are what make chases fun.
+- **Computer players:** walking-distance fields (8-way, no corner cutting) from the holder and from yourself. The holder chases whoever it can reach soonest (skipping the one it can't pass back to) and heads straight at them once in sight. A runner picks a tile nearby that it reaches well before the holder (a big penalty where the holder gets there first), away from dead ends, and runs straight away and dashes when the holder closes in. Measure passes per bottle and the time to the first pass: Fizztag's first version (holder 12% faster) gave about 1.8 passes a bottle, too tame; 20% gives about 2.2.
+- **Signature tests:** a pass on contact; no pass straight back, but to anyone else, and back after the wait; a close-call bonus; the pop knocks out the holder, a shorter bottle goes to someone still in, who stands still while shaking it; the last one in wins; dash distance and cooldown; holder speed; the tag-blocking pick-up; arenas without dead ends; a computer holder catches an idle player, and a sharp runner keeps away from a straight chase.
 
 ---
 

@@ -97,7 +97,7 @@ Every game is built from the same template (the skill's `assets/template.html`),
 - The same controls, controller layout and pause, mute and full-screen keys, and the same how-to-play controls card.
 - Title → play → game over → results → title screens, and the shared top-5 high-score table (`VC.scores.submit(score)` at game over).
 - A headless test suite (`node tests/sim.js`) on the shared harness that runs the real game in Node: a bot plays it for 30 simulated minutes, and the suite checks the screen flow, the controller and the game's signature mechanics. Every suite ends with the same vault-core checks: the shared sound setting, two controllers read separately, the high-score table and initials box (keys, controller, top 5 only, ties, the game held still), the preview demo (plays, keeps playing, scores, saves nothing) and the vault link.
-- Original names, art, sound and wording, and no names of real games, makers, brands, leagues, teams or players anywhere: describe a game by its genre. (Bumper Brawl and Cornered are original designs. Bumper Brawl, Endzone Rush, Cornered, Wakeline, Fusefield and Skidway add a join screen between the title and play. Endzone Rush uses only made-up teams, never real leagues, teams or players.)
+- Original names, art, sound and wording, and no names of real games, makers, brands, leagues, teams or players anywhere: describe a game by its genre. (Bumper Brawl and Cornered are original designs. Bumper Brawl, Endzone Rush, Cornered, Wakeline, Fusefield, Skidway and Fizztag add a join screen between the title and play. Endzone Rush uses only made-up teams, never real leagues, teams or players.)
 
 ## Licenses
 - Everything in this repository is under the [MIT License](LICENSE), except the built-in font.

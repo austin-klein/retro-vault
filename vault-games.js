@@ -251,5 +251,25 @@ window.VAULT_GAMES = [
     "added": "2026-12-16",
     "previewAt": 14,
     "version": "skidway-v1"
+  },
+  {
+    "slug": "fizztag",
+    "title": "Fizztag",
+    "genre": "Hot-potato tag party",
+    "players": "1-4",
+    "screen": "landscape",
+    "pitch": "Pass the shaken-up fizz bottle by bumping into someone, and don't be holding it when it pops: dash to catch or escape, and be the last one in.",
+    "controls": {
+      "keys": "WASD or arrows run, Space or / dashes",
+      "pad": "Stick or d-pad runs, A dashes",
+      "touch": "Stick runs, DASH dashes"
+    },
+    "colors": {
+      "marquee": "#d81e5b",
+      "cabinet": "#2b0a1f",
+      "title": "#b8fff0"
+    },
+    "added": "2026-12-17",
+    "version": "fizztag-v1"
   }
 ];

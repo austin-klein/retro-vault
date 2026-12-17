@@ -28,7 +28,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 ## Ideas from the arcade review
 
 - **Play counts and "last played":** count plays per game and show "last played" and "most played" in the details strip; maybe a "recently played" sort.
-- **Retake `docs/lobby.gif` and `docs/games.png`** so they show all twelve boxes (Wakeline, Fusefield and Skidway joined on 2026-12-16) and the new now-playing panel (the gif was made with a Chrome screencast and Pillow in a scratch Python environment; `docs/games.png` shows the first nine games).
+- **Retake `docs/lobby.gif` and `docs/games.png`** so they show all thirteen boxes (Wakeline, Fusefield and Skidway joined on 2026-12-16, Fizztag on 2026-12-17) and the new now-playing panel (the gif was made with a Chrome screencast and Pillow in a scratch Python environment; `docs/games.png` shows the first nine games).
 - **Genre sorting and filters:** once there are more games. The `genre`, `players` and `screen` fields are already in `vault-games.js`.
 - **Attract mode on the title screens:** after a minute on its title screen, each game runs its own preview demo with a "DEMO" label. The `demo()` functions already exist.
 - **Live hint bars:** Endzone Rush shows what each button does right now in a bar under the field. The controls card now covers the basics everywhere; a hint bar would mostly help games with modes where the buttons change meaning (Shatterwall's lasers, for example).
@@ -38,7 +38,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - **Music in the games:** the lobby music switch (`music` in the shared settings) could also turn off each game's own jingles and tunes.
 - **Controller page extras:** per-controller remapping (see above) could be set up from its cards, and each game's own button map (`buttons` in its `vaultCore` call) could be shown instead of the default one.
 - **Version label on screen:** each game knows its version (`VC.version`) and the lobby shows it. A small label on the game's title screen would help when checking that a device has the latest copy.
-- **Per-game notes in each README** already list each game's own future ideas (more plays and teams for Endzone Rush, more arenas for Bumper Brawl, more maps for Cornered, teams and a wake-hopping jump for Wakeline, orb kicks and a remote fuse for Fusefield, more tracks and a time trial for Skidway, and so on).
+- **Per-game notes in each README** already list each game's own future ideas (more plays and teams for Endzone Rush, more arenas for Bumper Brawl, more maps for Cornered, teams and a wake-hopping jump for Wakeline, orb kicks and a remote fuse for Fusefield, more tracks and a time trial for Skidway, teams and more pick-ups for Fizztag, and so on).
 
 ---
 
@@ -60,6 +60,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - [ ] Wakeline with 2–4 controllers: each joins its own slot and steers only its own rider; a d-pad press is exactly one turn (no double turns from a bouncy d-pad or a stick pushed diagonally); holding A boosts; rumble on a crash.
 - [ ] Fusefield with 2–4 controllers: each joins its own slot and moves only its own Fuseling; a quick d-pad tap is exactly one tile; A drops an orb mid-step on the tile you're mostly on; rumble on a knockout.
 - [ ] Skidway with 2–4 controllers: each joins its own slot and drives only its own car; the stick steers gently or hard by how far it's pushed; A is gas and B brakes, then reverses; rumble on a bump and at the finish.
+- [ ] Fizztag with 2–4 controllers: each joins its own slot and runs only its own Jellybob; a part push on the stick walks slowly; A dashes; rumble on a pass, a catch and a pop.
 - [ ] A cheap/off-brand controller: does the left stick drift past the dead zone? (Let go of it on the controller test page: it should say "inside the dead zone".)
 
 **Real phones and tablets**
@@ -72,6 +73,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - [ ] Wakeline on a phone: do the four arrow buttons keep up with quick U-turns? Does a swipe on the screen turn reliably, and never scroll or zoom the page?
 - [ ] Fusefield on a phone: are the arrow buttons comfortable for tile-to-tile walking while holding a direction, and is DROP easy to hit while walking?
 - [ ] Skidway on a phone: can you steer with the arrow buttons while holding GAS with the other thumb, and is ▼ easy to find for reversing out of a barrier?
+- [ ] Fizztag on a phone: does the touch stick give good control for dodging round counters, and is DASH easy to hit while steering?
 - [ ] Cornered on a phone: does the stick feel right? Is a small push (turn without walking) easy to hit on purpose? Are FIRE and ROLL easy to reach with the thumb?
 
 **Other**
@@ -84,6 +86,7 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 - [ ] Wakeline played by people: is 12 cells a second a good starting speed? Do two quick presses for a U-turn feel natural? Is a NORMAL duel a fair first match, and does the 1-player ladder (a duel, then 2 rivals, then 3) ramp up well? Two players on one keyboard: comfortable? Are rounds a good length (the computer's take about 40 s)?
 - [ ] Fusefield played by people: do 3.6 tiles a second and a 2.4-second fuse feel right? Is tile-to-tile walking responsive enough, or is free movement wanted? Are match 1's two rivals a fair start, and does the finale at 70 s end rounds at a good moment (the computer's rounds take about 60–75 s)? Four people on one screen: is it easy to tell who's who?
 - [ ] Skidway played by people: do the speed, steering and sliding feel right (top speed 88, slides that die away in about a quarter second)? Are the barrier bounces fair? Does the series ramp up at a good pace (the test bot reaches race 8–9, where only a win goes through)? Does the engine note get tiring over a 50-second race? Four cars on one screen: is it easy to tell which is yours?
+- [ ] Fizztag played by people: do the running speed (56), the holder's 20% boost and the dash feel right? Is a hidden fizz timer with a 2.5-second red warning fair, or should the time left show? Is the 1-second shake-up a long enough head start? Are match 1's two rivals a fair start (rounds take about 25–35 s)? Four people on one screen: is it easy to see who has the bottle?
 - [ ] Glowbug: does cornering feel smoother? Are the blue and violet gardens fair at levels 4–9?
 - [ ] Driftfire played by people: how long does a first game last (aim: a few minutes)? Do weavers at level 2 and brutes at level 3 come too soon? Are comet warnings long enough to react to? Are power-ups too rare or too common (about one every 15–30 seconds)? Does the bottom hull bar read clearly?
 - [ ] Driftfire on a phone: are four arrow buttons plus FIRE comfortable for flying in every direction, or would drag-to-fly be better?

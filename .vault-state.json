@@ -58,5 +58,10 @@
   "hash": "642ed88526557b51cfa0e256a0b53beebb30475b",
   "version": "skidway-v1",
   "tested": "0639865bab5f3047effa6402fbe397d77b45f9cd"
+ },
+ "fizztag": {
+  "hash": "91a1b237a150873100f565eee7b088d485e4024d",
+  "version": "fizztag-v1",
+  "tested": "b2c455db457cb10a9f8fa7e6ba225e516946d0a6"
  }
 }
