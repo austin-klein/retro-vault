@@ -1,6 +1,6 @@
 # Retro Vault
 
-An open-source arcade of original browser games. Every game is a single HTML file that plays with a keyboard, a game controller or a touch screen, online or offline, with nothing to download or install. Play for the high score, or bring friends: Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway and Fizztag take up to four players on one screen, and Endzone Rush two.
+An open-source arcade of original browser games. Every game is a single HTML file that plays with a keyboard, a game controller or a touch screen, online or offline, with nothing to download or install. Play for the high score, or bring friends: Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway and Fizztag take up to four players on one screen, Last Outpost puts up to four on the same team against endless waves, and Endzone Rush takes two.
 
 **▶ Play it: https://austin-klein.github.io/retro-vault/**
 
@@ -26,6 +26,7 @@ The lobby is a wall of arcade boxes. The selected box plays a live, silent demo 
 | [Fusefield](games/fusefield/) | Bomb-maze battle | 1-4 | Drop fuse orbs that burst in a firework cross, blast crates for power-ups and trap your rivals: the last one standing wins the round. | 106 checks pass (2026-12-16) | 2026-12-16 |
 | [Skidway](games/skidway/) | Top-down micro racer | 1-4 | Slide tiny cars round single-screen circuits, dodge the oil, hit the boost pads and bump rivals aside; grab bolts to upgrade your car between races. | 97 checks pass (2026-12-16) | 2026-12-16 |
 | [Fizztag](games/fizztag/) | Hot-potato tag party | 1-4 | Pass the shaken-up fizz bottle by bumping into someone, and don't be holding it when it pops: dash to catch or escape, and be the last one in. | 102 checks pass (2026-12-17) | 2026-12-17 |
+| [Last Outpost](games/last-outpost/) | Co-op base defense | 1-4 | Keep the reactor alive together: shoot the creatures, fix the walls, build and reload turrets and revive your crew through waves that never stop. | 164 checks pass (2026-12-17) | 2026-12-17 |
 <!-- GAMES:END -->
 
 Each game folder has its own README: controls, features, how the code is laid out, test results and ideas for the future.
@@ -36,10 +37,11 @@ Every name, sprite, sound effect, tune and line of text is original. The games p
 
 ## What makes it work
 
-- **One file per game.** Each game is a single HTML file, written as readable, formatted code, with its pixel font built in. The website serves a minified copy, so each game is only about 20–30 KB to download. Sprites are drawn from text strings and every sound is synthesized with the Web Audio API, so there are no image or audio files, no libraries and no build step. A game runs from a double-click, from any web host, or installed as an app.
+- **One file per game.** Each game is a single HTML file, written as readable, formatted code, with its pixel font built in. The website serves a minified copy, so each game is only about 20–40 KB to download. Sprites are drawn from text strings and every sound is synthesized with the Web Audio API, so there are no image or audio files, no libraries and no build step. A game runs from a double-click, from any web host, or installed as an app.
 - **One shared core.** The same block of code is copied into every game. It handles keyboard input, up to four controllers read separately, touch controls that appear only on touch screens, the shared sound setting, the on-screen controls card, screen scaling, full screen and the self-playing demo. A shared style does the same for the cabinet frame around each game (marquee, buttons, screen, touch layout), while every game keeps its own colours and look. A sync script checks that every copy is identical.
 - **Plays offline, installs like an app.** A service worker keeps the lobby and every game. Its file list and version fingerprint are generated, so an installed copy updates whenever anything changes.
 - **Local multiplayer.** Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway and Fizztag take up to four players, and Endzone Rush two, on controllers or sharing one keyboard.
+- **Co-op.** In Last Outpost up to four players hold one base together, shooting, fixing walls, building turrets and reviving each other, with computer crew filling any empty places. Every fifth wave from wave 10 the team gets 30 seconds to regroup and the host picks a new unlock (mines, a heavy cannon, a core shield, a medic station, then team bonuses); three bosses take turns, tesla coils and spiked walls join the defenses, an armory upgrades the whole team's blasters, and turrets and walls that need attention blink. The team's score goes in the high-score table, whatever the crew size.
 - **Teaches itself.** The first time you open a game, a controls card shows the controls for what you're holding (keyboard, controller or touch) and switches when you pick up something else. It never takes a button press away from the game.
 
 ![Cornered on a phone in landscape: a touch stick on the left, FIRE and ROLL buttons on the right](docs/phone.png)
@@ -71,7 +73,7 @@ It never gets in the way: it never takes a press away from the game. Any key, bu
 
 **On-screen buttons** appear only on touch screens (phones and tablets): below the game in portrait, and on either side of it in landscape, like a handheld console. On a computer they're hidden, so the game screen fills the window.
 
-**Screen size:** each game keeps its arcade screen shape (taller than wide for the arcade shooters and maze games; Bumper Brawl, Endzone Rush, Cornered, Wakeline, Fusefield, Skidway and Fizztag are 4:3 landscape) and grows to the largest size that fits the window. The FULL button (or F) fills the whole monitor. The drawing resolution rises with the size, so the pixel art stays sharp.
+**Screen size:** each game keeps its arcade screen shape (taller than wide for the arcade shooters and maze games; Bumper Brawl, Endzone Rush, Cornered, Wakeline, Fusefield, Skidway, Fizztag and Last Outpost are 4:3 landscape) and grows to the largest size that fits the window. The FULL button (or F) fills the whole monitor. The drawing resolution rises with the size, so the pixel art stays sharp.
 
 **Controllers:** Xbox, PlayStation, Switch Pro, 8BitDo and most USB/Bluetooth controllers work in Chrome, Edge, Firefox and Safari. For privacy, browsers hide a controller until you press one of its buttons on the page. "CONTROLLER READY" then appears, and the hints change to controller buttons. After moving from the lobby to a game, the browser may need one more button press before the game sees the controller.
 
@@ -79,7 +81,7 @@ It never gets in the way: it never takes a press away from the game. Any key, bu
 
 **Lobby music:** an original looping chiptune (16 bars, about 32 seconds a loop), synthesized as it plays, so it adds no file. Browsers don't allow sound before you interact, so it starts with your first key, click, tap or controller press. It fades out when you open a game or the controller page, pauses while the tab is hidden, and is silenced by the shared mute. Its own on/off switch is saved in the shared settings.
 
-**Multiplayer:** Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway and Fizztag play 1–4 players on one screen. Each controller presses A on its join screen to take a slot, and two people can share the keyboard (WASD + Space, and arrows + Right Shift); computer players can fill the empty slots. Endzone Rush plays 1 player against a ladder of computer teams or 2 players head to head, the same way (one controller or keyboard half each). The other games are 1 player.
+**Multiplayer:** Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway and Fizztag play 1–4 players on one screen. Each controller presses A on its join screen to take a slot, and two people can share the keyboard (WASD + Space, and arrows + Right Shift); computer players can fill the empty slots. Last Outpost plays 1–4 players on the same side, joined the same way, with computer crew in every empty place (the host can choose fewer). Endzone Rush plays 1 player against a ladder of computer teams or 2 players head to head, the same way (one controller or keyboard half each). The other games are 1 player.
 
 ![The controller test page with two controllers connected](docs/controllers.png)
 
@@ -116,10 +118,10 @@ The games themselves are light. A check in headless Chrome on 2026-12-14 found e
 
 Nothing counts as done until the automated checks pass, and GitHub runs them on every push and pull request.
 
-- **A test suite for every game** (1,091 checks across the thirteen games; the table above has each game's count). Each suite runs the game's real code in Node against a fake canvas, DOM, storage and clock. A bot plays it for 30 simulated minutes, and the suite checks the screen flow, keyboard and controller input, each game's signature mechanics, and that score text never overlaps other text, even at 7 digits.
-- **Only what changed is retested.** Locally, a game's suite runs again only when its page, its tests or the shared test code changed, so editing one game doesn't mean waiting for all thirteen. GitHub still runs every suite on every push, and runs the browser checks again on the minified copy before publishing it.
+- **A test suite for every game** (1,255 checks across the fourteen games; the table above has each game's count). Each suite runs the game's real code in Node against a fake canvas, DOM, storage and clock. A bot plays it for 30 simulated minutes, and the suite checks the screen flow, keyboard and controller input, each game's signature mechanics, and that score text never overlaps other text, even at 7 digits.
+- **Only what changed is retested.** Locally, a game's suite runs again only when its page, its tests or the shared test code changed, so editing one game doesn't mean waiting for all fourteen. GitHub still runs every suite on every push, and runs the browser checks again on the minified copy before publishing it.
 - **Repeatable runs.** All randomness comes from one seed printed at the start of each run, so any failure can be replayed exactly with `SEED=<n> node tests/sim.js`.
-- **Real-browser checks (161).** Headless Chrome, driven directly over the DevTools Protocol with no test framework, checks the lobby, the controller page (with fake controllers plugged in), offline play, and every game on emulated phones, a tablet and a desktop.
+- **Real-browser checks (169).** Headless Chrome, driven directly over the DevTools Protocol with no test framework, checks the lobby, the controller page (with fake controllers plugged in), offline play, and every game on emulated phones, a tablet and a desktop.
 - **Tests as a tuning tool.** The suites measure the games as well as pass or fail them. They showed the first computer gunners in Cornered ending rounds in 1–3 seconds (now about 6–12), and kick returns in Endzone Rush going all the way 1 time in 6 (kick coverage was sped up after tuning over 64 kickoffs).
 
 The full test log is in [TESTING.md](TESTING.md). What automated checks can't cover (real controllers, real phones, listening) is the hands-on checklist in [LATER.md](LATER.md).

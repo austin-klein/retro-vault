@@ -63,5 +63,10 @@
   "hash": "91a1b237a150873100f565eee7b088d485e4024d",
   "version": "fizztag-v1",
   "tested": "b2c455db457cb10a9f8fa7e6ba225e516946d0a6"
+ },
+ "last-outpost": {
+  "hash": "272a172b4ddd6e0cb9b0234cd8d1233d50fc7c5d",
+  "version": "last-outpost-v5",
+  "tested": "eacaee21fad3a27506de0395e3fade904863fe44"
  }
 }

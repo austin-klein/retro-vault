@@ -36,7 +36,7 @@ The user wants every game to stay a single HTML file. It should open from a doub
 - Everything a game needs is inside its `index.html`, including the font and the shared vault core.
 - Nothing is fetched at run time and there is no build step.
 - The shared code is **copied into** each game, never loaded from a separate file, so a game still works when copied out of the folder on its own.
-- Today's games are about 80–135 KB of readable, formatted code (the built-in font is about 6 KB of it); the published site minifies them to about 20–30 KB each to download. Add features with that in mind.
+- Today's games are about 80–210 KB of readable, formatted code (the built-in font is about 6 KB of it); the published site minifies them to about 20–40 KB each to download. Add features with that in mind.
 
 ## The shared vault core
 
@@ -139,7 +139,7 @@ Copy `assets/template.html` to `<vault-folder>/games/<slug>/index.html` and fill
 - Web Audio `tone`/`noise`/`melody` helpers
 - keyboard and touch input
 - title → play → over → results screens
-- the high score: `hi` starts at 0 and is set from `VC.scores.best()` once the core is set up; at game over, `VC.scores.submit(score)` hands the score to the core's top-5 table (one-player scores only)
+- the high score: `hi` starts at 0 and is set from `VC.scores.best()` once the core is set up; at game over, `VC.scores.submit(score)` hands the score to the core's top-5 table (one-player scores only; in a co-op game the team's shared score counts, as in Last Outpost)
 - the Vault Pixel font built in (a renamed subset of Press Start 2P, so its license allows it; the vault's `FONT-LICENSE.txt` credits it), so nothing loads from the network
 - **the shared vault core** (see above), configured once. It covers controllers (`pollPad()` maps `VC.anyPad()` into `PAD`), sound, settings, screen fitting, full screen, the vault link, preview mode and the frame clock. Keyboard and touch write `KB`, the controller writes `PAD`, and game code reads only the combined `K`.
 - a starter **preview demo**, `demo()`

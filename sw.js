@@ -2,7 +2,7 @@
 // lobby and every game in it, so the whole arcade starts with no connection.
 // Do not edit VERSION or FILES by hand: vault_sync.py rewrites them from the files on disk
 // (VERSION is a fingerprint of every file, so any change makes installed copies update).
-const VERSION = 'retro-vault-f0186cec15';
+const VERSION = 'retro-vault-12cde253a0';
 const FILES = [
   // FILES:START
   './',
@@ -105,6 +105,13 @@ const FILES = [
   './games/fizztag/icons/maskable-512.png',
   './games/fizztag/icons/apple-touch-icon.png',
   './games/fizztag/preview.png',
+  './games/last-outpost/index.html',
+  './games/last-outpost/manifest.webmanifest',
+  './games/last-outpost/icons/icon-192.png',
+  './games/last-outpost/icons/icon-512.png',
+  './games/last-outpost/icons/maskable-512.png',
+  './games/last-outpost/icons/apple-touch-icon.png',
+  './games/last-outpost/preview.png',
   // FILES:END
 ];
 

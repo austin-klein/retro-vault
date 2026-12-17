@@ -271,5 +271,26 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-17",
     "version": "fizztag-v1"
+  },
+  {
+    "slug": "last-outpost",
+    "title": "Last Outpost",
+    "genre": "Co-op base defense",
+    "players": "1-4",
+    "screen": "landscape",
+    "pitch": "Keep the reactor alive together: shoot the creatures, fix the walls, build and reload turrets and revive your crew through waves that never stop.",
+    "controls": {
+      "keys": "WASD or arrows move, Space or / fire, E or . work",
+      "pad": "Stick moves, right stick aims, A fires, X works",
+      "touch": "Stick moves, FIRE shoots, WORK fixes"
+    },
+    "colors": {
+      "marquee": "#c8501a",
+      "cabinet": "#152330",
+      "title": "#e8fbff"
+    },
+    "added": "2026-12-17",
+    "previewAt": 82,
+    "version": "last-outpost-v5"
   }
 ];
