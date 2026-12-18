@@ -9,19 +9,25 @@ Ground rule for everything below: every game stays **one light HTML file that pl
 ## Next up
 
 ### 1. Reduce flashing
-A setting in the shared settings record (`retro-vault-settings`, for example `calm: true`), with a toggle in the lobby and on each game's controls card (it already shows on pause). Each game would:
-- tone down screen flashes, strobing text and screen shake
-- swap blinking text for steady text
+A setting in the shared settings record (`retro-vault-settings`, for example `calm: true`), with a toggle in the lobby and on each game's controls card (it already shows on pause). It would turn on by itself when the system asks for reduced motion, which the lobby already uses to turn off live demos. The core would offer the games a shared switch (for example `VC.calm`), and each game would:
+- turn off screen shake (10 games use it, Fizztag the most)
+- soften full-screen flashes to a gentle tint or nothing (7 games, mostly Glowbug, Bumper Brawl and Last Outpost)
+- show blinking text, such as every game's PRESS START, as steady text
 
-Also follow the system's "reduce motion" preference, which the lobby already uses to turn off live demos.
+The careful part: some blinking tells the player something (a player blinking while briefly safe after a hit, Last Outpost's low-ammo turrets and broken walls, Fizztag's red warning before a pop). Those need a steady replacement, such as an outline or a colour change, not just stopping. Each game's suite would gain a check that calm mode turns these off. A core change, so every game's `sw.js` VERSION is bumped.
 
 ### 2. Standard difficulty settings
 Easy / normal / hard in the shared settings record, with one meaning across games:
-- how fast things move (`PACE`-style)
+- how fast things move
 - spare lives
 - how smart the computer players are
 
-Shown in the lobby's details strip and on each title screen. Tests should run each level.
+Where things stand: the six party games (Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway, Fizztag) already let you set the computer players to EASY, NORMAL or HARD for each match. The other eight have no setting and only get harder as you play. Their speed is spread across many settings, not one dial (only Endzone Rush has a single `PACE`), so each needs its own tuning, and every suite would run at each level. This is about twice the work of reduce flashing.
+
+To decide before starting:
+- **High scores:** a separate top-5 table for each difficulty, only Normal scores count, or one table with an E/N/H mark by each score?
+- **Party games:** does the vault-wide setting just choose the starting computer level, which can still be changed for each match?
+- **Where it's chosen:** the lobby's details strip only, or also on each title screen?
 
 ---
 
@@ -45,23 +51,46 @@ Shown in the lobby's details strip and on each title screen. Tests should run ea
 
 `node tools/browser-check.mjs all` checks the lobby, the live demos, offline play and every game on emulated phones, a tablet and a desktop. It cannot use real hardware. Next time a controller or phone is handy:
 
-**Real controllers** (start on the controller test page: CONTROLLERS in the lobby)
-- [ ] The controller test page: each controller gets its own card, buttons and sticks light up correctly, the connect buzz and RUMBLE work (Chrome/Edge), holding Start + Select goes back to the lobby.
-- [ ] In the lobby: Y turns the music on and off, X opens the controller test page.
-- [ ] In the lobby: d-pad or stick moves between boxes, A starts the game, Select mutes.
-- [ ] Moving from the lobby into a game: does the game see the controller straight away, or does it need one button press?
-- [ ] In each game: Start starts and pauses, B goes back to the vault from the title, rumble works (Chrome/Edge with Xbox or PlayStation controllers).
-- [ ] The controls card with a controller: picking up the controller switches the card to controller buttons; Start pauses and shows it; the first press on a new game's card both closes it and starts.
-- [ ] Shatterwall with a controller: does the analog stick give fine control of the skimmer?
-- [ ] Bumper Brawl with 2, 3 and 4 controllers: each joins its own slot and drives only its own car.
-- [ ] Endzone Rush with 2 controllers: each side controls only its own team; B switches players during play.
-- [ ] Cornered with 2–4 controllers: the right stick aims on real pads, the triggers fire, each controller drives only its own gunner, rumble on a hit.
-- [ ] Wakeline with 2–4 controllers: each joins its own slot and steers only its own rider; a d-pad press is exactly one turn (no double turns from a bouncy d-pad or a stick pushed diagonally); holding A boosts; rumble on a crash.
-- [ ] Fusefield with 2–4 controllers: each joins its own slot and moves only its own Fuseling; a quick d-pad tap is exactly one tile; A drops an orb mid-step on the tile you're mostly on; rumble on a knockout.
-- [ ] Skidway with 2–4 controllers: each joins its own slot and drives only its own car; the stick steers gently or hard by how far it's pushed; A is gas and B brakes, then reverses; rumble on a bump and at the finish.
-- [ ] Fizztag with 2–4 controllers: each joins its own slot and runs only its own Jellybob; a part push on the stick walks slowly; A dashes; rumble on a pass, a catch and a pop.
-- [ ] Last Outpost with 2–4 controllers: each joins its own place and moves only its own crew member; the right stick aims exactly on real pads; holding A fires and holding X works at the same time as moving; rumble on joining and on a hit.
-- [ ] A cheap/off-brand controller: does the left stick drift past the dead zone? (Let go of it on the controller test page: it should say "inside the dead zone".)
+**Real controller session** (about 45 minutes; Chrome or Edge, so rumble works). Work down in order: each step relies on the one before. Tick a box when it works; when something feels off, write a word or two after it (which controller, which game, what happened). Two controllers cover most of it; steps 6 and 7 want three or four if you have them.
+
+*1. The controller test page* (CONTROLLERS in the lobby, about 5 minutes)
+- [ ] Each controller gets its own card and buzzes once when it connects.
+- [ ] Every button and both sticks light up on the right card, and only on that card.
+- [ ] RUMBLE SOFT and RUMBLE STRONG shake the right controller.
+- [ ] Let go of the sticks: each says "inside the dead zone". (Try a cheap or off-brand controller here too, if you have one: does its left stick drift past it?)
+- [ ] Holding Start + Select goes back to the lobby.
+
+*2. The lobby*
+- [ ] The d-pad and stick move between boxes; A starts the selected game.
+- [ ] Select mutes, Y turns the music on and off, X opens the controller test page.
+- [ ] Going into a game: does it see the controller straight away, or only after one button press?
+
+*3. One single-player game* (Starswarm or Shatterwall)
+- [ ] The first-time controls card shows controller buttons, and the first press both closes it and starts.
+- [ ] Start pauses and shows the card; Start again carries on.
+- [ ] B on the title screen goes back to the vault.
+- [ ] Rumble when you're hit.
+- [ ] Shatterwall: does the analog stick give fine control of the skimmer?
+
+*4. Endzone Rush with 2 controllers*
+- [ ] Each side controls only its own team; B switches players during play.
+
+*5. Cornered with 2 controllers*
+- [ ] Each controller drives only its own gunner; the right stick aims; the triggers fire; rumble on a hit.
+
+*6. The party games with 2, then 3–4 controllers.* In every one: each controller joins its own slot and moves only its own player, Start pauses, and rumble works.
+- [ ] Bumper Brawl: each drives only its own car.
+- [ ] Wakeline: a d-pad press is exactly one turn (no double turns from a bouncy d-pad or a stick pushed diagonally); holding A boosts; rumble on a crash.
+- [ ] Fusefield: a quick d-pad tap is exactly one tile; A drops an orb mid-step on the tile you're mostly on; rumble on a knockout.
+- [ ] Skidway: the stick steers gently or hard by how far it's pushed; A is gas, B brakes and then reverses; rumble on a bump and at the finish.
+- [ ] Fizztag: a part push on the stick walks slowly; A dashes; rumble on a pass, a catch and a pop.
+
+*7. Last Outpost with 2–4 controllers*
+- [ ] Each controller joins its own place and moves only its own crew member; rumble on joining and on a hit.
+- [ ] The right stick aims exactly; holding A fires and holding X works while moving.
+- [ ] Picking an upgrade card: only the host's d-pad and A choose.
+
+Afterwards: tell Claude what you wrote down. Fixes go into the games, and the session goes into TESTING.md as its first real-controller entry.
 
 **Real phones and tablets**
 - [ ] iPhone (Safari) and Android (Chrome): touch buttons in portrait and landscape, a tap starts each game, the SOUND button works, sound starts after the first tap.
