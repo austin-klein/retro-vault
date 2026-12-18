@@ -250,7 +250,7 @@ node tools/browser-check.mjs pictures                 # remake the README's pict
 4. If Claude in Chrome is available, playing a little by hand is still worth it, for feel. Serve the whole Retro Vault folder on an unusual port (for example `python3 -m http.server 8791 --bind 127.0.0.1` in the background) and stop only that server afterwards.
 5. These checks can't press real controller buttons or use a real phone. Those checks stay on the manual list in `LATER.md`.
 
-Record what you checked in the vault's test log (`TESTING.md` where it exists, otherwise the README's tested section) and in the game's README.
+Record what you checked in the game's README (the full detail) and in the vault's test log (`TESTING.md` where it exists, otherwise the README's tested section). A `TESTING.md` entry is short: 2–4 lines on what was checked, what it found and what wasn't checked; it is not a change log.
 
 ### 6. Publish (if possible)
 If the game joins a Retro Vault that has its own playable site (its `CLAUDE.md` says so, as the open-source vault on GitHub Pages does), skip this step: the game goes live with the vault. Otherwise, if this session has a tool that publishes HTML pages (for example the claude-artifacts `publish_files` tool), follow its guide and publish the game with its title. Publish all the files: `index.html`, `manifest.webmanifest`, `sw.js` and `icons/*`. Put the resulting link in the README. Hosted viewers like claude.ai don't allow the offline helper, so the README's install section points the user to their own https hosting (GitHub Pages or Netlify) for installing. If no publishing tool is available, skip this step; opening the file locally is enough.

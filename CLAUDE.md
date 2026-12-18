@@ -50,7 +50,7 @@ This is a living repository: **every change updates its documentation in the sam
 |---|---|
 | A feature, control or page players would notice | `README.md`: intro, features, Controls, install. Don't hand-write totals or sizes that drift: the sync keeps each game's check count in the games table, and `npm run build` prints sizes |
 | A file, folder, command, convention or check | `CONTRIBUTING.md`: folder table, how things link, Checks, shared conventions |
-| Anything tested | `TESTING.md`: a new dated entry at the top of the log, with the numbers, and what wasn't checked |
+| Anything tested | `TESTING.md`: a short dated entry at the top of the log (2–4 lines: what was checked, what it found, what wasn't checked), and its "Where things stand" section if that changed. Not a change log: what changed is in git, a game's details in its README |
 | Something from LATER.md | Remove it from `LATER.md` (it now lives in the README or CONTRIBUTING); add new deferred ideas and hands-on checks there |
 | One game | That game's `README.md` (controls, code map, test results, future ideas) |
 | How games are built or synced | `.claude/skills/arcade-game-builder/SKILL.md` (and its `references/` if the README template changes) |

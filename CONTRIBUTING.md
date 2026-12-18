@@ -28,7 +28,7 @@ With [Claude Code](https://claude.com/claude-code), ask for "a new Retro Vault g
 | `tools/vault-style.css` | **The shared look**: the cabinet frame copied into every game's styles (the font, the marquee strip and its buttons, the bezel and screen, the touch buttons, the layouts for phones, tablets and desktops), with the list of design tokens each game sets. Edit it here, then copy it into the games with the sync script's `--core`. |
 | `tools/harness.js` | The shared test harness every game's `tests/sim.js` uses, plus the vault-core checks that run in every suite. |
 | `tools/browser-check.mjs` | Real-Chrome checks (headless, nothing to install): takes the preview pictures and the README's pictures, tests the lobby, and runs every game on emulated phones, a tablet and a desktop. The pages it opens can't see controllers plugged into the computer (only the fake ones a check plugs in), so a real controller left connected can't press anything mid-check. |
-| `README.md`, `CONTRIBUTING.md`, `TESTING.md` | The front page; this guide; the test log. |
+| `README.md`, `CONTRIBUTING.md`, `TESTING.md` | The front page; this guide; the test log (where things stand, then a few lines per change; each game's details are in its own README). |
 | `LATER.md` | The roadmap: everything deferred, plus the hands-on checklist for real controllers and phones. |
 | `LICENSE`, `FONT-LICENSE.txt` | MIT for everything except the font; the SIL Open Font License for the built-in font (see "Licenses" below). |
 | `.github/workflows/checks.yml` | The GitHub check that runs on every push and pull request (see "Checks"). |
