@@ -6,6 +6,7 @@
 //   node tools/browser-check.mjs controllers     test the controller test page (controllers.html) with fake controllers
 //   node tools/browser-check.mjs devices         every game, the lobby and the controller page on emulated phones, a tablet and a desktop
 //   node tools/browser-check.mjs all             devices + lobby + controllers
+//   node tools/browser-check.mjs pictures        remake the README's pictures in docs/ (games.png, phone.png, controllers.png, lobby.gif)
 //   options: --shots <folder>  save a screenshot of every page checked     --only <slug,slug>  limit to some games
 //            --at <slug>=<seconds>  when to take a preview picture (default: the game's previewAt, or 8 s into the demo)
 //            --root <folder>  check another copy of the vault instead of this folder (the GitHub check uses _site/, the minified site)
@@ -71,6 +72,12 @@ const MIME = {
 const sockets = new Set();
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p === '/__blank') {
+    // an empty page on the same address, for the pictures command to build on
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end('<!doctype html><title>blank</title>');
+    return;
+  }
   if (p.endsWith('/')) p += 'index.html';
   const f = path.join(ROOT, p);
   if (
@@ -784,8 +791,138 @@ async function devices() {
   }
 }
 
+/* ---------- pictures: remake the README's pictures in docs/ ---------- */
+// docs/games.png  every game's preview picture (games/<slug>/preview.png) at 2x, portrait games first
+// docs/phone.png  a game on an emulated phone in landscape, with its touch buttons (PHONE_GAME)
+// docs/controllers.png  the controller test page with two fake controllers
+// docs/lobby.gif  the lobby stepping through a few games' live demos, encoded by a small GIF writer in Chrome
+const PHONE_GAME = 'cornered';
+async function pictures() {
+  const DOCS = path.join(ROOT, 'docs');
+  const save = (file, b64) => {
+    fs.writeFileSync(path.join(DOCS, file), Buffer.from(b64, 'base64'));
+    const kb = fs.statSync(path.join(DOCS, file)).size / 1024;
+    check(kb > 5, `pictures: docs/${file} ${kb.toFixed(0)} KB`);
+  };
+  const snap = async (P, clip) =>
+    (await P.send('Page.captureScreenshot', { format: 'png', ...(clip ? { clip } : {}) })).data;
+
+  // every game, at twice its native size (whole pixels stay sharp)
+  const port = GAMES.filter(g => g.screen !== 'landscape');
+  const land = GAMES.filter(g => g.screen === 'landscape');
+  const G = await open(`${BASE}/__blank`, { width: 3000, height: 2000 });
+  const box = await G.eval(`(async()=>{
+    const B=${JSON.stringify(BASE)},rows=[${JSON.stringify(port.map(g => g.slug))},${JSON.stringify(land.map(g => g.slug))}];
+    document.body.style.cssText='margin:0;background:#14112a';
+    const W=document.createElement('div');W.style.cssText='display:inline-flex;flex-direction:column;align-items:center;gap:24px;padding:24px';
+    document.body.append(W);
+    for(const slugs of rows){const per=slugs.length>6?Math.ceil(slugs.length/Math.ceil(slugs.length/5)):slugs.length;
+      for(let i=0;i<slugs.length;i+=per){const R=document.createElement('div');R.style.cssText='display:flex;gap:24px';
+        for(const s of slugs.slice(i,i+per)){const im=new Image();im.src=B+'/games/'+s+'/preview.png';
+          await im.decode();im.style.cssText='image-rendering:pixelated;width:'+im.naturalWidth*2+'px;height:'+im.naturalHeight*2+'px';R.append(im)}
+        W.append(R)}}
+    const r=W.getBoundingClientRect();return {width:Math.ceil(r.width),height:Math.ceil(r.height)}})()`);
+  save('games.png', await snap(G, { x: 0, y: 0, ...box, scale: 1 }));
+  await G.close();
+
+  // a phone in landscape: start the game with a tap, like a player would
+  const ph = { width: 844, height: 390, dpr: 1.5, touch: true, mobile: true };
+  const P = await open(`${BASE}/games/${PHONE_GAME}/index.html`, ph);
+  await sleep(500);
+  const c = await P.eval(
+    `(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [c.left+c.width/2,c.top+c.height/2]})()`
+  );
+  await P.tap(c[0], c[1]);
+  await sleep(1200);
+  await P.tap(c[0], c[1]);
+  await sleep(2600);
+  save('phone.png', await snap(P));
+  await P.close();
+
+  // the controller test page with two controllers
+  const C = await open(`${BASE}/controllers.html`, { width: 1440, height: 900, init: FAKE_PADS });
+  await C.eval(`__plug(0)`);
+  await C.eval(`__plug(1)`);
+  await sleep(600);
+  save('controllers.png', await snap(C));
+  await C.close();
+
+  // the lobby: a 1280x720 window shrunk to 800x450 (the top two rows), stepping right through three live demos
+  const L = await open(`${BASE}/index.html`, { width: 1280, height: 720 });
+  await sleep(2500);
+  const frames = [];
+  let t = Date.now();
+  const grab = async ms => {
+    for (const end = Date.now() + ms; Date.now() < end;) {
+      const f = await snap(L, { x: 0, y: 0, width: 1280, height: 720, scale: 0.625 });
+      const now = Date.now();
+      if (frames.length) frames[frames.length - 1].ms = now - t;
+      frames.push({ f, ms: 100 });
+      t = now;
+      await sleep(Math.max(0, 90 - (Date.now() - now)));
+    }
+  };
+  for (let i = 0; i < 3; i++) {
+    await grab(3200);
+    await L.key('ArrowRight');
+  }
+  await grab(3200);
+  await L.close();
+  const E = await open(`${BASE}/__blank`, { width: 200, height: 200 });
+  await E.eval(GIF_WRITER);
+  for (const { f, ms } of frames) await E.eval(`__gif.add(${JSON.stringify(f)},${ms})`);
+  save('lobby.gif', await E.eval(`__gif.finish()`));
+  check(frames.length > 40, `pictures: the lobby GIF has ${frames.length} frames`);
+  await E.close();
+}
+
+// A small GIF writer that runs in a page: one shared 255-colour palette (median cut over every frame),
+// each frame after the first stores only the box that changed, with unchanged pixels see-through.
+const GIF_WRITER = `window.__gif=(()=>{const F=[];let W=0,H=0;
+  const add=async(b64,ms)=>{const im=new Image();im.src='data:image/png;base64,'+b64;await im.decode();
+    W=im.naturalWidth;H=im.naturalHeight;const c=new OffscreenCanvas(W,H),x=c.getContext('2d');x.drawImage(im,0,0);
+    F.push({px:x.getImageData(0,0,W,H).data,ms});return F.length};
+  const key=(d,i)=>((d[i]>>3)<<10)|((d[i+1]>>3)<<5)|(d[i+2]>>3);
+  function palette(){const hist=new Uint32Array(32768);for(const f of F)for(let i=0;i<f.px.length;i+=4)hist[key(f.px,i)]++;
+    let boxes=[[...hist.keys()].filter(k=>hist[k])];
+    const ch=(k,a)=>(k>>(10-5*a))&31;
+    while(boxes.length<255){let bi=-1,best=0,axis=0;
+      boxes.forEach((b,i)=>{if(b.length<2)return;for(let a=0;a<3;a++){let lo=31,hi=0,n=0;for(const k of b){const v=ch(k,a);if(v<lo)lo=v;if(v>hi)hi=v;n+=hist[k]}
+        const s=(hi-lo)*Math.sqrt(n);if(s>best){best=s;bi=i;axis=a}}});
+      if(bi<0)break;const b=boxes[bi].sort((p,q)=>ch(p,axis)-ch(q,axis));
+      let tot=0;for(const k of b)tot+=hist[k];let acc=0,m=0;for(;m<b.length-1;m++){acc+=hist[b[m]];if(acc*2>=tot)break}
+      boxes.splice(bi,1,b.slice(0,m+1),b.slice(m+1))}
+    return boxes.map(b=>{let r=0,g=0,bl=0,n=0;for(const k of b){const w=hist[k];r+=ch(k,0)*w;g+=ch(k,1)*w;bl+=ch(k,2)*w;n+=w}
+      return [r,g,bl].map(v=>Math.min(255,Math.round(v/n*255/31)))})}
+  function lzw(idx,out){const clear=256,eoi=257;let size=9,next=258,cur=0,nb=0;const d=new Map(),bytes=[];
+    const emit=c=>{cur|=c<<nb;nb+=size;while(nb>=8){bytes.push(cur&255);cur>>>=8;nb-=8}};
+    emit(clear);let p=idx[0];
+    for(let i=1;i<idx.length;i++){const k=idx[i],kk=p*256+k,v=d.get(kk);if(v!==undefined){p=v;continue}
+      emit(p);if(next<4096){d.set(kk,next++);if(next>(1<<size)&&size<12)size++}else{emit(clear);d.clear();size=9;next=258}p=k}
+    emit(p);emit(eoi);if(nb>0)bytes.push(cur&255);
+    out.push(8);for(let i=0;i<bytes.length;i+=255){const s=bytes.slice(i,i+255);out.push(s.length,...s)}out.push(0)}
+  function finish(){const pal=palette(),N=pal.length,T=255,map=new Int16Array(32768).fill(-1);
+    const near=k=>{if(map[k]>=0)return map[k];const r=(k>>10)*255/31,g=((k>>5)&31)*255/31,b=(k&31)*255/31;let bi=0,bd=1e9;
+      pal.forEach((c,i)=>{const e=(c[0]-r)**2*2+(c[1]-g)**2*4+(c[2]-b)**2*3;if(e<bd){bd=e;bi=i}});return map[k]=bi};
+    const o=[...'GIF89a'].map(c=>c.charCodeAt(0)),u16=v=>[v&255,v>>8];
+    o.push(...u16(W),...u16(H),0xf7,0,0);for(let i=0;i<256;i++)o.push(...(pal[i]||[0,0,0]));
+    o.push(0x21,0xff,11,...[...'NETSCAPE2.0'].map(c=>c.charCodeAt(0)),3,1,0,0,0);
+    let prev=null;
+    for(const f of F){const q=new Uint8Array(W*H);for(let i=0;i<W*H;i++)q[i]=near(key(f.px,i*4));
+      let x0=0,y0=0,x1=W-1,y1=H-1;
+      if(prev){x0=W;y0=H;x1=-1;y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(q[y*W+x]!==prev[y*W+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+        if(x1<0){x0=y0=x1=y1=0}}
+      const w=x1-x0+1,h=y1-y0+1,idx=new Uint8Array(w*h);
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y+y0)*W+x+x0;idx[y*w+x]=prev&&q[i]===prev[i]?T:q[i]}
+      o.push(0x21,0xf9,4,(1<<2)|1,...u16(Math.max(2,Math.round(f.ms/10))),T,0);
+      o.push(0x2c,...u16(x0),...u16(y0),...u16(w),...u16(h),0);lzw(idx,o);prev=q}
+    o.push(0x3b);let s='';const a=new Uint8Array(o);for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));
+    return btoa(s)}
+  return {add,finish}})();true`;
+
 try {
-  if (cmd === 'previews') await previews();
+  if (cmd === 'pictures') await pictures();
+  else if (cmd === 'previews') await previews();
   else if (cmd === 'lobby') await lobby();
   else if (cmd === 'controllers') await controllers();
   else if (cmd === 'devices') await devices();
@@ -796,7 +933,7 @@ try {
   } // the lobby test stops the server, so it goes last
   else {
     console.log(
-      'usage: node tools/browser-check.mjs previews|lobby|controllers|devices|all [--shots dir] [--only slug,slug] [--at slug=secs]'
+      'usage: node tools/browser-check.mjs previews|lobby|controllers|devices|all|pictures [--shots dir] [--only slug,slug] [--at slug=secs]'
     );
   }
 } catch (e) {

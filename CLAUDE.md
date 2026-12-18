@@ -33,6 +33,7 @@ python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test    # s
     --core  copy tools/vault-core.js into every game     --seed  refresh the skill's starter copies after lobby/tools changes
     --strict  warnings fail too (what the GitHub check runs: --test-all --strict)
 node tools/browser-check.mjs lobby|controllers|devices|previews|all          # headless Chrome checks (--shots <dir>, --only <slug>)
+node tools/browser-check.mjs pictures                                          # remake the README's pictures in docs/ after a visible change
 cd games/<slug> && node tests/sim.js                                           # one game's suite (prints its seed)
 cd games/<slug> && SEED=<n> node tests/sim.js                                  # replay that exact run
 python3 -m http.server 8790                                                    # play it served locally
@@ -47,7 +48,7 @@ This is a living repository: **every change updates its documentation in the sam
 
 | If you changed… | Update |
 |---|---|
-| A feature, control or page players would notice | `README.md`: intro, features, Controls, install; keep its numbers (checks, sizes) current |
+| A feature, control or page players would notice | `README.md`: intro, features, Controls, install. Don't hand-write totals or sizes that drift: the sync keeps each game's check count in the games table, and `npm run build` prints sizes |
 | A file, folder, command, convention or check | `CONTRIBUTING.md`: folder table, how things link, Checks, shared conventions |
 | Anything tested | `TESTING.md`: a new dated entry at the top of the log, with the numbers, and what wasn't checked |
 | Something from LATER.md | Remove it from `LATER.md` (it now lives in the README or CONTRIBUTING); add new deferred ideas and hands-on checks there |

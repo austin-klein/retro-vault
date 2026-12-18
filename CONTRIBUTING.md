@@ -3,7 +3,7 @@
 Retro Vault is open source (MIT), and new games, fixes and ideas are welcome. This guide covers the rules every game follows, how the folder fits together, and the checks a change must pass. The roadmap and open ideas are in [LATER.md](LATER.md).
 
 ## Ground rules
-- **One light, self-contained HTML file per game.** No build step, no libraries and nothing loaded from the internet: the font is built in, sprites are drawn from text strings and sounds are synthesized with Web Audio. It must work from a double-click (`file://`), any web host, or an install. Today's games are about 50–85 KB.
+- **One light, self-contained HTML file per game.** No build step, no libraries and nothing loaded from the internet: the font is built in, sprites are drawn from text strings and sounds are synthesized with Web Audio. It must work from a double-click (`file://`), any web host, or an install. `npm run build` prints every page's size, readable and minified, and what a player actually downloads.
 - **Everything original.** A game can play in a classic genre, but its name, art, sound, music and wording must be new, with no real brands, teams or players, and the game, its README and the game list never name the classic it plays like.
 - **Keyboard, controller and touch all work everywhere.** Touch buttons appear only on touch screens, and every game lists its controls for the shared controls card.
 - **Every change keeps the checks green** and updates the docs it affects (see "Keeping the docs alive").
@@ -27,12 +27,12 @@ With [Claude Code](https://claude.com/claude-code), ask for "a new Retro Vault g
 | `tools/vault-core.js` | **The shared vault core**: one block of code copied into every game (sound, the shared settings record, every controller read separately, the how-to-play controls card and its **?** button, screen fitting, full screen, the vault link, preview mode, the frame clock). Edit it here, then copy it into the games with the sync script's `--core`. |
 | `tools/vault-style.css` | **The shared look**: the cabinet frame copied into every game's styles (the font, the marquee strip and its buttons, the bezel and screen, the touch buttons, the layouts for phones, tablets and desktops), with the list of design tokens each game sets. Edit it here, then copy it into the games with the sync script's `--core`. |
 | `tools/harness.js` | The shared test harness every game's `tests/sim.js` uses, plus the vault-core checks that run in every suite. |
-| `tools/browser-check.mjs` | Real-Chrome checks (headless, nothing to install): takes the preview pictures, tests the lobby, and runs every game on emulated phones, a tablet and a desktop. The pages it opens can't see controllers plugged into the computer (only the fake ones a check plugs in), so a real controller left connected can't press anything mid-check. |
+| `tools/browser-check.mjs` | Real-Chrome checks (headless, nothing to install): takes the preview pictures and the README's pictures, tests the lobby, and runs every game on emulated phones, a tablet and a desktop. The pages it opens can't see controllers plugged into the computer (only the fake ones a check plugs in), so a real controller left connected can't press anything mid-check. |
 | `README.md`, `CONTRIBUTING.md`, `TESTING.md` | The front page; this guide; the test log. |
 | `LATER.md` | The roadmap: everything deferred, plus the hands-on checklist for real controllers and phones. |
 | `LICENSE`, `FONT-LICENSE.txt` | MIT for everything except the font; the SIL Open Font License for the built-in font (see "Licenses" below). |
 | `.github/workflows/checks.yml` | The GitHub check that runs on every push and pull request (see "Checks"). |
-| `docs/` | Pictures for the README: the lobby GIF, every game, a phone, the controller page. |
+| `docs/` | Pictures for the README: the lobby GIF, every game, a phone, the controller page. `node tools/browser-check.mjs pictures` remakes all four (the game grid from each game's `preview.png`, so retake those first if a game's look changed). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 | `package.json`, `package-lock.json` | Developer tools only, pinned to exact versions: Prettier (formatting), esbuild (minifying the site) and commitlint (commit messages). `npm install` once; the games and tests never need them. |
 | `.commitlintrc.json`, `.githooks/commit-msg` | Commit-message rules (Conventional Commits) and the git hook that checks each message as you commit. `npm install` switches the hook on. |
@@ -72,7 +72,7 @@ Then it rewrites the vault's offline file list (the lobby, the controller page a
 
 **The GitHub check** (`.github/workflows/checks.yml`) runs on every push and pull request: the commit-message check (every new commit), the formatting check (`npm run format:check`), the sync with `--test-all --strict` (every suite, every time, and any WARNING fails), a check that the generated `sw.js` and `vault-games.js` were committed, `node tools/browser-check.mjs all` on the pages as they are, then `npm run build` and the same browser checks on the minified copy (`--root _site`). A pull request needs it green. On a push to `main` it then publishes the minified copy to GitHub Pages.
 
-**Readable code, small downloads.** The repository keeps readable, Prettier-formatted code. The site serves a minified copy: each game is about 20–40 KB to download, compared with about 25–60 KB for the formatted pages (and 23–35 KB for the compact code the games were first written in). Minifying keeps comments marked `/*! … */`, such as the font credit at the top of each page's styles.
+**Readable code, small downloads.** The repository keeps readable, Prettier-formatted code. The site serves a minified copy, about half the size of the formatted page; `npm run build` prints each page's sizes before and after, and the compressed size a player downloads. Minifying keeps comments marked `/*! … */`, such as the font credit at the top of each page's styles.
 
 ## Commit messages
 Every commit message follows [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`, for example `feat(driftfire): add comets`, `fix(sync): skip the built site`, `docs: explain the shared styles`.

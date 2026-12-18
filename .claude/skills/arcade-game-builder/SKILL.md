@@ -36,7 +36,7 @@ The user wants every game to stay a single HTML file. It should open from a doub
 - Everything a game needs is inside its `index.html`, including the font and the shared vault core.
 - Nothing is fetched at run time and there is no build step.
 - The shared code is **copied into** each game, never loaded from a separate file, so a game still works when copied out of the folder on its own.
-- Today's games are about 80–210 KB of readable, formatted code (the built-in font is about 6 KB of it); the published site minifies them to about 20–40 KB each to download. Add features with that in mind.
+- `npm run build` prints every page's size, readable, minified and as downloaded (the built-in font is about 6 KB of it). Check it when adding features: a game well past the others is a sign to trim.
 
 ## The shared vault core
 
@@ -224,6 +224,7 @@ node tools/browser-check.mjs previews --only <slug>   # take games/<slug>/previe
 node tools/browser-check.mjs lobby                    # lobby test (with offline)
 node tools/browser-check.mjs controllers              # controller test page, with fake controllers
 node tools/browser-check.mjs devices --only <slug> --shots <scratch-folder>   # phones, tablet, desktop
+node tools/browser-check.mjs pictures                 # remake the README's pictures in docs/ (game grid, phone, controllers, lobby GIF)
 ```
 1. **Preview picture.**
    - Take it, then look at it. It should show the game being played, not a banner or a title card.
@@ -288,7 +289,7 @@ The Retro Vault folder has an arcade lobby, the Retro Vault (`<vault-folder>/ind
    - `--core`: copy a changed `tools/vault-core.js` into every game
    - `--seed`: refresh this skill's starter copies, `assets/vault/` and the core inside `assets/template.html`, after changing the lobby or `tools/`
 4. Run `node tools/browser-check.mjs lobby`.
-5. The sync fills in the README's games table. By hand, update the README's numbers (total checks, file sizes) and add a dated entry to `TESTING.md` (or the README's tested section, in a vault without one). Put anything deferred in `LATER.md`.
+5. The sync fills in the README's games table (with each game's check count). Run `node tools/browser-check.mjs pictures` so the README's pictures include the new game. Don't add hand-kept totals or sizes to the docs; add a dated entry to `TESTING.md` (or the README's tested section, in a vault without one). Put anything deferred in `LATER.md`.
 6. If the vault is a git repository with a playable site (GitHub Pages), the site updates when the change is committed and pushed. Commit and push only when the user asks; the vault's `CLAUDE.md` says how it is published.
 
 ### 7. Write `README.md`
