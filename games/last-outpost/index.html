@@ -835,6 +835,7 @@
           }
           VC.goVault = () => {
             if (!VC.fromVault) return false;
+            if (VC.stopRumble) VC.stopRumble();
             try {
               location.href = VAULT + '#' + cfg.slug;
             } catch (e) {}
@@ -974,6 +975,10 @@
                 delete VC.pads[id];
                 delete prev[id];
               }
+            const t = tnow();
+            for (const id in buzz)
+              if (!VC.pads[id]) delete buzz[id];
+              else if (t >= buzz[id].end + 40) quiet(id);
             if (VC.scores.open) hsPads();
           };
           // Every controller combined into one (1-player games): sticks summed, buttons OR-ed.
@@ -993,21 +998,60 @@
             r.y = clamp(r.y, -1, 1);
             return r;
           };
-          // Rumble one controller ('p0'..'p3') or, with no source, every controller.
+          // Rumble one controller ('p0'..'p3') or, with no source, every controller. Some controllers can be left buzzing
+          // when effects restart many times a second or a page closes mid-buzz, so: a buzz no stronger than the one already
+          // running is skipped (a game asking every frame gets one buzz at a time), each buzz ends with an explicit stop
+          // (VC.poll sends it), and leaving or hiding the page stops every controller (VC.stopRumble).
+          const tnow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()),
+            buzz = {}; // controller index -> {s: strength, end: time}
+          const motor = id => {
+            try {
+              const v = VC.pads[id] && VC.pads[id].gp.vibrationActuator;
+              return v && v.playEffect ? v : null;
+            } catch (e) {
+              return null;
+            }
+          };
+          const quiet = id => {
+            delete buzz[id];
+            const v = motor(id);
+            if (!v) return;
+            try {
+              if (typeof v.reset === 'function') v.reset().catch(() => {});
+              else
+                v.playEffect('dual-rumble', {
+                  duration: 1,
+                  strongMagnitude: 0,
+                  weakMagnitude: 0
+                }).catch(() => {});
+            } catch (e) {}
+          };
           VC.rumble = (src, ms, s) => {
+            const t = tnow();
+            ms = clamp(+ms || 0, 0, 1000);
+            s = clamp(+s || 0, 0, 1);
+            if (!ms || !s) return;
             for (const id in VC.pads) {
               if (src && src !== 'p' + id) continue;
+              const v = motor(id),
+                b = buzz[id];
+              if (!v || (b && t < b.end && s <= b.s)) continue;
               try {
-                const v = VC.pads[id].gp.vibrationActuator;
-                if (v && v.playEffect)
-                  v.playEffect('dual-rumble', {
-                    duration: ms,
-                    strongMagnitude: s,
-                    weakMagnitude: s * 0.6
-                  }).catch(() => {});
+                v.playEffect('dual-rumble', {
+                  duration: ms,
+                  strongMagnitude: s,
+                  weakMagnitude: s * 0.6
+                }).catch(() => {});
+                buzz[id] = { s, end: t + ms };
               } catch (e) {}
             }
           };
+          VC.stopRumble = () => {
+            for (const id in VC.pads) quiet(id);
+          };
+          VC.buzzing = () => Object.keys(buzz).map(Number); // for tests: controllers with a buzz not yet stopped
+          if (typeof addEventListener === 'function')
+            for (const ev of ['pagehide', 'blur']) addEventListener(ev, () => VC.stopRumble());
 
           /* ---- how to play: one controls card for every game, over the game screen ---- */
           /* It lists the controls for what is being used right now (VC.input: 'keys', 'pad' or 'touch'), as keycaps beside
@@ -1471,7 +1515,7 @@
         // version must equal VERSION in sw.js (vault_sync.py keeps it in step).
         const VC = vaultCore({
           slug: SLUG,
-          version: 'last-outpost-v5',
+          version: 'last-outpost-v6',
           W,
           H,
           canvas: cv,

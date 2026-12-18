@@ -53,6 +53,8 @@ To decide before starting:
 
 **Real controller session** (about 45 minutes; Chrome or Edge, so rumble works). Work down in order: each step relies on the one before. Tick a box when it works; when something feels off, write a word or two after it (which controller, which game, what happened). Two controllers cover most of it; steps 6 and 7 want three or four if you have them.
 
+Done so far (2026-12-18, the maintainer): several games with one controller against the computer. The controller works well and the button mapping feels right. Rumble sometimes stayed on after a buzz; that was fixed the same day (see TESTING.md), so step 3 rechecks it.
+
 *1. The controller test page* (CONTROLLERS in the lobby, about 5 minutes)
 - [ ] Each controller gets its own card and buzzes once when it connects.
 - [ ] Every button and both sticks light up on the right card, and only on that card.
@@ -69,7 +71,7 @@ To decide before starting:
 - [ ] The first-time controls card shows controller buttons, and the first press both closes it and starts.
 - [ ] Start pauses and shows the card; Start again carries on.
 - [ ] B on the title screen goes back to the vault.
-- [ ] Rumble when you're hit.
+- [ ] Rumble when you're hit, and it stops each time. Play a few minutes, pause, and quit to the lobby mid-buzz: the controller must never stay buzzing (it sometimes did before the 2026-12-18 fix).
 - [ ] Shatterwall: does the analog stick give fine control of the skimmer?
 
 *4. Endzone Rush with 2 controllers*

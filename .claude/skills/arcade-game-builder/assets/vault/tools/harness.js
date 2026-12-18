@@ -309,6 +309,40 @@ function coreChecks(boot, check, opts = {}) {
       G4.api.vc.padMsgTxt === 'CONTROLLER 2 READY',
     'vault core: two controllers are read separately (only controller 2 holds right)'
   );
+  // Rumble never gets stuck: a buzz asked for every frame plays one at a time, each ends with an explicit stop,
+  // and leaving the page stops it (some real controllers kept buzzing without this).
+  const R = boot();
+  const rp = R.plug(0),
+    fx = [];
+  rp.vibrationActuator = {
+    playEffect: (t, e) => (fx.push(['play', e.duration, e.strongMagnitude]), Promise.resolve()),
+    reset: () => (fx.push(['stop']), Promise.resolve())
+  };
+  R.step();
+  for (let i = 0; i < 60; i++) {
+    R.api.vc.rumble('p0', 80, 0.3);
+    R.step();
+  }
+  const plays = fx.filter(e => e[0] === 'play').length,
+    midStop = fx.some(e => e[0] === 'stop');
+  R.step(10);
+  check(
+    plays >= 8 &&
+      plays <= 15 &&
+      !midStop &&
+      fx[fx.length - 1][0] === 'stop' &&
+      !R.api.vc.buzzing().length,
+    `rumble: asked for every frame for a second, it plays ${plays} buzzes one after another, then sends a stop`
+  );
+  fx.length = 0;
+  R.api.vc.rumble('p0', 80, 0.3);
+  R.api.vc.rumble('p0', 80, 0.2);
+  R.api.vc.rumble('p0', 300, 0.9);
+  R.fire('pagehide');
+  check(
+    fx.map(e => e[0]).join() === 'play,play,stop' && fx[1][2] === 0.9 && !R.api.vc.buzzing().length,
+    `rumble: a weaker buzz waits, a stronger one takes over, and leaving the page stops it (${fx.map(e => e[0]).join(', ')})`
+  );
   // Preview mode: plays itself without input, silent, saves nothing.
   const store = memoryStorage();
   const P = boot({ hash: '#preview', storage: store });
