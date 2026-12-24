@@ -406,6 +406,40 @@ async function lobby() {
   await P.key('KeyN');
   await sleep(100);
   check((await P.eval(`window.__vault.music`)).playing, 'lobby: N turns it back on');
+  // volume and reduced motion: keys and the slider, saved in the shared settings
+  await P.key('Minus', '-');
+  await P.key('Minus', '-');
+  await P.key('KeyR', 'r');
+  await sleep(600);
+  const vr = await P.eval(
+    `({v:window.__vault.volume,c:window.__vault.calm,n:document.getElementById('vol').value,t:document.getElementById('mot').textContent,cls:document.documentElement.classList.contains('calm'),live:!!document.querySelector('iframe'),o:JSON.parse(localStorage.getItem('retro-vault-settings'))})`
+  );
+  check(
+    vr.v === 0.8 && vr.n === '80' && vr.o.volume === 0.8,
+    `lobby: - turns the volume down and saves it (${vr.o.volume}, slider at ${vr.n})`
+  );
+  check(
+    vr.c && vr.cls && !vr.live && vr.o.calm === true && vr.t === 'MOTION REDUCED',
+    'lobby: R reduces motion: saved, the lobby stands still and the live demo stops'
+  );
+  await P.key('KeyR', 'r');
+  await sleep(600);
+  check(
+    await P.eval(`!window.__vault.calm&&!!document.querySelector('iframe')`),
+    'lobby: R again brings the live demo back'
+  );
+  const sl = await P.eval(
+    `(()=>{const e=document.getElementById('vol');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.left+r.width*.5,r.top+r.height/2]})()`
+  );
+  await sleep(400);
+  await P.click(sl[0], sl[1]);
+  await sleep(100);
+  check(
+    await P.eval(
+      `window.__vault.volume===0.5&&document.activeElement!==document.getElementById('vol')`
+    ),
+    'lobby: clicking the middle of the volume slider sets it to half, and the arrow keys stay with the games'
+  );
   // shared sound setting: M in the lobby mutes every game
   await P.key('KeyM');
   await sleep(100);
@@ -747,20 +781,44 @@ async function devices() {
         ok,
         `devices: ${g.slug} on ${d.name} ${d.width}x${d.height}: screen ${r.cw}x${r.ch} (${Math.round(r.share * 100)}% of the window)${d.touch ? `, ${r.btns} touch buttons${r.hit ? ' COVER THE SCREEN' : ''}${r.off ? ' OFF SCREEN' : ''}${r.small ? ' TOO SMALL' : ''}` : ''}${r.inside ? '' : ', SCREEN CUT OFF'}${r.sx ? ', SIDEWAYS SCROLL' : ''}`
       );
+      // the first-time controls card: everything fits, and a tap on its volume slider or motion button sets them
+      // without closing it
+      const box = `(q=>{const b=document.querySelector(q).getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2,b.left,b.top,b.right,b.bottom]})`;
+      const k = await P.eval(
+        `(()=>{const c=document.querySelector('.vc-card'),b=c.getBoundingClientRect(),i=[...c.querySelectorAll('h2,.vc-g>*,.vc-s em,.vc-o>*,.vc-f')].map(e=>e.getBoundingClientRect());return {up:!c.hidden,fits:i.every(r=>r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1)}})()`
+      );
+      if (SHOTS) await P.shot(path.join(SHOTS, `card-${g.slug}-${d.name.replace(' ', '-')}.png`));
+      const hit = d.touch ? P.tap : P.click;
+      for (const q of ['.vc-o input', '.vc-o button']) {
+        const b = await P.eval(`${box}('${q}')`);
+        await hit(b[0], b[1]);
+        await sleep(120);
+      }
+      const set = await P.eval(
+        `({o:JSON.parse(localStorage.getItem('retro-vault-settings')),up:!document.querySelector('.vc-card').hidden})`
+      );
+      check(
+        k.up && k.fits && set.up && set.o.volume === 0.5 && set.o.calm === true,
+        `devices: ${g.slug} on ${d.name}: the controls card fits${k.fits ? '' : ' NOT'}, its slider sets the volume (${set.o.volume}) and its button the motion (${set.o.calm ? 'reduced' : 'full'}) without closing it`
+      );
+      await P.eval(
+        `localStorage.removeItem('retro-vault-settings');dispatchEvent(new StorageEvent('storage',{key:'retro-vault-settings'}))` // the next device is a first visit again
+      );
       // a tap (or click) starts the game; let it run a few seconds
       const c = await P.eval(
-        `(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [c.left+c.width/2,c.top+c.height/2]})()`
+        `(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [c.left+c.width/2,c.top+c.height/12]})()` // near the top, clear of the card's slider
       );
       if (d.touch) await P.tap(c[0], c[1]);
       else await P.key('Space', ' ');
       await sleep(1200);
+      const closed = await P.eval(`document.querySelector('.vc-card').hidden`);
       if (d.touch) await P.tap(c[0], c[1]);
       else await P.key('Space', ' ');
       await sleep(2500);
       if (SHOTS) await P.shot(path.join(SHOTS, `${g.slug}-${d.name.replace(' ', '-')}.png`));
       check(
-        P.errors.length === 0,
-        `devices: ${g.slug} on ${d.name}: starts and runs with no console errors${P.errors.length ? ': ' + P.errors.join(' | ') : ''}`
+        closed && P.errors.length === 0,
+        `devices: ${g.slug} on ${d.name}: ${closed ? '' : 'THE CARD DID NOT CLOSE, '}starts and runs with no console errors${P.errors.length ? ': ' + P.errors.join(' | ') : ''}`
       );
       await P.close();
     }

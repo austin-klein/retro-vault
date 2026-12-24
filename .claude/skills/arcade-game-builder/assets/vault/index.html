@@ -675,15 +675,32 @@
           display: none;
         }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .sign h1,
-        .sign h1 b,
-        .box.on .go {
-          animation: none;
-        }
-        .box .mon {
-          transition: none;
-        }
+      .calm .sign h1,
+      .calm .sign h1 b,
+      .calm .box.on .go {
+        animation: none;
+      }
+      .calm .box .mon {
+        transition: none;
+      }
+      .vol {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-sizing: border-box;
+        padding-block: 0;
+      }
+      .vol input {
+        width: 110px;
+        height: 44px;
+        margin: 0;
+        accent-color: var(--cyan);
+        cursor: pointer;
+      }
+      .vol b {
+        min-width: 3em;
+        font-weight: 400;
+        text-align: right;
       }
     </style>
   </head>
@@ -698,12 +715,22 @@
       <footer class="foot">
         <p class="help" id="help">
           <span class="k"
-            ><b>ARROWS</b> CHOOSE &nbsp; <b>M</b> SOUND &nbsp; <b>N</b> MUSIC &nbsp;
-            <b>C</b> CONTROLLER TEST &nbsp; <b>F</b> FULL SCREEN &nbsp; </span
+            ><b>ARROWS</b> CHOOSE &nbsp; <b>M</b> SOUND &nbsp; <b>- +</b> VOLUME &nbsp;
+            <b>N</b> MUSIC &nbsp; <b>R</b> MOTION &nbsp; <b>C</b> CONTROLLER TEST &nbsp;
+            <b>F</b> FULL SCREEN &nbsp; </span
           >TAP A GAME TO PLAY
         </p>
         <button class="pill" id="snd">SOUND ON</button>
+        <label class="pill vol"
+          >VOLUME <input type="range" id="vol" min="0" max="100" step="10" value="100" /><b
+            id="volN"
+            >100</b
+          ></label
+        >
         <button class="pill" id="mus">MUSIC ON</button>
+        <button class="pill" id="mot" title="Reduced: no screen shake, flashing or live demos">
+          MOTION FULL
+        </button>
         <a class="pill" id="pads" href="controllers.html">CONTROLLERS</a>
         <button class="pill" id="fs">FULL SCREEN</button>
         <button class="pill" id="inst" hidden>INSTALL</button>
@@ -761,8 +788,13 @@
           return a.filter(e => e && +e.s > 0).slice(0, 5);
         };
         const touch = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
-        const calm =
-          typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
+        // reduced motion ('calm'): the player's own choice, or until they make one, what the device asks for
+        const lessMotion =
+          typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion:reduce)') : null;
+        const isCalm = o =>
+          typeof o.calm === 'boolean' ? o.calm : !!(lessMotion && lessMotion.matches);
+        let calm = isCalm(settings());
+        document.documentElement.classList.toggle('calm', calm);
         wall.innerHTML =
           GAMES.map(g => {
             const c = g.colors || {};
@@ -884,10 +916,16 @@
           return v >= 0 && v <= 1 ? v : 1;
         }
         const sndBtn = document.getElementById('snd'),
-          musBtn = document.getElementById('mus');
+          musBtn = document.getElementById('mus'),
+          motBtn = document.getElementById('mot'),
+          volIn = document.getElementById('vol'),
+          volN = document.getElementById('volN');
+        const level = () => (muted ? 0 : volume); // the volume as the player sees it: 0 is the same as muted
         const showSnd = () => {
           sndBtn.textContent = muted ? 'SOUND OFF' : 'SOUND ON';
           musBtn.textContent = musicOn ? 'MUSIC ON' : 'MUSIC OFF';
+          motBtn.textContent = calm ? 'MOTION REDUCED' : 'MOTION FULL';
+          volIn.value = volN.textContent = Math.round(level() * 100);
         };
         showSnd();
         function initAudio() {
@@ -1088,6 +1126,41 @@
           };
         })();
 
+        // every setting again from the shared record: a game or another tab may have changed it
+        function readSettings() {
+          const o = settings();
+          muted = !!o.muted;
+          musicOn = o.music !== false;
+          volume = vol(o);
+          if (out) out.gain.value = volume;
+          const was = calm;
+          calm = isCalm(o);
+          document.documentElement.classList.toggle('calm', calm);
+          showSnd();
+          music.sync();
+          if (calm !== was) goLive(sel); // reduced motion shows still pictures instead of live demos
+        }
+        function setVolume(v) {
+          v = Math.round(Math.max(0, Math.min(1, v)) * 10) / 10;
+          saveSettings(v > 0 ? { volume: v, muted: false } : { muted: true });
+          readSettings();
+          initAudio();
+          tone(880, 0.06, 'square', 0.05); // hear the new level
+        }
+        function stepVolume(d) {
+          setVolume(level() + d / 10);
+          say(level() ? 'VOLUME ' + Math.round(level() * 100) : 'SOUND OFF');
+        }
+        function toggleCalm() {
+          saveSettings({ calm: !calm });
+          readSettings();
+          say(calm ? 'MOTION REDUCED' : 'MOTION FULL');
+        }
+        volIn.addEventListener('input', () => setVolume(volIn.value / 100));
+        volIn.addEventListener('pointerup', () => volIn.blur()); // the arrow keys go back to choosing games
+        motBtn.addEventListener('click', toggleCalm);
+        if (lessMotion && lessMotion.addEventListener)
+          lessMotion.addEventListener('change', readSettings);
         function toggleMute() {
           muted = !!saveSettings({ muted: !muted }).muted;
           showSnd();
@@ -1107,15 +1180,7 @@
         musBtn.addEventListener('click', toggleMusic);
         addEventListener('pointerdown', initAudio); // the first click or tap anywhere may start the music
         addEventListener('storage', e => {
-          if (!e || e.key === SKEY) {
-            const o = settings();
-            muted = !!o.muted;
-            musicOn = o.music !== false;
-            volume = vol(o);
-            if (out) out.gain.value = volume;
-            showSnd();
-            music.sync();
-          }
+          if (!e || e.key === SKEY) readSettings();
         }); // a game in another tab changed it
         document.addEventListener('visibilitychange', () => {
           if (!ac) return;
@@ -1224,10 +1289,7 @@
         window.addEventListener('pageshow', e => {
           leaving = false;
           if (e && e.persisted) {
-            const o = settings();
-            muted = !!o.muted;
-            musicOn = o.music !== false;
-            showSnd();
+            readSettings();
             showInfo(GAMES[sel]);
             goLive(sel);
             if (ac) initAudio();
@@ -1248,6 +1310,7 @@
         addEventListener('keydown', e => {
           if (e.altKey || e.metaKey || e.ctrlKey) return;
           initAudio();
+          if (e.target === volIn && /^Arrow/.test(e.code)) return; // the focused slider keeps its arrow keys
           if (KEYS[e.code]) {
             e.preventDefault();
             move(...KEYS[e.code]);
@@ -1266,6 +1329,10 @@
           }
           if (e.code === 'KeyM') toggleMute();
           if (e.code === 'KeyN') toggleMusic();
+          if (e.code === 'KeyR' && !e.repeat) toggleCalm();
+          if (e.code === 'NumpadAdd' || e.code === 'Equal' || e.key === '+') stepVolume(1);
+          else if (e.code === 'NumpadSubtract' || e.code === 'Minus' || e.key === '-')
+            stepVolume(-1);
           if (e.code === 'KeyC') {
             e.preventDefault();
             openPads();
@@ -1297,7 +1364,7 @@
 
         /* ---------- controller ---------- */
         // Standard layout: d-pad or left stick to choose (holding repeats), A or Start to play, Select to mute,
-        // Y for music on/off, X for the controller test page.
+        // Y for music on/off, X for the controller test page, LB/RB for the volume, LT for reduced motion.
         const help = document.getElementById('help'),
           helpKB = help.innerHTML;
         const msg = document.getElementById('msg');
@@ -1328,7 +1395,7 @@
             say(pad ? 'CONTROLLER READY' : 'CONTROLLER OFF');
             showInfo(GAMES[sel]);
             help.innerHTML = pad
-              ? '<b>D-PAD</b> CHOOSE &nbsp; <b>SELECT</b> SOUND &nbsp; <b>Y</b> MUSIC &nbsp; <b>X</b> CONTROLLER TEST'
+              ? '<b>D-PAD</b> CHOOSE &nbsp; <b>SELECT</b> SOUND &nbsp; <b>LB RB</b> VOLUME &nbsp; <b>Y</b> MUSIC &nbsp; <b>LT</b> MOTION &nbsp; <b>X</b> CONTROLLER TEST'
               : helpKB;
           }
           if (!pad) {
@@ -1362,6 +1429,9 @@
           if (press('a', b(0)) || press('start', b(9))) launch(sel);
           if (press('sel', b(8))) toggleMute();
           if (press('y', b(3))) toggleMusic();
+          if (press('lb', b(4))) stepVolume(-1);
+          if (press('rb', b(5))) stepVolume(1);
+          if (press('lt', b(6))) toggleCalm();
           if (press('x', b(2))) openPads();
         }
         function frame(now) {
@@ -1406,6 +1476,12 @@
           },
           get music() {
             return music.state();
+          },
+          get volume() {
+            return level();
+          },
+          get calm() {
+            return calm;
           },
           toggleMusic,
           perRow,

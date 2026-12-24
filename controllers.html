@@ -384,13 +384,11 @@
           grid-template-columns: 1fr;
         }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .wait em {
-          animation: none;
-        }
-        .card {
-          transition: none;
-        }
+      .calm .wait em {
+        animation: none;
+      }
+      .calm .card {
+        transition: none;
       }
     </style>
   </head>
@@ -418,6 +416,19 @@
     </div>
     <div class="leave" id="leave" role="status"></div>
     <script>
+      // reduced motion: the shared 'calm' setting, or until the player chooses, what the device asks for
+      {
+        let o = null;
+        try {
+          o = JSON.parse(localStorage.getItem('retro-vault-settings') || 'null');
+        } catch (e) {}
+        document.documentElement.classList.toggle(
+          'calm',
+          o && typeof o.calm === 'boolean'
+            ? o.calm
+            : matchMedia('(prefers-reduced-motion:reduce)').matches
+        );
+      }
       {
         /* Retro Vault controller test. Reads every controller with navigator.getGamepads() once a frame, like the
    vault core does in each game, and draws one card per controller. Silent, saves nothing. */

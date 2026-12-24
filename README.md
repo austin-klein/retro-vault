@@ -13,20 +13,20 @@ The lobby is a wall of arcade boxes. The selected box plays a live, silent demo 
 <!-- GAMES:START -->
 | Game | Genre | Players | About | Tests | Added |
 |---|---|---|---|---|---|
-| [Starswarm](games/starswarm/) | Formation shooter | 1 | Blast a swooping alien swarm. Let a Warden beam up your ship, then win it back for double fire. | 62 checks pass (2026-12-18) | 2026-12-13 |
-| [Hivefall](games/hivefall/) | Fixed shooter | 1 | Hold the line behind crystal shields as the hive marches down. Count your shots: couriers pay more on some. | 61 checks pass (2026-12-18) | 2026-12-13 |
-| [Glowbug](games/glowbug/) | Maze chase | 1 | Eat every glow seed in a night-garden maze while four spiders hunt you. Sunberries dazzle them so you can turn the tables. | 94 checks pass (2026-12-18) | 2026-12-13 |
-| [Lavaleap](games/lavaleap/) | Lane crossing | 1 | Hop a frost newt through a busy volcano mine, then ride basalt slabs over a lava river to fill five cool caves before time runs out. | 83 checks pass (2026-12-18) | 2026-12-13 |
-| [Bumper Brawl](games/bumperbrawl/) | Party arena | 1-4 | Ram glowing bumper cars off a crumbling neon platform. Solo against the CPU, or plug in up to four controllers and brawl. | 102 checks pass (2026-12-18) | 2026-12-13 |
-| [Endzone Rush](games/endzonerush/) | Arcade football | 1-2 | Seven-on-seven gridiron: secretly call a play, guess the other side's, then throw, juke and mash free of tacklers. Climb the CPU ladder or go head to head. | 94 checks pass (2026-12-18) | 2026-12-13 |
-| [Shatterwall](games/shatterwall/) | Brick breaker | 1 | Steer a skimmer, bounce a glowing spark into walls of crystal bricks and catch falling capsules for a wide skimmer, triple sparks, lasers and more. Ten hand-made walls, then round again faster. | 65 checks pass (2026-12-18) | 2026-12-14 |
-| [Cornered](games/cornered/) | Arena shooter | 1-4 | One hit and you're out. Duck behind pillars, bank shots off the walls and roll through fire while the walls close in. Solo against the CPU, or up to four players. | 99 checks pass (2026-12-18) | 2026-12-14 |
-| [Driftfire](games/driftfire/) | Survival space shooter | 1 | Fly anywhere on the screen through endless rocks and enemy ships, grab shields, rapid fire and multi-shot, and see how long you can last as every level gets harder. | 73 checks pass (2026-12-18) | 2026-12-15 |
-| [Wakeline](games/wakeline/) | Light-trail duel | 1-4 | Your wake is a wall. Box rivals in, boost to cut them off and grind along the glow: the last rider moving wins the round. | 73 checks pass (2026-12-18) | 2026-12-16 |
-| [Fusefield](games/fusefield/) | Bomb-maze battle | 1-4 | Drop fuse orbs that burst in a firework cross, blast crates for power-ups and trap your rivals: the last one standing wins the round. | 108 checks pass (2026-12-18) | 2026-12-16 |
-| [Skidway](games/skidway/) | Top-down micro racer | 1-4 | Slide tiny cars round single-screen circuits, dodge the oil, hit the boost pads and bump rivals aside; grab bolts to upgrade your car between races. | 99 checks pass (2026-12-18) | 2026-12-16 |
-| [Fizztag](games/fizztag/) | Hot-potato tag party | 1-4 | Pass the shaken-up fizz bottle by bumping into someone, and don't be holding it when it pops: dash to catch or escape, and be the last one in. | 104 checks pass (2026-12-18) | 2026-12-17 |
-| [Last Outpost](games/last-outpost/) | Co-op base defense | 1-4 | Keep the reactor alive together: shoot the creatures, fix the walls, build and reload turrets and revive your crew through waves that never stop. | 166 checks pass (2026-12-18) | 2026-12-17 |
+| [Starswarm](games/starswarm/) | Formation shooter | 1 | Blast a swooping alien swarm. Let a Warden beam up your ship, then win it back for double fire. | 67 checks pass (2026-12-23) | 2026-12-13 |
+| [Hivefall](games/hivefall/) | Fixed shooter | 1 | Hold the line behind crystal shields as the hive marches down. Count your shots: couriers pay more on some. | 66 checks pass (2026-12-23) | 2026-12-13 |
+| [Glowbug](games/glowbug/) | Maze chase | 1 | Eat every glow seed in a night-garden maze while four spiders hunt you. Sunberries dazzle them so you can turn the tables. | 99 checks pass (2026-12-23) | 2026-12-13 |
+| [Lavaleap](games/lavaleap/) | Lane crossing | 1 | Hop a frost newt through a busy volcano mine, then ride basalt slabs over a lava river to fill five cool caves before time runs out. | 88 checks pass (2026-12-23) | 2026-12-13 |
+| [Bumper Brawl](games/bumperbrawl/) | Party arena | 1-4 | Ram glowing bumper cars off a crumbling neon platform. Solo against the CPU, or plug in up to four controllers and brawl. | 107 checks pass (2026-12-23) | 2026-12-13 |
+| [Endzone Rush](games/endzonerush/) | Arcade football | 1-2 | Seven-on-seven gridiron: secretly call a play, guess the other side's, then throw, juke and mash free of tacklers. Climb the CPU ladder or go head to head. | 99 checks pass (2026-12-23) | 2026-12-13 |
+| [Shatterwall](games/shatterwall/) | Brick breaker | 1 | Steer a skimmer, bounce a glowing spark into walls of crystal bricks and catch falling capsules for a wide skimmer, triple sparks, lasers and more. Ten hand-made walls, then round again faster. | 70 checks pass (2026-12-23) | 2026-12-14 |
+| [Cornered](games/cornered/) | Arena shooter | 1-4 | One hit and you're out. Duck behind pillars, bank shots off the walls and roll through fire while the walls close in. Solo against the CPU, or up to four players. | 104 checks pass (2026-12-23) | 2026-12-14 |
+| [Driftfire](games/driftfire/) | Survival space shooter | 1 | Fly anywhere on the screen through endless rocks and enemy ships, grab shields, rapid fire and multi-shot, and see how long you can last as every level gets harder. | 78 checks pass (2026-12-23) | 2026-12-15 |
+| [Wakeline](games/wakeline/) | Light-trail duel | 1-4 | Your wake is a wall. Box rivals in, boost to cut them off and grind along the glow: the last rider moving wins the round. | 78 checks pass (2026-12-23) | 2026-12-16 |
+| [Fusefield](games/fusefield/) | Bomb-maze battle | 1-4 | Drop fuse orbs that burst in a firework cross, blast crates for power-ups and trap your rivals: the last one standing wins the round. | 113 checks pass (2026-12-23) | 2026-12-16 |
+| [Skidway](games/skidway/) | Top-down micro racer | 1-4 | Slide tiny cars round single-screen circuits, dodge the oil, hit the boost pads and bump rivals aside; grab bolts to upgrade your car between races. | 104 checks pass (2026-12-23) | 2026-12-16 |
+| [Fizztag](games/fizztag/) | Hot-potato tag party | 1-4 | Pass the shaken-up fizz bottle by bumping into someone, and don't be holding it when it pops: dash to catch or escape, and be the last one in. | 109 checks pass (2026-12-23) | 2026-12-17 |
+| [Last Outpost](games/last-outpost/) | Co-op base defense | 1-4 | Keep the reactor alive together: shoot the creatures, fix the walls, build and reload turrets and revive your crew through waves that never stop. | 171 checks pass (2026-12-23) | 2026-12-17 |
 <!-- GAMES:END -->
 
 Each game folder has its own README: controls, features, how the code is laid out, test results and ideas for the future.
@@ -42,7 +42,8 @@ Every name, sprite, sound effect, tune and line of text is original. The games p
 - **Plays offline, installs like an app.** A service worker keeps the lobby and every game. Its file list and version fingerprint are generated, so an installed copy updates whenever anything changes.
 - **Local multiplayer.** Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway and Fizztag take up to four players, and Endzone Rush two, on controllers or sharing one keyboard.
 - **Co-op.** In Last Outpost up to four players hold one base together, shooting, fixing walls, building turrets and reviving each other, with computer crew filling any empty places. Every fifth wave from wave 10 the team gets 30 seconds to regroup and the host picks a new unlock (mines, a heavy cannon, a core shield, a medic station, then team bonuses); three bosses take turns, tesla coils and spiked walls join the defenses, an armory upgrades the whole team's blasters, and turrets and walls that need attention blink. The team's score goes in the high-score table, whatever the crew size.
-- **Teaches itself.** The first time you open a game, a controls card shows the controls for what you're holding (keyboard, controller or touch) and switches when you pick up something else. It never takes a button press away from the game.
+- **Teaches itself.** The first time you open a game, a controls card shows the controls for what you're holding (keyboard, controller or touch) and switches when you pick up something else. The same card sets the volume and reduced motion.
+- **Easy on the eyes.** One switch, MOTION REDUCED, turns off screen shake and flashing in every game. Until you choose, it follows your device's own reduce-motion setting.
 
 ![Cornered on a phone in landscape: a touch stick on the left, FIRE and ROLL buttons on the right](docs/phone.png)
 
@@ -53,6 +54,8 @@ Every name, sprite, sound effect, tune and line of text is original. The games p
 | **Lobby:** choose a game | ← → ↑ ↓ or WASD | D-pad or left stick (hold to keep moving) | Tap or click a box |
 | **Lobby:** play | Enter or Space | A or Start | Tap or click a box |
 | **Lobby:** music on/off (one setting, saved) | N | Y | MUSIC button |
+| **Lobby:** volume | − and + | LB and RB | VOLUME slider |
+| **Lobby:** reduced motion on/off | R | LT | MOTION button |
 | **Lobby:** controller test page | C | X | CONTROLLERS button |
 | **Controller test page:** back to the lobby | Esc | hold Start + Select for a second | VAULT button |
 | Move | Arrow keys or WASD | D-pad or left stick | On-screen arrow buttons |
@@ -61,6 +64,8 @@ Every name, sprite, sound effect, tune and line of text is original. The games p
 | Pause (shows the controls card) | P (Esc also pauses) | Start | **?** button (top bar) |
 | **How to play:** the controls card | H | Start (pauses and shows it) | **?** button (top bar) |
 | Sound on/off (one setting for the lobby and every game) | M | Select | SOUND button |
+| Volume (one setting for the lobby and every game) | − and + at any time | D-pad left/right on the controls card | VOLUME slider on the controls card |
+| Reduced motion (one setting for the lobby and every game) | R on the controls card | Y on the controls card | MOTION button on the controls card |
 | Full screen | F | — | FULL button |
 | Back to the lobby | Esc on the title or results screen | B on the title or results screen | VAULT button (top left) |
 
@@ -69,7 +74,13 @@ Every name, sprite, sound effect, tune and line of text is original. The games p
 - whenever the game is **paused** (P, Start, or the **?** button on a touch screen), with "P TO PLAY ON";
 - on **H** or the **?** button at any time.
 
-It never gets in the way: it never takes a press away from the game. Any key, button or tap closes it and still does its usual job, so the press that closes the first-time card also starts the game. The card is drawn by the shared vault core from a short list each game gives (`controls` in its `vaultCore({...})` call), so every game looks and behaves alike. The title screen's one-line controls hint is still there too.
+It also has the **volume** and **reduced motion** settings along the bottom. Changing them keeps the card open.
+
+It never gets in the way: any other key, button or tap closes it and still does its usual job, so the press that closes the first-time card also starts the game. The card is drawn by the shared vault core from a short list each game gives (`controls` in its `vaultCore({...})` call), so every game looks and behaves alike. The title screen's one-line controls hint is still there too.
+
+**Reduced motion:** MOTION REDUCED stops screen shake, flashing and blinking text in every game, and the lobby shows still pictures instead of live demos. Blinks that tell you something become steady signs: a bottle about to pop stays red, a turret with no ammo stays red, and a pick-up about to vanish (or your ship while it's briefly safe after a hit) turns see-through. Explosions and moving things stay, since they are the game. If your device is set to reduce motion, this is on from the start; your own choice in the vault wins.
+
+**Volume:** one level for the lobby, its music and every game, in steps of 10. Turned down to 0 is the same as sound off, and turning it up switches the sound back on.
 
 **On-screen buttons** appear only on touch screens (phones and tablets): below the game in portrait, and on either side of it in landscape, like a handheld console. On a computer they're hidden, so the game screen fills the window.
 

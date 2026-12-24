@@ -2,11 +2,11 @@
 
 The honest record of what has been checked, and what hasn't. The top section is where things stand now; the log below keeps a few lines per change, newest first. Each game's own README has its detailed test results; what changed in each step is in the git history. How the checks work and how to run them is in [CONTRIBUTING.md](CONTRIBUTING.md#checks); the hands-on checklist (real controllers, real phones, listening) is in [LATER.md](LATER.md).
 
-## Where things stand (2026-12-18)
+## Where things stand (2026-12-23)
 
 **Checked automatically on every push** (the GitHub check):
 
-- Every game's own test suite: a bot plays it for 30 simulated minutes, plus the shared core checks (sound setting, controllers read separately, rumble, the controls card, high scores, score text that never overlaps, preview mode, repeatable seeds). The README's games table has each game's count.
+- Every game's own test suite: a bot plays it for 30 simulated minutes, plus the shared core checks (sound setting, controllers read separately, rumble, the controls card, high scores, volume and reduced motion, score text that never overlaps, preview mode, repeatable seeds). The README's games table has each game's count.
 - The lobby, the controller test page (with fake controllers), offline play, and every game on emulated phones, a tablet and a desktop, in headless Chrome, on the pages as they are and on the minified site.
 
 **Checked by hand:**
@@ -21,10 +21,17 @@ The honest record of what has been checked, and what hasn't. The top section is 
 - Two or more real controllers at once, in any game.
 - Real phones and tablets: touch feel, Add to Home Screen, offline in airplane mode, how warm a phone gets with a live demo.
 - Listening: every game's sounds and the lobby music (no check can hear them).
+- Reduced motion and the volume slider used by people, on a real phone or with a real controller.
 - Full screen on the real site; a real person entering initials.
 - Most games played by people for pace and fairness (the questions per game are in LATER.md).
 
 ## Log
+
+### Reduced motion and the volume slider (2026-12-23)
+
+- **Checked:** five new shared checks in every suite (keys and a controller set both from the controls card, the device's own setting is followed, no shake and no blinking text when reduced); all 14 suites pass. New browser checks: the lobby's keys and slider, and in every game on four screen sizes that the card still fits and its slider and button work without closing it. Screenshots of the card, the lobby and some reduced-motion demos were looked at.
+- **Found:** the controller page check can fail when several browser checks run at once; alone it passes, on this version and the one before.
+- **Not checked:** the automated check covers shake and text; blinking pictures were changed one by one but only partly looked at in play. Also no real phone, real controller or listening.
 
 ### Rumble no longer gets stuck (2026-12-18)
 

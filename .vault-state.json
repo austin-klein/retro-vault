@@ -1,72 +1,72 @@
 {
  "starswarm": {
-  "hash": "a24102c939743f9b7ec6ca616e9bc5fedc53b5d8",
-  "version": "starswarm-v23",
-  "tested": "eca6fb0a68efde34323d5dc853036b064775bd55"
+  "hash": "f1af5ab222c779d2fe8d5c8107d1ba80ea0f2230",
+  "version": "starswarm-v24",
+  "tested": "f2e7983db811e7d1f3a927f1ff9f0a0209594b94"
  },
  "hivefall": {
-  "hash": "1adadbb2fc7441a5ba4f52bb3c45bea3c01c2b03",
-  "version": "hivefall-v19",
-  "tested": "7619f62fb39e0650c15c1ee1ffe0f17dd9843780"
+  "hash": "91fcf7b8a5bf9a78d9c451f1e7173edb0e951ffd",
+  "version": "hivefall-v20",
+  "tested": "8e21e8b69a6bc5c159bff4b1350cb7e2c643cf27"
  },
  "glowbug": {
-  "hash": "7ba6cf0c76d4571096458b6d9b6f82472c687bd3",
-  "version": "glowbug-v16",
-  "tested": "ea8774ccecda3f8847363c9cd6c3245b75a89b5b"
+  "hash": "efc529ed97c07436511f20f4a1288bdd02f7c8bc",
+  "version": "glowbug-v17",
+  "tested": "7a9dd4c5fe565e4f62f474bcc0bdc4cf347d5670"
  },
  "lavaleap": {
-  "hash": "0ce12b764582c2da451c0e70bdb80624f4887ba3",
-  "version": "lavaleap-v14",
-  "tested": "f2edcc32329d93685de6b28b01594dd44042a5ca"
+  "hash": "970e3de40c7631e09aafac7ddbdc8a6f13e8431d",
+  "version": "lavaleap-v15",
+  "tested": "28075a16ca3085c0d625c79d78bd2cdbfbf4b2c8"
  },
  "bumperbrawl": {
-  "hash": "0e530067de78e539a99b7553e9aaae9eab82de99",
-  "version": "bumperbrawl-v15",
-  "tested": "f5d29f2416839b1689e75a7c5ed3e427d9242f74"
+  "hash": "fc1ed5bc59406898c5e590789117cfcbe206eb0d",
+  "version": "bumperbrawl-v16",
+  "tested": "f7c1009c1d06c84b4841a21678d9b90a3f517eb3"
  },
  "endzonerush": {
-  "hash": "39692348f071d429b182ea6c3a15a1d2e50051b1",
-  "version": "endzonerush-v22",
-  "tested": "40a8c1ca2ef520c97347a62dfef5516272f9ee99"
+  "hash": "6e675b90e36813322f50bc6a30b0fadee487ce8a",
+  "version": "endzonerush-v23",
+  "tested": "e38ce46d50f4b605321ad423a7f63fb765907990"
  },
  "shatterwall": {
-  "hash": "f500575bcd4a803fb04e0b312e24be00fd88a098",
-  "version": "shatterwall-v13",
-  "tested": "19efe57d172c77cd3b4d563cba83df5fc9b8a789"
+  "hash": "9d77e4081155ca78fb3f0f8f21de25fd8ea69703",
+  "version": "shatterwall-v14",
+  "tested": "78d633d2723dd015399874d32b7f312db00b3737"
  },
  "cornered": {
-  "hash": "ecca46dddc83530dc52d09176104d8b27bb55c49",
-  "version": "cornered-v10",
-  "tested": "e7244159518aa9dc757a2baa27a7f9b16964e73f"
+  "hash": "4861e39aaf662ac3c34e3fd25de5bdf4c59105aa",
+  "version": "cornered-v11",
+  "tested": "0556f01c72ddf3b702b81d628e061dd14fdae608"
  },
  "driftfire": {
-  "hash": "39cbb71e2c16832e50dc12f179e420eaa1c45a12",
-  "version": "driftfire-v9",
-  "tested": "7cec94d033d920bfa6bc83f14604b56db790acdd"
+  "hash": "15a855062f86b1e42f75a21f059e40fed33e4b83",
+  "version": "driftfire-v10",
+  "tested": "a7fd525980e243975be72eadaa24af13ee9a5d04"
  },
  "wakeline": {
-  "hash": "540ff70ee3da0b3c62dfc03a7fe54ce99025a857",
-  "version": "wakeline-v2",
-  "tested": "2f800d0c358b60364f427209cd42a48992ae7eb6"
+  "hash": "4636c27843ed5107d849a21be58c91f8161e30d3",
+  "version": "wakeline-v3",
+  "tested": "09887c947a840bddd793afb912ae6ca97bff2979"
  },
  "fusefield": {
-  "hash": "56fb98510053d0a7eb796bf09fda62899259529e",
-  "version": "fusefield-v2",
-  "tested": "48cb06bd3bce6e5074d10de4c531b1dd0be7258c"
+  "hash": "a17859bff04e37084639efb22dffd1d7afec90f3",
+  "version": "fusefield-v3",
+  "tested": "8fd1149965e3205b86dc18557ca90b5fadd4de48"
  },
  "skidway": {
-  "hash": "a0aef638e531406f2699f437e7be31bb3b0e004b",
-  "version": "skidway-v2",
-  "tested": "486f4986394465c6e88a74513607895336101cc8"
+  "hash": "c00ad22b7fe6793be9db3a062722d0f01abe5efe",
+  "version": "skidway-v3",
+  "tested": "afe1bd5e460610ef168b4acc8ec7e756af08dcc8"
  },
  "fizztag": {
-  "hash": "f067173a10a94d813bd41ea8c9d2f5b6b5f17a57",
-  "version": "fizztag-v2",
-  "tested": "ff79ab0e8d61ee1255a06be83589cc64be6a26e3"
+  "hash": "0bd4d2eefef19789f2075d89004985eac7cdc630",
+  "version": "fizztag-v3",
+  "tested": "8148ec5433fccf4e5814af5d49f578eed1f5c64a"
  },
  "last-outpost": {
-  "hash": "575940a5de95da99fe828b5e849fd324f6b869e3",
-  "version": "last-outpost-v6",
-  "tested": "e1d7b824741848b64ad07ce81597a0c785d3073b"
+  "hash": "9946f3de5d2e38a2243c1acc26ff963803fce1b7",
+  "version": "last-outpost-v7",
+  "tested": "a5bd7f7af558ef743bbcdf6f177e38d7c7d4e444"
  }
 }

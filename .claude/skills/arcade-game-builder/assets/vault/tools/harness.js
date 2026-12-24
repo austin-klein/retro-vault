@@ -150,6 +150,11 @@ function forGame(dir) {
       },
       addEventListener: (n, f) => (handlers[n] = handlers[n] || []).push(f),
       localStorage: storage,
+      // the device's own "reduce motion" switch: boot({ reduced: true })
+      matchMedia: q => ({
+        matches: !!opts.reduced && /reduced-motion/.test(q),
+        addEventListener() {}
+      }),
       performance: { now: () => now },
       requestAnimationFrame: f => frames.push(f),
       window: {},
@@ -297,6 +302,7 @@ function coreChecks(boot, check, opts = {}) {
   );
   // Controllers are read separately, by index.
   const G4 = boot();
+  G4.api.vc.card.intro = false; // the controls card uses d-pad left/right for the volume
   G4.plug(0);
   const p1 = G4.plug(1);
   G4.step();
@@ -308,6 +314,74 @@ function coreChecks(boot, check, opts = {}) {
       !G4.api.vc.pads[0].r &&
       G4.api.vc.padMsgTxt === 'CONTROLLER 2 READY',
     'vault core: two controllers are read separately (only controller 2 holds right)'
+  );
+  // Volume and reduced motion: set on the controls card with keys or a controller, saved for the lobby and every game.
+  const vs = memoryStorage(),
+    V1 = boot({ storage: vs }),
+    vv = V1.api.vc,
+    saved0 = () => JSON.parse(vs.getItem('retro-vault-settings') || '{}');
+  V1.step();
+  const m0 = V1.s.mode;
+  V1.tap('Minus');
+  V1.tap('Minus');
+  V1.tap('KeyR');
+  check(
+    vv.volume === 0.8 &&
+      saved0().volume === 0.8 &&
+      vv.calm &&
+      saved0().calm === true &&
+      vv.card.shown &&
+      /value="80"/.test(vv.card.html) &&
+      /MOTION REDUCED/.test(vv.card.html) &&
+      V1.s.mode === m0,
+    `volume and motion: on the controls card - turns the volume down and R reduces motion; both are saved, the card stays and the game never sees the keys (volume ${vv.volume}, calm ${vv.calm})`
+  );
+  for (let i = 0; i < 9; i++) V1.tap('Minus');
+  const zero = vv.muted && vv.level() === 0;
+  V1.tap('Equal');
+  check(
+    zero && !vv.muted && vv.level() === 0.1,
+    `volume: turned down to 0 it is muted, and turning it up unmutes (now ${vv.level()})`
+  );
+  const vp = V1.plug(0);
+  V1.step();
+  V1.press(vp, 15);
+  V1.press(vp, 15);
+  V1.press(vp, 14);
+  V1.press(vp, 3);
+  check(
+    vv.level() === 0.2 && !vv.calm && vv.card.shown && V1.s.mode === m0,
+    `volume and motion: a controller sets them on the card too, d-pad left/right and Y (volume ${vv.level()}, calm ${vv.calm})`
+  );
+  const V2 = boot({ storage: vs, reduced: true }),
+    V3 = boot({ reduced: true });
+  check(
+    V2.api.vc.volume === 0.2 && !V2.api.vc.calm && V3.api.vc.calm && !boot().api.vc.calm,
+    "motion: follows the device's own reduce-motion switch until the player chooses, then keeps the player's choice"
+  );
+  // Reduced motion: no screen shake, and no text that blinks on and off (on the title or in the demo).
+  const moved = calm => {
+    const B = boot({ reduced: calm });
+    let n = 0;
+    B.api.vc.shake({ translate: (x, y) => (n += Math.abs(x) + Math.abs(y)) }, 5);
+    return n;
+  };
+  const blinkers = (hash, calm, secs) => {
+    const B = boot({ hash, reduced: calm }),
+      last = {},
+      back = {};
+    for (let i = 0; i < secs * 60; i++)
+      for (const s of new Set(B.capture(() => B.step()).map(t => t.s))) {
+        if (/[A-Z]/.test(s) && last[s] < i - 1 && i - last[s] < 45) back[s] = (back[s] || 0) + 1;
+        last[s] = i;
+      }
+    return Object.keys(back).filter(s => back[s] >= 3);
+  };
+  const full = [...blinkers('', false, 8), ...blinkers('#preview', false, 40)],
+    still = [...blinkers('', true, 8), ...blinkers('#preview', true, 40)];
+  check(
+    moved(false) > 0 && moved(true) === 0 && full.length > 0 && still.length === 0,
+    `reduced motion: the screen never shakes and blinking text is steady (blinks normally: ${full.slice(0, 3).join(', ')}; reduced: ${still.join(', ') || 'none'})`
   );
   // Rumble never gets stuck: a buzz asked for every frame plays one at a time, each ends with an explicit stop,
   // and leaving the page stops it (some real controllers kept buzzing without this).

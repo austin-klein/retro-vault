@@ -8,21 +8,13 @@ Ground rule for everything below: every game stays **one light HTML file that pl
 
 ## Next up
 
-### 1. Reduce flashing
-A setting in the shared settings record (`retro-vault-settings`, for example `calm: true`), with a toggle in the lobby and on each game's controls card (it already shows on pause). It would turn on by itself when the system asks for reduced motion, which the lobby already uses to turn off live demos. The core would offer the games a shared switch (for example `VC.calm`), and each game would:
-- turn off screen shake (10 games use it, Fizztag the most)
-- soften full-screen flashes to a gentle tint or nothing (7 games, mostly Glowbug, Bumper Brawl and Last Outpost)
-- show blinking text, such as every game's PRESS START, as steady text
-
-The careful part: some blinking tells the player something (a player blinking while briefly safe after a hit, Last Outpost's low-ammo turrets and broken walls, Fizztag's red warning before a pop). Those need a steady replacement, such as an outline or a colour change, not just stopping. Each game's suite would gain a check that calm mode turns these off. A core change, so every game's `sw.js` VERSION is bumped.
-
-### 2. Standard difficulty settings
+### 1. Standard difficulty settings
 Easy / normal / hard in the shared settings record, with one meaning across games:
 - how fast things move
 - spare lives
 - how smart the computer players are
 
-Where things stand: the six party games (Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway, Fizztag) already let you set the computer players to EASY, NORMAL or HARD for each match. The other eight have no setting and only get harder as you play. Their speed is spread across many settings, not one dial (only Endzone Rush has a single `PACE`), so each needs its own tuning, and every suite would run at each level. This is about twice the work of reduce flashing.
+Where things stand: the six party games (Bumper Brawl, Cornered, Wakeline, Fusefield, Skidway, Fizztag) already let you set the computer players to EASY, NORMAL or HARD for each match. The other eight have no setting and only get harder as you play. Their speed is spread across many settings, not one dial (only Endzone Rush has a single `PACE`), so each needs its own tuning, and every suite would run at each level.
 
 To decide before starting:
 - **High scores:** a separate top-5 table for each difficulty, only Normal scores count, or one table with an E/N/H mark by each score?
@@ -39,7 +31,6 @@ To decide before starting:
 - **Live hint bars:** Endzone Rush shows what each button does right now in a bar under the field. The controls card now covers the basics everywhere; a hint bar would mostly help games with modes where the buttons change meaning (Shatterwall's lasers, for example).
 - **Controls card extras:** a line of game tips under the controls (Endzone Rush keeps its own how-to page on the title for now); a setting to show the card on every game start; the lobby's details strip could reuse each game's `controls` rows instead of its own one-line `controls` text in `vault-games.js`.
 - **Controller remapping:** let players change the button map, stored in the shared settings and applied by the core (`buttons` already maps actions to buttons).
-- **Volume slider:** the shared settings record already has `volume` (the core and the lobby apply it, music included); it only needs a control.
 - **Music in the games:** the lobby music switch (`music` in the shared settings) could also turn off each game's own jingles and tunes.
 - **Controller page extras:** per-controller remapping (see above) could be set up from its cards, and each game's own button map (`buttons` in its `vaultCore` call) could be shown instead of the default one.
 - **Version label on screen:** each game knows its version (`VC.version`) and the lobby shows it. A small label on the game's title screen would help when checking that a device has the latest copy.
@@ -109,6 +100,8 @@ Afterwards: tell Claude what you wrote down. Fixes go into the games, and the se
 - [ ] Cornered on a phone: does the stick feel right? Is a small push (turn without walking) easy to hit on purpose? Are FIRE and ROLL easy to reach with the thumb?
 
 **Other**
+- [ ] Reduced motion (2026-12-23) played by people: with MOTION REDUCED on, play each game for a few minutes. Is anything still flashing or tiring? Are the steady signs clear enough: see-through after a hit, faded pick-ups, Fizztag's red bottle, Fusefield's swollen orb, Last Outpost's red turrets?
+- [ ] Volume: drag the slider with a finger on a real phone (lobby and controls card), and set it with a real controller (LB/RB in the lobby, d-pad left/right on the card). Do the steps sound even by ear? Can a stray LT, LB or RB press in the lobby change a setting by accident?
 - [ ] High-score tables (2026-12-16): get a top-5 score in a few games and enter initials with the keyboard, a controller and a phone; check the box looks right in each game's colours, that the table then shows, and that the lobby panel lists the top three. Later idea: show the table on each title screen between demos.
 - [ ] The live demo inside the claude.ai viewer (if the viewer blocks it, the box keeps showing its picture).
 - [ ] Full screen on the real https site (the claude.ai viewer blocks it).

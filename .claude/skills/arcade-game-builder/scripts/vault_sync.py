@@ -201,6 +201,8 @@ def main():
                 warnings.append(f'{slug}: an old high-score key (HI_KEY/saveHi) is still in index.html; the shared top-5 table replaces it')
             if 'controls:[[' not in fl or 'paused:()=>' not in fl or 'pause:on=>' not in fl:
                 warnings.append(f'{slug}: the vaultCore({{...}}) call needs controls:[[...]] rows and paused:/pause: so the how-to-play card can list its controls and show on pause')
+            if re.search(r'translate\(\s*(Math\.round\()?rnd\(', html) or 'VC.blink(' not in html.split(CORE_END)[-1]:
+                warnings.append(f'{slug}: blinks and screen shake go through the vault core, VC.blink(clock * 2) and VC.shake(ctx, px), so reduced motion can switch them off')
             if 'globalThis.__TEST__.api={vc:VC' not in fl:
                 warnings.append(f'{slug}: test hook should start  globalThis.__TEST__.api={{vc:VC, ...}}  (the shared core checks need it)')
         sim = os.path.join(folder, 'tests', 'sim.js')

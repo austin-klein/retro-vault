@@ -1,7 +1,7 @@
 // Offline support for the installed app. Once the game has been opened online,
 // this keeps a copy of every file so it starts with no connection.
 // Change VERSION whenever you change any file, so installed copies pick up the update.
-const VERSION = 'cornered-v10';
+const VERSION = 'cornered-v11';
 const FILES = [
   './',
   './index.html',

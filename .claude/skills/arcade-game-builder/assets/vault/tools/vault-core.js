@@ -23,6 +23,7 @@ function vaultCore(cfg) {
     touch: typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches,
     muted: false,
     volume: 1,
+    calm: false,
     pad: null,
     pads: {},
     padMsg: 0,
@@ -47,8 +48,14 @@ function vaultCore(cfg) {
     apply(o);
     return o;
   };
-  const sndBtn = $('snd');
+  const sndBtn = $('snd'),
+    lessMotion =
+      typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion:reduce)') : null;
   function apply(o) {
+    // 'calm' (reduced motion): the player's own choice, or until they make one, what the device asks for
+    VC.calm = typeof o.calm === 'boolean' ? o.calm : !!(lessMotion && lessMotion.matches);
+    if (doc && doc.documentElement && doc.documentElement.classList)
+      doc.documentElement.classList[VC.calm ? 'add' : 'remove']('vc-calm');
     VC.muted = !!o.muted;
     VC.volume = o.volume == null ? 1 : clamp(+o.volume || 0, 0, 1);
     if (master) master.gain.value = 0.5 * VC.volume;
@@ -59,6 +66,26 @@ function vaultCore(cfg) {
     addEventListener('storage', e => {
       if (!e || e.key === SKEY) apply(VC.settings());
     }); // another tab or the lobby changed it
+  if (lessMotion && lessMotion.addEventListener)
+    lessMotion.addEventListener('change', () => apply(VC.settings()));
+
+  /* ---- reduced motion (VC.calm): no screen shake, no flashing. Every game draws its blinks and shakes through these ---- */
+  // On for the first half of each 2 counts of t, off for the second half; always on when calm. So VC.blink(clock * 2)
+  // blinks once a second and is steady when calm. Use !VC.blink(t) for a flash that should not show at all when calm.
+  VC.blink = t => VC.calm || (t | 0) % 2 === 0;
+  // Moves the drawing by up to px in each direction (call it inside ctx.save()/restore(), or before the frame's own
+  // setTransform). step rounds the move, for example to whole pixels. Does nothing when calm.
+  VC.shake = (ctx, px, step = 0) => {
+    if (VC.calm || !(px > 0)) return;
+    const j = () => {
+      const v = (Math.random() * 2 - 1) * px;
+      return step ? Math.round(v / step) * step : v;
+    };
+    ctx.translate(j(), j());
+  };
+  VC.toggleCalm = () => {
+    VC.saveSettings({ calm: !VC.calm });
+  };
 
   /* ---- sound: synthesized with Web Audio; silent in preview mode and when muted ---- */
   VC.initAudio = () => {
@@ -120,6 +147,14 @@ function vaultCore(cfg) {
   };
   VC.toggleMute = () => {
     VC.saveSettings({ muted: !VC.muted });
+  };
+  // The volume as the player sees it, 0 to 1 in steps of 0.1. 0 is the same as muted; turning it up unmutes.
+  VC.level = () => (VC.muted ? 0 : VC.volume);
+  VC.setVolume = v => {
+    v = Math.round(clamp(+v || 0, 0, 1) * 10) / 10;
+    VC.saveSettings(v > 0 ? { volume: v, muted: false } : { muted: true });
+    VC.initAudio();
+    VC.tone(880, 880, 0.06, 'square', 0.08); // hear the new level
   };
   if (sndBtn && sndBtn.addEventListener)
     sndBtn.addEventListener('click', () => {
@@ -240,10 +275,13 @@ function vaultCore(cfg) {
       const id = g.index != null ? g.index : i;
       seen[id] = 1;
       if (!VC.pad || (g.mapping === 'standard' && VC.pad.mapping !== 'standard')) VC.pad = g;
-      const b = n => {
-        const x = g.buttons[n];
-        return !!x && (x.pressed || x.value > 0.5);
-      };
+      // while the controls card is up, d-pad left/right and Y set the volume and motion, and the game doesn't see them
+      const cardUp = VC.card.shown && !VC.scores.open,
+        raw = n => {
+          const x = g.buttons[n];
+          return !!x && (x.pressed || x.value > 0.5);
+        },
+        b = n => !(cardUp && (n === 3 || n === 14 || n === 15)) && raw(n);
       const ax = g.axes[0] || 0,
         ay = g.axes[1] || 0,
         mg = Math.hypot(ax, ay);
@@ -270,6 +308,16 @@ function vaultCore(cfg) {
       const sel = b(8);
       if (sel && !pv.__sel) VC.toggleMute();
       held.__sel = sel;
+      held.__y = raw(3);
+      held.__l = raw(14);
+      held.__r = raw(15);
+      if (cardUp) {
+        const y = held.__y && !pv.__y,
+          v = (held.__r && !pv.__r ? 1 : 0) - (held.__l && !pv.__l ? 1 : 0);
+        if (y) VC.toggleCalm();
+        if (v) VC.setVolume(VC.level() + v / 10);
+        if (y || v) VC.input = 'pad';
+      }
       if (Object.keys(hit).some(a => hit[a]) || (sel && !pv.__sel)) {
         VC.initAudio();
         VC.input = 'pad';
@@ -379,12 +427,15 @@ function vaultCore(cfg) {
     does its usual job. The game gives:
       controls: rows of [what it does, keyboard, controller, touch]. '|' separates keycaps, ◀ ▶ ▲ ▼ draw arrows,
                 '' leaves the row out for that input. Example: [['MOVE','◀|▶','D-PAD|STICK','◀|▶'],['FIRE','SPACE','A','FIRE']]
+    A settings row at the bottom of the card sets the volume (- and + keys, d-pad left/right, or its slider) and
+    reduced motion (R, Y, or its button), for every game at once. Those presses never close the card or reach the game.
       paused: ()=>paused        pause: on=>{if(mode!=='play')return false;paused=on;return true}   */
   VC.input = VC.touch ? 'touch' : 'keys';
   VC.controls = cfg.controls || [];
   VC.card = { intro: false, shown: false, html: '' };
   let card = null,
     cardKey = '',
+    optKey = '',
     helpBtn = null;
   const COL = { keys: 1, pad: 2, touch: 3 },
     ARW = { '◀': 'l', '▶': 'r', '▲': 'u', '▼': 'd' };
@@ -408,6 +459,25 @@ function vaultCore(cfg) {
         ARW[t] ? '<i class="vc-k vc-a vc-' + ARW[t] + '"></i>' : '<i class="vc-k">' + t + '</i>'
       )
       .join('');
+  const OPT = { keys: ['-|+', 'R'], pad: ['◀|▶', 'Y'], touch: ['', ''] };
+  function optHTML() {
+    const [v, m] = OPT[VC.input].map(k => (k ? caps(k) : '')),
+      n = Math.round(VC.level() * 100);
+    return (
+      '<div class="vc-o"><label>' +
+      v +
+      ' VOLUME <input type="range" min="0" max="100" step="10" value="' +
+      n +
+      '" tabindex="-1" aria-label="Volume"><b class="vc-v">' +
+      n +
+      '</b></label><button type="button" tabindex="-1">' +
+      m +
+      ' <b class="vc-m">' +
+      motionTxt() +
+      '</b></button></div>'
+    );
+  }
+  const motionTxt = () => (VC.calm ? 'MOTION REDUCED' : 'MOTION FULL');
   function cardHTML(paused) {
     const c = COL[VC.input] || 1,
       rows = (cfg.controls || [])
@@ -425,7 +495,9 @@ function vaultCore(cfg) {
       rows +
       '</div><div class="vc-s">' +
       sh +
-      '</div><div class="vc-f">' +
+      '</div>' +
+      optHTML() +
+      '<div class="vc-f">' +
       foot[VC.input] +
       '</div>'
     );
@@ -448,11 +520,24 @@ function vaultCore(cfg) {
     const p = !!(cfg.paused && cfg.paused());
     VC.card.shown = !VC.preview && (VC.card.intro || p);
     if (VC.card.shown) {
-      const key = (p ? 'p' : 'i') + VC.input;
+      const key = (p ? 'p' : 'i') + VC.input,
+        ok = VC.level() + motionTxt();
       if (key !== cardKey) {
         cardKey = key;
+        optKey = ok;
         VC.card.html = cardHTML(p);
         if (card) card.innerHTML = VC.card.html;
+      } else if (ok !== optKey) {
+        // a setting changed: update the row in place, so a slider being dragged isn't replaced under the finger
+        optKey = ok;
+        VC.card.html = cardHTML(p);
+        const q = c => (card && card.querySelector ? card.querySelector(c) : null),
+          n = Math.round(VC.level() * 100);
+        if (q('input')) {
+          q('input').value = n;
+          q('.vc-v').textContent = n;
+          q('.vc-m').textContent = motionTxt();
+        }
       }
     } else cardKey = '';
     if (card && card.hidden === VC.card.shown) card.hidden = !VC.card.shown;
@@ -465,13 +550,24 @@ function vaultCore(cfg) {
       '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}' +
       '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}' +
       '.vc-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.2em;margin-top:1.1em;font-size:.72em;opacity:.85}.vc-s em{font-style:normal;white-space:nowrap}.vc-s .vc-k{margin:0 .2em 0 0}' +
-      '.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
+      '.vc-o{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.3em 1.4em;margin-top:.9em;font-size:.8em;pointer-events:auto}.vc-o label{display:flex;align-items:center;gap:.5em;white-space:nowrap}.vc-o .vc-k{margin:0}.vc-o b{font-weight:400}.vc-v{min-width:3em}.vc-o input{width:9em;height:2.8em;margin:0;accent-color:var(--title,#ffd23f);cursor:pointer;touch-action:none}.vc-o button{display:flex;align-items:center;gap:.5em;min-height:2.8em;padding:.3em .7em;border:.15em solid #ffffff44;border-radius:.4em;background:#ffffff10;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}' +
+      '.vc-calm .vc-card *{animation:none!important}.vc-f{margin-top:1.2em;text-align:center;color:var(--focus,#3fd8ff);animation:vc-blink 1.2s steps(2,jump-none) infinite}@keyframes vc-blink{50%{opacity:.35}}';
     (doc.head || doc.documentElement).appendChild(st);
     card = doc.createElement('div');
     card.className = 'vc-card';
     card.hidden = true;
     const host = cfg.canvas && cfg.canvas.parentNode;
     if (host && host.appendChild) host.appendChild(card);
+    if (card.addEventListener) {
+      card.addEventListener('input', e => VC.setVolume(e.target.value / 100));
+      card.addEventListener('change', e => e.target.blur()); // the arrow keys go back to the game
+      card.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        VC.toggleCalm();
+        b.blur();
+      });
+    }
     helpBtn = doc.createElement('button');
     helpBtn.className = 'mb';
     helpBtn.id = 'help';
@@ -490,6 +586,7 @@ function vaultCore(cfg) {
       doc.addEventListener(
         'pointerdown',
         e => {
+          if (e.target && e.target.closest && e.target.closest('.vc-o')) return; // the card's settings row
           VC.input = e.pointerType === 'mouse' ? 'keys' : 'touch';
           if (e.target !== helpBtn) VC.card.intro = false;
         },
@@ -512,6 +609,24 @@ function vaultCore(cfg) {
           if (e.preventDefault) e.preventDefault();
           if (e.stopImmediatePropagation) e.stopImmediatePropagation(); // the game never sees it
           return;
+        }
+        if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+          const c = e.code || '',
+            v =
+              c === 'NumpadAdd' || c === 'Equal' || e.key === '+'
+                ? 1
+                : c === 'NumpadSubtract' || c === 'Minus' || e.key === '-'
+                  ? -1
+                  : 0,
+            m = c === 'KeyR' && VC.card.shown;
+          if (v || m) {
+            // volume (any time) and motion (on the controls card): the card stays, the game never sees the key
+            if (v) VC.setVolume(VC.level() + v / 10);
+            else if (!e.repeat) VC.toggleCalm();
+            if (e.preventDefault) e.preventDefault();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            return;
+          }
         }
         if (e.code === 'KeyH') {
           VC.help();
