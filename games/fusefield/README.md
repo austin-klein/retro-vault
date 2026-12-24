@@ -142,7 +142,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 | **drawing** | `drawYard()`, `drawFlames()`, `drawLing()`, `pips()`, `panel()`, `hud()`, `drawTitle()`, `drawJoin()`, `drawResults()`, `draw()`, `scene()` |
 | **test hook** | `globalThis.__TEST__.api` (starting with `vc:VC`), used only by `tests/sim.js`; does nothing in a browser. |
 | **preview demo** | `demo()` starts a 1-player game under `#preview` (the lobby's live monitor), where the computer-player brain moves P1 too (`auto` in `makeRider()`), and starts a new one after the results. The core keeps it silent, ignores input and saves nothing. |
-| loop | `frame()` uses `requestAnimationFrame` with `VC.dt(now)`: it polls the controllers, runs `demo()` in preview mode, reads the keys, updates and draws. |
+| loop | `VC.loop({ step, clear, draw })`. A step is always 1/60 of a second, whatever the screen: `step` polls the controllers, runs `demo()` in preview mode, reads the keys and updates; `clear` forgets that step's presses; `draw` paints. The core skips a step that throws, and offers a restart if it keeps happening. |
 | **offline install** | `VC.registerSW()` registers `sw.js` when the page is served over http(s); skipped for a local file and in preview mode. |
 
 Other files:

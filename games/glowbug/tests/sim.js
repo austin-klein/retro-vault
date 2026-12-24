@@ -225,6 +225,8 @@ run('controller', () => {
   G.pads.length = 0;
   G.fire('gamepaddisconnected');
   G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
+  G.step(2);
   check(
     !G.s.input.l && !G.s.input.r && !G.s.input.u && !G.s.input.d,
     'controller: unplugging while holding a direction releases it'
@@ -233,11 +235,11 @@ run('controller', () => {
   setBtn(pad, 14, false);
   G.step();
   const d0 = G.s.P.dir;
-  G.key(d0 === 1 ? 'ArrowRight' : 'ArrowLeft', true);
+  G.key(['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'][d0], true); // straight back, from any heading
   G.step(4);
   G.release();
   check(
-    G.s.P.dir === (d0 === 1 ? 3 : 1),
+    G.s.P.dir === (d0 + 2) % 4,
     'controller: keyboard still works while a controller is connected'
   );
 });

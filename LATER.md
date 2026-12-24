@@ -85,6 +85,9 @@ Done so far (2026-12-18, the maintainer): several games with one controller agai
 
 Afterwards: tell Claude what you wrote down. Fixes go into the games, and the session goes into TESTING.md as its first real-controller entry.
 
+*8. Pulling a controller out*
+- [ ] Turn a controller off mid-game: the game pauses, and plays on after Start (once it's back) or P. On a join screen, its place empties.
+
 **Real phones and tablets**
 - [ ] iPhone (Safari) and Android (Chrome): touch buttons in portrait and landscape, a tap starts each game, the SOUND button works, sound starts after the first tap.
 - [ ] The lobby on a phone: tapping a box launches it; the live demo plays; the phone doesn't get warm or slow with it running.
@@ -100,6 +103,7 @@ Afterwards: tell Claude what you wrote down. Fixes go into the games, and the se
 - [ ] Cornered on a phone: does the stick feel right? Is a small push (turn without walking) easy to hit on purpose? Are FIRE and ROLL easy to reach with the thumb?
 
 **Other**
+- [ ] Screen speed (2026-12-24): on a 120 or 144 Hz screen, does movement still look smooth? Every game now moves 60 times a second on any screen. If it looks choppy, the pictures in between could be blended.
 - [ ] Reduced motion (2026-12-23) played by people: with MOTION REDUCED on, play each game for a few minutes. Is anything still flashing or tiring? Are the steady signs clear enough: see-through after a hit, faded pick-ups, Fizztag's red bottle, Fusefield's swollen orb, Last Outpost's red turrets?
 - [ ] Volume: drag the slider with a finger on a real phone (lobby and controls card), and set it with a real controller (LB/RB in the lobby, d-pad left/right on the card). Do the steps sound even by ear? Can a stray LT, LB or RB press in the lobby change a setting by accident?
 - [ ] High-score tables (2026-12-16): get a top-5 score in a few games and enter initials with the keyboard, a controller and a phone; check the box looks right in each game's colours, that the table then shows, and that the lobby panel lists the top three. Later idea: show the table on each title screen between demos.

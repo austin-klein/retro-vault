@@ -2,7 +2,7 @@
 // lobby and every game in it, so the whole arcade starts with no connection.
 // Do not edit VERSION or FILES by hand: vault_sync.py rewrites them from the files on disk
 // (VERSION is a fingerprint of every file, so any change makes installed copies update).
-const VERSION = 'retro-vault-644a1b298c';
+const VERSION = 'retro-vault-471f59ec08';
 const FILES = [
   // FILES:START
   './',

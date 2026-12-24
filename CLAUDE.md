@@ -9,6 +9,7 @@ An open-source (MIT) arcade of original browser games: a lobby (`index.html`), a
 - **Keyboard, controller and touch all work everywhere.** Touch buttons appear only on touch screens. Every game teaches its controls with the shared controls card (drawn by the vault core from the `controls` rows in its `vaultCore({...})` call: first visit, pause, H or the ? button). A new or changed control means updating those rows too.
 - **Shared settings live in one record**, `localStorage['retro-vault-settings']` (`muted`, `volume`, `calm`: reduced motion, `music`, `initials`: the last initials entered, and `seen`: which games have shown their first-time controls card). High scores have their own record, `retro-vault-scores`: a top-5 table with initials per game, kept by the vault core (`VC.scores`). Mute anywhere silences everything.
 - **Every game respects reduced motion.** Blinks go through `VC.blink(...)` and screen shake through `VC.shake(...)`; a blink that tells the player something gets a steady stand-in when `VC.calm` is on.
+- **Every game runs on the shared loop**, `VC.loop({ step, clear, draw })`, never its own `requestAnimationFrame`: steps are always 1/60 s, so games play the same on every screen, and the core recovers from errors. `draw` only paints; it never changes the game.
 - **Code is formatted by Prettier** (settings in `.prettierrc.json`, what it skips in `.prettierignore`): after editing, run `npm run format` (once per computer, `npm install` gets the pinned Prettier and esbuild). The GitHub check fails if anything isn't formatted. Readable code lives in the repository; the public site serves a minified copy that `npm run build` makes (`_site/`), so players still get small downloads.
 - **Build new games with the `arcade-game-builder` skill** (`.claude/skills/arcade-game-builder/`, the only copy). Follow its steps, including adding the game to the lobby (step 6b).
 
@@ -22,7 +23,7 @@ An open-source (MIT) arcade of original browser games: a lobby (`index.html`), a
 | Shared look (the cabinet frame) | `tools/vault-style.css`, **never** the copy inside a game | sync with `--core`, bump each game's `sw.js` VERSION, `npm run format`, check the games look right |
 | One game's look | the section after `END VAULT STYLE` in its `index.html` (its palette and extras) | as for one game |
 | One game | `games/<slug>/index.html` | bump `games/<slug>/sw.js` VERSION, `node tests/sim.js` in its folder, sync |
-| Tests / browser checks | `tools/harness.js`, `tools/browser-check.mjs` | sync with `--seed` |
+| Tests / browser checks | `tools/harness.js`, `tools/browser-check.mjs`, `tools/engine-check.mjs` (with `tools/webkit-driver.m`) | sync with `--seed` |
 | Offline file list | nothing: the sync script writes `sw.js` FILES and VERSION | |
 | Formatting, the minified site | `.prettierrc.json`, `.prettierignore`, `tools/build-site.mjs`, `package.json` (pinned versions) | `npm run format`, `npm run build`, `browser-check.mjs all --root _site` |
 
@@ -33,9 +34,11 @@ python3 .claude/skills/arcade-game-builder/scripts/vault_sync.py . --test    # s
     --test-all  every game's suite     --test=<slug>,<slug>  just those games
     --core  copy tools/vault-core.js into every game     --seed  refresh the skill's starter copies after lobby/tools changes
     --strict  warnings fail too (what the GitHub check runs: --test-all --strict)
-node tools/browser-check.mjs lobby|controllers|devices|previews|all          # headless Chrome checks (--shots <dir>, --only <slug>)
+node tools/browser-check.mjs lobby|controllers|devices|recovery|speed|previews|all   # headless Chrome checks (--shots <dir>, --only <slug>)
 node tools/browser-check.mjs pictures                                          # remake the README's pictures in docs/ after a visible change
 cd games/<slug> && node tests/sim.js                                           # one game's suite (prints its seed)
+node tools/engine-check.mjs webkit|firefox|all                                 # short checks in Safari's engine (on a Mac) and Firefox
+cd games/<slug> && ROUGH=2000 node tests/sim.js                                # 2,000 games of rough handling (ROUGH_SEED=<n> replays one)
 cd games/<slug> && SEED=<n> node tests/sim.js                                  # replay that exact run
 python3 -m http.server 8790                                                    # play it served locally
 npm install                                                                    # once: the pinned Prettier, esbuild and commitlint, and turns on the commit-message hook
@@ -62,7 +65,7 @@ Write in plain words: the maintainer plays and directs but doesn't read code, an
 **The docs hook:** `.claude/settings.json` runs `.claude/hooks/docs_check.py`. When a prompt arrives it fingerprints every file. When Claude tries to finish, if code or content changed but no `.md` file did, it stops Claude once with the list of changed files and asks for the docs to be updated (or for one line saying why none need it). Generated files (`sw.js`, `.vault-state.json`, pictures) and the README games table don't count. It also reminds you to run the sync when served files changed without `sw.js`, and to use `--seed` when the lobby or `tools/` changed.
 
 ## Publishing
-- **GitHub:** this folder is the public, open-source repository `austin-klein/retro-vault` (MIT; the font keeps its own license). Commit and push when the user asks. Every push and pull request runs the GitHub check (`.github/workflows/checks.yml`: the sync with `--test --strict`, generated files committed, browser checks); keep it green.
+- **GitHub:** this folder is the public, open-source repository `austin-klein/retro-vault` (MIT; the font keeps its own license). Commit and push when the user asks. Every push and pull request runs the GitHub check (`.github/workflows/checks.yml`: the sync with `--test --strict`, generated files committed, browser checks; a separate job runs the engine checks and doesn't hold up publishing); keep it green.
 - **The playable site** is https://austin-klein.github.io/retro-vault/. On every push to `main`, the GitHub check builds the minified copy (`npm run build`), runs the browser checks on it, and publishes it to GitHub Pages (Pages setting: Source: GitHub Actions). It updates a few minutes after a push, once the check is green; after a change players will see, open it and check it.
 - **Never commit** personal details, secrets or `.claude/settings.local.json`. Commits use GitHub's noreply address (set in this repository's git config).
 - **Commit messages follow Conventional Commits** (`type(scope): summary`, such as `feat(driftfire): add comets`; types and scopes are listed in CONTRIBUTING.md). commitlint checks them in the `commit-msg` hook and in the GitHub check, so a message that doesn't fit is refused.

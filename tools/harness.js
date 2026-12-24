@@ -17,14 +17,19 @@ const path = require('path');
 // Repeatable random numbers: every suite runs from one seed, so a failing run can be replayed exactly.
 // The seed is printed first; run `SEED=<n> node tests/sim.js` to repeat that run (same bot moves, same enemies, same result).
 // The games and the tests share Math.random, and the harness clock is stepped by hand, so a seed fixes everything.
-let rngState = 0;
+// Drawing has its own numbers: a screen that draws more often must not change what happens in the game.
+let rngState = 0,
+  drawRng = 0,
+  playing = null; // the vault core of the game being stepped
 function reseed(n) {
   rngState = n >>> 0;
+  drawRng = ~n >>> 0;
 }
 Math.random = () => {
   // mulberry32
-  rngState = (rngState + 0x6d2b79f5) >>> 0;
-  let t = rngState;
+  let t;
+  if (playing && playing.drawing) t = drawRng = (drawRng + 0x6d2b79f5) >>> 0;
+  else t = rngState = (rngState + 0x6d2b79f5) >>> 0;
   t = Math.imul(t ^ (t >>> 15), t | 1);
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -111,7 +116,10 @@ function forGame(dir) {
       }
     };
     const ctx = new Proxy(base, {
-      get: (t, k) => (k in t ? t[k] : () => {}),
+      get: (t, k) => {
+        if (G.breakDraw && k === 'fillRect') throw new Error('test: drawing broke');
+        return k in t ? t[k] : () => {};
+      },
       set: (t, k, v) => ((t[k] = v), true)
     });
     const el = () => ({
@@ -133,6 +141,7 @@ function forGame(dir) {
     let first = true;
     const g = { __TEST__: {} };
     const pads = [];
+    let thrown = 0; // errors the vault core caught that were already passed on
     const storage = opts.storage || memoryStorage();
     let seen = 0; // this boot's VC.scores.submitted already counted
     const sandbox = {
@@ -146,7 +155,8 @@ function forGame(dir) {
       location: {
         hash: opts.hash || '',
         protocol: 'file:',
-        href: 'file:///game/index.html' + (opts.hash || '')
+        href: 'file:///game/index.html' + (opts.hash || ''),
+        reload: () => G.reloads++
       },
       addEventListener: (n, f) => (handlers[n] = handlers[n] || []).push(f),
       localStorage: storage,
@@ -160,16 +170,15 @@ function forGame(dir) {
       window: {},
       globalThis: g
     };
-    new Function(...Object.keys(sandbox), code)(...Object.values(sandbox));
-    const api = g.__TEST__.api;
-    if (!api) throw new Error('index.html has no __TEST__ hook');
     const G = {
-      api,
+      reloads: 0, // times the page asked to be loaded again
+      breakDraw: false, // true: every picture fails half-way (for the crash checks)
+      api: null,
       pads,
       storage,
       els,
       get s() {
-        return api.s;
+        return G.api.s;
       },
       fire: (name, ev = {}) => {
         for (const f of handlers[name] || []) {
@@ -187,8 +196,16 @@ function forGame(dir) {
         }),
       step(n = 1) {
         for (let i = 0; i < n; i++) {
-          now += 16.7;
+          now += opts.frameMs ? opts.frameMs() : opts.hz ? 1000 / opts.hz : 16.7; // boot({ hz: 120 }): a screen that draws 120 times a second
+          const api = G.api;
+          playing = api.vc;
           frames.shift()(first ? ((first = false), now - 60) : now);
+          // The vault core catches a game's errors so players can go on; here they must fail the test.
+          // boot({ crash: true }) leaves them alone.
+          if (!opts.crash && api.vc.errors.length > thrown) {
+            thrown = api.vc.errors.length;
+            throw api.vc.errors[thrown - 1].error;
+          }
           // A top-5 score opens the initials box and holds the game still. Unless a test drives it itself
           // (boot({initials: 'manual'})), enter the letters shown at once, as a player pressing Enter would.
           const sc = api.vc && api.vc.scores;
@@ -202,7 +219,7 @@ function forGame(dir) {
           }
         }
       },
-      secs: n => G.step(Math.round(n * 60)),
+      secs: n => G.step(Math.round(n * (opts.hz || 60))),
       // Run fn and return the text it drew, as boxes on the game screen: {s, x0, x1, y0, y1}.
       capture(fn) {
         rec = [];
@@ -262,9 +279,174 @@ function forGame(dir) {
         G.step(1);
       }
     };
+    new Function(...Object.keys(sandbox), code)(...Object.values(sandbox));
+    G.api = g.__TEST__.api;
+    if (!G.api) throw new Error('index.html has no __TEST__ hook');
     return G;
   }
-  return { boot, fakePad, setBtn, BTN, memoryStorage, coreChecks, reseed, SEED };
+  return { boot, fakePad, setBtn, BTN, memoryStorage, coreChecks, rough, reseed, SEED };
+}
+
+// Everything in a game's state as one text, to compare two runs exactly.
+function fingerprint(state) {
+  const seen = new Map();
+  return JSON.stringify(state, (k, v) => {
+    if (typeof v === 'number' && !Number.isFinite(v)) return String(v);
+    if (typeof v === 'function') return undefined;
+    if (v && typeof v === 'object') {
+      if (seen.has(v)) return '#' + seen.get(v);
+      seen.set(v, seen.size);
+      if (v instanceof Map || v instanceof Set) return [...v];
+    }
+    return v;
+  });
+}
+
+// Rough handling: many short games where everything goes wrong at once. Random keys and buttons, controllers pulled out
+// mid-press, the window losing focus, screens that stall, and saved data that is damaged or can't be written.
+// The game must never throw, never lose track of a number (NaN), never fill up with leftovers, and must still start and
+// run afterwards. Each round has its own seed, so a bad one can be replayed: ROUGH_SEED=<n>. ROUGH=<rounds> runs more.
+const JUNK = [
+  '{broken',
+  'null',
+  '[]',
+  '7',
+  '{"muted":"x","volume":"loud","calm":3,"seen":5,"initials":12}',
+  '{"volume":-4,"initials":"","seen":null}',
+  '{"volume":1e9,"initials":"abcdefgh"}'
+];
+const JUNK_SCORES = slug => [
+  '{broken',
+  'null',
+  '[]',
+  ...['5', '[null]', '[{}]', '[{"n":5,"s":"x"}]', '{"a":1}', '[{"n":"ABC","s":-5}]'].map(
+    v => `{"${slug}":${v}}`
+  )
+];
+const ROUGH_KEYS =
+  'ArrowLeft ArrowRight ArrowUp ArrowDown Space Enter KeyW KeyA KeyS KeyD KeyE KeyP KeyH KeyM KeyR KeyF Escape Minus Equal ShiftLeft ShiftRight Slash Period Digit1 Digit2 Digit3 Tab Backspace'.split(
+    ' '
+  );
+function roughRound(boot, seed, slug) {
+  reseed(seed);
+  const R = Math.random,
+    pick = a => a[Math.floor(R() * a.length)],
+    st = memoryStorage(),
+    kind = R();
+  if (kind < 0.3) st.setItem('retro-vault-settings', pick(JUNK));
+  if (kind < 0.3 || kind > 0.85) st.setItem('retro-vault-scores', pick(JUNK_SCORES(slug)));
+  if (kind > 0.3 && kind < 0.4)
+    st.setItem = () => {
+      throw new Error('QuotaExceededError');
+    };
+  if (kind > 0.4 && kind < 0.45)
+    st.getItem = () => {
+      throw new Error('SecurityError');
+    };
+  let lag = 0;
+  const G = boot({
+    storage: st,
+    hash: R() < 0.3 ? '#vault' : '',
+    reduced: R() < 0.3,
+    initials: R() < 0.5 ? 'manual' : 'auto',
+    frameMs: () => (lag ? lag : 16.7)
+  });
+  const wild = R() < 0.3, // presses every picture, or like a frantic player
+    busy = wild ? 1 : 0.15,
+    keys = R() < 0.5 ? ROUGH_KEYS.filter(k => !/KeyP|KeyH|Escape/.test(k)) : ROUGH_KEYS,
+    held = new Set();
+  let what = 'opening';
+  const look = () => {
+    const seen = new Set();
+    let n = 0;
+    const walk = (v, at) => {
+      if (typeof v === 'number') {
+        if (Number.isNaN(v)) throw new Error('not a number: ' + at);
+      } else if (v && typeof v === 'object' && !seen.has(v)) {
+        seen.add(v);
+        n++;
+        if (Array.isArray(v) && v.length > 5000) throw new Error(`${v.length} things in ${at}`);
+        if (!ArrayBuffer.isView(v)) for (const k in v) walk(v[k], at + '.' + k);
+      }
+    };
+    walk(G.s, 's');
+    return n;
+  };
+  try {
+    for (let i = 0; i < 1500; i++) {
+      if (R() < busy) {
+        const k = pick(keys);
+        what = 'key ' + k;
+        if (held.has(k)) held.delete(k);
+        else held.add(k);
+        G.key(k, held.has(k));
+      }
+      if (R() < busy) {
+        const p = pick([0, 1, 2, 3]);
+        if (!G.pads[p]) {
+          if (R() < 0.05) G.plug(p);
+        } else if (R() < 0.02) {
+          what = 'controller pulled out';
+          if (R() < 0.5) G.unplug(p);
+          else G.pads[p] = R() < 0.5 ? null : undefined; // gone without a word, as some browsers do
+        } else if (R() < 0.7) {
+          const b = Math.floor(R() * 17);
+          setBtn(G.pads[p], b, !G.pads[p].buttons[b].pressed);
+        } else G.pads[p].axes = [0, 0, 0, 0].map(() => R() * 2 - 1);
+      }
+      if (R() < 0.004) G.fire(pick(['blur', 'focus', 'pagehide', 'resize', 'pageshow']));
+      lag = R() < 0.01 ? pick([0.1, 3, 90, 700, 60000]) : 0;
+      what = 'step ' + i;
+      G.step();
+      if (i % 100 === 0) look();
+    }
+    // Everything let go: it still runs, and a fresh press still gets a game going.
+    what = 'calming down';
+    lag = 0;
+    for (const k of held) G.key(k, false);
+    for (const i in G.pads) if (G.pads[i]) G.unplug(+i);
+    G.step(5);
+    const inp = G.api.vc.steps;
+    if (G.api.vc.scores.open) G.api.vc.scores.finish();
+    if (G.s.paused) G.tap('KeyP');
+    if (G.s.paused) throw new Error('P does not end the pause');
+    for (let i = 0; i < 90 && G.s.mode !== 'play'; i++) {
+      if (G.api.vc.scores.open) G.api.vc.scores.finish();
+      G.tap(i % 2 ? 'Enter' : 'Space'); // Enter starts a party game whoever the host is
+      G.secs(1);
+    }
+    if (G.s.mode !== 'play')
+      throw new Error(
+        'no game can be started any more, mode ' +
+          G.s.mode +
+          (process.env.ROUGH_SEED ? JSON.stringify(G.s.players) : '')
+      );
+    G.secs(1);
+    if (G.api.vc.steps <= inp) throw new Error('it stands still');
+    look();
+    if (process.env.ROUGH_SEED) console.log('state at the end', G.s.mode);
+    return null;
+  } catch (e) {
+    return `ROUGH_SEED=${seed} at ${what}: ${e.stack.split('\n').slice(0, 3).join(' ')}`;
+  }
+}
+function rough(boot, check) {
+  const keep = rngState,
+    one = process.env.ROUGH_SEED,
+    n = one ? 1 : +(process.env.ROUGH || 25),
+    bad = [];
+  const slug = boot().api.vc.slug,
+    first = one ? +one : rngState % 1e9;
+  for (let i = 0; i < n; i++) {
+    const r = roughRound(boot, first + i, slug);
+    if (r) bad.push(r);
+  }
+  reseed(keep);
+  check(
+    !bad.length,
+    `rough handling: ${n} games of random presses, pulled-out controllers, stalls and damaged saves, and it always plays on${bad.length ? `: ${bad.length} FAILED\n  ` + bad.slice(0, 4).join('\n  ') : ''}`
+  );
+  return bad.length;
 }
 
 // Checks shared by every game's suite: the vault core's settings, controllers and preview mode.
@@ -667,6 +849,128 @@ function coreChecks(boot, check, opts = {}) {
     r1 === r2,
     `repeatable: the same seed plays the same 40-second demo twice (${r1})${r1 === r3 ? ' [a different seed happened to match too]' : ''}`
   );
+  // The same game on every screen: one seed plays the same demo, to the last number, however often the screen draws.
+  const at = hz => {
+    const keep = rngState;
+    reseed(4321);
+    const R = boot({ hash: '#preview', hz });
+    while (R.api.vc.steps < 60 * 40 + 1) R.step();
+    const r = fingerprint(R.s);
+    reseed(keep);
+    return r;
+  };
+  const rates = [15, 30, 60, 75, 120, 144, 240],
+    base = at(60),
+    off = rates.filter(hz => at(hz) !== base);
+  check(
+    off.length === 0,
+    `screen speed: the same 40-second demo at ${rates.join(', ')} pictures a second${off.length ? ' DIFFERS at ' + off.join(', ') : ''}`
+  );
+  // Uneven pictures (a busy computer) keep the pace too, and a long stall doesn't make the game leap ahead.
+  let ms = 0,
+    stall = 0;
+  const U = boot({
+    hash: '#preview',
+    frameMs: () => {
+      const d = stall || 6 + ((ms * 7919) % 34);
+      ms += d;
+      return d;
+    }
+  });
+  U.step();
+  const s0 = U.api.vc.steps,
+    ms0 = ms;
+  U.step(1500);
+  const pace = (U.api.vc.steps - s0) / (((ms - ms0) / 1000) * 60),
+    s1 = U.api.vc.steps;
+  stall = 5000;
+  U.step();
+  const leap = U.api.vc.steps - s1;
+  check(
+    Math.abs(pace - 1) < 0.02 && leap <= 4,
+    `screen speed: uneven pictures (6 to 40 ms) keep the pace (${(pace * 100).toFixed(1)}%), and after a 5-second stall the game moves on only ${leap} steps`
+  );
+  // A mistake in a game's code: one bad moment is skipped; if it goes on, a box offers to start again.
+  const hush = console.error;
+  console.error = () => {};
+  const broke = { connected: true, index: 0, buttons: [], mapping: 'standard' };
+  Object.defineProperty(broke, 'axes', {
+    get() {
+      throw new Error('test: a step broke');
+    }
+  });
+  const E = boot({ crash: true, storage: hs });
+  start(E);
+  E.pads[0] = broke;
+  E.step(5);
+  E.pads[0] = undefined;
+  E.breakDraw = true;
+  E.step(5);
+  E.breakDraw = false;
+  const caught = E.api.vc.errors.length;
+  E.secs(1);
+  const c0 = E.api.vc.steps;
+  E.secs(5);
+  check(
+    caught >= 10 && // a few more if a step also paints (Wakeline's trails)
+      E.api.vc.errors.length === caught &&
+      !E.api.vc.broken &&
+      E.api.vc.steps - c0 === 300,
+    `crash: a few broken steps and pictures are skipped and the game plays on (${caught} errors caught)`
+  );
+  E.breakDraw = true;
+  E.secs(1);
+  const stuck = E.api.vc.broken;
+  E.tap();
+  const early1 = E.reloads;
+  E.secs(1);
+  E.tap();
+  const byKey = E.reloads;
+  const ep = E.plug(0);
+  E.step();
+  E.press(ep, 0);
+  console.error = hush;
+  check(
+    stuck && early1 === 0 && byKey === 1 && E.reloads >= 2,
+    'crash: when it keeps failing the game stops with a box, and a key or a controller button starts it again (not in the first moment, so a held FIRE does not skip it)'
+  );
+  // A controller that vanishes (flat battery, pulled cable): play waits; one nobody has touched doesn't matter.
+  const L = boot({ storage: hs }),
+    lp = L.plug(0);
+  L.plug(1);
+  L.step(5);
+  for (let i = 0; i < 40 && L.s.mode !== 'play'; i++) {
+    L.press(lp, 0);
+    L.secs(0.7);
+  }
+  L.unplug(1);
+  L.step(3);
+  const idle = L.s.paused;
+  L.unplug(0);
+  L.step(3);
+  check(
+    L.s.mode === 'play' && !idle && L.s.paused,
+    'controllers: the game pauses when the controller being played with vanishes, and not for one nobody has touched'
+  );
+  const J = boot({ storage: hs }),
+    jp = J.plug(0);
+  J.step(5);
+  J.press(jp, 0);
+  if (J.s.mode === 'join') {
+    J.secs(1);
+    J.unplug(0);
+    J.step(3);
+    const gone = !J.s.players.some(p => p.src === 'p0');
+    for (let i = 0; i < 3 && J.s.mode !== 'play'; i++) {
+      J.tap('Space');
+      J.secs(1);
+    }
+    check(
+      gone && J.s.mode === 'play',
+      'controllers: a host whose controller vanishes on the join screen gives up the seat, and the next player can start'
+    );
+  }
+  rough(boot, check);
   // Vault link: opened from the lobby (#vault), the game knows it.
   const V = boot({ hash: '#vault' });
   check(

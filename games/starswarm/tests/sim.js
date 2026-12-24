@@ -386,6 +386,8 @@ run('controller', () => {
   G.step(5);
   G.pads.length = 0;
   G.fire('gamepaddisconnected');
+  G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
   G.step(30);
   check(
     Math.abs(G.s.P.x - x0) < 15,

@@ -208,6 +208,8 @@ run('controller', () => {
   G.step(5);
   G.pads.length = 0;
   G.fire('gamepaddisconnected', { gamepad: { index: 0 } });
+  G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
   G.step(30);
   check(
     Math.abs(G.s.P.x - x0) < 6,
@@ -287,8 +289,13 @@ run('multiplayer: four controllers', () => {
   );
   G.pads[2] = null;
   G.fire('gamepaddisconnected', { gamepad: { index: 2 } });
+  G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
   G.secs(2);
-  check(G.s.mode === 'play', 'multi: a controller unplugged mid-match does not stop the game');
+  check(
+    G.s.mode === 'play',
+    'multi: after a controller is unplugged mid-match, the others can play on'
+  );
   G.pads[2] = ps[2];
   G.step();
   still(G);

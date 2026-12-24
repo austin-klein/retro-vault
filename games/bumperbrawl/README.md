@@ -168,7 +168,7 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 | **drawing** | `drawBG()`, `drawArena()`, `drawCar()`, `hud()`, `drawTitle()`, `drawJoin()`, `drawResults()`, `scene()`, `draw()` |
 | **test hook** | `globalThis.__TEST__.api` (starting with `vc:VC` for the shared core checks), used only by `tests/sim.js`; does nothing in a browser. |
 | **preview demo** | `demo()` plays the game by itself under `#preview`, the Retro Vault lobby's live monitor: a 1-player game in which the computer-driver logic (`cpuThink`) also steers the player's car (see `inputFor`). It starts games and restarts them after game over. The core keeps it silent, ignores input and hides the page chrome; the core saves no scores in preview mode. |
-| loop | `frame()` uses `requestAnimationFrame` with `VC.dt(now)` (0–33 ms): it polls the controllers, runs `demo()` in preview mode, combines the inputs, updates and draws. |
+| loop | `VC.loop({ step, clear, draw })`. A step is always 1/60 of a second, whatever the screen: `step` polls the controllers, runs `demo()` in preview mode, combines the inputs and updates; `clear` forgets that step's presses; `draw` paints. The core skips a step that throws, and offers a restart if it keeps happening. |
 | **offline install** | `VC.registerSW()` registers `sw.js` when the page is served over http(s); skipped for a local file and in preview mode, refused quietly in viewers that forbid it. |
 
 Other files:

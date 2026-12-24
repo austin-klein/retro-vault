@@ -61,8 +61,8 @@ What the core gives every game:
 | Screen | `VC.fit()` sizes the screen to the window and sets the render scale through `setScale`. Full screen is `VC.toggleFS()`; the button hides where the host refuses it. `VC.touch` reports a touch screen. |
 | Vault link | `VC.fromVault` (opened as `#vault`), the VAULT button, and `VC.goVault()`. |
 | Preview mode | `#preview` is the lobby's live monitor. The core hides the page chrome, ignores controllers, stays silent and saves nothing. The game's `demo()` plays. |
-| Frame clock | `VC.dt(now)` is clamped to 0–33 ms. The first frame can arrive "early", and the old `Math.min` form went negative. |
-| High scores | A top-5 table per game with 3-letter initials, in one browser record (`retro-vault-scores`) that the lobby also reads. `VC.scores.submit(score)` at game over: a score that makes the table opens the initials box over the game screen (type or up/down, a controller, or taps), holding the game still (`VC.dt` returns 0, and key and controller presses go to the box), then shows the table. `VC.scores.best()` is the game's high score (0 for a new table); `list()`, `qualifies()`, `add()` and `entry` are there for tests. The harness enters initials by itself unless a test boots with `initials: 'manual'`. |
+| Game loop | `VC.loop({ step, clear, draw })`; a game never calls `requestAnimationFrame` itself (the sync warns). `step(dt)` reads input and updates, always by 1/60 s, so the game is the same on a 30, 60 or 144 Hz screen and counting steps is safe; `clear()` forgets the step's one-off presses (`edge`, `pressed`); `draw()` only paints and must not change the game. An error in one step or picture is skipped (`VC.errors`); if it goes on for half a second, a box offers a restart. |
+| High scores | A top-5 table per game with 3-letter initials, in one browser record (`retro-vault-scores`) that the lobby also reads. `VC.scores.submit(score)` at game over: a score that makes the table opens the initials box over the game screen (type or up/down, a controller, or taps), holding the game still (steps get `dt` 0, and key and controller presses go to the box), then shows the table. `VC.scores.best()` is the game's high score (0 for a new table); `list()`, `qualifies()`, `add()` and `entry` are there for tests. The harness enters initials by itself unless a test boots with `initials: 'manual'`. |
 | Offline | `VC.registerSW()` registers the offline helper over http(s) and skips it in preview mode. |
 | How to play | The controls card over the game screen, drawn from `controls` (rows of `[what it does, keyboard, controller, touch]`; `'|'` separates keycaps, `◀ ▶ ▲ ▼` draw arrows, `''` leaves a row out for that input). It lists only the controls for what's in use (`VC.input`: `keys`, `pad` or `touch`, switching by itself). It shows by itself on the title the first time a game is opened (`seen` in the shared settings), whenever `paused()` is true, and on H or the **?** button the core adds to the top bar (`pause(true)` during play). A settings row sets the volume (- and +, d-pad left/right, slider) and reduced motion (R, Y, button); those presses stay on the card. Any other input closes it and still reaches the game. `VC.card` has its state for tests. |
 
@@ -142,7 +142,7 @@ Copy `assets/template.html` to `<vault-folder>/games/<slug>/index.html` and fill
 - title → play → over → results screens
 - the high score: `hi` starts at 0 and is set from `VC.scores.best()` once the core is set up; at game over, `VC.scores.submit(score)` hands the score to the core's top-5 table (one-player scores only; in a co-op game the team's shared score counts, as in Last Outpost)
 - the Vault Pixel font built in (a renamed subset of Press Start 2P, so its license allows it; the vault's `FONT-LICENSE.txt` credits it), so nothing loads from the network
-- **the shared vault core** (see above), configured once. It covers controllers (`pollPad()` maps `VC.anyPad()` into `PAD`), sound, settings, screen fitting, full screen, the vault link, preview mode and the frame clock. Keyboard and touch write `KB`, the controller writes `PAD`, and game code reads only the combined `K`.
+- **the shared vault core** (see above), configured once. It covers controllers (`pollPad()` maps `VC.anyPad()` into `PAD`), sound, settings, screen fitting, full screen, the vault link, preview mode and the game loop. Keyboard and touch write `KB`, the controller writes `PAD`, and game code reads only the combined `K`.
 - a starter **preview demo**, `demo()`
 - the app-install tags and offline-helper registration
 - the test hook, which starts with `vc:VC` so the shared core checks can read the core
@@ -160,7 +160,7 @@ What "fully working" means here (Starswarm is the bar):
 - A distinct synthesized sound for every event, plus an original start jingle. Audio starts on the first key press or tap.
 - Keyboard, a game controller and on-screen touch buttons, P to pause, M to mute, auto-pause on blur. If the genre needs other controller buttons (separate jump and fire, or twin-stick aiming), add action names to `buttons` in the `vaultCore({...})` call and read them in `pollPad()`. Keep the default mapping otherwise so every game in the folder feels the same.
 - The controls taught on screen, the standard way: fill in `controls` in the `vaultCore({...})` call (every action the player needs, short words, the real keys, controller buttons and touch gestures) and the core's controls card does the rest. Keep the title's one-line controls hint (`ctlLine()`) too. Games with many or changing controls can add a live hint bar, as Endzone Rush does. `vault_sync.py` warns if `controls`, `paused` or `pause` is missing.
-- **A preview demo**, `demo()`, called as `if(VC.preview)demo();` in the frame loop. Under `#preview` the game plays itself in the lobby's live monitor. It usually reuses the tests' soak bot, writing `PAD` (or the game's move queue) instead of pressing keys. It must:
+- **A preview demo**, `demo()`, called as `if(VC.preview)demo();` in the loop's `step`. Under `#preview` the game plays itself in the lobby's live monitor. It usually reuses the tests' soak bot, writing `PAD` (or the game's move queue) instead of pressing keys. It must:
   - start games from the title by itself
   - restart after game over
   - play well enough to look good
@@ -184,7 +184,7 @@ These let the user install the game on a phone, tablet or computer with its own 
 ### 5. Test it
 Copy `assets/sim-template.js` to `games/<slug>/tests/sim.js`. Every game's tests use the shared harness, `<vault-folder>/tools/harness.js` (`require('../../tools/harness').forGame(...)`).
 - The harness runs the real game script in Node with a stubbed canvas, DOM, storage and clock, and drives it through the `__TEST__` hook at the bottom of `index.html`.
-- `G.key`/`G.tap` press keys, `G.step`/`G.secs` run frames, `G.plug(i)` adds a fake controller and `G.press(pad, button)` presses one of its buttons.
+- `G.key`/`G.tap` press keys, `G.step`/`G.secs` run frames, `G.plug(i)` adds a fake controller and `G.press(pad, button)` presses one of its buttons. `boot({ hz: 120 })` runs it on a faster screen. An error the core catches still fails the test.
 - Make sure the hook exposes everything the tests need: state variables, plus functions for forcing scenarios.
 
 Then write these checks:

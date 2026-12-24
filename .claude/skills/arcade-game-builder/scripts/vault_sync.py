@@ -40,7 +40,7 @@ CORE_START, CORE_END = '/* ==== VAULT CORE', '/* ==== END VAULT CORE ==== */'
 STYLE_START, STYLE_END = '/* ==== VAULT STYLE', '/* ==== END VAULT STYLE ==== */'
 # Design tokens every game sets in its own :root, after the shared style (see tools/vault-style.css)
 TOKENS = ['bg', 'ink', 'cab', 'edge', 'marq', 'title', 'shadow', 'btn', 'btnS', 'fire', 'fireS', 'focus']
-SEED = ['index.html', 'controllers.html', 'manifest.webmanifest', 'FONT-LICENSE.txt', 'tools/vault-core.js', 'tools/vault-style.css', 'tools/harness.js', 'tools/browser-check.mjs']
+SEED = ['index.html', 'controllers.html', 'manifest.webmanifest', 'FONT-LICENSE.txt', 'tools/vault-core.js', 'tools/vault-style.css', 'tools/harness.js', 'tools/browser-check.mjs', 'tools/engine-check.mjs', 'tools/webkit-driver.m']
 SKILL_VAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'vault')
 
 
@@ -201,6 +201,8 @@ def main():
                 warnings.append(f'{slug}: an old high-score key (HI_KEY/saveHi) is still in index.html; the shared top-5 table replaces it')
             if 'controls:[[' not in fl or 'paused:()=>' not in fl or 'pause:on=>' not in fl:
                 warnings.append(f'{slug}: the vaultCore({{...}}) call needs controls:[[...]] rows and paused:/pause: so the how-to-play card can list its controls and show on pause')
+            if 'VC.loop(' not in html.split(CORE_END)[-1] or 'requestAnimationFrame(' in html.split(CORE_END)[-1]:
+                warnings.append(f'{slug}: the game loop goes through the vault core, VC.loop({{ step, clear, draw }}), so it keeps the same pace on every screen and recovers from errors')
             if re.search(r'translate\(\s*(Math\.round\()?rnd\(', html) or 'VC.blink(' not in html.split(CORE_END)[-1]:
                 warnings.append(f'{slug}: blinks and screen shake go through the vault core, VC.blink(clock * 2) and VC.shake(ctx, px), so reduced motion can switch them off')
             if 'globalThis.__TEST__.api={vc:VC' not in fl:

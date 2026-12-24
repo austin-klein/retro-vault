@@ -238,6 +238,8 @@ run('controller', () => {
   setBtn(pad, A, true);
   G.step(5);
   G.unplug(0);
+  G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
   G.step(10);
   check(!P.boosting, 'controller: unplugging while holding A stops the boost');
   G.tap('ArrowDown');

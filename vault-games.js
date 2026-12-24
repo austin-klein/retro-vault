@@ -22,7 +22,7 @@ window.VAULT_GAMES = [
       "title": "#ffd23f"
     },
     "added": "2026-12-13",
-    "version": "starswarm-v24"
+    "version": "starswarm-v25"
   },
   {
     "slug": "hivefall",
@@ -42,7 +42,7 @@ window.VAULT_GAMES = [
       "title": "#fff3b0"
     },
     "added": "2026-12-13",
-    "version": "hivefall-v20"
+    "version": "hivefall-v21"
   },
   {
     "slug": "glowbug",
@@ -62,7 +62,7 @@ window.VAULT_GAMES = [
       "title": "#e6ff6a"
     },
     "added": "2026-12-13",
-    "version": "glowbug-v17"
+    "version": "glowbug-v18"
   },
   {
     "slug": "lavaleap",
@@ -82,7 +82,7 @@ window.VAULT_GAMES = [
       "title": "#ffd23a"
     },
     "added": "2026-12-13",
-    "version": "lavaleap-v15"
+    "version": "lavaleap-v16"
   },
   {
     "slug": "bumperbrawl",
@@ -103,7 +103,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-13",
     "previewAt": 4.5,
-    "version": "bumperbrawl-v16"
+    "version": "bumperbrawl-v17"
   },
   {
     "slug": "endzonerush",
@@ -124,7 +124,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-13",
     "previewAt": 6,
-    "version": "endzonerush-v23"
+    "version": "endzonerush-v24"
   },
   {
     "slug": "shatterwall",
@@ -145,7 +145,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-14",
     "previewAt": 8,
-    "version": "shatterwall-v14"
+    "version": "shatterwall-v15"
   },
   {
     "slug": "cornered",
@@ -166,7 +166,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-14",
     "previewAt": 6,
-    "version": "cornered-v11"
+    "version": "cornered-v12"
   },
   {
     "slug": "driftfire",
@@ -187,7 +187,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-15",
     "previewAt": 55,
-    "version": "driftfire-v10"
+    "version": "driftfire-v11"
   },
   {
     "slug": "wakeline",
@@ -208,7 +208,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-16",
     "previewAt": 14,
-    "version": "wakeline-v3"
+    "version": "wakeline-v4"
   },
   {
     "slug": "fusefield",
@@ -229,7 +229,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-16",
     "previewAt": 20,
-    "version": "fusefield-v3"
+    "version": "fusefield-v4"
   },
   {
     "slug": "skidway",
@@ -250,7 +250,7 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-16",
     "previewAt": 14,
-    "version": "skidway-v3"
+    "version": "skidway-v4"
   },
   {
     "slug": "fizztag",
@@ -270,7 +270,7 @@ window.VAULT_GAMES = [
       "title": "#b8fff0"
     },
     "added": "2026-12-17",
-    "version": "fizztag-v3"
+    "version": "fizztag-v4"
   },
   {
     "slug": "last-outpost",
@@ -291,6 +291,6 @@ window.VAULT_GAMES = [
     },
     "added": "2026-12-17",
     "previewAt": 82,
-    "version": "last-outpost-v7"
+    "version": "last-outpost-v8"
   }
 ];

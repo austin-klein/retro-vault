@@ -914,6 +914,7 @@
               cfg.buttons || { fire: [0, 2, 3, 5, 7], back: [1] }
             ),
             prev = {},
+            inUse = {}, // controllers somebody has pressed something on
             DZ = 0.35;
           if (typeof addEventListener === 'function') {
             addEventListener('gamepadconnected', e => {
@@ -998,6 +999,7 @@
                 VC.card.intro = false;
               } // any press closes the first-time card
               else if (mg >= DZ || dx || dy) VC.input = 'pad';
+              if (mg >= DZ || dx || dy || Object.values(held).some(Boolean)) inUse[id] = true;
               prev[id] = held;
               VC.pads[id] = {
                 id,
@@ -1017,6 +1019,9 @@
               if (!seen[id]) {
                 delete VC.pads[id];
                 delete prev[id];
+                // the controller being played with has gone (flat battery, pulled cable): wait for the player
+                if (inUse[id] && cfg.pause) cfg.pause(true);
+                delete inUse[id];
               }
             const t = tnow();
             for (const id in buzz)
@@ -1221,11 +1226,16 @@
               }
             } else cardKey = '';
             if (card && card.hidden === VC.card.shown) card.hidden = !VC.card.shown;
+            if (cardFit !== cardKey) {
+              cardFit = cardKey;
+              fitText();
+            }
           }
           if (!VC.preview && doc && doc.createElement) {
             const st = doc.createElement('style');
             st.textContent =
               '.vc-card{position:absolute;inset:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:4% 6%;box-sizing:border-box;overflow:hidden;background:#05030ff4;border-radius:6px;pointer-events:none;font-family:"Vault Pixel",monospace;line-height:1.2;color:var(--ink,#ece8ff)}.vc-card[hidden]{display:none}' +
+              '.vc-err{z-index:5;pointer-events:auto;cursor:pointer;text-align:center}.vc-err p{margin:.4em 0}.vc-err small{margin-top:1.6em;font-size:.6em;opacity:.6;overflow-wrap:anywhere}' +
               '.vc-card h2{margin:0 0 .9em;font:inherit;font-size:1.2em;text-align:center;color:var(--title,#ffd23f)}.vc-g{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.6em .8em}.vc-g span{justify-self:end;white-space:nowrap;color:var(--title,#ffd23f)}.vc-g b{font-weight:400}' +
               '.vc-k{display:inline-block;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:.3em .4em;margin-left:.3em;border:.15em solid currentColor;border-radius:.4em;font-style:normal;line-height:1;text-align:center;vertical-align:middle;position:relative}' +
               '.vc-a::before{content:"";position:absolute;inset:0;margin:auto;width:.6em;height:.7em;background:currentColor;clip-path:polygon(100% 0,0 50%,100% 100%)}.vc-r::before{clip-path:polygon(0 0,100% 50%,0 100%)}.vc-u::before,.vc-d::before{width:.7em;height:.6em;clip-path:polygon(50% 0,100% 100%,0 100%)}.vc-d::before{clip-path:polygon(0 0,100% 0,50% 100%)}' +
@@ -1316,16 +1326,31 @@
               },
               true
             );
+          // A small window with a long list of controls: make the card's text smaller until all of it shows.
+          let cardSize = 8,
+            cardFit = '';
+          function fitText() {
+            if (!card) return;
+            let f = cardSize;
+            card.style.fontSize = f + 'px';
+            while (f > 5 && card.scrollHeight > card.clientHeight + 1) {
+              f -= 0.5;
+              card.style.fontSize = f + 'px';
+            }
+          }
+          if (doc && doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => fitText()); // its letters are wider than the stand-in font's
           VC.fitCard = (w, h) => {
-            const fs = clamp(Math.floor(Math.min(w / 25, h / 24)), 7, 16) + 'px';
-            if (card) card.style.fontSize = fs;
+            cardSize = clamp(Math.floor(Math.min(w / 25, h / 24)), 7, 16);
+            const fs = cardSize + 'px';
+            fitText();
             if (hsBox) hsBox.style.fontSize = fs;
+            if (errBox) errBox.style.fontSize = fs;
           };
 
           /* ---- high scores: a top-5 table per game with 3-letter initials, kept on this device ('retro-vault-scores') ---- */
           /* At game over the game calls VC.scores.submit(score) (one-player scores only). If the score makes its top 5, a box
             opens over the game screen a moment later: the player enters initials (type them or use up/down, a controller,
-            or tap the arrows), then sees the table. While it is open the game is held still (VC.dt returns 0) and its keys
+            or tap the arrows), then sees the table. While it is open the game is held still (its steps get dt 0) and its keys
             and controller presses go to the box. The game shows VC.scores.best() as its high score: 0 until someone plays.
             The lobby reads the same record. The last initials entered are remembered ('initials' in the shared settings). */
           const HKEY = 'retro-vault-scores',
@@ -1595,15 +1620,106 @@
               });
           }
 
-          /* ---- frame clock: seconds since the last frame, clamped to 0-33 ms (the first frame can arrive "early") ---- */
-          let last = typeof performance !== 'undefined' ? performance.now() : 0;
-          VC.dt = now => {
-            const d = clamp((now - last) / 1000, 0, 0.033);
-            last = now;
-            VC.padMsg = Math.max(0, VC.padMsg - d);
-            cardTick();
-            hsTick(d);
-            return VC.scores.open ? 0 : d; // held still while the initials box is open
+          /* ---- the game loop: the same pace on every screen, and it survives a mistake in the game's code ---- */
+          /* The game gives three functions and never asks for frames itself:
+               VC.loop({ step: dt => {...read input, update(dt)...}, clear: () => {...forget this step's presses...}, draw })
+            step always moves the game by 1/60 of a second (dt is 0 while the initials box is open, which holds the game still).
+            A 120 Hz screen steps on every second picture, a 30 Hz one steps twice per picture, and a stall is made up for by at
+            most 4 steps at once. So a game plays the same everywhere, and counting steps is safe.
+            If step or draw throws, that one is skipped and the game carries on (VC.errors keeps the last few). If it keeps
+            throwing for about half a second, a box offers to start the game again. */
+          const STEP = 1 / 60,
+            EARLY = 0.0015; // screens don't tick evenly: a step this close to due runs now
+          VC.errors = [];
+          VC.broken = false;
+          VC.drawing = false;
+          VC.steps = 0; // how many steps the game has taken
+          let fails = 0,
+            brokenAt = 0,
+            errBox = null;
+          function failed(e) {
+            fails++;
+            const m = String((e && e.message) || e);
+            if (!VC.errors.some(x => x.message === m) && typeof console !== 'undefined')
+              console.error(`${VC.version}:`, e);
+            VC.errors.push({ message: m, error: e });
+            if (VC.errors.length > 40) VC.errors.shift();
+            if (fails < 30 || VC.broken) return;
+            VC.broken = true;
+            brokenAt = tnow();
+            VC.stopRumble();
+            if (AC && AC.suspend) AC.suspend().catch(() => {});
+            if (VC.preview || !doc || !doc.createElement) return;
+            errBox = doc.createElement('div');
+            errBox.className = 'vc-card vc-err';
+            errBox.innerHTML =
+              '<h2>THE GAME GOT STUCK</h2><p>SORRY! SAVED SCORES ARE SAFE</p><p class="vc-f">PRESS ANY KEY OR TAP TO RESTART</p><small></small>';
+            const small = errBox.querySelector && errBox.querySelector('small');
+            if (small) small.textContent = `${VC.version}: ${m}`.slice(0, 120);
+            if (errBox.addEventListener) errBox.addEventListener('click', restart);
+            const host = cfg.canvas && cfg.canvas.parentNode;
+            if (host && host.appendChild) host.appendChild(errBox);
+            VC.fit();
+          }
+          function restart() {
+            // not in the first moment: someone hammering FIRE should see the box
+            if (VC.broken && tnow() - brokenAt > 800) loc.reload();
+          }
+          if (typeof addEventListener === 'function')
+            addEventListener('keydown', e => VC.broken && e && !e.repeat && restart(), true);
+          VC.loop = ({ step, clear, draw }) => {
+            let last = null,
+              owed = STEP; // the first picture always steps once (its time can arrive "early")
+            const tick = now => {
+              requestAnimationFrame(tick); // asked for first, so an error below can't stop the game for good
+              if (VC.broken) {
+                try {
+                  VC.poll();
+                  if (Object.values(VC.pads).some(p => Object.values(p.hit).some(Boolean)))
+                    restart();
+                } catch (e) {}
+                return;
+              }
+              let gone = last === null ? 0 : clamp((now - last) / 1000, 0, STEP * 4);
+              last = now;
+              const whole = Math.round(gone / STEP);
+              if (whole && Math.abs(gone - whole * STEP) < EARLY) gone = whole * STEP;
+              owed += gone;
+              let n = 0,
+                bad = false;
+              for (; owed >= STEP - EARLY && n < 4 && !VC.broken; n++) {
+                owed -= STEP;
+                VC.steps++;
+                VC.padMsg = Math.max(0, VC.padMsg - STEP);
+                try {
+                  cardTick();
+                  hsTick(STEP);
+                  step(VC.scores.open ? 0 : STEP);
+                } catch (e) {
+                  bad = true;
+                  failed(e);
+                }
+                clear();
+              }
+              if (owed > STEP) owed = 0;
+              if (!n) return; // nothing moved: the last picture still stands
+              VC.drawing = true;
+              try {
+                draw();
+              } catch (e) {
+                bad = true;
+                failed(e);
+                const c = cfg.canvas && cfg.canvas.getContext && cfg.canvas.getContext('2d');
+                if (c) {
+                  for (let i = 0; i < 20; i++) c.restore(); // undo what the half-finished picture left behind
+                  c.globalAlpha = 1;
+                  c.globalCompositeOperation = 'source-over';
+                }
+              }
+              VC.drawing = false;
+              if (!bad) fails = Math.max(0, fails - 0.1);
+            };
+            requestAnimationFrame(tick);
           };
 
           /* ---- offline install: register sw.js over http(s), never in preview ---- */
@@ -1624,7 +1740,7 @@
         const SLUG = 'cornered';
         const VC = vaultCore({
           slug: SLUG,
-          version: 'cornered-v11',
+          version: 'cornered-v12',
           W,
           H,
           canvas: cv,
@@ -3040,6 +3156,10 @@
         function joinUpdate(dt, acts) {
           joinT += dt;
           for (const p of players) p.hop = Math.max(0, p.hop - dt);
+          // a controller that has gone (flat battery, pulled cable) gives up its place, so it can't keep the host's seat
+          for (const p of players)
+            if (p.src[0] === 'p' && !VC.pads[p.src.slice(1)]) leaveSrc(p.src);
+          if (mode !== 'join') return;
           for (const [src, a] of acts) {
             if (!joined(src)) {
               if (a !== 'back') joinSrc(src);
@@ -3720,20 +3840,21 @@
           if ((mode === 'title' && modeT > 1.2) || (mode === 'results' && modeT > 3)) newGame('kA');
         }
 
-        function frame(now) {
-          const dt = VC.dt(now);
-          pollPads();
-          if (VC.preview) demo();
-          readKeys();
-          update(dt);
-          pressed.clear();
-          tapEdge = false;
-          tFire = false;
-          tRoll = false;
-          draw();
-          requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
+        VC.loop({
+          step(dt) {
+            pollPads();
+            if (VC.preview) demo();
+            readKeys();
+            update(dt);
+          },
+          clear() {
+            pressed.clear();
+            tapEdge = false;
+            tFire = false;
+            tRoll = false;
+          },
+          draw
+        });
         if (document.fonts && document.fonts.load) document.fonts.load(F8).catch(() => {});
 
         /* ---------- offline install ---------- */

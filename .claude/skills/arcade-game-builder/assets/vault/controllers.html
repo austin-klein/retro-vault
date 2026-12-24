@@ -638,6 +638,7 @@
         let hold = 0,
           lastT = 0;
         function frame(now) {
+          requestAnimationFrame(frame); // asked for first, so an error below can't stop the page for good
           const dt = Math.min(0.1, (now - (lastT || now)) / 1000);
           lastT = now;
           let list = [];
@@ -688,7 +689,6 @@
             hold = -99;
             goHome();
           }
-          requestAnimationFrame(frame);
         }
         function update(c, g, dt) {
           const val = i => {

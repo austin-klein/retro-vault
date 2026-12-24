@@ -416,7 +416,7 @@ run('work', () => {
   G.s.core.hp = 50;
   G.api.put(P, K.CX, K.CY + 16);
   G.api.set('scrap', 10);
-  hold(G, 'KeyE', 2);
+  hold(G, 'KeyE', 1.95); // just short of the 16th point, so the count of scrap isn't on a knife's edge
   const got = G.s.core.hp - 50;
   check(
     got > 14 && got < 17 && G.s.scrap === 10 - Math.floor(got / K.CORE_PER_SCRAP),
@@ -1680,6 +1680,8 @@ run('controller', () => {
   setBtn(pad, LEFT, true);
   G.secs(0.3);
   G.unplug(0);
+  G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
   G.secs(0.4);
   const x2 = P.x;
   G.secs(0.5);

@@ -284,6 +284,8 @@ run('controller', () => {
   G.secs(0.5);
   G.unplug(0);
   G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
+  G.step(2);
   const v2 = speed(P);
   G.secs(0.5);
   check(speed(P) < v2, 'controller: unplugging while holding A lets go of the gas');

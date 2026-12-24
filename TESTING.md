@@ -2,12 +2,14 @@
 
 The honest record of what has been checked, and what hasn't. The top section is where things stand now; the log below keeps a few lines per change, newest first. Each game's own README has its detailed test results; what changed in each step is in the git history. How the checks work and how to run them is in [CONTRIBUTING.md](CONTRIBUTING.md#checks); the hands-on checklist (real controllers, real phones, listening) is in [LATER.md](LATER.md).
 
-## Where things stand (2026-12-23)
+## Where things stand (2026-12-24)
 
 **Checked automatically on every push** (the GitHub check):
 
-- Every game's own test suite: a bot plays it for 30 simulated minutes, plus the shared core checks (sound setting, controllers read separately, rumble, the controls card, high scores, volume and reduced motion, score text that never overlaps, preview mode, repeatable seeds). The README's games table has each game's count.
+- Every game's own test suite: a bot plays it for 30 simulated minutes, plus the shared core checks (sound setting, controllers read separately, rumble, the controls card, high scores, volume and reduced motion, score text that never overlaps, preview mode, repeatable seeds, the same game at seven screen speeds, recovery from errors, vanished controllers, 25 games of rough handling). The README's games table has each game's count.
 - The lobby, the controller test page (with fake controllers), offline play, and every game on emulated phones, a tablet and a desktop, in headless Chrome, on the pages as they are and on the minified site.
+
+- In a job of its own, short checks of every game, the lobby and the controller page in Safari's engine and in Firefox (set up on 2026-12-24; both pass on the maintainer's Mac, neither has run on GitHub yet).
 
 **Checked by hand:**
 
@@ -18,6 +20,7 @@ The honest record of what has been checked, and what hasn't. The top section is 
 
 **Never checked yet:**
 
+- A real 120 or 144 Hz screen, and a really slow computer or phone.
 - Two or more real controllers at once, in any game.
 - Real phones and tablets: touch feel, Add to Home Screen, offline in airplane mode, how warm a phone gets with a live demo.
 - Listening: every game's sounds and the lobby music (no check can hear them).
@@ -26,6 +29,16 @@ The honest record of what has been checked, and what hasn't. The top section is 
 - Most games played by people for pace and fairness (the questions per game are in LATER.md).
 
 ## Log
+
+### A sounder core: pace, recovery, other browsers, rough handling, speed (2026-12-24)
+
+- **Pace:** before, a screen drawing 20 pictures a second played every game at about two-thirds speed. Now one seeded demo ends up identical, to the last number, at 15, 30, 60, 75, 120, 144 and 240.
+- **Recovery:** every game was made to fail on purpose (phone and desktop): short faults are skipped, and a lasting one shows a box that fits and restarts. Purpose-broken copies of the loop fail the checks.
+- **Safari's engine** (WebKit on a Mac, not an iPhone): all 14 games, the lobby and the controller page pass. It found the controls card cut off in small windows with a keyboard (Endzone Rush, Cornered, Last Outpost); the card now shrinks to fit.
+- **Firefox** (162, on a Mac): all 14 games, the lobby and the controller page pass, on the pages as they are and on the minified site.
+- **Rough handling:** 28,000 random games (2,000 each) with no failure. Writing it found that a vanished controller kept its seat on the join screens and didn't pause play; both fixed.
+- **Speed:** with the processor slowed 6 times and no graphics chip, Wakeline took 33.5 ms a picture (16.7 is the limit), Skidway 18, Fusefield 16 and Lavaleap 15.4. Painting their layers together brought them to 9.5, 9.5, 9.9 and 14.5, with the pictures compared pixel by pixel. All 14 are now under the limit.
+- **Not checked:** real phones, real controllers, real fast screens.
 
 ### Reduced motion and the volume slider (2026-12-23)
 

@@ -1435,8 +1435,8 @@
           if (press('x', b(2))) openPads();
         }
         function frame(now) {
+          requestAnimationFrame(frame); // asked for first, so an error below can't stop the lobby for good
           pollPad(now);
-          requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
 

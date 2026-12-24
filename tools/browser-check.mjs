@@ -5,7 +5,9 @@
 //   node tools/browser-check.mjs lobby           test the lobby: wall, previews, live demo, keys, settings, music, launch/return, offline
 //   node tools/browser-check.mjs controllers     test the controller test page (controllers.html) with fake controllers
 //   node tools/browser-check.mjs devices         every game, the lobby and the controller page on emulated phones, a tablet and a desktop
-//   node tools/browser-check.mjs all             devices + lobby + controllers
+//   node tools/browser-check.mjs recovery        every game made to fail on purpose: the box that offers to start again
+//   node tools/browser-check.mjs speed           how long each game's pictures take with the processor slowed down 6 times (--secs <n>)
+//   node tools/browser-check.mjs all             devices + recovery + controllers + lobby (not speed: run that on a quiet computer)
 //   node tools/browser-check.mjs pictures        remake the README's pictures in docs/ (games.png, phone.png, controllers.png, lobby.gif)
 //   options: --shots <folder>  save a screenshot of every page checked     --only <slug,slug>  limit to some games
 //            --at <slug>=<seconds>  when to take a preview picture (default: the game's previewAt, or 8 s into the demo)
@@ -978,20 +980,88 @@ const GIF_WRITER = `window.__gif=(()=>{const F=[];let W=0,H=0;
     return btoa(s)}
   return {add,finish}})();true`;
 
+/* ---------- recovery: when a game's code keeps failing, a box offers to start it again ---------- */
+async function recovery() {
+  for (const g of GAMES)
+    for (const d of [DEVICES[0], DEVICES[3]]) {
+      const P = await open(`${BASE}/games/${g.slug}/index.html`, d);
+      await sleep(400);
+      if (d.touch) await P.tap(d.width / 2, d.height * 0.2);
+      else await P.key('Space', ' ');
+      await sleep(300);
+      const quiet = P.errors.length;
+      await P.eval(
+        `window.__born=1;CanvasRenderingContext2D.prototype.fillRect=()=>{throw new Error('test: drawing broke')}`
+      );
+      await sleep(1900); // half a second of failures, then the moment in which presses don't count
+      const r = await P.eval(
+        `(()=>{const e=document.querySelector('.vc-err');if(!e)return {};const b=e.getBoundingClientRect(),k=[...e.children].map(x=>x.getBoundingClientRect());return {up:true,text:e.textContent,fits:k.every(r=>r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1)}})()`
+      );
+      if (SHOTS) await P.shot(path.join(SHOTS, `stuck-${g.slug}-${d.name.replace(' ', '-')}.png`));
+      const c = await P.eval(
+        `(()=>{const b=document.querySelector('canvas').getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]})()`
+      );
+      if (d.touch) await P.tap(c[0], c[1]);
+      else await P.key('Space', ' ');
+      await sleep(900);
+      const again = await P.eval(`!window.__born&&!document.querySelector('.vc-err')`);
+      check(
+        quiet === 0 && r.up && r.fits && /drawing broke/.test(r.text) && again,
+        `recovery: ${g.slug} on ${d.name}: a game that keeps failing shows a box that fits, and a ${d.touch ? 'tap' : 'key'} starts it again${r.up ? '' : ' (NO BOX)'}${r.up && !r.fits ? ' (CUT OFF)' : ''}${again ? '' : ' (DID NOT RESTART)'}`
+      );
+      await P.close();
+    }
+}
+
+/* ---------- speed: how much work each picture takes on a slow phone ---------- */
+// Runs each game's demo on a phone-sized screen with the processor slowed down 6 times, and times all the work for each
+// picture: moving everything, drawing it and painting the pixels, with no graphics chip to help (a real phone has one,
+// so this is harsher). 60 pictures a second leaves 16.7 ms for each.
+const SLOW = 6;
+const TIMER = `(()=>{const r=window.requestAnimationFrame.bind(window),g=HTMLCanvasElement.prototype.getContext;let screen=null;
+  HTMLCanvasElement.prototype.getContext=function(k,o){const c=g.call(this,k,{...o,willReadFrequently:true});if(this.isConnected)screen=c;return c};
+  window.__work=[];window.__at=[];
+  window.requestAnimationFrame=f=>r(t=>{const a=performance.now();f(t);if(screen)screen.getImageData(0,0,1,1);window.__work.push(performance.now()-a);window.__at.push(t)})})()`;
+async function speed() {
+  const secs = +(opt('secs') || 12);
+  for (const g of GAMES) {
+    const P = await open(`${BASE}/games/${g.slug}/index.html#preview`, {
+      ...DEVICES[g.screen === 'landscape' ? 1 : 0],
+      init: TIMER
+    });
+    await P.send('Emulation.setCPUThrottlingRate', { rate: SLOW });
+    await sleep(2000); // loading and warming up
+    await P.eval(`window.__work.length=window.__at.length=0`);
+    await sleep(secs * 1000);
+    const r = await P.eval(
+      `(()=>{const w=[...__work].sort((a,b)=>a-b),q=p=>w[Math.min(w.length-1,Math.floor(w.length*p))],t=__at;return {n:w.length,mid:q(.5),p95:q(.95),max:w[w.length-1],fps:(t.length-1)/((t[t.length-1]-t[0])/1000)}})()`
+    );
+    check(
+      r.n > 20 && r.p95 < 16.7,
+      `speed: ${g.slug} with the processor ${SLOW} times slower: ${r.mid.toFixed(1)} ms per picture, 95% under ${r.p95.toFixed(1)} ms (16.7 is the limit), worst ${r.max.toFixed(1)} ms, ${r.fps.toFixed(0)} pictures a second`
+    );
+    if (SHOTS) await P.shot(path.join(SHOTS, `speed-${g.slug}.png`));
+    await P.close();
+  }
+}
+
 try {
   if (cmd === 'pictures') await pictures();
   else if (cmd === 'previews') await previews();
   else if (cmd === 'lobby') await lobby();
   else if (cmd === 'controllers') await controllers();
   else if (cmd === 'devices') await devices();
+  else if (cmd === 'recovery') await recovery();
+  else if (cmd === 'speed') await speed();
   else if (cmd === 'all') {
     await devices();
+    await recovery();
     await controllers();
     await lobby();
   } // the lobby test stops the server, so it goes last
   else {
     console.log(
-      'usage: node tools/browser-check.mjs previews|lobby|controllers|devices|all|pictures [--shots dir] [--only slug,slug] [--at slug=secs]'
+      'usage: node tools/browser-check.mjs previews|lobby|controllers|devices|recovery|speed|all|pictures [--shots dir] [--only slug,slug] [--at slug=secs]'
     );
   }
 } catch (e) {

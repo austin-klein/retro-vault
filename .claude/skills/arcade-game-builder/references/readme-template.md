@@ -108,13 +108,13 @@ The script is in one `<script>` block at the end of `<body>`, wrapped in `{ … 
 | **sound** | The `SFX` object, one function per sound, built from the core's `tone`/`noise`/`melody`. |
 | **game state** | <key variables and functions> |
 | **screen size and cabinet buttons** | `ctlLine()` picks the title-screen controls line for keyboard, controller or touch (sizing, full screen and the VAULT button come from the core). |
-| **input** | Keyboard map `KM`, touch buttons via `hold()`, a tap on the canvas starts or unpauses. Keyboard and touch write `KB`, the controller writes `PAD`, and `frame()` combines them into `K` every frame. `edge` is true for one frame when fire is first pressed. |
+| **input** | Keyboard map `KM`, touch buttons via `hold()`, a tap on the canvas starts or unpauses. Keyboard and touch write `KB`, the controller writes `PAD`, and the loop's `step` combines them into `K` every frame. `edge` is true for one frame when fire is first pressed. |
 | **controllers** | `pollPad()` calls `VC.poll()` every frame and maps the controllers (standard layout: buttons 12–15 d-pad, 0–3 face, 4–7 shoulders/triggers, 8 select mutes, 9 start; left stick with a 0.35 radial dead zone) into `PAD`, and handles Start/back presses. The button map is `buttons` in the `vaultCore({...})` call. `rumble(ms, strength)` vibrates if supported. <Note any genre-specific remapping, or per-player controllers.> |
 | **update** | <world(dt) responsibilities>; `update(dt)` switches between modes. |
 | **drawing** | <draw functions> |
 | **test hook** | `globalThis.__TEST__.api` (starting with `vc:VC`), used only by `tests/sim.js`; does nothing in a browser. |
 | **preview demo** | `demo()` plays the game by itself under `#preview`, the lobby's live monitor: <how it plays>. The core keeps it silent, ignores input and saves nothing. |
-| loop | `frame()` uses `requestAnimationFrame` with `VC.dt(now)` (0–33 ms): it polls the controllers, runs `demo()` in preview mode, combines inputs into `K`, updates and draws. |
+| loop | `VC.loop({ step, clear, draw })`. A step is always 1/60 of a second, whatever the screen: `step` polls the controllers, runs `demo()` in preview mode, combines inputs into `K` and updates; `clear` forgets that step's presses; `draw` paints. The core skips a step that throws, and offers a restart if it keeps happening. |
 | **offline install** | `VC.registerSW()` registers `sw.js` when the page is served over http(s); skipped for a local file and in preview mode, refused quietly in viewers that forbid it. |
 
 Other files:

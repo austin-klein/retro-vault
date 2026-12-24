@@ -263,6 +263,8 @@ run('controller', () => {
   setBtn(pad, LEFT, true);
   G.step(5);
   G.unplug(0);
+  G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
   G.secs(0.8);
   check(!P.moving && P.x >= 7, 'controller: unplugging while walking stops the player');
   G.api.put(P, 9, 3);

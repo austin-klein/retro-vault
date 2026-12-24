@@ -296,6 +296,8 @@ run('controller', () => {
   setBtn(pad, LEFT, true);
   G.step(5);
   G.unplug(0);
+  G.step(2);
+  G.tap('KeyP'); // the game paused when its controller vanished: play on
   G.secs(0.5);
   const x2 = P.x;
   G.secs(0.5);
