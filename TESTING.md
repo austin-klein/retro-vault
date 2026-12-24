@@ -9,7 +9,7 @@ The honest record of what has been checked, and what hasn't. The top section is 
 - Every game's own test suite: a bot plays it for 30 simulated minutes, plus the shared core checks (sound setting, controllers read separately, rumble, the controls card, high scores, volume and reduced motion, score text that never overlaps, preview mode, repeatable seeds, the same game at seven screen speeds, recovery from errors, vanished controllers, 25 games of rough handling). The README's games table has each game's count.
 - The lobby, the controller test page (with fake controllers), offline play, and every game on emulated phones, a tablet and a desktop, in headless Chrome, on the pages as they are and on the minified site.
 
-- In a job of its own, short checks of every game, the lobby and the controller page in Safari's engine and in Firefox (set up on 2026-12-24; both pass on the maintainer's Mac, neither has run on GitHub yet).
+**Checked automatically, but only when run on a Mac:** short checks of every game, the lobby and the controller page in Safari's engine and Firefox (`tools/engine-check.mjs`; both last passed on 2026-12-24).
 
 **Checked by hand:**
 
@@ -38,6 +38,7 @@ The honest record of what has been checked, and what hasn't. The top section is 
 - **Firefox** (162, on a Mac): all 14 games, the lobby and the controller page pass, on the pages as they are and on the minified site.
 - **Rough handling:** 28,000 random games (2,000 each) with no failure. Writing it found that a vanished controller kept its seat on the join screens and didn't pause play; both fixed.
 - **Speed:** with the processor slowed 6 times and no graphics chip, Wakeline took 33.5 ms a picture (16.7 is the limit), Skidway 18, Fusefield 16 and Lavaleap 15.4. Painting their layers together brought them to 9.5, 9.5, 9.9 and 14.5, with the pictures compared pixel by pixel. All 14 are now under the limit.
+- **On GitHub:** the engine checks failed there because of the machines, not the games (its Mac managed 4 to 42 pictures a second with four pages open, and Firefox's music never started), so they stay local.
 - **Not checked:** real phones, real controllers, real fast screens.
 
 ### Reduced motion and the volume slider (2026-12-23)

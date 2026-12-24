@@ -5,7 +5,7 @@
 //   node tools/engine-check.mjs all        both; an engine this computer doesn't have is skipped and says so
 //   options: --shots <folder>  save a picture of every page     --only <slug,slug>  limit to some games
 //            --root <folder>  check another copy of the vault (such as _site/, the minified site)
-//            --need  fail instead of skipping when the engine isn't there (the GitHub check uses it)
+//            --need  fail instead of skipping when the engine isn't there (for scripts)
 // For every game: it opens without errors, the font loads, the screen and the controls card fit a phone and a desktop,
 // keys start and play it, the demo runs at full pace, and settings are saved. Then the lobby and the controller page.
 // It is Safari's engine on a Mac, not an iPhone: touch, Add to Home Screen and sound on a phone still need a real one.
@@ -25,7 +25,9 @@ const args = process.argv.slice(2),
   ROOT = path.resolve(opt('root') || path.join(HERE, '..')),
   SHOTS = opt('shots') && path.resolve(opt('shots')),
   ONLY = opt('only') && opt('only').split(','),
-  LANES = 4, // pages checked at the same time
+  // Pages checked at the same time: fewer on a small computer (GitHub's Macs have 3 cores and no graphics chip), where
+  // several at once would slow each other down and be blamed on the games.
+  LANES = Math.max(1, Math.min(4, Math.floor(os.cpus().length / 2))),
   sleep = ms => new Promise(r => setTimeout(r, ms));
 const list = fs.readFileSync(path.join(ROOT, 'vault-games.js'), 'utf8'),
   ALL = JSON.parse(list.slice(list.indexOf('['), list.lastIndexOf(']') + 1)),
@@ -194,6 +196,14 @@ const press = async (B, code) => {
   await sleep(70);
   await B.eval(`__key('${code}','keyup')`);
 };
+// Wait for something on the page, up to 10 seconds (a slow computer needs longer to load the lobby's demo).
+const until = async (B, js) => {
+  for (let i = 0; i < 50; i++) {
+    if (await B.eval(js)) return true;
+    await sleep(200);
+  }
+  return false;
+};
 const shot = (B, name) => SHOTS && B.shot(path.join(SHOTS, name + '.png'));
 async function game(B, engine, g) {
   const url = `${BASE}/games/${g.slug}/index.html`,
@@ -247,7 +257,8 @@ async function game(B, engine, g) {
   if (p0 === (await B.eval(PICTURE))) bad.push('the demo stands still');
   const all = [...e1, ...(await B.eval(errs))];
   if (all.length) bad.push('errors: ' + [...new Set(all)].slice(0, 3).join(' | '));
-  if (fps < 25) bad.push('too slow');
+  if (fps < 15) bad.push('too slow'); // games keep their pace down to 15 pictures a second
+
   check(
     !bad.length,
     `${engine}: ${g.slug} opens, fits, plays with keys and runs its demo (${fps.toFixed(0)} pictures a second)${bad.length ? ' BUT ' + bad.join('; ') : ''}`
@@ -255,21 +266,31 @@ async function game(B, engine, g) {
 }
 async function pages(B, engine) {
   await B.open(`${BASE}/index.html`, 1280, 800);
-  await sleep(2500);
+  await until(B, `return !!document.querySelector('iframe')`);
   const l = await B.eval(
     `return {n:document.querySelectorAll('a.box').length,pics:[...document.querySelectorAll('a.box img')].every(i=>i.naturalWidth>0),live:!!document.querySelector('iframe')}`
   );
   await press(B, 'ArrowRight');
   await press(B, 'Minus');
-  await sleep(2500);
+  // A computer without any sound output (GitHub's Linux machines) can't start sound for any page. Ask a plain sound
+  // context first: if that can't run either, the music can't be judged here, and the line below says so.
+  await B.eval(`window.__probe=new AudioContext();__probe.resume().catch(()=>{})`);
+  await until(B, `return __vault.music.running&&!!__vault.live`);
+  const sound = await B.eval(`return __probe.state==='running'`);
   const m = await B.eval(
     `return {sel:__vault.slug,v:JSON.parse(localStorage.getItem('retro-vault-settings')).volume,music:__vault.music.running,live:__vault.live}`
   );
   await shot(B, `${engine}-lobby`);
   const e = await B.eval(errs);
   check(
-    l.n === ALL.length && l.pics && l.live && m.sel === ALL[1].slug && m.v === 0.9 && m.music,
-    `${engine}: the lobby shows ${l.n} games with pictures and a live demo; keys move and set the volume; music plays (${JSON.stringify(m)})`
+    l.n === ALL.length &&
+      l.pics &&
+      l.live &&
+      m.sel === ALL[1].slug &&
+      m.v === 0.9 &&
+      m.live &&
+      (m.music || !sound),
+    `${engine}: the lobby shows ${l.n} games with pictures and a live demo; keys move and set the volume; ${sound ? 'music plays' : 'NO SOUND OUTPUT HERE, so the music was not checked'} (${JSON.stringify(m)})`
   );
   await press(B, 'Enter');
   await sleep(1500);
